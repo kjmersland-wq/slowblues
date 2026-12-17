@@ -8,17 +8,20 @@
 // TanStack Start/Vite runs first, so it breaks `vite build`.
 import { getRequest } from "@tanstack/react-start/server";
 
+import { d1HttpConfigured, getHttpD1 } from "./http";
+
 type RequestWithCloudflare = Request & { runtime?: { cloudflare?: { env?: { DB?: D1Database } } } };
 
 export function getDB(): D1Database {
   const request = getRequest() as RequestWithCloudflare | undefined;
   const db = request?.runtime?.cloudflare?.env?.DB;
-  if (!db) {
-    throw new Error(
-      "Missing D1 binding 'DB'. Check the d1_databases entry in wrangler.jsonc and that you're running via wrangler dev / a deployed Worker (not plain node/vite preview).",
-    );
-  }
-  return db;
+  if (db) return db;
+  // Outside Cloudflare (the Vercel build) there is no binding: read D1 over
+  // the Cloudflare REST API instead. See ./http.ts for the env vars.
+  if (d1HttpConfigured()) return getHttpD1();
+  throw new Error(
+    "Missing D1 binding 'DB'. Check the d1_databases entry in wrangler.jsonc and that you're running via wrangler dev / a deployed Worker (not plain node/vite preview). On Vercel, set CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_D1_DATABASE_ID and CLOUDFLARE_D1_API_TOKEN.",
+  );
 }
 
 // Parses the JSON-string columns (text[]/jsonb equivalents) that schema.sql

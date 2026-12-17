@@ -32,3 +32,6 @@ dist-ssr
 *.sw?
 .mb-cache/
 out/
+
+# Vercel build output
+.vercel

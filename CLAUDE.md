@@ -5,6 +5,7 @@ Disse reglene leses ved starten av hver økt i dette repoet og overstyrer defaul
 ## Hosting & design
 - Hosting: Cloudflare / Wrangler. **Ikke Vercel.**
   - Deploy: `npm run build` → `npx nitro deploy --prebuilt`.
+  - Unntak: en valgfri, skrivebeskyttet Vercel-kopi finnes (se `docs/VERCEL.md`). Cloudflare er fortsatt produksjon; ikke endre Cloudflare-oppsettet for Vercels skyld.
 - Design: Lovable-uttrykket røres ikke. Ingen redesign, ingen layout-endringer.
 - Ticker beholdes (look, tempo, gjestebok-lenke).
 - Eksisterende bilder røres ikke — aldri kjør bilde-pipeline på noe som allerede ligger på siden.
