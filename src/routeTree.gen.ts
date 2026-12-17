@@ -70,6 +70,7 @@ import { Route as LocaleArtistsSlugRouteImport } from './routes/$locale.artists.
 import { Route as AboutMerchSlugRouteImport } from './routes/about.merch.$slug'
 import { Route as AdminArtistsSlugRouteImport } from './routes/admin.artists.$slug'
 import { Route as AdminArtistsNewRouteImport } from './routes/admin.artists.new'
+import { Route as ApiCronChainRouteImport } from './routes/api.cron.$chain'
 import { Route as ApiPublicFourthwallWebhookRouteImport } from './routes/api/public/fourthwall-webhook'
 import { Route as LearnGearIdRouteImport } from './routes/learn.gear.$id'
 import { Route as LearnPlayIndexRouteImport } from './routes/learn.play.index'
@@ -384,6 +385,11 @@ const AdminArtistsNewRoute = AdminArtistsNewRouteImport.update({
   path: '/new',
   getParentRoute: () => AdminArtistsRoute,
 } as any)
+const ApiCronChainRoute = ApiCronChainRouteImport.update({
+  id: '/api/cron/$chain',
+  path: '/api/cron/$chain',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFourthwallWebhookRoute =
   ApiPublicFourthwallWebhookRouteImport.update({
     id: '/api/public/fourthwall-webhook',
@@ -489,6 +495,7 @@ export interface FileRoutesByFullPath {
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
   '/admin/artists/new': typeof AdminArtistsNewRoute
+  '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/play/guitar': typeof LearnPlayGuitarRoute
@@ -560,6 +567,7 @@ export interface FileRoutesByTo {
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
   '/admin/artists/new': typeof AdminArtistsNewRoute
+  '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/play/guitar': typeof LearnPlayGuitarRoute
@@ -632,6 +640,7 @@ export interface FileRoutesById {
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
   '/admin/artists/new': typeof AdminArtistsNewRoute
+  '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/play/guitar': typeof LearnPlayGuitarRoute
@@ -705,6 +714,7 @@ export interface FileRouteTypes {
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
     | '/admin/artists/new'
+    | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
     | '/learn/gear/$id'
     | '/learn/play/guitar'
@@ -776,6 +786,7 @@ export interface FileRouteTypes {
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
     | '/admin/artists/new'
+    | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
     | '/learn/gear/$id'
     | '/learn/play/guitar'
@@ -847,6 +858,7 @@ export interface FileRouteTypes {
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
     | '/admin/artists/new'
+    | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
     | '/learn/gear/$id'
     | '/learn/play/guitar'
@@ -916,6 +928,7 @@ export interface RootRouteChildren {
   ReviewsIndexRoute: typeof ReviewsIndexRoute
   LocaleAboutAdvertiseRoute: typeof LocaleAboutAdvertiseRoute
   LocaleArtistsSlugRoute: typeof LocaleArtistsSlugRoute
+  ApiCronChainRoute: typeof ApiCronChainRoute
   ApiPublicFourthwallWebhookRoute: typeof ApiPublicFourthwallWebhookRoute
   LearnPlayGuitarRoute: typeof LearnPlayGuitarRoute
   LearnPlayHarmonicaRoute: typeof LearnPlayHarmonicaRoute
@@ -1354,6 +1367,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminArtistsNewRouteImport
       parentRoute: typeof AdminArtistsRoute
     }
+    '/api/cron/$chain': {
+      id: '/api/cron/$chain'
+      path: '/api/cron/$chain'
+      fullPath: '/api/cron/$chain'
+      preLoaderRoute: typeof ApiCronChainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/fourthwall-webhook': {
       id: '/api/public/fourthwall-webhook'
       path: '/api/public/fourthwall-webhook'
@@ -1511,6 +1531,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReviewsIndexRoute: ReviewsIndexRoute,
   LocaleAboutAdvertiseRoute: LocaleAboutAdvertiseRoute,
   LocaleArtistsSlugRoute: LocaleArtistsSlugRoute,
+  ApiCronChainRoute: ApiCronChainRoute,
   ApiPublicFourthwallWebhookRoute: ApiPublicFourthwallWebhookRoute,
   LearnPlayGuitarRoute: LearnPlayGuitarRoute,
   LearnPlayHarmonicaRoute: LearnPlayHarmonicaRoute,

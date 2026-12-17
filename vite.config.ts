@@ -15,5 +15,20 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
-  nitro: { preset: "vercel" },
+  nitro: {
+    preset: "vercel",
+    vercel: {
+      // Pro plan: up to 800 s. The weekly sync chain makes many outbound
+      // requests (Discogs, MusicBrainz, Wikidata, link checks).
+      functions: { maxDuration: 300 },
+      // Sync-engine schedules (UTC), same as the old Cloudflare cron Worker.
+      // Handled by src/routes/api.cron.$chain.ts.
+      config: {
+        crons: [
+          { path: "/api/cron/daily", schedule: "0 5 * * *" },
+          { path: "/api/cron/weekly", schedule: "0 3 * * 1" },
+        ],
+      },
+    },
+  },
 });
