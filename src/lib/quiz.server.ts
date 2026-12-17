@@ -4,7 +4,7 @@
 // file is READ ONLY.
 
 import { createServerFn } from "@tanstack/react-start";
-import { getDB } from "@/integrations/d1/client";
+import { getDB, type Database } from "@/integrations/d1/client";
 
 export type QuizLang = "en" | "no" | "sv" | "de" | "pl";
 export type QuizDifficulty = "easy" | "medium" | "hard";
@@ -63,7 +63,7 @@ export function formatCycleRange(cycleNumber: number, locale: string = "en"): st
 
 type CycleQuestionsRow = { snapshot_json: string; difficulty: QuizDifficulty; position: number };
 
-async function loadCycleQuestions(db: D1Database, cycleNumber: number): Promise<Record<QuizDifficulty, QuizQuestionSnapshot[]> | null> {
+async function loadCycleQuestions(db: Database, cycleNumber: number): Promise<Record<QuizDifficulty, QuizQuestionSnapshot[]> | null> {
   const { results } = await db
     .prepare(`SELECT snapshot_json, difficulty, position FROM quiz_cycle_questions WHERE cycle_number = ? ORDER BY difficulty ASC, position ASC`)
     .bind(cycleNumber)

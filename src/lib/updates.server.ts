@@ -6,6 +6,7 @@
 // sync-worker/wrangler.jsonc — daily RSS sync, weekly discogs/tours/etc.);
 // this file only reads what's already there, on every /updates request.
 import { isActive } from "./freshness";
+import type { Database } from "@/integrations/d1/client";
 
 export type UpdateType = "release" | "tour" | "review" | "video" | "news";
 
@@ -39,7 +40,7 @@ function slugTitle(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-async function fromReviews(db: D1Database): Promise<UpdateItem[]> {
+async function fromReviews(db: Database): Promise<UpdateItem[]> {
   const { results } = await db
     .prepare(
       `SELECT slug, artist_slug, artist_name, album_title, verdict_en, total_score, published_at
@@ -62,7 +63,7 @@ async function fromReviews(db: D1Database): Promise<UpdateItem[]> {
   });
 }
 
-async function fromVideos(db: D1Database): Promise<UpdateItem[]> {
+async function fromVideos(db: Database): Promise<UpdateItem[]> {
   const { results } = await db
     .prepare(
       `SELECT video_id, title, artist_slug, category, published_at, created_at, is_official_channel
@@ -88,7 +89,7 @@ async function fromVideos(db: D1Database): Promise<UpdateItem[]> {
     }));
 }
 
-async function fromConcerts(db: D1Database): Promise<UpdateItem[]> {
+async function fromConcerts(db: Database): Promise<UpdateItem[]> {
   const { results } = await db
     .prepare(
       `SELECT slug, title, artist_name, artist_slug, event_type, venue, city, country, event_date, ticket_url, published_at
@@ -121,7 +122,7 @@ async function fromConcerts(db: D1Database): Promise<UpdateItem[]> {
   });
 }
 
-async function fromExternalNews(db: D1Database): Promise<UpdateItem[]> {
+async function fromExternalNews(db: Database): Promise<UpdateItem[]> {
   const [{ results: items }, { results: artists }] = await Promise.all([
     db
       .prepare(
@@ -170,7 +171,7 @@ async function fromExternalNews(db: D1Database): Promise<UpdateItem[]> {
     });
 }
 
-async function fromDiscographyReleases(db: D1Database): Promise<UpdateItem[]> {
+async function fromDiscographyReleases(db: Database): Promise<UpdateItem[]> {
   const { results: logRows } = await db
     .prepare(
       `SELECT artist_slug, MAX(edited_at) as last_edited
@@ -214,7 +215,7 @@ async function fromDiscographyReleases(db: D1Database): Promise<UpdateItem[]> {
   return out;
 }
 
-async function fromTourLinks(db: D1Database): Promise<UpdateItem[]> {
+async function fromTourLinks(db: Database): Promise<UpdateItem[]> {
   const { results: logRows } = await db
     .prepare(
       `SELECT artist_slug, MAX(edited_at) as last_edited
@@ -263,7 +264,7 @@ export type ArtistUpdates = { active: UpdateItem[]; archive: UpdateItem[] };
 const MAX_ACTIVE = 8;
 const MAX_ARCHIVE = 60;
 
-export async function buildArtistUpdates(db: D1Database): Promise<ArtistUpdates> {
+export async function buildArtistUpdates(db: Database): Promise<ArtistUpdates> {
   const [reviews, videos, concerts, news, releases, tours] = await Promise.all([
     fromReviews(db).catch((e) => { console.error("updates: reviews source failed", e); return []; }),
     fromVideos(db).catch((e) => { console.error("updates: videos source failed", e); return []; }),

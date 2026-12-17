@@ -6,6 +6,7 @@
 import { STYLES, FESTIVALS } from "@/data/blues";
 import { instrumentsHistory } from "@/data/instruments";
 import { artistDetailPath, type ArtistLocale } from "@/lib/locale";
+import type { Database } from "@/integrations/d1/client";
 
 export type SearchResultType = "artist" | "review" | "concert" | "style" | "instrument" | "festival";
 
@@ -57,7 +58,7 @@ type ArtistRow = { slug: string; name: string; alt_name: string | null; short_en
 type ReviewRow = { slug: string; artist_slug: string | null; artist_name: string; album_title: string };
 type ConcertRow = { slug: string; title: string; artist_name: string | null; venue: string | null; city: string | null };
 
-async function searchArtists(db: D1Database, q: string, lang: ArtistLocale): Promise<SearchResult[]> {
+async function searchArtists(db: Database, q: string, lang: ArtistLocale): Promise<SearchResult[]> {
   const { results } = await db.prepare(`SELECT slug, name, alt_name, short_en, short_no, country FROM artists`).all<ArtistRow>();
   const out: SearchResult[] = [];
   for (const a of results ?? []) {
@@ -76,7 +77,7 @@ async function searchArtists(db: D1Database, q: string, lang: ArtistLocale): Pro
   return out;
 }
 
-async function searchReviews(db: D1Database, q: string): Promise<SearchResult[]> {
+async function searchReviews(db: Database, q: string): Promise<SearchResult[]> {
   const { results } = await db
     .prepare(`SELECT slug, artist_slug, artist_name, album_title FROM blues_reviews WHERE status = 'published'`)
     .all<ReviewRow>();
@@ -96,7 +97,7 @@ async function searchReviews(db: D1Database, q: string): Promise<SearchResult[]>
   return out;
 }
 
-async function searchConcerts(db: D1Database, q: string): Promise<SearchResult[]> {
+async function searchConcerts(db: Database, q: string): Promise<SearchResult[]> {
   const { results } = await db
     .prepare(`SELECT slug, title, artist_name, venue, city FROM concerts WHERE status = 'published'`)
     .all<ConcertRow>();
@@ -149,7 +150,7 @@ function searchFestivals(q: string): SearchResult[] {
   return out;
 }
 
-export async function runSiteSearch(db: D1Database, rawQuery: string, lang: ArtistLocale): Promise<SearchResult[]> {
+export async function runSiteSearch(db: Database, rawQuery: string, lang: ArtistLocale): Promise<SearchResult[]> {
   const q = fold(rawQuery);
   if (!q) return [];
 

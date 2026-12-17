@@ -16,6 +16,8 @@
 // locale, because there's no reliable automated translation and a guessed
 // translation of a foreign-language headline would be worse than not
 // showing it.
+import type { Database } from "@/integrations/d1/client";
+
 export type TickerItem = {
   id: string;
   kind: "birthday" | "onthisday" | "memoriam" | "release" | "concert" | "external" | "house" | "youtube";
@@ -40,7 +42,7 @@ type BatchItemRow = {
   text_json: string;
 };
 
-export async function buildNewsTicker(db: D1Database, lang: TickerLang = "en"): Promise<{ items: TickerItem[]; generatedAt: string; batchKey: string | null }> {
+export async function buildNewsTicker(db: Database, lang: TickerLang = "en"): Promise<{ items: TickerItem[]; generatedAt: string; batchKey: string | null }> {
   const batch = await db
     .prepare(`SELECT batch_key FROM ticker_batches ORDER BY period_start DESC LIMIT 1`)
     .first<{ batch_key: string }>();
