@@ -6,6 +6,7 @@ import { useI18n, tr } from "@/i18n";
 import { fetchArtistStats } from "@/lib/artists";
 import { MigrationNotice } from "@/components/MigrationAnnouncement";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
+import { PUBLISHER } from "@/lib/publisher";
 
 export const Route = createFileRoute("/about/")({
   component: AboutPage,
@@ -15,9 +16,9 @@ export const Route = createFileRoute("/about/")({
     return {
     meta: [
       { title: "Om SlowBlues — Norges blues-arkiv" },
-      { name: "description", content: `Slow-Blues.com er et redaksjonelt arkiv for blues — ${n}artistprofiler, anmeldelser og historikk. Utgitt av KM TECH LABS, redigert av Kjell Mersland.` },
+      { name: "description", content: `Slow-Blues.com er et redaksjonelt arkiv for blues — ${n}artistprofiler, anmeldelser og historikk. Utgitt og redigert av Kjell Mersland.` },
       { property: "og:title", content: "Om SlowBlues" },
-      { property: "og:description", content: `Redaksjonelt blues-arkiv utgitt av KM TECH LABS — ${n}artistprofiler, anmeldelser og historikk.` },
+      { property: "og:description", content: `Redaksjonelt blues-arkiv utgitt av Kjell Mersland — ${n}artistprofiler, anmeldelser og historikk.` },
       { property: "og:url", content: "https://www.slow-blues.com/about" },
       { property: "og:type", content: "website" },
     ],
@@ -66,9 +67,8 @@ function AboutPage() {
           <div className="grid sm:grid-cols-2 gap-4 not-italic">
             <div className="rounded-lg border border-border bg-card/50 p-4">
               <div className="flex items-center gap-2 text-gold mb-1.5"><Building2 className="size-4" aria-hidden="true" /><span className="text-[10px] tracking-[0.25em] uppercase">{tr(lang, { no: "Utgiver", en: "Publisher", sv: "Utgivare", de: "Herausgeber", pl: "Wydawca" })}</span></div>
-              <p className="font-medium">KM TECH LABS — Kjell Mersland</p>
-              <p className="text-sm text-muted-foreground">{tr(lang, { no: "Org.nr. 934 044 029", en: "Reg. no. 934 044 029", sv: "Org.nr 934 044 029", de: "Handelsreg.-Nr. 934 044 029", pl: "Nr rej. 934 044 029" })}</p>
-              <p className="text-sm text-muted-foreground">{tr(lang, { no: "Norge", en: "Norway", sv: "Norge", de: "Norwegen", pl: "Norwegia" })}</p>
+              <p className="font-medium">{PUBLISHER.name}</p>
+              <p className="text-sm text-muted-foreground">{tr(lang, PUBLISHER.country)}</p>
             </div>
             <div className="rounded-lg border border-border bg-card/50 p-4">
               <div className="flex items-center gap-2 text-gold mb-1.5"><Headphones className="size-4" aria-hidden="true" /><span className="text-[10px] tracking-[0.25em] uppercase">{tr(lang, { no: "Ansvarlig redaktør", en: "Editor in charge", sv: "Ansvarig utgivare", de: "Verantwortlicher Redakteur", pl: "Redaktor odpowiedzialny" })}</span></div>

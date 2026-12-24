@@ -4,6 +4,7 @@ import { homePath, localizedPath } from "@/lib/locale";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { BookOpen, ExternalLink, Heart, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
+import { PUBLISHER } from "@/lib/publisher";
 
 export function SiteFooter() {
   const { t, lang } = useI18n();
@@ -64,9 +65,9 @@ export function SiteFooter() {
               <Building2 className="size-3.5" aria-hidden="true" />
               <span className="tracking-[0.2em] text-[10px] uppercase">{t.footer.publisher}</span>
             </div>
-            <div itemProp="parentOrganization" className="font-medium text-foreground/90">KM TECH LABS — Kjell Mersland</div>
-            <div>{t.footer.orgNr} <span itemProp="taxID">934 044 029</span></div>
-            <div>{t.footer.editorInCharge} <span itemProp="publisher">Kjell Mersland</span></div>
+            <div itemProp="name" className="font-medium text-foreground/90">{PUBLISHER.name}</div>
+            <div>{tr(lang, PUBLISHER.country)}</div>
+            <div>{t.footer.editorInCharge} <span>{PUBLISHER.editor}</span></div>
             <div className="flex items-center gap-1.5 pt-1">
               <Mail className="size-3.5 text-gold" aria-hidden="true" />
               <span>{supportLabel}:</span>
