@@ -443,6 +443,7 @@ function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, body, showBu
 // the viewer's current language client-side rather than baking a locale
 // into a cached response that every visitor shares.
 function localizeHref(href: string, lang: Lang): string {
+  if (href === "/artists") return artistsListPath(lang);
   const m = href.match(/^\/artists\/([^/#?]+)/);
   if (!m) return href;
   const rest = href.slice(m[0].length);
