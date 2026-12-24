@@ -3,6 +3,7 @@ import { useI18n, type Lang } from "@/i18n";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
+import { GUIDES_LABEL } from "@/lib/guidesLabel";
 import { homePath, localizedPath } from "@/lib/locale";
 import { SHOP_ENABLED } from "@/lib/shop";
 
@@ -53,6 +54,7 @@ export function SiteHeader() {
       { to: "/history", label: t.nav.history },
       { to: "/styles", label: t.nav.styles },
       { to: "/compare", label: t.nav.compareStyles },
+      { to: "/guides", label: GUIDES_LABEL[lang] },
       { to: "/instruments", label: t.nav.instruments },
       { to: "/learn/gear", label: t.nav.gear },
       { to: "/learn/play", label: t.nav.learnPlay },

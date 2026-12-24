@@ -11,6 +11,7 @@ SlowBlues is a multilingual (Norwegian, English, Swedish, German, Polish) refere
 - [Reviews](/reviews): Blues album reviews, scored out of 10.
 - [Concerts](/concerts): Blues concerts and festivals.
 - [History](/history): Timeline of the blues from field hollers to today.
+- [Guides](/guides): What the blues is, where to start, the 12-bar form, and styles and players compared.
 - [Styles](/styles): Delta vs Chicago vs Texas vs British blues styles.
 - [Festivals](/festivals): Major blues festivals in Norway, Europe and the US.
 - [Radio](/radio): Blues radio stations and weekly shows.

@@ -61,6 +61,8 @@ import { Route as ConcertsIndexRouteImport } from './routes/concerts.index'
 import { Route as ConcertsSlugRouteImport } from './routes/concerts.$slug'
 import { Route as EditorialImagesRouteImport } from './routes/editorial.images'
 import { Route as ExperienceMediaRouteImport } from './routes/experience.media'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as LearnGearRouteImport } from './routes/learn.gear'
 import { Route as LearnStylesRouteImport } from './routes/learn.styles'
 import { Route as QuizIndexRouteImport } from './routes/quiz.index'
@@ -70,6 +72,8 @@ import { Route as ReviewsSlugRouteImport } from './routes/reviews.$slug'
 import { Route as LocaleAboutAdvertiseRouteImport } from './routes/$locale.about.advertise'
 import { Route as LocaleArtistsIndexRouteImport } from './routes/$locale.artists.index'
 import { Route as LocaleArtistsSlugRouteImport } from './routes/$locale.artists.$slug'
+import { Route as LocaleGuidesIndexRouteImport } from './routes/$locale.guides.index'
+import { Route as LocaleGuidesSlugRouteImport } from './routes/$locale.guides.$slug'
 import { Route as LocaleReviewsIndexRouteImport } from './routes/$locale.reviews.index'
 import { Route as LocaleReviewsSlugRouteImport } from './routes/$locale.reviews.$slug'
 import { Route as AboutMerchSlugRouteImport } from './routes/about.merch.$slug'
@@ -344,6 +348,16 @@ const ExperienceMediaRoute = ExperienceMediaRouteImport.update({
   path: '/experience/media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnGearRoute = LearnGearRouteImport.update({
   id: '/learn/gear',
   path: '/learn/gear',
@@ -387,6 +401,16 @@ const LocaleArtistsIndexRoute = LocaleArtistsIndexRouteImport.update({
 const LocaleArtistsSlugRoute = LocaleArtistsSlugRouteImport.update({
   id: '/$locale/artists/$slug',
   path: '/$locale/artists/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleGuidesIndexRoute = LocaleGuidesIndexRouteImport.update({
+  id: '/$locale/guides/',
+  path: '/$locale/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleGuidesSlugRoute = LocaleGuidesSlugRouteImport.update({
+  id: '/$locale/guides/$slug',
+  path: '/$locale/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleReviewsIndexRoute = LocaleReviewsIndexRouteImport.update({
@@ -506,6 +530,7 @@ export interface FileRoutesByFullPath {
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/editorial/images': typeof EditorialImagesRoute
   '/experience/media': typeof ExperienceMediaRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/gear': typeof LearnGearRouteWithChildren
   '/learn/styles': typeof LearnStylesRoute
   '/quiz/archive': typeof QuizArchiveRoute
@@ -515,10 +540,12 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
   '/concerts/': typeof ConcertsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/quiz/': typeof QuizIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/guides/$slug': typeof LocaleGuidesSlugRoute
   '/$locale/reviews/$slug': typeof LocaleReviewsSlugRoute
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
@@ -529,6 +556,7 @@ export interface FileRoutesByFullPath {
   '/learn/play/harmonica': typeof LearnPlayHarmonicaRoute
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/artists/': typeof LocaleArtistsIndexRoute
+  '/$locale/guides/': typeof LocaleGuidesIndexRoute
   '/$locale/reviews/': typeof LocaleReviewsIndexRoute
   '/learn/play/': typeof LearnPlayIndexRoute
   '/about/merch/collection/$slug': typeof AboutMerchCollectionSlugRoute
@@ -582,6 +610,7 @@ export interface FileRoutesByTo {
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/editorial/images': typeof EditorialImagesRoute
   '/experience/media': typeof ExperienceMediaRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/gear': typeof LearnGearRouteWithChildren
   '/learn/styles': typeof LearnStylesRoute
   '/quiz/archive': typeof QuizArchiveRoute
@@ -591,10 +620,12 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/artists': typeof ArtistsIndexRoute
   '/concerts': typeof ConcertsIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/quiz': typeof QuizIndexRoute
   '/reviews': typeof ReviewsIndexRoute
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/guides/$slug': typeof LocaleGuidesSlugRoute
   '/$locale/reviews/$slug': typeof LocaleReviewsSlugRoute
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
@@ -605,6 +636,7 @@ export interface FileRoutesByTo {
   '/learn/play/harmonica': typeof LearnPlayHarmonicaRoute
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/artists': typeof LocaleArtistsIndexRoute
+  '/$locale/guides': typeof LocaleGuidesIndexRoute
   '/$locale/reviews': typeof LocaleReviewsIndexRoute
   '/learn/play': typeof LearnPlayIndexRoute
   '/about/merch/collection/$slug': typeof AboutMerchCollectionSlugRoute
@@ -659,6 +691,7 @@ export interface FileRoutesById {
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/editorial/images': typeof EditorialImagesRoute
   '/experience/media': typeof ExperienceMediaRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/gear': typeof LearnGearRouteWithChildren
   '/learn/styles': typeof LearnStylesRoute
   '/quiz/archive': typeof QuizArchiveRoute
@@ -668,10 +701,12 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
   '/concerts/': typeof ConcertsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/quiz/': typeof QuizIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/guides/$slug': typeof LocaleGuidesSlugRoute
   '/$locale/reviews/$slug': typeof LocaleReviewsSlugRoute
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
@@ -682,6 +717,7 @@ export interface FileRoutesById {
   '/learn/play/harmonica': typeof LearnPlayHarmonicaRoute
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/artists/': typeof LocaleArtistsIndexRoute
+  '/$locale/guides/': typeof LocaleGuidesIndexRoute
   '/$locale/reviews/': typeof LocaleReviewsIndexRoute
   '/learn/play/': typeof LearnPlayIndexRoute
   '/about/merch/collection/$slug': typeof AboutMerchCollectionSlugRoute
@@ -737,6 +773,7 @@ export interface FileRouteTypes {
     | '/concerts/$slug'
     | '/editorial/images'
     | '/experience/media'
+    | '/guides/$slug'
     | '/learn/gear'
     | '/learn/styles'
     | '/quiz/archive'
@@ -746,10 +783,12 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/artists/'
     | '/concerts/'
+    | '/guides/'
     | '/quiz/'
     | '/reviews/'
     | '/$locale/about/advertise'
     | '/$locale/artists/$slug'
+    | '/$locale/guides/$slug'
     | '/$locale/reviews/$slug'
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
@@ -760,6 +799,7 @@ export interface FileRouteTypes {
     | '/learn/play/harmonica'
     | '/quiz/cycle/$cycle'
     | '/$locale/artists/'
+    | '/$locale/guides/'
     | '/$locale/reviews/'
     | '/learn/play/'
     | '/about/merch/collection/$slug'
@@ -813,6 +853,7 @@ export interface FileRouteTypes {
     | '/concerts/$slug'
     | '/editorial/images'
     | '/experience/media'
+    | '/guides/$slug'
     | '/learn/gear'
     | '/learn/styles'
     | '/quiz/archive'
@@ -822,10 +863,12 @@ export interface FileRouteTypes {
     | '/admin'
     | '/artists'
     | '/concerts'
+    | '/guides'
     | '/quiz'
     | '/reviews'
     | '/$locale/about/advertise'
     | '/$locale/artists/$slug'
+    | '/$locale/guides/$slug'
     | '/$locale/reviews/$slug'
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
@@ -836,6 +879,7 @@ export interface FileRouteTypes {
     | '/learn/play/harmonica'
     | '/quiz/cycle/$cycle'
     | '/$locale/artists'
+    | '/$locale/guides'
     | '/$locale/reviews'
     | '/learn/play'
     | '/about/merch/collection/$slug'
@@ -889,6 +933,7 @@ export interface FileRouteTypes {
     | '/concerts/$slug'
     | '/editorial/images'
     | '/experience/media'
+    | '/guides/$slug'
     | '/learn/gear'
     | '/learn/styles'
     | '/quiz/archive'
@@ -898,10 +943,12 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/artists/'
     | '/concerts/'
+    | '/guides/'
     | '/quiz/'
     | '/reviews/'
     | '/$locale/about/advertise'
     | '/$locale/artists/$slug'
+    | '/$locale/guides/$slug'
     | '/$locale/reviews/$slug'
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
@@ -912,6 +959,7 @@ export interface FileRouteTypes {
     | '/learn/play/harmonica'
     | '/quiz/cycle/$cycle'
     | '/$locale/artists/'
+    | '/$locale/guides/'
     | '/$locale/reviews/'
     | '/learn/play/'
     | '/about/merch/collection/$slug'
@@ -966,6 +1014,7 @@ export interface RootRouteChildren {
   ConcertsSlugRoute: typeof ConcertsSlugRoute
   EditorialImagesRoute: typeof EditorialImagesRoute
   ExperienceMediaRoute: typeof ExperienceMediaRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   LearnGearRoute: typeof LearnGearRouteWithChildren
   LearnStylesRoute: typeof LearnStylesRoute
   QuizArchiveRoute: typeof QuizArchiveRoute
@@ -975,16 +1024,19 @@ export interface RootRouteChildren {
   AdminIndexRoute: typeof AdminIndexRoute
   ArtistsIndexRoute: typeof ArtistsIndexRoute
   ConcertsIndexRoute: typeof ConcertsIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   QuizIndexRoute: typeof QuizIndexRoute
   ReviewsIndexRoute: typeof ReviewsIndexRoute
   LocaleAboutAdvertiseRoute: typeof LocaleAboutAdvertiseRoute
   LocaleArtistsSlugRoute: typeof LocaleArtistsSlugRoute
+  LocaleGuidesSlugRoute: typeof LocaleGuidesSlugRoute
   LocaleReviewsSlugRoute: typeof LocaleReviewsSlugRoute
   ApiPublicFourthwallWebhookRoute: typeof ApiPublicFourthwallWebhookRoute
   LearnPlayGuitarRoute: typeof LearnPlayGuitarRoute
   LearnPlayHarmonicaRoute: typeof LearnPlayHarmonicaRoute
   QuizCycleCycleRoute: typeof QuizCycleCycleRoute
   LocaleArtistsIndexRoute: typeof LocaleArtistsIndexRoute
+  LocaleGuidesIndexRoute: typeof LocaleGuidesIndexRoute
   LocaleReviewsIndexRoute: typeof LocaleReviewsIndexRoute
   LearnPlayIndexRoute: typeof LearnPlayIndexRoute
   LearnPlayFeedbackDeleteTokenRoute: typeof LearnPlayFeedbackDeleteTokenRoute
@@ -1356,6 +1408,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExperienceMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/gear': {
       id: '/learn/gear'
       path: '/learn/gear'
@@ -1417,6 +1483,20 @@ declare module '@tanstack/react-router' {
       path: '/$locale/artists/$slug'
       fullPath: '/$locale/artists/$slug'
       preLoaderRoute: typeof LocaleArtistsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/guides/': {
+      id: '/$locale/guides/'
+      path: '/$locale/guides'
+      fullPath: '/$locale/guides/'
+      preLoaderRoute: typeof LocaleGuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/guides/$slug': {
+      id: '/$locale/guides/$slug'
+      path: '/$locale/guides/$slug'
+      fullPath: '/$locale/guides/$slug'
+      preLoaderRoute: typeof LocaleGuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/reviews/': {
@@ -1601,6 +1681,7 @@ const rootRouteChildren: RootRouteChildren = {
   ConcertsSlugRoute: ConcertsSlugRoute,
   EditorialImagesRoute: EditorialImagesRoute,
   ExperienceMediaRoute: ExperienceMediaRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   LearnGearRoute: LearnGearRouteWithChildren,
   LearnStylesRoute: LearnStylesRoute,
   QuizArchiveRoute: QuizArchiveRoute,
@@ -1610,16 +1691,19 @@ const rootRouteChildren: RootRouteChildren = {
   AdminIndexRoute: AdminIndexRoute,
   ArtistsIndexRoute: ArtistsIndexRoute,
   ConcertsIndexRoute: ConcertsIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   QuizIndexRoute: QuizIndexRoute,
   ReviewsIndexRoute: ReviewsIndexRoute,
   LocaleAboutAdvertiseRoute: LocaleAboutAdvertiseRoute,
   LocaleArtistsSlugRoute: LocaleArtistsSlugRoute,
+  LocaleGuidesSlugRoute: LocaleGuidesSlugRoute,
   LocaleReviewsSlugRoute: LocaleReviewsSlugRoute,
   ApiPublicFourthwallWebhookRoute: ApiPublicFourthwallWebhookRoute,
   LearnPlayGuitarRoute: LearnPlayGuitarRoute,
   LearnPlayHarmonicaRoute: LearnPlayHarmonicaRoute,
   QuizCycleCycleRoute: QuizCycleCycleRoute,
   LocaleArtistsIndexRoute: LocaleArtistsIndexRoute,
+  LocaleGuidesIndexRoute: LocaleGuidesIndexRoute,
   LocaleReviewsIndexRoute: LocaleReviewsIndexRoute,
   LearnPlayIndexRoute: LearnPlayIndexRoute,
   LearnPlayFeedbackDeleteTokenRoute: LearnPlayFeedbackDeleteTokenRoute,

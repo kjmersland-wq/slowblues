@@ -1,9 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { STYLES } from "@/data/blues";
 import { styleIn } from "@/data/styleText";
+import { GUIDES } from "@/data/guides";
 import { IMG } from "@/data/images";
+import { guidePath } from "@/lib/guideSeo";
 import { STYLE_EXAMPLES } from "@/data/styleExamples";
 import { useRef, useState } from "react";
 import { Music, ExternalLink } from "lucide-react";
@@ -46,6 +48,11 @@ function ComparePage() {
             </div>
           ))}
         </div>
+        <ul className="mt-10 space-y-1.5 text-sm text-center">
+          {GUIDES.filter((g) => g.styles || g.table).map((g) => (
+            <li key={g.slug}><Link to={guidePath(g.slug, lang) as any} className="text-gold hover:underline">{g.text[lang].title}</Link></li>
+          ))}
+        </ul>
       </section>
     </PageShell>
   );
