@@ -3,6 +3,7 @@ import { useI18n, type Lang } from "@/i18n";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
+import { BORN_LABEL } from "@/lib/birthdaySeo";
 import { GUIDES_LABEL } from "@/lib/guidesLabel";
 import { homePath, localizedPath } from "@/lib/locale";
 import { SHOP_ENABLED } from "@/lib/shop";
@@ -48,6 +49,7 @@ export function SiteHeader() {
   const groups: { key: string; label: string; items: Item[] }[] = [
     { key: "artists", label: t.nav.artists, items: [
       { to: "/artists", label: t.nav.artists },
+      { to: "/born-this-week", label: BORN_LABEL[lang] },
       { to: "/updates", label: t.nav.updates },
     ]},
     { key: "learn", label: t.nav.learn, items: [
