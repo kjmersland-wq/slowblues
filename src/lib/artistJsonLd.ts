@@ -28,7 +28,7 @@ function pickAnyLocale<T>(a: Record<string, any>, field: string, locale: ArtistL
 // the rest are listed here.
 const GROUP_NAME = /\b(?:band|brothers|orchestra|combo|trio|quartet|quintet)\b|^the\s|\s(?:&|and) (?:the|his|her)\s|blues incorporated/i;
 const GROUP_SLUGS = new Set([
-  "bad-company", "blue-deal", "boogie-beasts", "boogie-boys", "brave-rival", "canned-heat", "catfish", "cheap-tobacco",
+  "bad-company", "blue-deal", "blues-company", "boogie-beasts", "boogie-boys", "brave-rival", "canned-heat", "catfish", "cheap-tobacco",
   "chicken-shack", "cream", "dewolff", "dzem", "el-fish", "fleetwood-mac-peter-green-era", "free-band", "harlem-lake",
   "jolly-jumper-and-big-moe", "sebastian-riedel-cree", "sky-high-clas-yngstrom",
   "howlin-bill", "kasa-chorych", "king-king", "king-of-the-world", "la-bedoune", "larkin-poe", "led-zeppelin", "malted-milk",
