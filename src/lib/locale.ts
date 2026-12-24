@@ -41,7 +41,7 @@ export function advertisePath(locale: ArtistLocale): string {
  */
 export function localizedPath(pathname: string, locale: ArtistLocale): string | null {
   const path = pathname.replace(/^\/(?:no|en|sv|de|pl)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
-  if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/(?:reviews|guides)\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
+  if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/(?:reviews|guides|festivals)\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
   if (path === "/artists") return artistsListPath(locale);
   const detail = /^\/artists\/([^/]+)$/.exec(path);
   return detail ? artistDetailPath(locale, detail[1]) : null;

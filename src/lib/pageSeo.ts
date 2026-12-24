@@ -1,5 +1,5 @@
 import { IMG } from "@/data/images";
-import { OG_LOCALE, SUPPORTED_LOCALES, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { OG_LOCALE, SUPPORTED_LOCALES, homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
 
 const SITE = "https://www.slow-blues.com";
 
@@ -62,7 +62,16 @@ export const PAGE_SEO = {
 
 export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
   const { image, text } = PAGE_SEO[path];
-  const { title, description } = text[locale];
+  return localizedHead({ path, locale, image, ...text[locale] });
+}
+
+/** Title, description, canonical and hreflang for a page that exists in all five languages. */
+export function localizedHead({ path, locale, title, description, image, type = "website" }: PageText & {
+  path: string;
+  locale: ArtistLocale;
+  image: string;
+  type?: "website" | "article";
+}) {
   const url = `${SITE}${localizedPath(path, locale)}`;
   return {
     meta: [
@@ -72,7 +81,7 @@ export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
       { property: "og:description", content: description },
       { property: "og:image", content: image },
       { property: "og:url", content: url },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: type },
       { property: "og:locale", content: OG_LOCALE[locale] },
     ],
     links: [
@@ -80,5 +89,14 @@ export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
       ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${localizedPath(path, l)}` })),
       { rel: "alternate", hreflang: "x-default", href: `${SITE}${localizedPath(path, "en")}` },
     ],
+  };
+}
+
+/** BreadcrumbList from the home page down to the last item. */
+export function breadcrumbs(locale: ArtistLocale, ...items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "SlowBlues", path: homePath(locale) }, ...items].map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE}${it.path}` })),
   };
 }
