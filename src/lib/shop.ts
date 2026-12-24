@@ -9,7 +9,7 @@ import { redirect } from "@tanstack/react-router";
  */
 export const SHOP_ENABLED: boolean = false;
 
-/** `beforeLoad` for the shop pages: a temporary redirect, since the shop may return. */
+/** `beforeLoad` for the shop pages: a temporary redirect to the home page, since the shop may return. */
 export function requireShop() {
-  if (!SHOP_ENABLED) throw redirect({ to: "/support", statusCode: 302 });
+  if (!SHOP_ENABLED) throw redirect({ to: "/", statusCode: 302 });
 }

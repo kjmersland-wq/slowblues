@@ -4,6 +4,7 @@ import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
 import { createSupportCheckout } from "@/lib/support.functions";
+import { DONATIONS_ENABLED, requireSupportPage } from "@/lib/donations";
 import { supportHead } from "@/lib/supportSeo";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { Coffee, Heart, ShoppingBag, Share2, ArrowRight, ShieldCheck } from "lucide-react";
@@ -14,6 +15,7 @@ const WEAR_THE_BLUES_PRODUCT_URL = "https://merch.slow-blues.com/products/wear-t
 const QUICK_ADD = [5, 10, 20] as const;
 
 export const Route = createFileRoute("/support")({
+  beforeLoad: () => requireSupportPage("en"),
   component: SupportPage,
   head: () => supportHead("en"),
 });
@@ -102,9 +104,11 @@ export function SupportPage() {
       )}
 
       {/* Support box — amount, quick picks, monthly toggle, one button */}
-      <section className="max-w-xl mx-auto px-6 pb-12">
-        <SupportBox />
-      </section>
+      {DONATIONS_ENABLED && (
+        <section className="max-w-xl mx-auto px-6 pb-12">
+          <SupportBox />
+        </section>
+      )}
 
       {/* Share the site */}
       <section className="max-w-md mx-auto px-6 pb-12">

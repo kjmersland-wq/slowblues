@@ -6,6 +6,7 @@ import { PAGE_SEO } from "@/lib/pageSeo";
 import { REVIEW_LANGUAGE_COLUMNS, reviewLocales } from "@/lib/reviewLocales";
 import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
+import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { GUIDES } from "@/data/guides";
 import { FESTIVAL_PAGES } from "@/data/festivalPages";
@@ -132,7 +133,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { hreflang: "pl", path: "/pl/support" },
           { hreflang: "x-default", path: "/support" },
         ];
-        for (const p of ["/support", "/no/support", "/sv/support", "/de/support", "/pl/support"]) {
+        for (const p of SUPPORT_PAGE_ENABLED ? ["/support", "/no/support", "/sv/support", "/de/support", "/pl/support"] : []) {
           urls.push(buildUrl({ path: p, changefreq: "monthly", priority: "0.5", alternates: SUPPORT_ALTS }));
         }
 

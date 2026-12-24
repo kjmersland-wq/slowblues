@@ -1,3 +1,4 @@
+import { DONATIONS_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
@@ -7,6 +8,20 @@ import { fetchArtistStats } from "@/lib/artists";
 import { MigrationNotice } from "@/components/MigrationAnnouncement";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
 import { PUBLISHER } from "@/lib/publisher";
+
+/** Closing sentence on what pays for the site, empty while donations and the shop are both off. */
+function funding(both: string, donations: string, merch: string, rest: string): string {
+  const who = DONATIONS_ENABLED && SHOP_ENABLED ? both : DONATIONS_ENABLED ? donations : SHOP_ENABLED ? merch : null;
+  return who ? ` ${who} ${rest}` : "";
+}
+
+const fundedBy = {
+  no: funding("Merch og donasjoner betaler", "Donasjoner betaler", "Merch betaler", "for drift og hosting."),
+  en: funding("Merch and donations pay", "Donations pay", "Merch pays", "for running and hosting the site."),
+  sv: funding("Merch och donationer betalar", "Donationer betalar", "Merch betalar", "för drift och hosting."),
+  de: funding("Merch und Spenden bezahlen", "Spenden bezahlen", "Merch bezahlt", "Betrieb und Hosting."),
+  pl: funding("Gadżety i darowizny opłacają", "Darowizny opłacają", "Gadżety opłacają", "utrzymanie i hosting."),
+};
 
 export const Route = createFileRoute("/about/")({
   component: AboutPage,
@@ -51,11 +66,11 @@ function AboutPage() {
           <h2 className="font-display text-2xl text-gold mb-3">{tr(lang, { no: "Hva vi gjør", en: "What we do", sv: "Vad vi gör", de: "Was wir tun", pl: "Co robimy" })}</h2>
           <p>
             {tr(lang, {
-              no: `Slow-Blues.com er min samling av alt jeg er glad i med bluesen: over ${n} artister, festivaler, et verdenskart, radio, anmeldelser og historier — med kilder, så du kan grave videre selv. ${SHOP_ENABLED ? "Merch og donasjoner" : "Donasjoner"} betaler for drift og hosting.`,
-              en: `Slow-Blues.com is my collection of everything I love about the blues: over ${n} artists, festivals, a world map, radio, reviews and stories — with sources, so you can keep digging yourself. ${SHOP_ENABLED ? "Merch and donations" : "Donations"} pay for running and hosting the site.`,
-              sv: `Slow-Blues.com är min samling av allt jag älskar med bluesen: över ${n} artister, festivaler, en världskarta, radio, recensioner och berättelser — med källor, så att du kan gräva vidare själv. ${SHOP_ENABLED ? "Merch och donationer" : "Donationer"} betalar för drift och hosting.`,
-              de: `Slow-Blues.com ist meine Sammlung von allem, was ich am Blues liebe: über ${n} Künstler, Festivals, eine Weltkarte, Radio, Rezensionen und Geschichten — mit Quellen, damit du selbst weitergraben kannst. ${SHOP_ENABLED ? "Merch und Spenden" : "Spenden"} bezahlen Betrieb und Hosting.`,
-              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ponad ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, żebyś mógł/mogła kopać dalej na własną rękę. ${SHOP_ENABLED ? "Gadżety i darowizny" : "Darowizny"} opłacają utrzymanie i hosting.`,
+              no: `Slow-Blues.com er min samling av alt jeg er glad i med bluesen: over ${n} artister, festivaler, et verdenskart, radio, anmeldelser og historier — med kilder, så du kan grave videre selv.${fundedBy.no}`,
+              en: `Slow-Blues.com is my collection of everything I love about the blues: over ${n} artists, festivals, a world map, radio, reviews and stories — with sources, so you can keep digging yourself.${fundedBy.en}`,
+              sv: `Slow-Blues.com är min samling av allt jag älskar med bluesen: över ${n} artister, festivaler, en världskarta, radio, recensioner och berättelser — med källor, så att du kan gräva vidare själv.${fundedBy.sv}`,
+              de: `Slow-Blues.com ist meine Sammlung von allem, was ich am Blues liebe: über ${n} Künstler, Festivals, eine Weltkarte, Radio, Rezensionen und Geschichten — mit Quellen, damit du selbst weitergraben kannst.${fundedBy.de}`,
+              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ponad ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, żebyś mógł/mogła kopać dalej na własną rękę.${fundedBy.pl}`,
             })}
           </p>
         </div>

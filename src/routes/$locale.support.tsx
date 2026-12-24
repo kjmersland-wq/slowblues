@@ -1,4 +1,5 @@
-import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { requireSupportPage } from "@/lib/donations";
 import { isLocale } from "@/lib/locale";
 import { supportHead } from "@/lib/supportSeo";
 import { SupportPage } from "./support";
@@ -7,7 +8,7 @@ import { SupportPage } from "./support";
 export const Route = createFileRoute("/$locale/support")({
   beforeLoad: ({ params }) => {
     if (params.locale === "en") throw redirect({ to: "/support", statusCode: 301 });
-    if (!isLocale(params.locale)) throw notFound();
+    requireSupportPage(params.locale);
   },
   component: SupportPage,
   head: ({ params }) => supportHead(isLocale(params.locale) ? params.locale : "en"),

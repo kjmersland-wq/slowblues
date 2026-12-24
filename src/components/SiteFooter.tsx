@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useI18n, tr } from "@/i18n";
 import { homePath, localizedPath } from "@/lib/locale";
+import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { BookOpen, ExternalLink, Heart, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
@@ -25,7 +26,7 @@ export function SiteFooter() {
     { to: "/guestbook", label: t.nav.guestbook },
     { to: "/quiz", label: t.nav.quiz },
     ...(SHOP_ENABLED ? [{ to: "/about/merch", label: t.nav.merch }] : []),
-    { to: "/support", label: t.nav.support },
+    ...(SUPPORT_PAGE_ENABLED ? [{ to: "/support", label: t.nav.support }] : []),
   ];
 
   const legal: { to: any; label: string }[] = [

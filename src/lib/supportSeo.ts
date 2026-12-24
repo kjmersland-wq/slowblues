@@ -1,4 +1,5 @@
 import { OG_LOCALE, type ArtistLocale } from "@/lib/locale";
+import { DONATIONS_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 
 const SITE = "https://www.slow-blues.com";
@@ -8,27 +9,27 @@ export const SUPPORT_SEO: Record<ArtistLocale, { title: string; description: str
   en: {
     title: "Support SlowBlues — keep the blues archive alive",
     description:
-      `Support SlowBlues with a one-time or monthly contribution${SHOP_ENABLED ? ", or buy official merch" : ""}. An independent blues archive with no display ads in the artist articles.`,
+      `${DONATIONS_ENABLED ? `Support SlowBlues with a one-time or monthly contribution${SHOP_ENABLED ? ", or buy official merch" : ""}` : "Support SlowBlues by buying official merch"}. An independent blues archive with no display ads in the artist articles.`,
   },
   no: {
     title: "Støtt SlowBlues — hold blues-arkivet i live",
     description:
-      `Støtt SlowBlues med et engangsbeløp eller månedlig støtte${SHOP_ENABLED ? ", eller kjøp offisiell merch" : ""}. Et uavhengig bluesarkiv uten displayannonser i artistartiklene.`,
+      `${DONATIONS_ENABLED ? `Støtt SlowBlues med et engangsbeløp eller månedlig støtte${SHOP_ENABLED ? ", eller kjøp offisiell merch" : ""}` : "Støtt SlowBlues ved å kjøpe offisiell merch"}. Et uavhengig bluesarkiv uten displayannonser i artistartiklene.`,
   },
   sv: {
     title: "Stöd SlowBlues — håll bluesarkivet vid liv",
     description:
-      `Stöd SlowBlues med ett engångsbelopp eller månatligt stöd${SHOP_ENABLED ? ", eller köp officiell merch" : ""}. Ett oberoende bluesarkiv utan displayannonser i artistartiklarna.`,
+      `${DONATIONS_ENABLED ? `Stöd SlowBlues med ett engångsbelopp eller månatligt stöd${SHOP_ENABLED ? ", eller köp officiell merch" : ""}` : "Stöd SlowBlues genom att köpa officiell merch"}. Ett oberoende bluesarkiv utan displayannonser i artistartiklarna.`,
   },
   de: {
     title: "SlowBlues unterstützen — das Blues-Archiv am Leben halten",
     description:
-      `Unterstütze SlowBlues mit einer einmaligen oder monatlichen Spende${SHOP_ENABLED ? " oder kaufe offiziellen Merch" : ""}. Ein unabhängiges Blues-Archiv ohne Display-Werbung in den Künstlerartikeln.`,
+      `${DONATIONS_ENABLED ? `Unterstütze SlowBlues mit einer einmaligen oder monatlichen Spende${SHOP_ENABLED ? " oder kaufe offiziellen Merch" : ""}` : "Unterstütze SlowBlues mit dem Kauf von offiziellem Merch"}. Ein unabhängiges Blues-Archiv ohne Display-Werbung in den Künstlerartikeln.`,
   },
   pl: {
     title: "Wesprzyj SlowBlues — utrzymaj archiwum bluesa przy życiu",
     description:
-      `Wesprzyj SlowBlues jednorazowo lub miesięczną wpłatą${SHOP_ENABLED ? " albo kup oficjalny merch" : ""}. Niezależne archiwum bluesa bez reklam displayowych w artykułach o artystach.`,
+      `${DONATIONS_ENABLED ? `Wesprzyj SlowBlues jednorazowo lub miesięczną wpłatą${SHOP_ENABLED ? " albo kup oficjalny merch" : ""}` : "Wesprzyj SlowBlues, kupując oficjalny merch"}. Niezależne archiwum bluesa bez reklam displayowych w artykułach o artystach.`,
   },
 };
 

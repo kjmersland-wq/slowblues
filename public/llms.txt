@@ -23,7 +23,6 @@ SlowBlues is a multilingual (Norwegian, English, Swedish, German, Polish) refere
 - [Watch](/watch) and [Listen](/listen): Curated video and audio.
 - [Compare](/compare): Side-by-side comparison of blues styles.
 - [About](/about): About SlowBlues and the editorial mission.
-- [Support](/support): Ways to support the archive.
 - [Contact](/contact): Editorial contact.
 
 ## Optional
