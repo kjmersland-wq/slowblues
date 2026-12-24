@@ -17,7 +17,7 @@ import { MerchCta } from "@/components/MerchCta";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
 import { IMG } from "@/data/images";
 import { useI18n, tr, type Lang } from "@/i18n";
-import { artistDetailPath, artistsListPath } from "@/lib/locale";
+import { artistDetailPath, artistsListPath, localizedPath } from "@/lib/locale";
 import { homeHead } from "@/lib/homeSeo";
 import { SHOP_ENABLED } from "@/lib/shop";
 import heroJukeImg from "@/assets/hero-juke.webp";
@@ -820,7 +820,7 @@ function Timeline() {
         </div>
       </div>
       <div className="text-center mt-16">
-        <Link to="/history" className="inline-flex items-center gap-2 text-gold hover:gap-3 transition-all">
+        <Link to={localizedPath("/history", lang) as any} className="inline-flex items-center gap-2 text-gold hover:gap-3 transition-all">
           {tr(lang, { no: "Utforsk hele tidslinjen", en: "Explore the complete timeline", pl: "Zobacz pełną oś czasu", sv: "Utforska hela tidslinjen", de: "Die ganze Zeitlinie entdecken" })} <ArrowRight className="size-4" />
         </Link>
       </div>

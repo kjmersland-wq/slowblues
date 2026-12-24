@@ -109,7 +109,7 @@ export function SiteHeader() {
               </div>
             </div>
           ))}
-          <Link to={"/reviews" as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
+          <Link to={localizedPath("/reviews", lang) as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
             {t.nav.reviews}
           </Link>
           <Link to={localizedPath("/support", lang) as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
@@ -166,7 +166,7 @@ export function SiteHeader() {
               <Link to={homePath(lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">
                 {t.nav.home}
               </Link>
-              <Link to={"/reviews" as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-gold/15 border border-gold text-gold font-semibold">
+              <Link to={localizedPath("/reviews", lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-gold/15 border border-gold text-gold font-semibold">
                 {t.nav.reviews}
               </Link>
               <Link to={localizedPath("/support", lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">

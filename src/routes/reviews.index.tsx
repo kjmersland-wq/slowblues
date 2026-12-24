@@ -1,12 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
+import { dict } from "@/i18n/dict";
+import { homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { PAGE_SEO, pageHead } from "@/lib/pageSeo";
+import { reviewPath } from "@/lib/reviewLocales";
 import { IMG } from "@/data/images";
 import { fetchPublishedReviews } from "@/lib/reviews.functions";
 import { CoverFallback } from "@/components/reviews/CoverFallback";
 import { Star } from "lucide-react";
 
-type Review = {
+export type Review = {
   id: string;
   slug: string;
   artist_slug: string | null;
@@ -18,31 +22,32 @@ type Review = {
   cover_image: string | null;
   title_en: string | null;
   title_no: string | null;
+  title_sv: string | null;
   title_de: string | null;
   verdict_en: string | null;
   verdict_no: string | null;
+  verdict_sv: string | null;
   verdict_de: string | null;
   score_songwriting: number | null;
   score_instrumentation: number | null;
   score_production: number | null;
   total_score: number | null;
   published_at: string | null;
+  has_no: number;
+  has_sv: number;
+  has_de: number;
 };
 
-export const Route = createFileRoute("/reviews/")({
-  component: ReviewsPage,
-  // Server-rendered so crawlers see every review and its link in the first HTML.
-  loader: async () => ({ reviews: (await fetchPublishedReviews()) as Review[] }),
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: "Album Reviews — SlowBlues" },
-      { name: "description", content: "In-depth blues album reviews, written and rated by editor Kjell Mersland." },
-      { property: "og:title", content: "Album Reviews — SlowBlues" },
-      { property: "og:description", content: "Browse SlowBlues' in-depth blues album reviews — Delta, Chicago, Texas and modern blues records, reviewed personally by editor Kjell Mersland." },
-      { property: "og:image", content: IMG.vinyl },
-      { property: "og:url", content: "https://www.slow-blues.com/reviews" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/reviews" }],
+export async function loadReviews() {
+  return { reviews: (await fetchPublishedReviews()) as Review[] };
+}
+
+const SITE = "https://www.slow-blues.com";
+
+export function reviewsHead(locale: ArtistLocale, reviews: Review[]) {
+  const url = `${SITE}${localizedPath("/reviews", locale)}`;
+  return {
+    ...pageHead("/reviews", locale),
     scripts: [
       {
         type: "application/ld+json",
@@ -50,8 +55,8 @@ export const Route = createFileRoute("/reviews/")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.slow-blues.com/" },
-            { "@type": "ListItem", position: 2, name: "Reviews", item: "https://www.slow-blues.com/reviews" },
+            { "@type": "ListItem", position: 1, name: "SlowBlues", item: `${SITE}${homePath(locale)}` },
+            { "@type": "ListItem", position: 2, name: dict[locale].nav.reviews, item: url },
           ],
         }),
       },
@@ -60,28 +65,34 @@ export const Route = createFileRoute("/reviews/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Blues album reviews",
-          numberOfItems: loaderData?.reviews.length ?? 0,
-          itemListElement: (loaderData?.reviews ?? []).map((r, i) => ({
+          name: PAGE_SEO["/reviews"].text[locale].title,
+          numberOfItems: reviews.length,
+          itemListElement: reviews.map((r, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: `https://www.slow-blues.com/reviews/${r.slug}`,
+            url: `${SITE}${reviewPath(r, locale)}`,
             name: `${r.artist_name} — ${r.album_title}`,
           })),
         }),
       },
     ],
-  }),
+  };
+}
+
+export const Route = createFileRoute("/reviews/")({
+  component: () => <ReviewsPage reviews={Route.useLoaderData().reviews} />,
+  // Server-rendered so crawlers see every review and its link in the first HTML.
+  loader: loadReviews,
+  head: ({ loaderData }) => reviewsHead("en", loaderData?.reviews ?? []),
 });
 
-function ReviewsPage() {
+export function ReviewsPage({ reviews }: { reviews: Review[] }) {
   const { t, lang } = useI18n();
-  const { reviews } = Route.useLoaderData();
 
   const pickTitle = (r: Review) =>
-    (lang === "de" && r.title_de) || (lang === "no" && r.title_no) || r.title_en || r.album_title;
+    (lang === "de" && r.title_de) || (lang === "no" && r.title_no) || (lang === "sv" && r.title_sv) || r.title_en || r.album_title;
   const pickVerdict = (r: Review) =>
-    (lang === "de" && r.verdict_de) || (lang === "no" && r.verdict_no) || r.verdict_en || "";
+    (lang === "de" && r.verdict_de) || (lang === "no" && r.verdict_no) || (lang === "sv" && r.verdict_sv) || r.verdict_en || "";
 
   return (
     <PageShell>
@@ -111,8 +122,7 @@ function ReviewsPage() {
               return (
                 <Link
                   key={r.id}
-                  to="/reviews/$slug"
-                  params={{ slug: r.slug }}
+                  to={reviewPath(r, lang) as any}
                   className="group flex flex-col bg-card/60 border border-border rounded-lg overflow-hidden hover:border-gold/50 transition"
                 >
                   <div className="relative aspect-square overflow-hidden">

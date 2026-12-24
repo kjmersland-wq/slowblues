@@ -18,8 +18,10 @@ export function artistDetailPath(locale: ArtistLocale, slug: string): string {
   return `${localePrefix(locale)}/artists/${slug}`;
 }
 
-// The homepage, /support and /about/advertise are English at the unprefixed URL
-// (artists are Norwegian there), with the other four languages under /no, /sv, /de, /pl.
+// English at the unprefixed URL (artists are Norwegian there), with the other
+// four languages under /no, /sv, /de, /pl.
+const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews"];
+
 function englishDefaultPath(locale: ArtistLocale, path: string): string {
   if (locale === "en") return path;
   return path === "/" ? `/${locale}` : `/${locale}${path}`;
@@ -39,7 +41,7 @@ export function advertisePath(locale: ArtistLocale): string {
  */
 export function localizedPath(pathname: string, locale: ArtistLocale): string | null {
   const path = pathname.replace(/^\/(?:no|en|sv|de|pl)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
-  if (path === "/" || path === "/support" || path === "/about/advertise") return englishDefaultPath(locale, path);
+  if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/reviews\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
   if (path === "/artists") return artistsListPath(locale);
   const detail = /^\/artists\/([^/]+)$/.exec(path);
   return detail ? artistDetailPath(locale, detail[1]) : null;

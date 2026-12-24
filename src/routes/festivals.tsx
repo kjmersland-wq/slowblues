@@ -3,29 +3,28 @@ import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { FESTIVALS } from "@/data/blues";
 import { IMG } from "@/data/images";
+import { localizedPath, type ArtistLocale } from "@/lib/locale";
+import { PAGE_SEO, pageHead } from "@/lib/pageSeo";
 import { ExternalLink, MapPin, Calendar } from "lucide-react";
 
 export const Route = createFileRoute("/festivals")({
   component: FestivalsPage,
-  head: () => ({
-    meta: [
-      { title: "The Blues Festivals of 2026 — SlowBlues" },
-      { name: "description", content: "The festivals worth packing a bag for in 2026 — from Notodden, Mandal and Skånevik to Chicago, Memphis and Helena, Arkansas." },
-      { property: "og:title", content: "The Blues Festivals of 2026 — SlowBlues" },
-      { property: "og:description", content: "The festivals worth packing a bag for in 2026 — Notodden, Memphis, Chicago, Cognac and more." },
-      { property: "og:url", content: "https://www.slow-blues.com/festivals" },
-      { property: "og:image", content: IMG.crowd },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/festivals" }],
+  head: () => festivalsHead("en"),
+});
+
+export function festivalsHead(locale: ArtistLocale) {
+  const url = `https://www.slow-blues.com${localizedPath("/festivals", locale)}`;
+  return {
+    ...pageHead("/festivals", locale),
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "ItemList",
-          "@id": "https://www.slow-blues.com/festivals#list",
-          name: "Blues Festivals 2026",
-          url: "https://www.slow-blues.com/festivals",
+          "@id": `${url}#list`,
+          name: PAGE_SEO["/festivals"].text[locale].title,
+          url,
           numberOfItems: FESTIVALS.length,
           itemListElement: FESTIVALS.map((f, i) => ({
             "@type": "ListItem",
@@ -40,10 +39,31 @@ export const Route = createFileRoute("/festivals")({
         }),
       },
     ],
-  }),
-});
+  };
+}
 
-function FestivalsPage() {
+/** "🇳🇴 Norway" and "August" in the reader's language. */
+const COUNTRIES: Record<string, Record<ArtistLocale, string>> = {
+  Norway: { no: "Norge", en: "Norway", sv: "Norge", de: "Norwegen", pl: "Norwegia" },
+  USA: { no: "USA", en: "USA", sv: "USA", de: "USA", pl: "USA" },
+  France: { no: "Frankrike", en: "France", sv: "Frankrike", de: "Frankreich", pl: "Francja" },
+  Netherlands: { no: "Nederland", en: "Netherlands", sv: "Nederländerna", de: "Niederlande", pl: "Holandia" },
+  Europe: { no: "Europa", en: "Europe", sv: "Europa", de: "Europa", pl: "Europa" },
+};
+
+function countryIn(country: string, lang: ArtistLocale): string {
+  const [flag, name] = country.split(" ");
+  return `${flag} ${COUNTRIES[name]?.[lang] ?? name}`;
+}
+
+const DATE_LOCALE: Record<ArtistLocale, string> = { no: "nb-NO", en: "en-GB", sv: "sv-SE", de: "de-DE", pl: "pl-PL" };
+
+function monthIn(month: string, lang: ArtistLocale): string {
+  const name = new Intl.DateTimeFormat(DATE_LOCALE[lang], { month: "long", timeZone: "UTC" }).format(new Date(`${month} 15, 2026 12:00 UTC`));
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+export function FestivalsPage() {
   const { t, lang } = useI18n();
   return (
     <PageShell>
@@ -72,8 +92,8 @@ function FestivalsPage() {
                     <div className="font-display text-xl">{f.name}</div>
                     <div className="text-sm text-muted-foreground mt-1 flex items-center gap-4 flex-wrap">
                       <span className="inline-flex items-center gap-1"><MapPin className="size-3.5 text-gold" /> {f.city}</span>
-                      <span className="inline-flex items-center gap-1"><Calendar className="size-3.5 text-gold" /> {f.month}</span>
-                      <span>{f.country}</span>
+                      <span className="inline-flex items-center gap-1"><Calendar className="size-3.5 text-gold" /> {monthIn(f.month, lang)}</span>
+                      <span>{countryIn(f.country, lang)}</span>
                     </div>
                   </div>
                   {f.url && (
