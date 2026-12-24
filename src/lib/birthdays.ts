@@ -42,14 +42,14 @@ export function toBirthday(row: BirthdayRow): Birthday | null {
   // Bands carry the front person's dates, with the name last: "February 3, 1946, London (Stan Webb)".
   const person = /\((\p{Lu}[\p{L}'-]+(?: \p{Lu}[\p{L}'-]+)+)\)$/u.exec(row.born!.trim())?.[1];
   const died = /\b(?:1[89]|20)\d\d\b/.exec(row.died ?? "")?.[0] ?? "";
-  const fallback = row.short_en ?? row.short ?? "";
   return {
     slug: row.slug,
     name: person ? `${person} (${row.name})` : row.name,
     month: born.month,
     day: born.day,
     years: `${/disputed|variously/i.test(row.born!) ? "c. " : ""}${born.year}–${died}`,
-    short: { en: fallback, no: row.short_no ?? fallback, sv: row.short_sv ?? fallback, de: row.short_de ?? fallback, pl: row.short_pl ?? fallback },
+    // Left empty rather than shown in English when a language is missing.
+    short: { en: row.short_en ?? row.short ?? "", no: row.short_no ?? "", sv: row.short_sv ?? "", de: row.short_de ?? "", pl: row.short_pl ?? "" },
   };
 }
 
