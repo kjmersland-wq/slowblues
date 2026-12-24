@@ -7,6 +7,7 @@ import { REVIEW_LANGUAGE_COLUMNS, reviewLocales } from "@/lib/reviewLocales";
 import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
 import { SHOP_ENABLED } from "@/lib/shop";
+import { GUIDES } from "@/data/guides";
 import { FOUNDERS } from "@/data/gearFounders";
 
 const BASE_URL = "https://www.slow-blues.com";
@@ -134,7 +135,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
 
         // Pages with the same content in all five languages
-        for (const p of Object.keys(PAGE_SEO)) {
+        for (const p of [...Object.keys(PAGE_SEO), ...GUIDES.map((g) => `/guides/${g.slug}`)]) {
           for (const loc of SUPPORTED_LOCALES) {
             urls.push(buildUrl({ path: localizedPath(p, loc)!, changefreq: "weekly", priority: "0.7", alternates: alternatesFor(p, SUPPORTED_LOCALES) }));
           }

@@ -48,6 +48,16 @@ export const PAGE_SEO = {
       pl: { title: "Recenzje płyt bluesowych — SlowBlues", description: "Szczegółowe recenzje płyt bluesowych, napisane i ocenione przez redaktora Kjella Merslanda." },
     },
   },
+  "/guides": {
+    image: IMG.vinyl,
+    text: {
+      en: { title: "Blues Guides: Styles, Songs and the 12-Bar Form — SlowBlues", description: "What is the blues, where do you start, and how does Delta blues differ from Chicago blues? Short guides with recordings to listen to." },
+      no: { title: "Bluesguider: stiler, låter og 12-bar — SlowBlues", description: "Hva er blues, hvor begynner du, og hva skiller delta blues fra Chicago blues? Korte guider med opptak du kan høre på." },
+      sv: { title: "Bluesguider: stilar, låtar och 12-bar — SlowBlues", description: "Vad är blues, var börjar du, och vad skiljer delta blues från Chicago blues? Korta guider med inspelningar att lyssna på." },
+      de: { title: "Blues-Ratgeber: Stile, Songs und 12-bar — SlowBlues", description: "Was ist Blues, wo fängt man an, und was unterscheidet Delta Blues von Chicago Blues? Kurze Ratgeber mit Aufnahmen zum Hören." },
+      pl: { title: "Przewodniki bluesowe: style, utwory i 12-bar — SlowBlues", description: "Czym jest blues, od czego zacząć i czym różni się delta blues od Chicago bluesa? Krótkie przewodniki z nagraniami do posłuchania." },
+    },
+  },
 } satisfies Record<string, { image: string; text: Record<ArtistLocale, PageText> }>;
 
 export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
