@@ -27,7 +27,7 @@ function AccessibilityPage() {
         de: "SlowBlues.com soll für alle leicht nutzbar sein — unabhängig von Hilfsmitteln oder Fähigkeiten.",
         pl: "SlowBlues.com powinien być łatwy w obsłudze dla wszystkich — niezależnie od technologii wspomagających czy sprawności.",
       })}
-      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
+      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
     >
       <Section heading={tr(lang, { no: "Vår forpliktelse", en: "Our commitment", sv: "Vårt åtagande", de: "Unsere Verpflichtung", pl: "Nasze zobowiązanie" })}>
         <p>
@@ -38,13 +38,13 @@ function AccessibilityPage() {
             de: "Wir arbeiten daran, dass slow-blues.com den Anforderungen von",
             pl: "Pracujemy nad tym, by slow-blues.com spełniał wymogi",
           })}{" "}
-          <strong>WCAG 2.1 {tr(lang, { no: "nivå AA", en: "Level AA", sv: "nivå AA", de: "Stufe AA", pl: "poziomu AA" })}</strong>{" "}
+          <strong>WCAG 2.1 {tr(lang, { no: "nivå AA", en: "Level AA", sv: "nivå AA", de: "Stufe AA", pl: "poziomu AA" })}</strong>
           {tr(lang, {
-            no: "og kravene i forskrift om universell utforming av IKT-løsninger (UU-forskriften).",
-            en: "and the requirements of Norway's regulation on universal design of ICT solutions (the UU regulation).",
-            sv: "och kraven i den norska förordningen om universell utformning av IKT-lösningar (UU-forskriften).",
-            de: "und den Anforderungen der norwegischen Verordnung zur universellen Gestaltung von IKT-Lösungen (UU-forskriften) entspricht.",
-            pl: "oraz wymogów norweskiego rozporządzenia o uniwersalnym projektowaniu rozwiązań ICT (UU-forskriften).",
+            no: ", den internasjonale standarden for tilgjengelige nettsider.",
+            en: ", the international standard for accessible websites.",
+            sv: ", den internationella standarden för tillgängliga webbplatser.",
+            de: ", dem internationalen Standard für barrierefreie Websites, entspricht.",
+            pl: ", międzynarodowego standardu dostępności stron internetowych.",
           })}
         </p>
       </Section>
@@ -137,34 +137,6 @@ function AccessibilityPage() {
             sv: "Stöter du på hinder? Vi hör gärna från dig. Använd kontaktformuläret och beskriv problemet, gärna med URL och vilket hjälpmedel du använder. Vi svarar inom 14 dagar.",
             de: "Stoßen Sie auf Barrieren? Wir hören gerne von Ihnen. Nutzen Sie das Kontaktformular und beschreiben Sie das Problem, idealerweise mit URL und verwendetem Hilfsmittel. Wir antworten innerhalb von 14 Tagen.",
             pl: "Napotykasz na bariery? Chętnie się dowiemy. Skorzystaj z formularza kontaktowego i opisz problem, najlepiej podając adres URL i używaną technologię wspomagającą. Odpowiadamy w ciągu 14 dni.",
-          })}
-        </p>
-      </Section>
-
-      <Section heading={tr(lang, { no: "Tilsynsmyndighet", en: "Supervisory authority", sv: "Tillsynsmyndighet", de: "Aufsichtsbehörde", pl: "Organ nadzorczy" })}>
-        <p>
-          {tr(lang, {
-            no: "I Norge fører",
-            en: "In Norway,",
-            sv: "I Norge utövar",
-            de: "In Norwegen führt",
-            pl: "W Norwegii",
-          })}{" "}
-          <a href="https://www.uutilsynet.no" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">
-            {tr(lang, {
-              no: "Tilsynet for universell utforming av IKT",
-              en: "the Norwegian Supervisory Authority for Universal Design of ICT",
-              sv: "den norska tillsynsmyndigheten för universell utformning av IKT",
-              de: "die norwegische Aufsichtsbehörde für universelle Gestaltung von IKT",
-              pl: "norweski organ nadzoru nad uniwersalnym projektowaniem ICT",
-            })}
-          </a>{" "}
-          {tr(lang, {
-            no: "tilsyn med regelverket. Du kan klage dit hvis du ikke er fornøyd med vår oppfølging.",
-            en: "supervises this regulation. You can file a complaint there if you're not satisfied with our follow-up.",
-            sv: "utövar tillsyn över regelverket. Du kan klaga dit om du inte är nöjd med vår uppföljning.",
-            de: "die Aufsicht über diese Vorschrift. Sie können sich dort beschweren, wenn Sie mit unserer Reaktion nicht zufrieden sind.",
-            pl: "nadzoruje przestrzeganie tych przepisów. Możesz tam złożyć skargę, jeśli nie jesteś zadowolony z naszej reakcji.",
           })}
         </p>
       </Section>
