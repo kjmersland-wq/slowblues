@@ -60,7 +60,7 @@ function getHeroSlides(lang: Lang) {
         no: "SlowBlues — Det globale blues-leksikonet",
         en: "SlowBlues — The Global Blues Encyclopedia", pl: "SlowBlues — Globalna Encyklopedia Bluesa",
         sv: "SlowBlues — Det globala blues-lexikonet",
-        de: "SlowBlues — Die globale Blues-Enzyklopädie",
+        de: "SlowBlues — Die globale Blues-Enzyklo\u00ADpädie", // soft hyphen: the word is wider than a phone
       }),
       titleAccent: tr(lang, { no: "Der bluesen begynte", en: "Where the blues began", pl: "Gdzie narodził się blues", sv: "Där bluesen började", de: "Wo der Blues begann" }),
       quote: tr(lang, {
@@ -408,11 +408,6 @@ function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, body, showBu
             <Link to={artistsListPath(lang) as any} className="px-7 py-3.5 rounded-md bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition">
               {tr(lang, { no: "Utforsk artister", en: "Explore artists", pl: "Odkryj artystów", sv: "Utforska artister", de: "Künstler entdecken" })}
             </Link>
-            {SHOP_ENABLED && (
-              <a href="#support" className="px-7 py-3.5 rounded-md border border-gold/60 text-foreground hover:bg-gold/10 transition flex items-center gap-2">
-                <ShoppingBag className="size-4" /> {tr(lang, { no: "Kjøp blues-merch", en: "Shop Blues Merch", pl: "Kup Blues Merch", sv: "Köp blues-merch", de: "Blues-Merch kaufen" })}
-              </a>
-            )}
             <Link to="/listen" className="px-7 py-3.5 rounded-md border border-gold/40 text-foreground hover:bg-gold/10 transition flex items-center gap-2">
               <Play className="size-4" /> {tr(lang, { no: "Lytt", en: "Listen", pl: "Słuchaj", sv: "Lyssna", de: "Hören" })}
             </Link>

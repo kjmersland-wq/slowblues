@@ -43,6 +43,9 @@ export function homeHead(locale: ArtistLocale, artistCount: number | undefined) 
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:type", content: "website" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "SlowBlues.com — Global Blues Encyclopedia. Live the blues. Discover more." },
       { property: "og:locale", content: OG_LOCALE[locale] },
     ],
     links: [

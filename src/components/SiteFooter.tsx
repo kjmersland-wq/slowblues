@@ -5,6 +5,7 @@ import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { BookOpen, ExternalLink, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
+import { ExploreStrip } from "@/components/ExploreStrip";
 import { PUBLISHER } from "@/lib/publisher";
 
 export function SiteFooter() {
@@ -116,6 +117,8 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
+
+      <ExploreStrip />
 
       <div className="border-t border-border py-5 px-6 text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 max-w-7xl mx-auto">
         <div className="flex items-center gap-2 text-center">
