@@ -70,6 +70,7 @@ export function SiteHeader() {
       { to: "/festivals", label: t.nav.festivals },
       { to: "/worldmap", label: t.nav.worldmap },
       { to: "/quiz", label: t.nav.quiz },
+      { to: "/reviews", label: t.nav.reviews },
     ]},
     { key: "about", label: t.nav.about, items: [
       { to: "/guestbook", label: t.nav.guestbook },
@@ -114,9 +115,6 @@ export function SiteHeader() {
               </div>
             </div>
           ))}
-          <Link to={localizedPath("/reviews", lang) as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
-            {t.nav.reviews}
-          </Link>
           {SUPPORT_PAGE_ENABLED && (
             <Link to={localizedPath("/support", lang) as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
               {t.nav.support}
@@ -172,9 +170,6 @@ export function SiteHeader() {
             <div className="flex flex-wrap gap-2 pb-3 mb-3 border-b border-border">
               <Link to={homePath(lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">
                 {t.nav.home}
-              </Link>
-              <Link to={localizedPath("/reviews", lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-gold/15 border border-gold text-gold font-semibold">
-                {t.nav.reviews}
               </Link>
               {SUPPORT_PAGE_ENABLED && (
                 <Link to={localizedPath("/support", lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">

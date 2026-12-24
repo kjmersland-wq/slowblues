@@ -70,6 +70,7 @@ export const Route = createFileRoute("/learn/play/")({
       { title: "Learn to Play Blues Guitar & Harmonica — Beginner Lessons | SlowBlues" },
       { name: "description", content: "An honest beginner-to-blues-player course: short, practical lessons on guitar and harmonica, from your first sound to bends, shuffle feel and your own blues phrase. No theory overload." },
       { property: "og:title", content: "Learn to Play Blues | SlowBlues" },
+      { property: "og:url", content: "https://www.slow-blues.com/learn/play" },
       { property: "og:description", content: "Guitar or harmonica — from zero to your first real blues phrase, one short lesson at a time." },
     ],
     links: [{ rel: "canonical", href: "https://www.slow-blues.com/learn/play" }],

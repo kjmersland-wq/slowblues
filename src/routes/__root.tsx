@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import interLatin from "@/assets/fonts/inter-latin.woff2?url";
 import playfairLatin from "@/assets/fonts/playfair-latin.woff2?url";
 import { I18nProvider, useI18n, tr, routeLangFromPath } from "@/i18n";
-import { BookmarkBanner } from "@/components/BookmarkBanner";
 import { PUBLISHER } from "@/lib/publisher";
 
 function NotFoundComponent() {
@@ -81,13 +80,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "SlowBlues" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@slowblues" },
+      // Default share image. No size, alt text or twitter:image here: pages with their own og:image
+      // would inherit them, and X already falls back to og:image.
       { property: "og:image", content: "https://www.slow-blues.com/images/slow-blues-global-blues-encyclopedia-og.jpg" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:alt", content: "SlowBlues.com — Global Blues Encyclopedia. Live the blues. Discover more." },
-      { name: "twitter:image", content: "https://www.slow-blues.com/images/slow-blues-global-blues-encyclopedia-og.jpg" },
-      { name: "twitter:image:alt", content: "SlowBlues.com — Global Blues Encyclopedia. Live the blues. Discover more." },
     ],
     links: [
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
@@ -98,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preload", as: "font", type: "font/woff2", href: playfairLatin, crossOrigin: "anonymous" },
     ],
     scripts: [
-      // KM TECH LABS cookie-free page view counter (feeds the Trafikk page).
+      // Cookie-free page view counter (feeds the Trafikk page).
       { src: "https://www.km-techlabs.com/tracker.js", defer: true, "data-site": "slow-blues.com" },
       {
         type: "application/ld+json",
@@ -110,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": "https://www.slow-blues.com/#organization",
               name: "SlowBlues",
               url: "https://www.slow-blues.com",
-              founder: { "@type": "Person", name: PUBLISHER.name },
+              founder: { "@id": "https://www.slow-blues.com/#publisher" },
               address: { "@type": "PostalAddress", addressCountry: PUBLISHER.countryCode },
               contactPoint: {
                 "@type": "ContactPoint",
@@ -121,12 +116,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               },
             },
             {
+              "@type": "Person",
+              "@id": "https://www.slow-blues.com/#publisher",
+              name: PUBLISHER.name,
+              email: PUBLISHER.email,
+              url: "https://www.slow-blues.com/about",
+              address: { "@type": "PostalAddress", addressCountry: PUBLISHER.countryCode },
+            },
+            {
               "@type": "WebSite",
               "@id": "https://www.slow-blues.com/#website",
               url: "https://www.slow-blues.com",
               name: "SlowBlues",
               description: "Redaksjonelt blues-arkiv med artistprofiler, historikk, anmeldelser og festivaler.",
-              publisher: { "@id": "https://www.slow-blues.com/#organization" },
+              publisher: { "@id": "https://www.slow-blues.com/#publisher" },
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: "https://www.slow-blues.com/search?q={search_term_string}" },
+                "query-input": "required name=search_term_string",
+              },
               inLanguage: ["no", "en", "de", "sv", "pl"],
             },
           ],
@@ -162,7 +170,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <body>
         <I18nProvider>
           {children}
-          <BookmarkBanner />
         </I18nProvider>
         <Scripts />
       </body>
