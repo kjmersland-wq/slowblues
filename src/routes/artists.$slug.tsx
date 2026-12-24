@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { ArtistDetailView } from "@/components/artists/ArtistDetailView";
+import { artistPhotoTerms } from "@/lib/artistPhotoTerms";
 import { artistShareCard } from "@/lib/artistShareCards";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 import { buildArtistJsonLd, buildBreadcrumb } from "@/lib/artistJsonLd";
@@ -90,7 +91,8 @@ export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
   const jsonLd = buildArtistJsonLd(a as any, canonical, heroImg, locale);
   const breadcrumb = buildBreadcrumb(a as any, locale);
   const shareCard = artistShareCard(slug);
-  const shareImg = heroImg ?? (shareCard ? `${SITE}${shareCard}` : null);
+  const wholePhoto = heroImg ? artistPhotoTerms(slug)?.shareImage : null;
+  const shareImg = wholePhoto ? `${SITE}${wholePhoto}` : (heroImg ?? (shareCard ? `${SITE}${shareCard}` : null));
 
   return {
     meta: [
