@@ -15,6 +15,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MerchCta } from "@/components/MerchCta";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
+import { LegalChangeNotice } from "@/components/LegalChangeNotice";
 import { IMG } from "@/data/images";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { artistDetailPath, artistsListPath } from "@/lib/locale";
@@ -361,6 +362,7 @@ export function Home({ stats }: { stats: HomeStats }) {
       </section>
 
       <Ticker />
+      <LegalChangeNotice />
       <HomeFilmSection />
       <Join hasQuiz={stats.hasQuiz} />
       <ThreeNames />
