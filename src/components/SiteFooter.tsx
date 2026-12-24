@@ -3,7 +3,7 @@ import { useI18n, tr } from "@/i18n";
 import { homePath, localizedPath } from "@/lib/locale";
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
-import { BookOpen, ExternalLink, Heart, Building2, MessageSquare, Mail } from "lucide-react";
+import { BookOpen, ExternalLink, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
 import { PUBLISHER } from "@/lib/publisher";
 
@@ -61,13 +61,12 @@ export function SiteFooter() {
             <span className="font-display text-xl">SLOWBLUES</span>
           </Link>
           <p className="text-sm text-muted-foreground leading-relaxed mb-5">{t.footer.desc}</p>
-          <div className="text-xs text-muted-foreground/90 space-y-1 not-italic" itemScope itemType="https://schema.org/Organization">
+          <div className="text-xs text-muted-foreground/90 space-y-1 not-italic" itemScope itemType="https://schema.org/Person">
             <div className="flex items-center gap-1.5 text-gold mb-1.5">
               <Building2 className="size-3.5" aria-hidden="true" />
               <span className="tracking-[0.2em] text-[10px] uppercase">{t.footer.publisher}</span>
             </div>
             <div itemProp="name" className="font-medium text-foreground/90">{PUBLISHER.name}</div>
-            <div>{tr(lang, PUBLISHER.country)}</div>
             <div>{t.footer.editorInCharge} <span>{PUBLISHER.editor}</span></div>
             <div className="flex items-center gap-1.5 pt-1">
               <Mail className="size-3.5 text-gold" aria-hidden="true" />
@@ -120,7 +119,7 @@ export function SiteFooter() {
 
       <div className="border-t border-border py-5 px-6 text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 max-w-7xl mx-auto">
         <div className="flex items-center gap-2 text-center">
-          © {year} <span className="text-foreground/80">{PUBLISHER.name}</span> · Slow-Blues.com <Heart className="size-3 text-gold" aria-hidden="true" /> {t.footer.rights}
+          <span>© {year} Slow-Blues.com · <span className="text-foreground/80">{PUBLISHER.name}</span>. {t.footer.rights}</span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <Link to="/copyright" className="hover:text-gold">© Copyright</Link>
