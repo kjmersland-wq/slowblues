@@ -20,13 +20,13 @@ function TermsPage() {
       eyebrow={tr(lang, { no: "Brukervilkår", en: "Terms of Service", sv: "Användarvillkor", de: "Nutzungsbedingungen", pl: "Warunki korzystania" })}
       title="Terms of Service"
       lead={tr(lang, {
-        no: "Vilkår som regulerer din bruk av slow-blues.com, levert av KM TECH LABS.",
-        en: "Terms governing your use of slow-blues.com, provided by KM TECH LABS.",
-        sv: "Villkor som reglerar din användning av slow-blues.com, tillhandahållet av KM TECH LABS.",
-        de: "Bedingungen für Ihre Nutzung von slow-blues.com, bereitgestellt von KM TECH LABS.",
-        pl: "Warunki regulujące korzystanie z slow-blues.com, dostarczane przez KM TECH LABS.",
+        no: "Vilkår som regulerer din bruk av slow-blues.com, levert av Kjell Mersland.",
+        en: "Terms governing your use of slow-blues.com, provided by Kjell Mersland.",
+        sv: "Villkor som reglerar din användning av slow-blues.com, tillhandahållet av Kjell Mersland.",
+        de: "Bedingungen für Ihre Nutzung von slow-blues.com, bereitgestellt von Kjell Mersland.",
+        pl: "Warunki regulujące korzystanie z slow-blues.com, dostarczane przez Kjella Merslanda.",
       })}
-      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
+      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
     >
       <Section heading={tr(lang, { no: "1. Aksept av vilkår", en: "1. Acceptance of terms", sv: "1. Godkännande av villkor", de: "1. Annahme der Bedingungen", pl: "1. Akceptacja warunków" })}>
         <p>
@@ -43,11 +43,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "2. Tjenesten", en: "2. The service", sv: "2. Tjänsten", de: "2. Der Dienst", pl: "2. Serwis" })}>
         <p>
           {tr(lang, {
-            no: "Slow-Blues.com er et redaksjonelt nettarkiv om blues-musikk, drevet av KM TECH LABS — Kjell Mersland, org.nr. 934 044 029. Tjenesten leveres «som den er», uten garanti for kontinuerlig tilgjengelighet.",
-            en: "SlowBlues.com is an editorial web archive about blues music, run by KM TECH LABS — Kjell Mersland, reg. no. 934 044 029. The service is provided \"as is,\" with no guarantee of continuous availability.",
-            sv: "SlowBlues.com är ett redaktionellt webbarkiv om bluesmusik, drivet av KM TECH LABS — Kjell Mersland, org.nr. 934 044 029. Tjänsten tillhandahålls \"i befintligt skick\", utan garanti för kontinuerlig tillgänglighet.",
-            de: "SlowBlues.com ist ein redaktionelles Webarchiv über Bluesmusik, betrieben von KM TECH LABS — Kjell Mersland, Handelsreg.-Nr. 934 044 029. Der Dienst wird \"wie besehen\" bereitgestellt, ohne Garantie für durchgehende Verfügbarkeit.",
-            pl: "SlowBlues.com to redakcyjne archiwum internetowe poświęcone muzyce bluesowej, prowadzone przez KM TECH LABS — Kjell Mersland, nr rej. 934 044 029. Usługa jest świadczona \"tak jak jest\", bez gwarancji ciągłej dostępności.",
+            no: "Slow-Blues.com er et redaksjonelt nettarkiv om blues-musikk, drevet av Kjell Mersland, Polen. Tjenesten leveres «som den er», uten garanti for kontinuerlig tilgjengelighet.",
+            en: "SlowBlues.com is an editorial web archive about blues music, run by Kjell Mersland, Poland. The service is provided \"as is,\" with no guarantee of continuous availability.",
+            sv: "SlowBlues.com är ett redaktionellt webbarkiv om bluesmusik, drivet av Kjell Mersland, Polen. Tjänsten tillhandahålls \"i befintligt skick\", utan garanti för kontinuerlig tillgänglighet.",
+            de: "SlowBlues.com ist ein redaktionelles Webarchiv über Bluesmusik, betrieben von Kjell Mersland, Polen. Der Dienst wird \"wie besehen\" bereitgestellt, ohne Garantie für durchgehende Verfügbarkeit.",
+            pl: "SlowBlues.com to redakcyjne archiwum internetowe poświęcone muzyce bluesowej, prowadzone przez Kjella Merslanda, Polska. Usługa jest świadczona \"tak jak jest\", bez gwarancji ciągłej dostępności.",
           })}
         </p>
       </Section>
@@ -81,11 +81,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "4. Immaterielle rettigheter", en: "4. Intellectual property", sv: "4. Immateriella rättigheter", de: "4. Geistiges Eigentum", pl: "4. Własność intelektualna" })}>
         <p>
           {tr(lang, {
-            no: "Redaksjonelt innhold (tekst, layout, kode, valgte bilder) på slow-blues.com tilhører KM TECH LABS eller bidragsytere, og er beskyttet av åndsverkloven. Sitater er tillatt i tråd med god skikk og med tydelig kildehenvisning. Se også",
-            en: "Editorial content (text, layout, code, selected images) on slow-blues.com belongs to KM TECH LABS or contributors, and is protected by copyright law. Quotations are permitted in line with fair practice and with a clear source reference. See also",
-            sv: "Redaktionellt innehåll (text, layout, kod, utvalda bilder) på slow-blues.com tillhör KM TECH LABS eller medverkande, och skyddas av upphovsrättslagen. Citat är tillåtna i enlighet med god sed och med tydlig källhänvisning. Se även",
-            de: "Redaktionelle Inhalte (Text, Layout, Code, ausgewählte Bilder) auf slow-blues.com gehören KM TECH LABS oder Mitwirkenden und sind urheberrechtlich geschützt. Zitate sind im Rahmen guter Praxis und mit klarer Quellenangabe zulässig. Siehe auch",
-            pl: "Treści redakcyjne (tekst, układ, kod, wybrane obrazy) na slow-blues.com należą do KM TECH LABS lub współtwórców i są chronione prawem autorskim. Cytaty są dozwolone zgodnie z dobrą praktyką i przy wyraźnym podaniu źródła. Zobacz także",
+            no: "Redaksjonelt innhold (tekst, layout, kode, valgte bilder) på slow-blues.com tilhører Kjell Mersland eller bidragsytere, og er beskyttet av åndsverkloven. Sitater er tillatt i tråd med god skikk og med tydelig kildehenvisning. Se også",
+            en: "Editorial content (text, layout, code, selected images) on slow-blues.com belongs to Kjell Mersland or contributors, and is protected by copyright law. Quotations are permitted in line with fair practice and with a clear source reference. See also",
+            sv: "Redaktionellt innehåll (text, layout, kod, utvalda bilder) på slow-blues.com tillhör Kjell Mersland eller medverkande, och skyddas av upphovsrättslagen. Citat är tillåtna i enlighet med god sed och med tydlig källhänvisning. Se även",
+            de: "Redaktionelle Inhalte (Text, Layout, Code, ausgewählte Bilder) auf slow-blues.com gehören Kjell Mersland oder Mitwirkenden und sind urheberrechtlich geschützt. Zitate sind im Rahmen guter Praxis und mit klarer Quellenangabe zulässig. Siehe auch",
+            pl: "Treści redakcyjne (tekst, układ, kod, wybrane obrazy) na slow-blues.com należą do Kjella Merslanda lub współtwórców i są chronione prawem autorskim. Cytaty są dozwolone zgodnie z dobrą praktyką i przy wyraźnym podaniu źródła. Zobacz także",
           })}{" "}
           <a href="/copyright" className="text-gold hover:underline">Copyright Notice</a>.
         </p>
@@ -106,11 +106,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "6. Ansvarsbegrensning", en: "6. Limitation of liability", sv: "6. Ansvarsbegränsning", de: "6. Haftungsbeschränkung", pl: "6. Ograniczenie odpowiedzialności" })}>
         <p>
           {tr(lang, {
-            no: "KM TECH LABS er ikke ansvarlig for indirekte tap eller følgeskader som måtte oppstå ved bruk av slow-blues.com. Se også",
-            en: "KM TECH LABS is not liable for indirect losses or consequential damages that may arise from using slow-blues.com. See also",
-            sv: "KM TECH LABS ansvarar inte för indirekta förluster eller följdskador som kan uppstå vid användning av slow-blues.com. Se även",
-            de: "KM TECH LABS haftet nicht für indirekte Verluste oder Folgeschäden, die durch die Nutzung von slow-blues.com entstehen können. Siehe auch",
-            pl: "KM TECH LABS nie ponosi odpowiedzialności za straty pośrednie ani szkody następcze wynikające z korzystania z slow-blues.com. Zobacz także",
+            no: "Kjell Mersland er ikke ansvarlig for indirekte tap eller følgeskader som måtte oppstå ved bruk av slow-blues.com. Se også",
+            en: "Kjell Mersland is not liable for indirect losses or consequential damages that may arise from using slow-blues.com. See also",
+            sv: "Kjell Mersland ansvarar inte för indirekta förluster eller följdskador som kan uppstå vid användning av slow-blues.com. Se även",
+            de: "Kjell Mersland haftet nicht für indirekte Verluste oder Folgeschäden, die durch die Nutzung von slow-blues.com entstehen können. Siehe auch",
+            pl: "Kjell Mersland nie ponosi odpowiedzialności za straty pośrednie ani szkody następcze wynikające z korzystania z slow-blues.com. Zobacz także",
           })}{" "}
           <a href="/disclaimer" className="text-gold hover:underline">Disclaimer</a>.
         </p>

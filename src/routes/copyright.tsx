@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, Section } from "@/components/LegalPage";
 import { useI18n, tr } from "@/i18n";
+import { PUBLISHER } from "@/lib/publisher";
 
 export const Route = createFileRoute("/copyright")({
   component: CopyrightPage,
@@ -27,9 +28,9 @@ function CopyrightPage() {
         de: "Was geschützt ist, was wiederverwendet werden darf — und wie Sie Verstöße melden.",
         pl: "Co jest chronione, co można ponownie wykorzystać — i jak zgłosić naruszenie.",
       })}
-      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
+      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
     >
-      <Section heading={`© ${year} KM TECH LABS`}>
+      <Section heading={`© ${year} ${PUBLISHER.name}`}>
         <p>
           {tr(lang, {
             no: "Alt redaksjonelt innhold på slow-blues.com — tekster, layout, kildekode, originale illustrasjoner og struktur — er opphavsrettslig beskyttet",
@@ -37,7 +38,7 @@ function CopyrightPage() {
             sv: "Allt redaktionellt innehåll på slow-blues.com — texter, layout, källkod, originalillustrationer och struktur — är upphovsrättsligt skyddat",
             de: "Alle redaktionellen Inhalte auf slow-blues.com — Texte, Layout, Quellcode, Originalillustrationen und Struktur — sind urheberrechtlich geschützt",
             pl: "Wszystkie treści redakcyjne na slow-blues.com — teksty, układ, kod źródłowy, oryginalne ilustracje i struktura — są chronione prawem autorskim",
-          })}{" "}© {year} KM TECH LABS — Kjell Mersland, {tr(lang, { no: "org.nr.", en: "reg. no.", sv: "org.nr.", de: "Handelsreg.-Nr.", pl: "nr rej." })} 934 044 029.{" "}
+          })}{" "}© {year} {PUBLISHER.name}, {tr(lang, PUBLISHER.country)}.{" "}
           {tr(lang, {
             no: "Alle rettigheter forbeholdt.",
             en: "All rights reserved.",
@@ -94,7 +95,7 @@ function CopyrightPage() {
           </li>
           <li>
             <strong>{tr(lang, { no: "Egne fotografier og illustrasjoner", en: "Original photographs and illustrations", sv: "Egna fotografier och illustrationer", de: "Eigene Fotografien und Illustrationen", pl: "Własne fotografie i ilustracje" })}:</strong>{" "}
-            © KM TECH LABS,{" "}
+            © {PUBLISHER.name},{" "}
             {tr(lang, {
               no: "ikke til gjenbruk uten skriftlig tillatelse.",
               en: "not for reuse without written permission.",

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
+import { PUBLISHER } from "@/lib/publisher";
 
 const PRIVACY_DESCRIPTION =
   "Learn how SlowBlues handles your personal data, including our commitment to privacy, cookie usage, and your rights under data protection laws.";
@@ -31,7 +32,7 @@ function PrivacyPage() {
             {tr(lang, { no: "Behandlingsansvarlig", en: "Data controller", sv: "Personuppgiftsansvarig", de: "Verantwortlicher", pl: "Administrator danych" })}
           </div>
           <p className="text-foreground/90 m-0">
-            KM TECH LABS — Kjell Mersland · {t.footer.orgNr} 934 044 029 · {t.footer.editorInCharge} Kjell Mersland
+            {PUBLISHER.name} · {tr(lang, PUBLISHER.country)} · {t.footer.editorInCharge} {PUBLISHER.editor}
           </p>
           <p className="text-muted-foreground m-0 mt-1">
             {tr(lang, {

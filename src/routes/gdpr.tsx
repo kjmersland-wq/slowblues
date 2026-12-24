@@ -1,15 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, Section } from "@/components/LegalPage";
 import { useI18n, tr } from "@/i18n";
+import { PUBLISHER } from "@/lib/publisher";
 
 export const Route = createFileRoute("/gdpr")({
   component: GdprPage,
   head: () => ({
     meta: [
       { title: "GDPR & Data Protection — SlowBlues" },
-      { name: "description", content: "Hvordan Slow-Blues.com og KM TECH LABS oppfyller GDPR: behandlingsgrunnlag, lagring, dine rettigheter og databehandlere." },
+      { name: "description", content: "Hvordan Slow-Blues.com oppfyller GDPR: behandlingsgrunnlag, lagring, dine rettigheter og databehandlere." },
       { property: "og:title", content: "GDPR & Data Protection — SlowBlues" },
-      { property: "og:description", content: "GDPR-erklæring fra KM TECH LABS." },
+      { property: "og:description", content: "GDPR-erklæring for Slow-Blues.com." },
       { property: "og:url", content: "https://www.slow-blues.com/gdpr" },
     ],
     links: [{ rel: "canonical", href: "https://www.slow-blues.com/gdpr" }],
@@ -29,7 +30,7 @@ function GdprPage() {
         de: "Wie wir personenbezogene Daten gemäß der EU-Verordnung 2016/679 (DSGVO) und dem norwegischen Datenschutzgesetz verarbeiten.",
         pl: "Jak przetwarzamy dane osobowe zgodnie z rozporządzeniem UE 2016/679 (RODO) i norweską ustawą o ochronie danych osobowych.",
       })}
-      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
+      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
     >
       <Section heading={tr(lang, { no: "Behandlingsansvarlig", en: "Data controller", sv: "Personuppgiftsansvarig", de: "Verantwortlicher", pl: "Administrator danych" })}>
         <p>
@@ -40,7 +41,7 @@ function GdprPage() {
             de: "Verantwortlicher für die auf slow-blues.com gesammelten Daten ist",
             pl: "Administratorem danych zbieranych na slow-blues.com jest",
           })}
-          <strong> KM TECH LABS — Kjell Mersland</strong>, {tr(lang, { no: "org.nr.", en: "reg. no.", sv: "org.nr.", de: "Handelsreg.-Nr.", pl: "nr rej." })} 934 044 029, {tr(lang, { no: "Norge", en: "Norway", sv: "Norge", de: "Norwegen", pl: "Norwegia" })}.{" "}
+          <strong> {PUBLISHER.name}</strong>, {tr(lang, PUBLISHER.country)}.{" "}
           {tr(lang, {
             no: "Ansvarlig redaktør og kontaktperson for personvernspørsmål er Kjell Mersland.",
             en: "The editor in charge and contact person for privacy matters is Kjell Mersland.",

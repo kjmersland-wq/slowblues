@@ -123,11 +123,11 @@ function AboutPage() {
 
         <div className="text-sm text-muted-foreground border-t border-border pt-6 flex items-center gap-2">
           <Globe className="size-4" aria-hidden="true" /> {tr(lang, {
-            no: "slow-blues.com — utgitt fra Norge, lest verden over.",
-            en: "slow-blues.com — published from Norway, read around the world.",
-            sv: "slow-blues.com — utgivet från Norge, läst över hela världen.",
-            de: "slow-blues.com — herausgegeben aus Norwegen, gelesen auf der ganzen Welt.",
-            pl: "slow-blues.com — wydawane w Norwegii, czytane na całym świecie.",
+            no: "slow-blues.com — utgitt fra Polen, lest verden over.",
+            en: "slow-blues.com — published from Poland, read around the world.",
+            sv: "slow-blues.com — utgivet från Polen, läst över hela världen.",
+            de: "slow-blues.com — herausgegeben aus Polen, gelesen auf der ganzen Welt.",
+            pl: "slow-blues.com — wydawane w Polsce, czytane na całym świecie.",
           })}
         </div>
       </section>
