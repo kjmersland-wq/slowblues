@@ -36,7 +36,7 @@ const GROUP_SLUGS = new Set([
   "tiger-city-jukes", "trickbag", "zz-top",
 ]);
 
-function isGroup(a: ArtistRecord): boolean {
+export function isGroup(a: ArtistRecord): boolean {
   return GROUP_SLUGS.has(a.slug) || GROUP_NAME.test(a.name);
 }
 
