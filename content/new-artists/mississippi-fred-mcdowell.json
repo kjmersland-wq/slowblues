@@ -1,0 +1,965 @@
+{
+  "slug": "mississippi-fred-mcdowell",
+  "name": "Mississippi Fred McDowell",
+  "tag": "Delta",
+  "era": "Classic Era",
+  "region": "North America",
+  "country": "United States",
+  "base_path": "/artists",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Mississippi_Fred_McDowell.jpg?width=1200",
+  "image_credit": "Photo: Fred Seibert, 1972 (Wikimedia Commons, CC BY-SA 2.0)",
+  "styles": [
+    "Hill Country Blues",
+    "Country Blues",
+    "Slide Guitar"
+  ],
+  "labels": [
+    "Arhoolie",
+    "Testament",
+    "Milestone",
+    "Capitol",
+    "Oblivion"
+  ],
+  "instruments_simple": [
+    "Slide guitar",
+    "Vocals"
+  ],
+  "active_years": "1959–1972",
+  "origin": "Como, Mississippi",
+  "alt_name": "Fred McDowell",
+  "born": "January 12, 1904, Rossville, Tennessee",
+  "died": "July 3, 1972, Memphis, Tennessee",
+  "birth_place": "Rossville, Tennessee",
+  "short": "The farmer from Como who could make one chord last all night.",
+  "short_no": "Bonden fra Como som fikk én akkord til å vare hele natten.",
+  "biography_no": "En septemberkveld i 1959 kom en mann i snekkerbukse gående ut av skogen med en gitar i hånda. Han hadde plukket bomull hele dagen. Oppe på verandaen satt Alan Lomax og Shirley Collins med båndopptakeren klar, og de ante ikke hvem han var. Så la Fred McDowell sliden mot strengene, og de to så på hverandre. Slike kvelder får du ikke mange av i et liv.\n\nHan var født i Rossville i Tennessee, tok gitaren som fjortenåring og havnet til slutt i Como i Mississippi, i åsene øst for selve Deltaet. Der drev han gård og kjørte traktor, og spilte på fester i helgene. Slidespillet begynte med en lommekniv, gikk videre til et slipt oksebein og endte med en flaskehals av glass. Han sang ikke over gitaren, han sang sammen med den. Når ordene tok slutt, lot han strengene si resten.\n\nEtter Lomax kom Chris Strachwitz i Arhoolie, som spilte ham inn hjemme i stua i 1964. Nå var bonden plutselig på festivaler og på turné i Europa. I 1969 plugget han i og laget «I Do Not Play No Rock 'n' Roll» i Jackson. Tittelen var alvorlig ment, men han hadde ingenting imot at rockerne spilte ham. Rolling Stones gjorde «You Gotta Move» på «Sticky Fingers», og det sies at han var stolt som en hane. Og han viste en ung rødhårete kvinne hvordan sliden skulle føres. Hun het Bonnie Raitt.\n\nKreften tok ham 3. juli 1972. Han rakk så vidt å få den største sjekken i sitt liv, for Stones-låta. Sett på «Goin' Down to the River» og gi den tid. Det skjer nesten ingenting, og likevel går det kaldt nedover ryggen.",
+  "influence_no": "Åsbluesen fra Nord-Mississippi begynner for de fleste med ham. R.L. Burnside lærte av ham, Bonnie Raitt lærte av ham, og Stones sørget for at resten av verden også fikk høre det.",
+  "seo_description_no": "Mississippi Fred McDowell: Bonden fra Como som fikk én akkord til å vare hele natten. Les historien, se videoene og gå gjennom platene.",
+  "short_en": "The farmer from Como who could make one chord last all night.",
+  "biography_en": "One September evening in 1959 a man in overalls came walking out of the woods with a guitar in his hand. He had been picking cotton all day. Up on the porch sat Alan Lomax and Shirley Collins with the tape machine ready, and they had no idea who he was. Then Fred McDowell put the slide to the strings, and the two of them looked at each other. You don't get many evenings like that in one life.\n\nHe was born in Rossville, Tennessee, picked up the guitar at fourteen and finally settled in Como, Mississippi, in the hills east of the Delta proper. He farmed there, drove a tractor and played parties at the weekend. His slide playing began with a pocketknife, moved on to a filed-down beef bone and ended with a glass bottleneck. He didn't sing over the guitar, he sang along with it. When the words ran out he let the strings say the rest.\n\nAfter Lomax came Chris Strachwitz of Arhoolie, who recorded him in his own home in 1964. All of a sudden the farmer was playing festivals and touring Europe. In 1969 he plugged in and made \"I Do Not Play No Rock 'n' Roll\" in Jackson. He meant every word of that title, but he had nothing against the rockers playing him. The Rolling Stones did \"You Gotta Move\" on \"Sticky Fingers\", and they say he was proud as a rooster. And he showed a young red-haired woman how to handle a slide. Her name was Bonnie Raitt.\n\nCancer took him on July 3, 1972. He just had time to receive the biggest cheque of his life, for that Stones song. Put on \"Goin' Down to the River\" and give it time. Almost nothing happens, and still a chill runs down your back.",
+  "influence_en": "For most of us the hill country blues starts with him. R.L. Burnside learned from him, Bonnie Raitt learned from him, and the Stones made sure the rest of the world heard about it.",
+  "seo_description_en": "Mississippi Fred McDowell: The farmer from Como who could make one chord last all night. Read the story, watch the videos and dig through the records.",
+  "short_sv": "Bonden från Como som fick ett enda ackord att räcka hela natten.",
+  "biography_sv": "En septemberkväll 1959 kom en man i snickarbyxor gående ut ur skogen med en gitarr i handen. Han hade plockat bomull hela dagen. Uppe på verandan satt Alan Lomax och Shirley Collins med bandspelaren redo, och de hade ingen aning om vem han var. Så lade Fred McDowell sliden mot strängarna, och de två tittade på varandra. Sådana kvällar får man inte många av i ett liv.\n\nHan föddes i Rossville i Tennessee, tog upp gitarren som fjortonåring och hamnade till slut i Como i Mississippi, bland kullarna öster om själva Deltat. Där brukade han jorden, körde traktor och spelade på fester på helgerna. Slidespelet började med en fickkniv, fortsatte med ett slipat oxben och slutade med en flaskhals av glas. Han sjöng inte över gitarren, han sjöng tillsammans med den. När orden tog slut lät han strängarna säga resten.\n\nEfter Lomax kom Chris Strachwitz på Arhoolie, som spelade in honom hemma i huset 1964. Nu var bonden plötsligt på festivaler och på turné i Europa. 1969 pluggade han in och gjorde \"I Do Not Play No Rock 'n' Roll\" i Jackson. Titeln var allvarligt menad, men han hade inget emot att rockarna spelade honom. Rolling Stones gjorde \"You Gotta Move\" på \"Sticky Fingers\", och det sägs att han var stolt som en tupp. Och han visade en ung rödhårig kvinna hur sliden skulle föras. Hon hette Bonnie Raitt.\n\nCancern tog honom den 3 juli 1972. Han hann precis få sitt livs största check, för Stones-låten. Sätt på \"Goin' Down to the River\" och ge den tid. Det händer nästan ingenting, och ändå går det kalla kårar längs ryggen.",
+  "influence_sv": "Hill country-bluesen börjar för de flesta med honom. R.L. Burnside lärde av honom, Bonnie Raitt lärde av honom, och Stones såg till att resten av världen fick höra det.",
+  "seo_description_sv": "Mississippi Fred McDowell: Bonden från Como som fick ett enda ackord att räcka hela natten. Läs historien, se videorna och gå igenom skivorna.",
+  "short_de": "Der Farmer aus Como, bei dem ein Akkord die ganze Nacht hielt.",
+  "biography_de": "An einem Septemberabend 1959 kam ein Mann in Latzhosen mit einer Gitarre in der Hand aus dem Wald. Er hatte den ganzen Tag Baumwolle gepflückt. Oben auf der Veranda saßen Alan Lomax und Shirley Collins mit dem Tonbandgerät und hatten keine Ahnung, wer er war. Dann legte Fred McDowell den Slide auf die Saiten, und die beiden sahen sich an. Solche Abende bekommt man nicht viele in einem Leben.\n\nGeboren in Rossville, Tennessee, griff er mit vierzehn zur Gitarre und ließ sich schließlich in Como, Mississippi, nieder, in den Hügeln östlich des eigentlichen Deltas. Er bestellte sein Land, fuhr Traktor und spielte am Wochenende auf Partys. Sein Slidespiel begann mit einem Taschenmesser, ging weiter mit einem abgeschliffenen Rinderknochen und endete beim gläsernen Flaschenhals. Er sang nicht über die Gitarre, er sang mit ihr. Gingen ihm die Worte aus, ließ er die Saiten den Rest sagen.\n\nNach Lomax kam Chris Strachwitz von Arhoolie und nahm ihn 1964 bei ihm zu Hause auf. Plötzlich spielte der Farmer auf Festivals und tourte durch Europa. 1969 stöpselte er sich ein und machte in Jackson „I Do Not Play No Rock 'n' Roll“. Der Titel war ernst gemeint, aber dass die Rocker ihn spielten, störte ihn kein bisschen. Die Rolling Stones brachten „You Gotta Move“ auf „Sticky Fingers“, und er soll stolz wie ein Hahn gewesen sein. Und einer jungen Rothaarigen zeigte er, wie man den Slide führt. Sie hieß Bonnie Raitt.\n\nAm 3. Juli 1972 holte ihn der Krebs. Den größten Scheck seines Lebens, den für den Stones-Song, hat er gerade noch bekommen. Leg „Goin' Down to the River“ auf und lass dir Zeit. Es passiert fast nichts, und trotzdem läuft es dir kalt den Rücken herunter.",
+  "influence_de": "Für die meisten beginnt der Hill Country Blues mit ihm. R.L. Burnside lernte von ihm, Bonnie Raitt lernte von ihm, und die Stones sorgten dafür, dass es der Rest der Welt mitbekam.",
+  "seo_description_de": "Mississippi Fred McDowell: Der Farmer aus Como, bei dem ein Akkord die ganze Nacht hielt. Die Geschichte, die Videos und die Platten.",
+  "short_pl": "Farmer z Como, któremu jeden akord starczał na całą noc.",
+  "biography_pl": "Pewnego wrześniowego wieczoru 1959 roku z lasu wyszedł mężczyzna w ogrodniczkach, z gitarą w ręku. Cały dzień zbierał bawełnę. Na werandzie siedzieli Alan Lomax i Shirley Collins z gotowym magnetofonem i nie mieli pojęcia, kto to jest. Wtedy Fred McDowell przyłożył slide do strun, a oni spojrzeli po sobie. Takich wieczorów nie ma się w życiu wiele.\n\nUrodził się w Rossville w Tennessee, po gitarę sięgnął w wieku czternastu lat, a w końcu osiadł w Como w Mississippi, na wzgórzach na wschód od właściwej Delty. Uprawiał ziemię, jeździł traktorem, a w weekendy grał na potańcówkach. Zaczynał od scyzoryka zamiast slide'a, potem była oszlifowana wołowa kość, a skończyło się na szklanej szyjce od butelki. Nie śpiewał ponad gitarą, śpiewał razem z nią. Kiedy kończyły się słowa, resztę dopowiadały struny.\n\nPo Lomaksie zjawił się Chris Strachwitz z Arhoolie i w 1964 roku nagrał go w jego własnym domu. Nagle farmer grał na festiwalach i jeździł po Europie. W 1969 roku podłączył się do prądu i nagrał w Jackson „I Do Not Play No Rock 'n' Roll”. Tytuł był całkiem na serio, ale nie miał nic przeciwko temu, żeby rockmani grali jego. Rolling Stonesi umieścili „You Gotta Move” na „Sticky Fingers”, a on był podobno dumny jak paw. Pokazał też pewnej młodej rudowłosej kobiecie, jak prowadzić slide. Nazywała się Bonnie Raitt.\n\nRak zabrał go 3 lipca 1972 roku. Zdążył jeszcze dostać największy czek w życiu, właśnie za utwór Stonesów. Włącz „Goin' Down to the River” i daj mu czas. Prawie nic się nie dzieje, a i tak przechodzą ciarki.",
+  "influence_pl": "Dla większości z nas hill country blues zaczyna się od niego. Uczył się od niego R.L. Burnside, uczyła się Bonnie Raitt, a Stonesi zadbali, żeby usłyszała o tym reszta świata.",
+  "seo_description_pl": "Mississippi Fred McDowell: Farmer z Como, któremu jeden akord starczał na całą noc. Historia, wideo i przegląd płyt.",
+  "signature_songs": [
+    "You Gotta Move",
+    "Goin' Down to the River",
+    "Shake 'Em On Down",
+    "Write Me a Few Lines",
+    "Kokomo Blues"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "You Gotta Move",
+      "Goin' Down to the River",
+      "Shake 'Em On Down",
+      "Write Me a Few Lines",
+      "Kokomo Blues"
+    ],
+    "en": [
+      "You Gotta Move",
+      "Goin' Down to the River",
+      "Shake 'Em On Down",
+      "Write Me a Few Lines",
+      "Kokomo Blues"
+    ],
+    "sv": [
+      "You Gotta Move",
+      "Goin' Down to the River",
+      "Shake 'Em On Down",
+      "Write Me a Few Lines",
+      "Kokomo Blues"
+    ],
+    "de": [
+      "You Gotta Move",
+      "Goin' Down to the River",
+      "Shake 'Em On Down",
+      "Write Me a Few Lines",
+      "Kokomo Blues"
+    ],
+    "pl": [
+      "You Gotta Move",
+      "Goin' Down to the River",
+      "Shake 'Em On Down",
+      "Write Me a Few Lines",
+      "Kokomo Blues"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Eli Green",
+      "Kirkesangen i Como"
+    ],
+    "en": [
+      "Eli Green",
+      "Church singing in Como"
+    ],
+    "sv": [
+      "Eli Green",
+      "Kyrksången i Como"
+    ],
+    "de": [
+      "Eli Green",
+      "Der Kirchengesang in Como"
+    ],
+    "pl": [
+      "Eli Green",
+      "Śpiew kościelny w Como"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "14 år gammel: Begynner å spille gitar.",
+      "Rundt 1940: Slår seg ned som bonde i Como.",
+      "1959: Spilles inn av Alan Lomax og Shirley Collins.",
+      "1965: Første Europa-turné med American Folk Blues Festival.",
+      "1969: Går elektrisk på «I Do Not Play No Rock 'n' Roll»."
+    ],
+    "en": [
+      "Age 14: Starts playing guitar.",
+      "Around 1940: Settles as a farmer in Como.",
+      "1959: Recorded by Alan Lomax and Shirley Collins.",
+      "1965: First European tour, with the American Folk Blues Festival.",
+      "1969: Goes electric on \"I Do Not Play No Rock 'n' Roll\"."
+    ],
+    "sv": [
+      "14 år gammal: Börjar spela gitarr.",
+      "Omkring 1940: Slår sig ner som bonde i Como.",
+      "1959: Spelas in av Alan Lomax och Shirley Collins.",
+      "1965: Första Europaturnén, med American Folk Blues Festival.",
+      "1969: Går elektriskt på \"I Do Not Play No Rock 'n' Roll\"."
+    ],
+    "de": [
+      "Mit 14: Beginnt mit dem Gitarrespiel.",
+      "Um 1940: Lässt sich als Farmer in Como nieder.",
+      "1959: Aufnahmen mit Alan Lomax und Shirley Collins.",
+      "1965: Erste Europatournee mit dem American Folk Blues Festival.",
+      "1969: Wird auf „I Do Not Play No Rock 'n' Roll“ elektrisch."
+    ],
+    "pl": [
+      "14 lat: Zaczyna grać na gitarze.",
+      "Około 1940: Osiada jako farmer w Como.",
+      "1959: Nagrywają go Alan Lomax i Shirley Collins.",
+      "1965: Pierwsza trasa po Europie, z American Folk Blues Festival.",
+      "1969: Podłącza się do prądu na „I Do Not Play No Rock 'n' Roll”."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "Navnet hans var feilstavet på gravsteinen. I 1993 fikk han en ny og riktig stein, og den gamle står på Delta Blues Museum.",
+      "«I do not play no rock and roll», sa han fra scenen. Så spilte han boogie til ingen klarte å stå stille.",
+      "Den første sliden var en lommekniv. Den neste var et ribbein fra en okse, filt til så det passet på fingeren."
+    ],
+    "en": [
+      "His name was misspelled on the gravestone. In 1993 he got a new and correct one, and the old stone went to the Delta Blues Museum.",
+      "\"I do not play no rock and roll,\" he told the crowd. Then he played boogie until they couldn't stand still.",
+      "His first slide was a pocketknife. The next was a beef rib bone, filed down to fit his finger."
+    ],
+    "sv": [
+      "Hans namn var felstavat på gravstenen. 1993 fick han en ny och riktig sten, och den gamla finns på Delta Blues Museum.",
+      "\"I do not play no rock and roll\", sa han från scenen. Sedan spelade han boogie tills ingen kunde stå still.",
+      "Den första sliden var en fickkniv. Nästa var ett revben från en oxe, filat så att det passade fingret."
+    ],
+    "de": [
+      "Auf dem Grabstein war sein Name falsch geschrieben. 1993 bekam er einen neuen, richtigen, und der alte steht im Delta Blues Museum.",
+      "„I do not play no rock and roll“, sagte er auf der Bühne. Dann spielte er Boogie, bis keiner mehr stillstehen konnte.",
+      "Sein erster Slide war ein Taschenmesser. Der nächste eine Rinderrippe, zurechtgefeilt für seinen Finger."
+    ],
+    "pl": [
+      "Na nagrobku pomylono pisownię nazwiska. W 1993 roku stanął nowy, poprawny kamień, a stary trafił do Delta Blues Museum.",
+      "„I do not play no rock and roll”, mówił ze sceny. Po czym grał takie boogie, że nikt nie mógł ustać w miejscu.",
+      "Pierwszym slide'em był scyzoryk. Następnym wołowe żebro, spiłowane na miarę palca."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Annie Mae McDowell",
+        "note": "Kona, som sang med ham hjemme og på plate."
+      },
+      {
+        "name": "Chris Strachwitz",
+        "note": "Arhoolie-sjefen som spilte ham inn og sørget for at Stones-pengene kom fram."
+      },
+      {
+        "name": "Bonnie Raitt",
+        "note": "Elev, venn og turnékamerat."
+      },
+      {
+        "name": "Tom Pomposello",
+        "note": "Bassist på den siste liveplata fra New York."
+      }
+    ],
+    "en": [
+      {
+        "name": "Annie Mae McDowell",
+        "note": "His wife, who sang with him at home and on record."
+      },
+      {
+        "name": "Chris Strachwitz",
+        "note": "The Arhoolie boss who recorded him and made sure the Stones money came through."
+      },
+      {
+        "name": "Bonnie Raitt",
+        "note": "Student, friend and fellow traveller."
+      },
+      {
+        "name": "Tom Pomposello",
+        "note": "Bass player on the last live album from New York."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Annie Mae McDowell",
+        "note": "Hustrun, som sjöng med honom hemma och på skiva."
+      },
+      {
+        "name": "Chris Strachwitz",
+        "note": "Arhoolie-chefen som spelade in honom och såg till att Stones-pengarna kom fram."
+      },
+      {
+        "name": "Bonnie Raitt",
+        "note": "Elev, vän och turnékamrat."
+      },
+      {
+        "name": "Tom Pomposello",
+        "note": "Basist på den sista liveskivan från New York."
+      }
+    ],
+    "de": [
+      {
+        "name": "Annie Mae McDowell",
+        "note": "Seine Frau, die zu Hause und auf Platte mit ihm sang."
+      },
+      {
+        "name": "Chris Strachwitz",
+        "note": "Der Arhoolie-Chef, der ihn aufnahm und dafür sorgte, dass das Stones-Geld ankam."
+      },
+      {
+        "name": "Bonnie Raitt",
+        "note": "Schülerin, Freundin und Weggefährtin."
+      },
+      {
+        "name": "Tom Pomposello",
+        "note": "Bassist auf dem letzten Livealbum aus New York."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Annie Mae McDowell",
+        "note": "Żona, która śpiewała z nim w domu i na płytach."
+      },
+      {
+        "name": "Chris Strachwitz",
+        "note": "Szef Arhoolie, który go nagrywał i dopilnował pieniędzy od Stonesów."
+      },
+      {
+        "name": "Bonnie Raitt",
+        "note": "Uczennica, przyjaciółka i towarzyszka podróży."
+      },
+      {
+        "name": "Tom Pomposello",
+        "note": "Basista na ostatniej płycie koncertowej z Nowego Jorku."
+      }
+    ]
+  },
+  "family_i18n": {
+    "no": [
+      {
+        "relation": "Kone",
+        "name": "Annie Mae McDowell",
+        "note": "Sanger på flere av platene hans."
+      }
+    ],
+    "en": [
+      {
+        "relation": "Wife",
+        "name": "Annie Mae McDowell",
+        "note": "Singer on several of his records."
+      }
+    ],
+    "sv": [
+      {
+        "relation": "Hustru",
+        "name": "Annie Mae McDowell",
+        "note": "Sångerska på flera av hans skivor."
+      }
+    ],
+    "de": [
+      {
+        "relation": "Ehefrau",
+        "name": "Annie Mae McDowell",
+        "note": "Sängerin auf mehreren seiner Platten."
+      }
+    ],
+    "pl": [
+      {
+        "relation": "Żona",
+        "name": "Annie Mae McDowell",
+        "note": "Wokalistka na kilku jego płytach."
+      }
+    ]
+  },
+  "instruments_i18n": {
+    "no": [
+      {
+        "category": "Gitar",
+        "name": "Slidegitar med flaskehals av glass",
+        "note": "Akustisk hjemme, elektrisk fra 1969."
+      }
+    ],
+    "en": [
+      {
+        "category": "Guitar",
+        "name": "Slide guitar with a glass bottleneck",
+        "note": "Acoustic at home, electric from 1969."
+      }
+    ],
+    "sv": [
+      {
+        "category": "Gitarr",
+        "name": "Slidegitarr med flaskhals av glas",
+        "note": "Akustisk hemma, elektrisk från 1969."
+      }
+    ],
+    "de": [
+      {
+        "category": "Gitarre",
+        "name": "Slide-Gitarre mit gläsernem Flaschenhals",
+        "note": "Akustisch daheim, elektrisch ab 1969."
+      }
+    ],
+    "pl": [
+      {
+        "category": "Gitara",
+        "name": "Gitara slide ze szklaną szyjką od butelki",
+        "note": "W domu akustyczna, od 1969 elektryczna."
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 1964,
+        "title": "Fred McDowell: Delta Blues",
+        "label": "Arhoolie",
+        "notes": "Mannen, gitaren og stua. Februar 1964.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Hjemme i Como, Mississippi"
+      },
+      {
+        "year": 1964,
+        "title": "My Home Is in the Delta",
+        "label": "Testament",
+        "notes": "Blues på den ene siden, åndelige sanger med Annie Mae på den andre.",
+        "musicians": [
+          {
+            "name": "Annie Mae McDowell",
+            "instrument": "Vokal"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding"
+      },
+      {
+        "year": 1966,
+        "title": "Fred McDowell, Vol. 2",
+        "label": "Arhoolie",
+        "notes": "Mer fra Arhoolie, innspilt i 1965.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Berkeley / Como"
+      },
+      {
+        "year": 1966,
+        "title": "Amazing Grace",
+        "label": "Testament",
+        "notes": "Gospel med naboene fra kirken.",
+        "musicians": [
+          {
+            "name": "Hunter's Chapel Singers",
+            "instrument": "Kor"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "Hunter's Chapel, Como"
+      },
+      {
+        "year": 1967,
+        "title": "Long Way from Home",
+        "label": "Milestone",
+        "notes": "Alene i California, november 1966.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "UCLA, Los Angeles"
+      },
+      {
+        "year": 1969,
+        "title": "I Do Not Play No Rock 'n' Roll",
+        "label": "Capitol",
+        "notes": "Første plate med strøm og band.",
+        "musicians": [
+          {
+            "name": "Jerry Puckett",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dulin Lancaster",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Tommy Couch",
+        "studio": "Malaco Studios, Jackson"
+      },
+      {
+        "year": 1969,
+        "title": "Mississippi Fred McDowell in London",
+        "label": "Transatlantic",
+        "notes": "Engelsk besøk i mars 1969.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Mike Raven",
+        "studio": "London"
+      },
+      {
+        "year": 1972,
+        "title": "Live in New York",
+        "label": "Oblivion",
+        "notes": "Fra november 1971, et halvt år før sykdommen vant.",
+        "musicians": [
+          {
+            "name": "Tom Pomposello",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "Jh-MpZl05xw",
+        "studio": "Village Gaslight, New York (live)"
+      }
+    ],
+    "en": [
+      {
+        "year": 1964,
+        "title": "Fred McDowell: Delta Blues",
+        "label": "Arhoolie",
+        "notes": "The man, the guitar and the front room. February 1964.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "At home in Como, Mississippi"
+      },
+      {
+        "year": 1964,
+        "title": "My Home Is in the Delta",
+        "label": "Testament",
+        "notes": "Blues, and sacred songs with Annie Mae.",
+        "musicians": [
+          {
+            "name": "Annie Mae McDowell",
+            "instrument": "Vocals"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding"
+      },
+      {
+        "year": 1966,
+        "title": "Fred McDowell, Vol. 2",
+        "label": "Arhoolie",
+        "notes": "More from Arhoolie, recorded in 1965.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Berkeley / Como"
+      },
+      {
+        "year": 1966,
+        "title": "Amazing Grace",
+        "label": "Testament",
+        "notes": "Gospel with his neighbours from church.",
+        "musicians": [
+          {
+            "name": "Hunter's Chapel Singers",
+            "instrument": "Backing vocals"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "Hunter's Chapel, Como"
+      },
+      {
+        "year": 1967,
+        "title": "Long Way from Home",
+        "label": "Milestone",
+        "notes": "Alone in California, November 1966.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "UCLA, Los Angeles"
+      },
+      {
+        "year": 1969,
+        "title": "I Do Not Play No Rock 'n' Roll",
+        "label": "Capitol",
+        "notes": "His first album with electricity and a band.",
+        "musicians": [
+          {
+            "name": "Jerry Puckett",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dulin Lancaster",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Tommy Couch",
+        "studio": "Malaco Studios, Jackson"
+      },
+      {
+        "year": 1969,
+        "title": "Mississippi Fred McDowell in London",
+        "label": "Transatlantic",
+        "notes": "A visit to England in March 1969.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Mike Raven",
+        "studio": "London"
+      },
+      {
+        "year": 1972,
+        "title": "Live in New York",
+        "label": "Oblivion",
+        "notes": "From November 1971, months before the illness won.",
+        "musicians": [
+          {
+            "name": "Tom Pomposello",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "Jh-MpZl05xw",
+        "studio": "Village Gaslight, New York (live)"
+      }
+    ],
+    "sv": [
+      {
+        "year": 1964,
+        "title": "Fred McDowell: Delta Blues",
+        "label": "Arhoolie",
+        "notes": "Mannen, gitarren och vardagsrummet. Februari 1964.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Hemma i Como, Mississippi"
+      },
+      {
+        "year": 1964,
+        "title": "My Home Is in the Delta",
+        "label": "Testament",
+        "notes": "Blues, och andliga sånger med Annie Mae.",
+        "musicians": [
+          {
+            "name": "Annie Mae McDowell",
+            "instrument": "Sång"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding"
+      },
+      {
+        "year": 1966,
+        "title": "Fred McDowell, Vol. 2",
+        "label": "Arhoolie",
+        "notes": "Mer från Arhoolie, inspelad 1965.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Berkeley / Como"
+      },
+      {
+        "year": 1966,
+        "title": "Amazing Grace",
+        "label": "Testament",
+        "notes": "Gospel med grannarna från kyrkan.",
+        "musicians": [
+          {
+            "name": "Hunter's Chapel Singers",
+            "instrument": "Kör"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "Hunter's Chapel, Como"
+      },
+      {
+        "year": 1967,
+        "title": "Long Way from Home",
+        "label": "Milestone",
+        "notes": "Ensam i Kalifornien, november 1966.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "UCLA, Los Angeles"
+      },
+      {
+        "year": 1969,
+        "title": "I Do Not Play No Rock 'n' Roll",
+        "label": "Capitol",
+        "notes": "Första skivan med ström och band.",
+        "musicians": [
+          {
+            "name": "Jerry Puckett",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Dulin Lancaster",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Tommy Couch",
+        "studio": "Malaco Studios, Jackson"
+      },
+      {
+        "year": 1969,
+        "title": "Mississippi Fred McDowell in London",
+        "label": "Transatlantic",
+        "notes": "Engelskt besök i mars 1969.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Mike Raven",
+        "studio": "London"
+      },
+      {
+        "year": 1972,
+        "title": "Live in New York",
+        "label": "Oblivion",
+        "notes": "Från november 1971, några månader innan sjukdomen vann.",
+        "musicians": [
+          {
+            "name": "Tom Pomposello",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "Jh-MpZl05xw",
+        "studio": "Village Gaslight, New York (live)"
+      }
+    ],
+    "de": [
+      {
+        "year": 1964,
+        "title": "Fred McDowell: Delta Blues",
+        "label": "Arhoolie",
+        "notes": "Der Mann, die Gitarre und die Stube. Februar 1964.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Zu Hause in Como, Mississippi"
+      },
+      {
+        "year": 1964,
+        "title": "My Home Is in the Delta",
+        "label": "Testament",
+        "notes": "Blues und geistliche Lieder mit Annie Mae.",
+        "musicians": [
+          {
+            "name": "Annie Mae McDowell",
+            "instrument": "Gesang"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding"
+      },
+      {
+        "year": 1966,
+        "title": "Fred McDowell, Vol. 2",
+        "label": "Arhoolie",
+        "notes": "Mehr von Arhoolie, aufgenommen 1965.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Berkeley / Como"
+      },
+      {
+        "year": 1966,
+        "title": "Amazing Grace",
+        "label": "Testament",
+        "notes": "Gospel mit den Nachbarn aus der Kirche.",
+        "musicians": [
+          {
+            "name": "Hunter's Chapel Singers",
+            "instrument": "Backgroundgesang"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "Hunter's Chapel, Como"
+      },
+      {
+        "year": 1967,
+        "title": "Long Way from Home",
+        "label": "Milestone",
+        "notes": "Allein in Kalifornien, November 1966.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "UCLA, Los Angeles"
+      },
+      {
+        "year": 1969,
+        "title": "I Do Not Play No Rock 'n' Roll",
+        "label": "Capitol",
+        "notes": "Das erste Album mit Strom und Band.",
+        "musicians": [
+          {
+            "name": "Jerry Puckett",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dulin Lancaster",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Tommy Couch",
+        "studio": "Malaco Studios, Jackson"
+      },
+      {
+        "year": 1969,
+        "title": "Mississippi Fred McDowell in London",
+        "label": "Transatlantic",
+        "notes": "Besuch in England im März 1969.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Mike Raven",
+        "studio": "London"
+      },
+      {
+        "year": 1972,
+        "title": "Live in New York",
+        "label": "Oblivion",
+        "notes": "Vom November 1971, Monate bevor die Krankheit siegte.",
+        "musicians": [
+          {
+            "name": "Tom Pomposello",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "Jh-MpZl05xw",
+        "studio": "Village Gaslight, New York (live)"
+      }
+    ],
+    "pl": [
+      {
+        "year": 1964,
+        "title": "Fred McDowell: Delta Blues",
+        "label": "Arhoolie",
+        "notes": "Człowiek, gitara i izba. Luty 1964.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "W domu w Como, Mississippi"
+      },
+      {
+        "year": 1964,
+        "title": "My Home Is in the Delta",
+        "label": "Testament",
+        "notes": "Blues i pieśni religijne z Annie Mae.",
+        "musicians": [
+          {
+            "name": "Annie Mae McDowell",
+            "instrument": "Śpiew"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding"
+      },
+      {
+        "year": 1966,
+        "title": "Fred McDowell, Vol. 2",
+        "label": "Arhoolie",
+        "notes": "Ciąg dalszy dla Arhoolie, nagrany w 1965.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Chris Strachwitz",
+        "studio": "Berkeley / Como"
+      },
+      {
+        "year": 1966,
+        "title": "Amazing Grace",
+        "label": "Testament",
+        "notes": "Gospel z sąsiadami z kościoła.",
+        "musicians": [
+          {
+            "name": "Hunter's Chapel Singers",
+            "instrument": "Chórki"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "Hunter's Chapel, Como"
+      },
+      {
+        "year": 1967,
+        "title": "Long Way from Home",
+        "label": "Milestone",
+        "notes": "Sam w Kalifornii, listopad 1966.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Pete Welding",
+        "studio": "UCLA, Los Angeles"
+      },
+      {
+        "year": 1969,
+        "title": "I Do Not Play No Rock 'n' Roll",
+        "label": "Capitol",
+        "notes": "Pierwsza płyta z prądem i zespołem.",
+        "musicians": [
+          {
+            "name": "Jerry Puckett",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Dulin Lancaster",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Tommy Couch",
+        "studio": "Malaco Studios, Jackson"
+      },
+      {
+        "year": 1969,
+        "title": "Mississippi Fred McDowell in London",
+        "label": "Transatlantic",
+        "notes": "Wizyta w Anglii w marcu 1969.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "Mike Raven",
+        "studio": "London"
+      },
+      {
+        "year": 1972,
+        "title": "Live in New York",
+        "label": "Oblivion",
+        "notes": "Z listopada 1971, kilka miesięcy przed końcem.",
+        "musicians": [
+          {
+            "name": "Tom Pomposello",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "Jh-MpZl05xw",
+        "studio": "Village Gaslight, New York (live)"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Mississippi Fred McDowell - Goin Down to the River",
+      "youtube_id": "9TyzAAwJnIw",
+      "channel": "NaOH123"
+    },
+    {
+      "kind": "more",
+      "title": "Mississippi Fred McDowell - Shake 'Em On Down",
+      "youtube_id": "64T6ugyWXAA",
+      "channel": "Scott Grant"
+    },
+    {
+      "kind": "more",
+      "title": "Mississippi Fred Mcdowell (Live Memphis '69)",
+      "youtube_id": "KXfzKvbaD-I",
+      "channel": "Suupmah"
+    },
+    {
+      "kind": "more",
+      "title": "Mississippi Fred McDowell - 'Write Me a Few Lines' live [Colourised] 1969",
+      "youtube_id": "-SO1nr8qoAI",
+      "channel": "blues.in.colour"
+    },
+    {
+      "kind": "more",
+      "title": "Mississippi Fred McDowell - Live at the Gaslight - Set One",
+      "youtube_id": "Jh-MpZl05xw",
+      "channel": "PhilHarmonic"
+    },
+    {
+      "kind": "more",
+      "title": "Fred McDowell -  Goin' Down To The River ( 1965 )",
+      "youtube_id": "CotC9NPXeW8",
+      "channel": "Jm Leta"
+    },
+    {
+      "kind": "more",
+      "title": "You Gotta Move",
+      "youtube_id": "sjFWYuqsmc8",
+      "channel": "Mississippi Fred McDowell - Topic"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "You Gotta Move",
+      "youtube_id": "sjFWYuqsmc8",
+      "channel": "Mississippi Fred McDowell - Topic"
+    },
+    {
+      "title": "Shake 'Em On Down",
+      "youtube_id": "7FiX8VBEt2k",
+      "channel": "Mississippi Fred McDowell - Topic"
+    },
+    {
+      "title": "Mississippi Fred Mc Dowell - Mississippi Blues",
+      "youtube_id": "478MF96BRqc",
+      "channel": "Sanma Bluesandroll"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Mississippi Fred McDowell — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mississippi_Fred_McDowell"
+    },
+    {
+      "title": "Fred McDowell discography — blues-sessions.com",
+      "url": "https://blues-sessions.com/fredmcdowell.php"
+    },
+    {
+      "title": "Fred McDowell — Arhoolie liner notes (Smithsonian Folkways)",
+      "url": "https://folkways-media.si.edu/docs/folkways/artwork/ARH00424.pdf"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Mississippi+Fred+McDowell"
+    }
+  ],
+  "related_slugs": [
+    "r-l-burnside",
+    "bonnie-raitt",
+    "son-house",
+    "bukka-white"
+  ],
+  "_sources": {
+    "death": [
+      "https://en.wikipedia.org/wiki/Mississippi_Fred_McDowell",
+      "https://blues-sessions.com/fredmcdowell.php"
+    ]
+  }
+}
