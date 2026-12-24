@@ -31,8 +31,8 @@ async function findSongkickArtistId(name: string, apiKey: string): Promise<numbe
  * Tour/booking sync for living artists only. Both Bandsintown and Songkick
  * require an approved API credential — this module is fully implemented but
  * skips (with a clear log note) whenever the relevant secret isn't set. Set
- * DISCOGS_TOKEN/BANDSINTOWN_APP_ID/SONGKICK_API_KEY via
- * it as a Vercel environment variable to activate.
+ * DISCOGS_TOKEN/BANDSINTOWN_APP_ID/SONGKICK_API_KEY as Vercel environment
+ * variables to activate.
  *
  * Only writes tour_dates_url — a dynamic field by definition, safe to
  * overwrite on every run — never touches biography or editorial fields.
