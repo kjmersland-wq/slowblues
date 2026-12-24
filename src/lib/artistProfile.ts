@@ -153,24 +153,37 @@ export function biographyBlocks(text: string): BioBlock[] {
   return blocks;
 }
 
+const WHO_LENGTH = 260;
+
 /**
- * Two or three sentences: who the artist is (short text), then why they matter (influence).
- * Without a short text the influence text leads, introduced by the biography's opening
- * sentence when it does not name the artist itself.
+ * Two short paragraphs: who the artist is (short text), then why they matter (the first
+ * sentence of the influence text). Without a short text the influence text stands alone,
+ * introduced by the biography's opening sentence when it does not name the artist itself.
  */
-export function buildIntro(name: string, short: string | null, influence: string | null, biography: string | null): string {
-  const sentences = (t: string | null) => (t ? splitSentences(t.replace(/\*\*/g, "").replace(/\s+/g, " ")) : []);
+export function buildIntro(
+  name: string,
+  short: string | null,
+  influence: string | null,
+  biography: string | null,
+): string[] {
+  const sentences = (t: string | null) =>
+    t
+      ? splitSentences(t.replace(/\*\*/g, "").replace(/\s+/g, " ")).map((s) =>
+          /[.!?…][»”"'’)]*$/.test(s) ? s : `${s}.`,
+        )
+      : [];
   const why = sentences(influence);
   const opening = sentences(biography);
-  const namesArtist = (s = "") => normName(name).split(" ").some((w) => w.length > 2 && w !== "the" && normName(s).includes(w));
-  const intro = short ? sentences(short).slice(0, 2) : namesArtist(why[0]) ? [] : opening.slice(0, 1);
-  let length = intro.join(" ").length;
-  for (const s of why.length > 0 ? why : opening.slice(intro.length)) {
-    if (intro.length >= 3 || (intro.length >= 2 && length + s.length > 480)) break;
-    intro.push(s);
-    length += s.length;
-  }
-  return intro.map((s) => (/[.!?…][»”"'’)]*$/.test(s) ? s : `${s}.`)).join(" ");
+  const namesArtist = (s = "") =>
+    normName(name)
+      .split(" ")
+      .some((w) => w.length > 2 && w !== "the" && normName(s).includes(w));
+
+  const who = short ? sentences(short) : namesArtist(why[0]) ? why : opening;
+  const first = who.slice(0, 1);
+  if (who[1] && first[0].length + who[1].length < WHO_LENGTH) first.push(who[1]);
+  const second = who === why ? why[first.length] : (why[0] ?? opening[first.length]);
+  return [first.join(" "), second ?? ""].filter(Boolean);
 }
 
 /* ---------- Timeline ---------- */
@@ -179,10 +192,38 @@ export type Milestone = { when: string; text: string };
 
 const CIRCA: Record<ArtistLocale, string> = { no: "ca.", en: "c.", sv: "ca", de: "ca.", pl: "ok." };
 const YEAR = /\b(?:18|19|20)\d\d\b/g;
-const MAX_MILESTONES = 6;
+const MAX_MILESTONES = 5;
+const MILESTONE_LENGTH = 48;
+const BALANCED = [/["“”„]/g, /[«»]/g, /[()]/g];
+// A sentence that opens with one of these has its point after the first comma, not before it.
+const LEADS_IN =
+  /^(?:i|på|etter|efter|da|som|med|under|når|när|ved|vid|fra|från|in|on|at|after|when|while|with|as|during|by|from|following|nach|als|bei|mit|im|am|während|aus|w|we|po|kiedy|gdy|jako|podczas|z|ze|na)\s/i;
+
+const LIST_TAIL = /^(?:\S+\s+){1,3}(?:og|and|och|und|i|oraz|&)\s/;
+
+/** The first clause of a long entry: "Moved to Chicago — «the single most …»" is "Moved to Chicago". */
+function firstClause(text: string): string {
+  if (text.length <= MILESTONE_LENGTH) return text;
+  const whole = (s: string) => BALANCED.every((r) => (s.match(r)?.length ?? 0) % 2 === 0);
+  for (const separator of [/\s+[—–]\s+/g, /;\s+/g, /,\s+/g]) {
+    if (separator.source.startsWith(",") && LEADS_IN.test(text)) continue;
+    for (const m of text.matchAll(separator)) {
+      const head = text.slice(0, m.index);
+      if (head.length < 14 || !whole(head)) continue;
+      // A comma may also stand inside a list ("A, B and C") or a place name ("Portsmouth,
+      // England"). What follows has to be a clause of its own.
+      if (separator.source.startsWith(",")) {
+        const next = text.slice(m.index + m[0].length).split(/,\s/)[0];
+        if (next.split(" ").length < 4 || LIST_TAIL.test(next)) continue;
+      }
+      return head;
+    }
+  }
+  return text;
+}
 
 /**
- * Dated entries ("1943: Moved to Chicago …") become the timeline, one sentence each.
+ * Dated entries ("1943: Moved to Chicago …") become the timeline, a few words each.
  * `rest` holds every entry the timeline does not show in full, so no text is lost.
  */
 export function splitMilestones(
@@ -207,8 +248,9 @@ export function splitMilestones(
       continue;
     }
     const [first, ...more] = splitSentences(text);
-    milestones.push({ when, text: first.charAt(0).toUpperCase() + first.slice(1) });
-    if (more.length > 0) rest.push(entry);
+    const brief = firstClause(first).replace(/\.$/, "");
+    milestones.push({ when, text: brief.charAt(0).toUpperCase() + brief.slice(1) });
+    if (more.length > 0 || brief.length < first.length - 1) rest.push(entry);
   }
   return { milestones, rest };
 }
@@ -248,6 +290,44 @@ function parseSong(item: unknown): KeySong | null {
     year,
     note: [extra, ...tail].filter(Boolean).join(" — ") || undefined,
   };
+}
+
+const QUOTED = /["“«„]([^"”»“]{2,70})["”»“]/g;
+const quotes = (text: string, title: string) =>
+  [...text.matchAll(QUOTED)].some((m) => padded(m[1]) === title);
+
+/**
+ * The year of a song that has no release of its own in the discography: from the notes on a
+ * session, "«Title» (recorded January 7, 1954)" in the biography, or a dated entry about the
+ * recording. Read from the English texts, so that every language shows the same years.
+ */
+function recordedYear(a: ArtistRecord, title: string, debut: number): string | undefined {
+  const row = a as unknown as {
+    discography_en?: DiscographyEntry[];
+    biography_en?: string | null;
+    formative_en?: unknown[];
+  };
+  const early = (y: number) => y > 0 && y - debut < 20;
+  for (const d of row.discography_en ?? []) {
+    const year = Number(/^(?:18|19|20)\d\d$/.exec(String(d.year))?.[0] ?? 0);
+    const about = `${d.title} ${d.notes ?? ""}`;
+    // Notes that name other years cover more than one session.
+    if ((d.notes?.match(YEAR) ?? []).some((y) => Number(y) !== year)) continue;
+    if (!early(year) || /["“«]/.test(d.title) || !d.notes) continue;
+    if (/\b(?:live|compil|reissue|cover|version|remake|re-?record|tribute|sampl)/i.test(about))
+      continue;
+    if (quotes(d.notes, title)) return String(year);
+  }
+  for (const m of (row.biography_en ?? "").matchAll(
+    /["“]([^"”]{2,70})["”]\s*\((?:[^()\d]*\d{1,2},?\s+|[^()\d]*)((?:18|19|20)\d\d)\)/g,
+  ))
+    if (padded(m[1]) === title && early(Number(m[2]))) return m[2];
+  for (const entry of row.formative_en ?? []) {
+    const m = typeof entry === "string" && /^\D{0,12}((?:18|19|20)\d\d):\s+(.+)$/s.exec(entry);
+    if (!m || !early(Number(m[1]))) continue;
+    if (/\b(?:record|releas|cut|debut|single|hit)/i.test(m[2]) && quotes(m[2], title)) return m[1];
+  }
+  return undefined;
 }
 
 /** The artist's known songs with a year and a stored YouTube video where the row has them. */
@@ -290,7 +370,7 @@ export function keySongs(
     const years = releases.filter(datesSong).map(yearOf).filter(Boolean).sort();
     return {
       ...song,
-      year: song.year ?? (years.length > 0 ? String(years[0]) : undefined),
+      year: song.year ?? (years.length > 0 ? String(years[0]) : recordedYear(a, wanted, debut)),
       youtubeId:
         song.youtubeId ??
         recording?.youtube_id ??
