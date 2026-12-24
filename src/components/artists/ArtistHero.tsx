@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { artistPhotoTerms } from "@/lib/artistPhotoTerms";
 import { ArrowUpRight, Check, Play, Sparkles } from "lucide-react";
 import { SafeImage } from "@/components/SafeImage";
 import { ArtistInitialsPlaceholder } from "@/components/artists/ArtistInitialsPlaceholder";
@@ -36,13 +37,14 @@ export function ArtistHero({
   songs: KeySong[];
   onPlay: (song: KeySong) => void;
 }) {
+  const photoTerms = artistPhotoTerms(slug);
   const aiImage = !!imageCredit?.toLowerCase().includes("ai-generated");
   return (
     <div className="grid gap-6 md:grid-cols-[280px_minmax(0,1fr)] lg:grid-cols-[350px_minmax(0,1fr)] lg:gap-8 items-start">
       <figure className="mx-auto w-full max-w-[350px]">
         <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
           {image ? (
-            <Portrait key={image} src={image} name={name} group={group} />
+            <Portrait key={image} src={image} name={name} group={group} keepWhole={!!photoTerms?.whole} />
           ) : (
             <ArtistInitialsPlaceholder name={name} className="size-full" />
           )}
@@ -55,6 +57,10 @@ export function ArtistHero({
               <span className="flex items-center gap-1.5">
                 <Sparkles className="size-3 shrink-0" /> {t.aiImageNote}
               </span>
+            ) : photoTerms ? (
+              <a href={photoTerms.creditUrl} target="_blank" rel="noopener" className="hover:text-gold underline underline-offset-2">
+                {imageCredit}
+              </a>
             ) : (
               imageCredit
             )}
@@ -124,11 +130,12 @@ export function ArtistHero({
 // whole on a blurred copy of themselves.
 const MAX_RATIO = { person: 1.55, group: 1.2 };
 
-function Portrait({ src, name, group }: { src: string; name: string; group: boolean }) {
+function Portrait({ src, name, group, keepWhole }: { src: string; name: string; group: boolean; keepWhole: boolean }) {
   const frame = useRef<HTMLDivElement>(null);
-  const [whole, setWhole] = useState(group);
+  const [whole, setWhole] = useState(group || keepWhole);
 
   useEffect(() => {
+    if (keepWhole) return;
     const img = frame.current?.querySelector<HTMLImageElement>("img[data-portrait]");
     if (!img) return;
     const measure = () => {
@@ -138,7 +145,7 @@ function Portrait({ src, name, group }: { src: string; name: string; group: bool
     measure(); // it may have loaded before the page became interactive
     img.addEventListener("load", measure);
     return () => img.removeEventListener("load", measure);
-  }, [group]);
+  }, [group, keepWhole]);
 
   return (
     <div ref={frame} className="absolute inset-0">
