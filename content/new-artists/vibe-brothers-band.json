@@ -1,0 +1,555 @@
+{
+  "slug": "vibe-brothers-band",
+  "name": "Vibe Brothers Band",
+  "tag": "Modern",
+  "era": "Modern Era",
+  "region": "Europe",
+  "country": "Poland",
+  "base_path": "/artists",
+  "img": null,
+  "image_credit": null,
+  "styles": [
+    "Blues Rock",
+    "Texas Blues"
+  ],
+  "labels": [
+    "Flower Records"
+  ],
+  "instruments_simple": [
+    "Vocals",
+    "Harmonica",
+    "Guitar",
+    "Bass",
+    "Drums"
+  ],
+  "active_years": "2022–present",
+  "origin": "Poznań, Poland",
+  "short": "Stratocaster, harp and good spirits from Poznań. They won at the first attempt.",
+  "short_no": "Stratocaster, munnspill og godt humør fra Poznań. De vant på første forsøk.",
+  "biography_no": "Tenk deg første spillejobben. Hendene er kalde, regnet pøser ned, og du tenker at det kanskje holder å overleve. Så vinner du hele greia. Slik gikk det med Vibe Brothers Band på festivalen BLusowo i august 2022, en måned etter at bandet var stiftet i Poznań.\n\nHelt ferske var de nå ikke. Gitaristen Artur Domaszewicz og vokalisten Wiesław Szymańczak begynte å skrive bluesrock sammen allerede i 2008. Så kom livet imellom, som det gjør, og det gikk flere år før de tok opp tråden. Heldigvis ruster ikke slikt.\n\nLyden er en Fender Stratocaster med Texas-støv på, og et munnspill som får stå langt framme. Debutplata «Everyday» har ti egne låter på engelsk og polsk. Den kom på nett i desember 2023 og på CD året etter, og da lytterne i Radio Poznań stemte fram de beste i regionen, dukket Vibe Brothers opp i fem av åtte klasser. I 2024 tok de Grand Prix på Blues nad Odrą i Ścinawa også.\n\nÅret etter var de blant finalistene i Polish Blues Challenge i Suwałki, med hammondorgel på laget for anledningen. Dette er et band som skal høres på scenen, med en øl i hånda og noen du liker ved siden av. Begynn med «Come On» fra den våte dagen på BLusowo.",
+  "influence_no": "De minner oss på at det aldri er for sent å ringe gamle spillekamerater. Plutselig står du der med Grand Prix i hånda.",
+  "seo_description_no": "Vibe Brothers Band: Stratocaster, munnspill og godt humør fra Poznań. De vant på første forsøk. Les historien, se videoene og gå gjennom platene.",
+  "short_en": "Stratocaster, harp and good spirits from Poznań. They won at the first attempt.",
+  "biography_en": "Picture your first gig. Your hands are cold, the rain is hammering down, and you think surviving will probably do. Then you win the whole thing. That's how it went for Vibe Brothers Band at the BLusowo festival in August 2022, a month after the band was formed in Poznań.\n\nNot that they were complete beginners. Guitarist Artur Domaszewicz and singer Wiesław Szymańczak started writing blues rock together back in 2008. Then life got in the way, as it does, and years went by before they picked up the thread. Luckily that sort of thing doesn't rust.\n\nThe sound is a Fender Stratocaster with Texas dust on it, and a harmonica that gets to stand right up front. The debut \"Everyday\" has ten songs of their own in English and Polish. It appeared online in December 2023 and on CD the year after, and when Radio Poznań's listeners voted for the region's best, Vibe Brothers turned up in five of eight categories. In 2024 they took the Grand Prix at Blues nad Odrą in Ścinawa too.\n\nThe year after, they were among the finalists at the Polish Blues Challenge in Suwałki, with a Hammond organ on the team for the occasion. This is a band to hear from the floor, with a beer in your hand and someone you like beside you. Start with \"Come On\" from that wet day at BLusowo.",
+  "influence_en": "They remind us it's never too late to ring up your old bandmates. Suddenly you're standing there holding a Grand Prix.",
+  "seo_description_en": "Vibe Brothers Band: Stratocaster, harp and good spirits from Poznań. They won at the first attempt. Read the story, watch the videos and dig through the records.",
+  "short_sv": "Stratocaster, munspel och gott humör från Poznań. De vann på första försöket.",
+  "biography_sv": "Tänk dig första spelningen. Händerna är kalla, regnet öser ner, och du tänker att det kanske räcker att överleva. Så vinner du hela alltihop. Så gick det för Vibe Brothers Band på festivalen BLusowo i augusti 2022, en månad efter att bandet bildades i Poznań.\n\nHelt gröna var de förstås inte. Gitarristen Artur Domaszewicz och sångaren Wiesław Szymańczak började skriva bluesrock ihop redan 2008. Sedan kom livet emellan, som det gör, och det dröjde flera år innan de tog upp tråden. Som tur är rostar inte sådant.\n\nSoundet är en Fender Stratocaster med Texasdamm på, och ett munspel som får stå långt fram. Debuten \"Everyday\" har tio egna låtar på engelska och polska. Den kom på nätet i december 2023 och på cd året därpå, och när Radio Poznańs lyssnare röstade fram regionens bästa dök Vibe Brothers upp i fem av åtta klasser. 2024 tog de Grand Prix på Blues nad Odrą i Ścinawa också.\n\nÅret därpå var de bland finalisterna i Polish Blues Challenge i Suwałki, med hammondorgel i laget för tillfället. Det här är ett band som ska höras från golvet, med en öl i handen och någon du gillar bredvid. Börja med \"Come On\" från den blöta dagen på BLusowo.",
+  "influence_sv": "De påminner oss om att det aldrig är för sent att ringa gamla spelkompisar. Plötsligt står man där med ett Grand Prix i handen.",
+  "seo_description_sv": "Vibe Brothers Band: Stratocaster, munspel och gott humör från Poznań. De vann på första försöket. Läs historien, se videorna och gå igenom skivorna.",
+  "short_de": "Stratocaster, Harp und gute Laune aus Posen. Sie gewannen gleich beim ersten Versuch.",
+  "biography_de": "Stell dir den ersten Auftritt vor. Kalte Hände, es schüttet, und du denkst, Überleben reicht für heute. Und dann gewinnst du das Ganze. So ging es der Vibe Brothers Band beim Festival BLusowo im August 2022, einen Monat nach der Gründung in Posen.\n\nGanz grün waren sie natürlich nicht. Gitarrist Artur Domaszewicz und Sänger Wiesław Szymańczak schrieben schon 2008 zusammen Bluesrock. Dann kam das Leben dazwischen, wie es so ist, und es dauerte Jahre, bis sie den Faden wieder aufnahmen. Zum Glück rostet so etwas nicht.\n\nDer Sound ist eine Fender Stratocaster mit texanischem Staub darauf und eine Mundharmonika, die ganz vorne stehen darf. Das Debüt „Everyday“ hat zehn eigene Songs auf Englisch und Polnisch. Im Dezember 2023 kam es ins Netz, im Jahr darauf auf CD, und als die Hörer von Radio Poznań die Besten der Region wählten, tauchten die Vibe Brothers in fünf von acht Kategorien auf. 2024 holten sie auch den Grand Prix bei Blues nad Odrą in Ścinawa.\n\nEin Jahr später standen sie im Finale der Polish Blues Challenge in Suwałki, für den Anlass mit Hammondorgel verstärkt. Diese Band hört man am besten vor der Bühne, ein Bier in der Hand und jemand Nettes daneben. Fang mit „Come On“ von jenem nassen Tag bei BLusowo an.",
+  "influence_de": "Sie erinnern uns daran, dass es nie zu spät ist, alte Mitmusiker anzurufen. Plötzlich hat man einen Grand Prix in der Hand.",
+  "seo_description_de": "Vibe Brothers Band: Stratocaster, Harp und gute Laune aus Posen. Sie gewannen gleich beim ersten Versuch. Die Geschichte, die Videos und die Platten.",
+  "short_pl": "Stratocaster, harmonijka i dobry humor z Poznania. Wygrali za pierwszym podejściem.",
+  "biography_pl": "Wyobraź sobie pierwszy koncert. Zimne ręce, leje jak z cebra, a ty myślisz, że na dziś wystarczy przeżyć. I nagle wygrywasz całość. Tak było z Vibe Brothers Band na festiwalu BLusowo w sierpniu 2022 roku, miesiąc po założeniu zespołu w Poznaniu.\n\nCałkiem zieloni to oni nie byli. Gitarzysta Artur Domaszewicz i wokalista Wiesław Szymańczak zaczęli razem pisać bluesrocka już w 2008 roku. Potem wtrąciło się życie, jak to życie, i minęło parę lat, zanim wrócili do tematu. Na szczęście takie rzeczy nie rdzewieją.\n\nBrzmienie to Fender Stratocaster przyprószony teksańskim kurzem i harmonijka, której wolno stać w pierwszym rzędzie. Debiut „Everyday” to dziesięć własnych piosenek po angielsku i po polsku. W sieci ukazał się w grudniu 2023, na CD rok później, a gdy słuchacze Radia Poznań wybierali najlepszych w Wielkopolsce, Vibe Brothers pojawili się w pięciu z ośmiu kategorii. W 2024 roku zgarnęli jeszcze Grand Prix na Blues nad Odrą w Ścinawie.\n\nRok później byli wśród finalistów Polish Blues Challenge w Suwałkach, na tę okazję wzmocnieni hammondem. Tego zespołu słucha się spod sceny, z piwem w ręku i kimś miłym obok. Zacznij od „Come On” z tamtego mokrego dnia na BLusowie.",
+  "influence_pl": "Przypominają, że nigdy nie jest za późno, żeby zadzwonić do starych kumpli z zespołu. Nagle stoisz z Grand Prix w ręku.",
+  "seo_description_pl": "Vibe Brothers Band: Stratocaster, harmonijka i dobry humor z Poznania. Wygrali za pierwszym podejściem. Historia, wideo i przegląd płyt.",
+  "signature_songs": [
+    "Come On",
+    "Everyday",
+    "What's Going On",
+    "Vibe Brothers",
+    "I Was Wrong"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "Come On",
+      "Everyday",
+      "What's Going On",
+      "Vibe Brothers",
+      "I Was Wrong"
+    ],
+    "en": [
+      "Come On",
+      "Everyday",
+      "What's Going On",
+      "Vibe Brothers",
+      "I Was Wrong"
+    ],
+    "sv": [
+      "Come On",
+      "Everyday",
+      "What's Going On",
+      "Vibe Brothers",
+      "I Was Wrong"
+    ],
+    "de": [
+      "Come On",
+      "Everyday",
+      "What's Going On",
+      "Vibe Brothers",
+      "I Was Wrong"
+    ],
+    "pl": [
+      "Come On",
+      "Everyday",
+      "What's Going On",
+      "Vibe Brothers",
+      "I Was Wrong"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Texas-blues",
+      "Bluesrock"
+    ],
+    "en": [
+      "Texas blues",
+      "Blues rock"
+    ],
+    "sv": [
+      "Texasblues",
+      "Bluesrock"
+    ],
+    "de": [
+      "Texas-Blues",
+      "Bluesrock"
+    ],
+    "pl": [
+      "Blues teksański",
+      "Blues rock"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "2008: De første egne låtene.",
+      "2022: Bandet stiftes og vinner BLusowo.",
+      "2024: Grand Prix på Blues nad Odrą."
+    ],
+    "en": [
+      "2008: The first songs of their own.",
+      "2022: The band is formed and wins BLusowo.",
+      "2024: Grand Prix at Blues nad Odrą."
+    ],
+    "sv": [
+      "2008: De första egna låtarna.",
+      "2022: Bandet bildas och vinner BLusowo.",
+      "2024: Grand Prix på Blues nad Odrą."
+    ],
+    "de": [
+      "2008: Die ersten eigenen Songs.",
+      "2022: Gründung und Sieg bei BLusowo.",
+      "2024: Grand Prix bei Blues nad Odrą."
+    ],
+    "pl": [
+      "2008: Pierwsze własne utwory.",
+      "2022: Powstaje zespół i wygrywa BLusowo.",
+      "2024: Grand Prix na Blues nad Odrą."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "BLusowo i 2022 var den aller første konserten deres. Det regnet så hardt at hoveddelen av festivalen ble avlyst, men prisen rakk de å få.",
+      "Debutplata har to bassister og to trommeslagere. Ikke samtidig, heldigvis."
+    ],
+    "en": [
+      "BLusowo in 2022 was their very first concert. It rained so hard that the main part of the festival was called off, but they still got the prize.",
+      "The debut has two bass players and two drummers. Not at the same time, luckily."
+    ],
+    "sv": [
+      "BLusowo 2022 var deras allra första konsert. Det regnade så hårt att festivalens huvuddel ställdes in, men priset hann de få.",
+      "Debutskivan har två basister och två trummisar. Inte samtidigt, som tur är."
+    ],
+    "de": [
+      "BLusowo 2022 war ihr allererstes Konzert. Es regnete so stark, dass der Hauptteil des Festivals ausfiel, aber den Preis bekamen sie noch.",
+      "Auf dem Debüt spielen zwei Bassisten und zwei Schlagzeuger. Zum Glück nicht gleichzeitig."
+    ],
+    "pl": [
+      "BLusowo 2022 to był ich pierwszy koncert w ogóle. Lało tak, że odwołano główną część festiwalu, ale nagrodę zdążyli odebrać.",
+      "Na debiucie gra dwóch basistów i dwóch perkusistów. Na szczęście nie naraz."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Adam Lomania",
+        "note": "Hammondorganisten som ble med til finalen i Suwałki."
+      },
+      {
+        "name": "Paweł Cieślik",
+        "note": "Mikset plata sammen med Artur Domaszewicz og mastret den."
+      }
+    ],
+    "en": [
+      {
+        "name": "Adam Lomania",
+        "note": "The Hammond player who came along to the Suwałki final."
+      },
+      {
+        "name": "Paweł Cieślik",
+        "note": "Mixed the album with Artur Domaszewicz and mastered it."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Adam Lomania",
+        "note": "Hammondorganisten som följde med till finalen i Suwałki."
+      },
+      {
+        "name": "Paweł Cieślik",
+        "note": "Mixade skivan med Artur Domaszewicz och mastrade den."
+      }
+    ],
+    "de": [
+      {
+        "name": "Adam Lomania",
+        "note": "Der Hammond-Organist, der zum Finale nach Suwałki mitkam."
+      },
+      {
+        "name": "Paweł Cieślik",
+        "note": "Mischte das Album mit Artur Domaszewicz und masterte es."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Adam Lomania",
+        "note": "Hammondzista, który pojechał z nimi na finał do Suwałk."
+      },
+      {
+        "name": "Paweł Cieślik",
+        "note": "Zmiksował płytę z Arturem Domaszewiczem i zrobił mastering."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "BLusowo"
+      },
+      {
+        "year": "2024",
+        "title": "Grand Prix",
+        "category": "Blues nad Odrą"
+      }
+    ],
+    "en": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "BLusowo"
+      },
+      {
+        "year": "2024",
+        "title": "Grand Prix",
+        "category": "Blues nad Odrą"
+      }
+    ],
+    "sv": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "BLusowo"
+      },
+      {
+        "year": "2024",
+        "title": "Grand Prix",
+        "category": "Blues nad Odrą"
+      }
+    ],
+    "de": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "BLusowo"
+      },
+      {
+        "year": "2024",
+        "title": "Grand Prix",
+        "category": "Blues nad Odrą"
+      }
+    ],
+    "pl": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "BLusowo"
+      },
+      {
+        "year": "2024",
+        "title": "Grand Prix",
+        "category": "Blues nad Odrą"
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 2023,
+        "title": "Everyday",
+        "label": "Flower Records",
+        "notes": "Ti egne låter. På CD i august 2024.",
+        "musicians": [
+          {
+            "name": "Wiesław Szymańczak",
+            "instrument": "Vokal, munnspill"
+          },
+          {
+            "name": "Artur Domaszewicz",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Jakub Kowala",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Andrzej Laskowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Kamil Stachowiak",
+            "instrument": "Trommer"
+          },
+          {
+            "name": "Daniel Maliszewski",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": "C4FEx-pJlSU",
+        "producer": "Artur Domaszewicz"
+      }
+    ],
+    "en": [
+      {
+        "year": 2023,
+        "title": "Everyday",
+        "label": "Flower Records",
+        "notes": "Ten originals. On CD in August 2024.",
+        "musicians": [
+          {
+            "name": "Wiesław Szymańczak",
+            "instrument": "Vocals, harmonica"
+          },
+          {
+            "name": "Artur Domaszewicz",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Jakub Kowala",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Andrzej Laskowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Kamil Stachowiak",
+            "instrument": "Drums"
+          },
+          {
+            "name": "Daniel Maliszewski",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": "C4FEx-pJlSU",
+        "producer": "Artur Domaszewicz"
+      }
+    ],
+    "sv": [
+      {
+        "year": 2023,
+        "title": "Everyday",
+        "label": "Flower Records",
+        "notes": "Tio egna låtar. På cd i augusti 2024.",
+        "musicians": [
+          {
+            "name": "Wiesław Szymańczak",
+            "instrument": "Sång, munspel"
+          },
+          {
+            "name": "Artur Domaszewicz",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Jakub Kowala",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Andrzej Laskowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Kamil Stachowiak",
+            "instrument": "Trummor"
+          },
+          {
+            "name": "Daniel Maliszewski",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": "C4FEx-pJlSU",
+        "producer": "Artur Domaszewicz"
+      }
+    ],
+    "de": [
+      {
+        "year": 2023,
+        "title": "Everyday",
+        "label": "Flower Records",
+        "notes": "Zehn eigene Songs. Auf CD im August 2024.",
+        "musicians": [
+          {
+            "name": "Wiesław Szymańczak",
+            "instrument": "Gesang, Mundharmonika"
+          },
+          {
+            "name": "Artur Domaszewicz",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Jakub Kowala",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Andrzej Laskowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Kamil Stachowiak",
+            "instrument": "Schlagzeug"
+          },
+          {
+            "name": "Daniel Maliszewski",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": "C4FEx-pJlSU",
+        "producer": "Artur Domaszewicz"
+      }
+    ],
+    "pl": [
+      {
+        "year": 2023,
+        "title": "Everyday",
+        "label": "Flower Records",
+        "notes": "Dziesięć własnych utworów. Na CD w sierpniu 2024.",
+        "musicians": [
+          {
+            "name": "Wiesław Szymańczak",
+            "instrument": "Śpiew, harmonijka"
+          },
+          {
+            "name": "Artur Domaszewicz",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Jakub Kowala",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Andrzej Laskowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Kamil Stachowiak",
+            "instrument": "Perkusja"
+          },
+          {
+            "name": "Daniel Maliszewski",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": "C4FEx-pJlSU",
+        "producer": "Artur Domaszewicz"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Come On (live, BLusowo 2022)",
+      "youtube_id": "I3XQFb05TvQ",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "kind": "more",
+      "title": "Everyday (live, BLusowo 2022)",
+      "youtube_id": "OEIl0WFwuP8",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "kind": "more",
+      "title": "Vibe Brothers (live, BLusowo 2022)",
+      "youtube_id": "WGOhD2iO8rE",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "kind": "more",
+      "title": "What's Going On (live, Tychy 2025)",
+      "youtube_id": "UGcsrE1vDWk",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "kind": "more",
+      "title": "Stało się (live, Tychy 2025)",
+      "youtube_id": "_570ls5Yhr4",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "kind": "more",
+      "title": "Bad Love (live, 2025)",
+      "youtube_id": "OHh5tYuuxaU",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "kind": "more",
+      "title": "Come On (live, Smochy Festiwal 2023)",
+      "youtube_id": "WiPmiGBfKLs",
+      "channel": "Vibe Brothers Band"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Everyday",
+      "youtube_id": "C4FEx-pJlSU",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "title": "I Was Wrong",
+      "youtube_id": "NLpGq01zZDY",
+      "channel": "Vibe Brothers Band"
+    },
+    {
+      "title": "Dance",
+      "youtube_id": "TlEY_qQlnMY",
+      "channel": "Vibe Brothers Band"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Debiutancka płyta Vibe Brothers Band — Podprogiem",
+      "url": "https://podprogiem.pl/debiutancka-plyta-i-singiel-zespolu-vibe-brothers-band/"
+    },
+    {
+      "title": "Nagroda w debiucie — Powiat Poznański",
+      "url": "https://powiat.poznan.pl/nagroda-w-debiucie/"
+    },
+    {
+      "title": "Polish Blues Challenge 2026 — Bluesonline.pl",
+      "url": "https://www.bluesonline.pl/1979-red-chirowski-pan-wydro-wygrali-polish-blues-challenge-2026-wideo"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Vibe+Brothers+Band"
+    }
+  ],
+  "related_slugs": [
+    "onus-blues",
+    "cheap-tobacco",
+    "boogie-boys",
+    "leszek-cichonski"
+  ],
+  "booking_info": {
+    "booking_agency": null,
+    "agent_name": "Grzegorz Mikołajczak",
+    "booking_email": null,
+    "booking_phone": "+48 601 782 021",
+    "booking_url": "https://www.youtube.com/@vibebrothersband",
+    "source_url": "https://www.youtube.com/@vibebrothersband",
+    "note": "Manager, oppgitt på bandets egen YouTube-kanal."
+  }
+}
