@@ -104,12 +104,12 @@ export async function runRssTickerSync(env: Env): Promise<RunSummary> {
       // Replace, don't accumulate: clear this source's previous snapshot
       // before inserting today's, so the ticker only ever shows the
       // current day's top items per source.
-      await env.DB.prepare(`DELETE FROM ticker_items WHERE source = ?`).bind(feed.source).run();
+      await env.db.prepare(`DELETE FROM ticker_items WHERE source = ?`).bind(feed.source).run();
 
       for (const item of items) {
         const id = stableId(feed.source, item);
         const publishedAt = item.pubDate ? safeIso(item.pubDate) : null;
-        await env.DB.prepare(
+        await env.db.prepare(
           `INSERT INTO ticker_items (id, text, href, source, pinned, published_at)
            VALUES (?, ?, ?, ?, 0, ?)`
         )

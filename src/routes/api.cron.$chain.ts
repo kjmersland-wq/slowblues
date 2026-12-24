@@ -38,7 +38,7 @@ const CHAINS: Record<string, Record<string, (env: Env) => Promise<RunSummary>>> 
 
 async function runChain(chain: Record<string, (env: Env) => Promise<RunSummary>>, only: string | null): Promise<RunSummary[]> {
   const env: Env = {
-    DB: getDB(),
+    db: getDB(),
     DISCOGS_TOKEN: process.env.DISCOGS_TOKEN,
     BANDSINTOWN_APP_ID: process.env.BANDSINTOWN_APP_ID,
     SONGKICK_API_KEY: process.env.SONGKICK_API_KEY,

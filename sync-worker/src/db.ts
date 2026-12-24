@@ -19,7 +19,7 @@ const COLUMNS = `id, slug, name, died, img, website_url, facebook_url, external_
 // full 76-artist catalog rotates through over several weeks, without ever
 // risking a "too many subrequests" failure mid-run.
 export async function getArtistsWithDiscogsId(env: Env, limit: number): Promise<ArtistRow[]> {
-  const { results } = await env.DB.prepare(
+  const { results } = await env.db.prepare(
     `SELECT ${COLUMNS}
      FROM artists
      WHERE json_extract(sync_ids, '$.discogs_artist_id') IS NOT NULL
@@ -30,7 +30,7 @@ export async function getArtistsWithDiscogsId(env: Env, limit: number): Promise<
 }
 
 export async function getArtistsWithMbid(env: Env, limit: number): Promise<ArtistRow[]> {
-  const { results } = await env.DB.prepare(
+  const { results } = await env.db.prepare(
     `SELECT ${COLUMNS}
      FROM artists
      WHERE json_extract(sync_ids, '$.mbid') IS NOT NULL
@@ -41,7 +41,7 @@ export async function getArtistsWithMbid(env: Env, limit: number): Promise<Artis
 }
 
 export async function getArtistsWithWikidataQid(env: Env, limit: number): Promise<ArtistRow[]> {
-  const { results } = await env.DB.prepare(
+  const { results } = await env.db.prepare(
     `SELECT ${COLUMNS}
      FROM artists
      WHERE json_extract(sync_ids, '$.wikidata_qid') IS NOT NULL
@@ -52,7 +52,7 @@ export async function getArtistsWithWikidataQid(env: Env, limit: number): Promis
 }
 
 export async function getLivingArtists(env: Env, limit: number): Promise<ArtistRow[]> {
-  const { results } = await env.DB.prepare(
+  const { results } = await env.db.prepare(
     `SELECT ${COLUMNS}
      FROM artists
      WHERE died IS NULL OR died = ''
@@ -63,7 +63,7 @@ export async function getLivingArtists(env: Env, limit: number): Promise<ArtistR
 }
 
 export async function getArtistsForHealthCheck(env: Env, limit: number): Promise<ArtistRow[]> {
-  const { results } = await env.DB.prepare(
+  const { results } = await env.db.prepare(
     `SELECT ${COLUMNS}
      FROM artists
      ORDER BY json_extract(link_check, '$._checked_at') ASC NULLS FIRST, name ASC
@@ -110,7 +110,7 @@ export async function writeAuditLog(
 ): Promise<void> {
   if (fieldsChanged.length === 0) return;
   const id = crypto.randomUUID();
-  await env.DB.prepare(
+  await env.db.prepare(
     `INSERT INTO artist_edit_log (id, artist_slug, fields_changed, edited_by, edited_at)
      VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)`
   )
@@ -123,19 +123,19 @@ export async function updateDiscography(
   artistId: string,
   discographyJson: string
 ): Promise<void> {
-  await env.DB.prepare(`UPDATE artists SET discography_i18n = ? WHERE id = ?`)
+  await env.db.prepare(`UPDATE artists SET discography_i18n = ? WHERE id = ?`)
     .bind(discographyJson, artistId)
     .run();
 }
 
 export async function updateLinkCheck(env: Env, artistId: string, linkCheckJson: string): Promise<void> {
-  await env.DB.prepare(`UPDATE artists SET link_check = ? WHERE id = ?`).bind(linkCheckJson, artistId).run();
+  await env.db.prepare(`UPDATE artists SET link_check = ? WHERE id = ?`).bind(linkCheckJson, artistId).run();
 }
 
 export async function mergeSyncData(env: Env, row: ArtistRow, patch: Partial<SyncData>): Promise<void> {
   const current = parseJson<SyncData>(row.sync_data, {});
   const merged: SyncData = { ...current, ...patch };
-  await env.DB.prepare(`UPDATE artists SET sync_data = ? WHERE id = ?`)
+  await env.db.prepare(`UPDATE artists SET sync_data = ? WHERE id = ?`)
     .bind(JSON.stringify(merged), row.id)
     .run();
 }
@@ -143,7 +143,7 @@ export async function mergeSyncData(env: Env, row: ArtistRow, patch: Partial<Syn
 export async function mergeSyncIds(env: Env, row: ArtistRow, patch: Partial<SyncIds>): Promise<void> {
   const current = parseJson<SyncIds>(row.sync_ids, {});
   const merged: SyncIds = { ...current, ...patch };
-  await env.DB.prepare(`UPDATE artists SET sync_ids = ? WHERE id = ?`)
+  await env.db.prepare(`UPDATE artists SET sync_ids = ? WHERE id = ?`)
     .bind(JSON.stringify(merged), row.id)
     .run();
 }
@@ -159,7 +159,7 @@ export async function mergeSyncIdsAndData(
 ): Promise<void> {
   const mergedIds: SyncIds = { ...parseJson<SyncIds>(row.sync_ids, {}), ...idPatch };
   const mergedData: SyncData = { ...parseJson<SyncData>(row.sync_data, {}), ...dataPatch };
-  await env.DB.prepare(`UPDATE artists SET sync_ids = ?, sync_data = ? WHERE id = ?`)
+  await env.db.prepare(`UPDATE artists SET sync_ids = ?, sync_data = ? WHERE id = ?`)
     .bind(JSON.stringify(mergedIds), JSON.stringify(mergedData), row.id)
     .run();
 }
