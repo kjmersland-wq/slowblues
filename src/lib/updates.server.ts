@@ -2,8 +2,8 @@
 // Reuses the same tables the news ticker (newsfeed.server.ts) already reads
 // live, plus artist_edit_log for real per-artist sync-engine events
 // (new Discogs releases, new tour-date links). All automation that fills
-// these tables already runs on sync-worker's existing crons (see
-// sync-worker/wrangler.jsonc — daily RSS sync, weekly discogs/tours/etc.);
+// these tables runs on the sync-engine's Vercel Cron jobs (see
+// src/routes/api.cron.$chain.ts — daily RSS sync, weekly discogs/tours/etc.);
 // this file only reads what's already there, on every /updates request.
 import { isActive } from "./freshness";
 import type { Database } from "@/integrations/d1/client";

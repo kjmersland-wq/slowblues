@@ -32,7 +32,7 @@ async function findSongkickArtistId(name: string, apiKey: string): Promise<numbe
  * require an approved API credential — this module is fully implemented but
  * skips (with a clear log note) whenever the relevant secret isn't set. Set
  * DISCOGS_TOKEN/BANDSINTOWN_APP_ID/SONGKICK_API_KEY via
- * `wrangler secret put <NAME>` from sync-worker/ to activate.
+ * it as a Vercel environment variable to activate.
  *
  * Only writes tour_dates_url — a dynamic field by definition, safe to
  * overwrite on every run — never touches biography or editorial fields.
@@ -45,7 +45,7 @@ export async function runTourSync(env: Env): Promise<RunSummary> {
   let artistsChanged = 0;
 
   if (!env.BANDSINTOWN_APP_ID && !env.SONGKICK_API_KEY) {
-    notes.push("Skipped: neither BANDSINTOWN_APP_ID nor SONGKICK_API_KEY is configured. Run `wrangler secret put BANDSINTOWN_APP_ID` (or SONGKICK_API_KEY) from sync-worker/ to activate tour syncing.");
+    notes.push("Skipped: neither BANDSINTOWN_APP_ID nor SONGKICK_API_KEY is configured. Add BANDSINTOWN_APP_ID (or SONGKICK_API_KEY) as a Vercel environment variable to activate tour syncing.");
     return { module: "tours", startedAt, finishedAt: new Date().toISOString(), artistsSeen, artistsChanged, errors, notes };
   }
 

@@ -1,13 +1,10 @@
 import type { Database } from "../../src/integrations/d1/client";
 
 // The sync modules run inside the Vercel app (src/routes/api.cron.$chain.ts,
-// Vercel Cron) against Turso. `DB` is the D1-compatible libSQL wrapper from
+// Vercel Cron) against Turso. `db` is the D1-compatible libSQL wrapper from
 // src/integrations/d1/client.ts.
 export interface Env {
-  DB: Database;
-  // Only used by the legacy Cloudflare entry (index.ts) to dispatch modules
-  // as separate Worker invocations. Not used on Vercel.
-  SELF?: { fetch(input: string, init?: RequestInit): Promise<Response> };
+  db: Database;
   // Optional secrets — Vercel environment variables.
   // Every module that needs one degrades gracefully (skip + log) when absent.
   DISCOGS_TOKEN?: string;

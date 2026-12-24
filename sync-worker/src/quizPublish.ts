@@ -79,7 +79,7 @@ const AUDIO_TARGET_TOTAL = 3;
 const MIN_VISIBLE_QUESTIONS = 10;
 
 async function log(env: Env, cycleNumber: number, checkType: string, result: "pass" | "fail" | "warn", detail: string) {
-  await env.DB.prepare(
+  await env.db.prepare(
     `INSERT INTO quiz_generation_log (id, cycle_number, check_type, result, detail) VALUES (?, ?, ?, ?, ?)`
   )
     .bind(crypto.randomUUID(), cycleNumber, checkType, result, detail)
@@ -113,14 +113,14 @@ function isStructurallyValid(q: QuestionRow): boolean {
 
 /** Most recently published cycle strictly before `beforeCycle`, or null. */
 async function getPreviousPublishedCycle(env: Env, beforeCycle: number): Promise<number | null> {
-  const row = await env.DB.prepare(
+  const row = await env.db.prepare(
     `SELECT cycle_number FROM quiz_cycles WHERE status = 'published' AND cycle_number < ? ORDER BY cycle_number DESC LIMIT 1`
   ).bind(beforeCycle).first<{ cycle_number: number }>();
   return row?.cycle_number ?? null;
 }
 
 async function getQuestionIdsUsedInCycle(env: Env, cycleNumber: number): Promise<Set<string>> {
-  const { results } = await env.DB.prepare(
+  const { results } = await env.db.prepare(
     `SELECT question_id FROM quiz_cycle_questions WHERE cycle_number = ?`
   ).bind(cycleNumber).all<{ question_id: string | null }>();
   return new Set((results ?? []).map((r) => r.question_id).filter((x): x is string => !!x));
@@ -173,13 +173,13 @@ export async function runQuizPublish(env: Env): Promise<RunSummary> {
   const cycleNumber = getCycleNumber();
   const cycleKey = getCycleKey(cycleNumber);
 
-  const existing = await env.DB.prepare(`SELECT status FROM quiz_cycles WHERE cycle_number = ?`).bind(cycleNumber).first<{ status: string }>();
+  const existing = await env.db.prepare(`SELECT status FROM quiz_cycles WHERE cycle_number = ?`).bind(cycleNumber).first<{ status: string }>();
   if (existing?.status === "published") {
     notes.push(`${cycleKey} already published — nothing to do.`);
     return { module: "quiz-publish", startedAt, finishedAt: new Date().toISOString(), artistsSeen: cycleNumber, artistsChanged: 0, errors, notes };
   }
 
-  const { results } = await env.DB.prepare(
+  const { results } = await env.db.prepare(
     `SELECT id, type, difficulty, question_en, question_no, question_sv, question_de, question_pl,
             options_en, options_no, options_sv, options_de, options_pl, correct_index,
             explanation_en, explanation_no, explanation_sv, explanation_de, explanation_pl,
@@ -243,7 +243,7 @@ export async function runQuizPublish(env: Env): Promise<RunSummary> {
   await log(env, cycleNumber, "count_check", totalVisible >= MIN_VISIBLE_QUESTIONS ? "pass" : "fail", `${totalVisible} visible questions selected (target ${MIN_VISIBLE_QUESTIONS}+)`);
 
   if (totalVisible < MIN_VISIBLE_QUESTIONS) {
-    await env.DB.prepare(
+    await env.db.prepare(
       `INSERT INTO quiz_cycles (cycle_number, cycle_key, period_start, period_end, status)
        VALUES (?, ?, ?, ?, 'pending')
        ON CONFLICT(cycle_number) DO UPDATE SET status = 'pending'`
@@ -260,7 +260,7 @@ export async function runQuizPublish(env: Env): Promise<RunSummary> {
   // an entire cycle shut the way the old hard-fail duplicate check did.
   for (const q of allSelected) {
     if (!q.artist_slug) continue;
-    const artist = await env.DB.prepare(`SELECT slug FROM artists WHERE slug = ?`).bind(q.artist_slug).first();
+    const artist = await env.db.prepare(`SELECT slug FROM artists WHERE slug = ?`).bind(q.artist_slug).first();
     if (!artist) {
       await log(env, cycleNumber, "source_validation", "warn", `${q.id}: artist_slug '${q.artist_slug}' does not exist in artists table`);
     }
@@ -283,7 +283,7 @@ export async function runQuizPublish(env: Env): Promise<RunSummary> {
   const featured = [...tally.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
 
   const { start, end } = getCycleRange(cycleNumber);
-  await env.DB.prepare(
+  await env.db.prepare(
     `INSERT INTO quiz_cycles (cycle_number, cycle_key, period_start, period_end, featured_artist_slug, status, published_at)
      VALUES (?, ?, ?, ?, ?, 'published', CURRENT_TIMESTAMP)
      ON CONFLICT(cycle_number) DO UPDATE SET status = 'published', featured_artist_slug = excluded.featured_artist_slug, published_at = CURRENT_TIMESTAMP`
@@ -303,7 +303,7 @@ export async function runQuizPublish(env: Env): Promise<RunSummary> {
       youtubeVideoId: q.youtube_video_id, audioStart: q.audio_start, audioEnd: q.audio_end,
       audioHint: q.audio_hint_en ? { en: q.audio_hint_en, no: q.audio_hint_no, sv: q.audio_hint_sv, de: q.audio_hint_de, pl: q.audio_hint_pl } : null,
     };
-    await env.DB.prepare(
+    await env.db.prepare(
       `INSERT INTO quiz_cycle_questions (id, cycle_number, difficulty, position, question_id, snapshot_json) VALUES (?, ?, ?, ?, ?, ?)`
     )
       .bind(crypto.randomUUID(), cycleNumber, q.difficulty, positionByDifficulty[q.difficulty]++, q.id, JSON.stringify(snapshot))
