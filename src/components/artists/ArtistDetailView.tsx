@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ExternalLink, Globe } from "lucide-react";
 import { SafeImage } from "@/components/SafeImage";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
+import { ArtistBiography, ChapterTitle } from "@/components/artists/ArtistBiography";
 import { ArtistHero } from "@/components/artists/ArtistHero";
 import { ArtistInitialsPlaceholder } from "@/components/artists/ArtistInitialsPlaceholder";
 import { ArtistTabs } from "@/components/artists/ArtistTabs";
@@ -19,6 +20,7 @@ import {
 } from "@/lib/artistProfile";
 import type { ArtistLink } from "@/lib/artistHead.functions";
 import { moodTags, techniqueTags } from "@/lib/artistMood";
+import { bioChapters, isPullQuote } from "@/lib/bioChapters";
 import { localizeCredit, localizeGenres, localizeInstrumentCategory, localizePlace, noteFitsLocale } from "@/lib/artistTerms";
 import {
   useArtist, pickLang, pickLangArray, pickLangJsonb,
@@ -156,6 +158,9 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
   const searchesYouTube = a.videos.length + a.key_recordings.length < 3 && emptySearchFor !== slug;
   const storedMedia = videos.length > 0 || youtubeIds.length > 0 || a.key_recordings.length > 0 || gallery.length > 0;
 
+  const chapters = bioChapters(profile.biography, a, locale);
+  const pullQuote = chapters.length > 2 ? pressQuotes.find((q) => q.author && isPullQuote(q.quote)) : undefined;
+  const otherQuotes = pressQuotes.filter((q) => q !== pullQuote);
   const life = lifeFacts(a, locale, t);
   const show = {
     [SECTION.overview]: true,
@@ -267,28 +272,30 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
 
         {show[SECTION.biography] && (
           <Section id={SECTION.biography} title={t.biography}>
-            {life.length > 0 && (
-              <dl className="mb-6 flex max-w-3xl flex-wrap gap-x-6 gap-y-1 border-l-2 border-gold/50 pl-4 text-sm">
-                {life.map((f) => (
-                  <div key={f.label} className="flex flex-wrap gap-x-1.5">
-                    <dt className="text-muted-foreground">{f.label}:</dt>
-                    <dd>{f.value}</dd>
-                  </div>
-                ))}
-                {parseLifeEvent(a.born, locale)?.uncertain && (
-                  // The stored details are English prose, so only the English page quotes them.
-                  <div className="w-full text-muted-foreground">{t.uncertainBirth}{locale === "en" && ` ${t.born}: ${a.born}`}</div>
-                )}
-              </dl>
-            )}
-            <Prose blocks={profile.biography} />
-
-            {profile.influence.length > 0 && (
-              <SubSection title={t.legacy}><Prose blocks={profile.influence} /></SubSection>
-            )}
+            <ArtistBiography
+              chapters={chapters}
+              facts={life}
+              // The stored details are English prose, so only the English page quotes them.
+              factsNote={parseLifeEvent(a.born, locale)?.uncertain ? `${t.uncertainBirth}${locale === "en" ? ` ${t.born}: ${a.born}` : ""}` : undefined}
+              quote={pullQuote}
+              more={[
+                { id: "biografi-arv", label: t.legacy, show: profile.influence.length > 0 },
+                { id: "biografi-opplevelser", label: t.formative, show: profile.rest.length > 0 },
+                { id: "biografi-familie", label: t.family, show: family.length > 0 },
+                { id: "biografi-priser", label: t.awards, show: awards.length > 0 },
+              ].filter((m) => m.show)}
+              t={t}
+            >
+              {profile.influence.length > 0 && (
+                <div id="biografi-arv" className={`scroll-mt-36 ${chapters.length > 0 ? "mt-12" : ""}`}>
+                  <ChapterTitle>{t.legacy}</ChapterTitle>
+                  <Prose blocks={profile.influence} />
+                </div>
+              )}
+            </ArtistBiography>
 
             {profile.rest.length > 0 && (
-              <SubSection title={t.formative}>
+              <SubSection id="biografi-opplevelser" title={t.formative}>
                 <ul className="max-w-3xl space-y-2.5">
                   {profile.rest.map((f, i) => (
                     <li key={i} className="flex gap-3 leading-relaxed text-foreground/85"><span className="text-gold">•</span><span>{f}</span></li>
@@ -298,7 +305,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
             )}
 
             {family.length > 0 && (
-              <SubSection title={t.family}>
+              <SubSection id="biografi-familie" title={t.family}>
                 <div className="grid md:grid-cols-2 gap-4">
                   {family.map((f, i) => (
                     <Tile key={i}>
@@ -312,7 +319,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
             )}
 
             {awards.length > 0 && (
-              <SubSection title={t.awards}>
+              <SubSection id="biografi-priser" title={t.awards}>
                 <ul className="grid md:grid-cols-2 gap-x-8">
                   {awards.map((w, i) => (
                     <li key={i} className="flex gap-4 border-b border-border/60 py-2.5">
@@ -328,10 +335,10 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
             )}
 
             {/* Press quotes & critic statements */}
-            {pressQuotes.length > 0 && (
+            {otherQuotes.length > 0 && (
               <SubSection title={t.press}>
             <div className="grid md:grid-cols-2 gap-5">
-              {pressQuotes.map((q, i) => (
+              {otherQuotes.map((q, i) => (
                 <figure key={i} className="border border-gold/20 rounded-lg p-5 bg-gold/5">
                   <blockquote className="text-foreground/90 italic leading-relaxed mb-3">"{q.quote}"</blockquote>
                   <figcaption className="text-sm text-muted-foreground">
@@ -674,7 +681,7 @@ function Tile({ children }: { children: React.ReactNode }) {
 
 function Prose({ blocks }: { blocks: ReturnType<typeof biographyBlocks> }) {
   return (
-    <div className="max-w-3xl space-y-4 text-[17px] leading-relaxed text-foreground/90">
+    <div className="space-y-5">
       {blocks.map((b, i) => (b.type === "heading" ? <h3 key={i} className="pt-3 font-display text-xl text-gold">{b.text}</h3> : <p key={i}>{b.text}</p>))}
     </div>
   );
