@@ -65,6 +65,11 @@ function readProfile(a: ArtistRecord, locale: ArtistLocale) {
     .map((c) => c?.note).filter((note) => note && note.split(" ").length > 2));
   const bookingNote = a.booking_info.note ? stripSources(a.booking_info.note, cite) : "";
 
+  // Some rows store these as { note, source } objects instead of plain strings.
+  const formative = list<string | { note?: string }>("formative")
+    .map((entry) => (typeof entry === "string" ? entry : entry?.note ?? ""))
+    .filter(Boolean);
+
   return {
     // Kept in every language when it holds contact details, otherwise where it can be read.
     bookingNote: noteFitsLocale(bookingNote, locale) || /@|\d{3} ?\d{3}/.test(bookingNote) ? bookingNote : "",
@@ -74,7 +79,7 @@ function readProfile(a: ArtistRecord, locale: ArtistLocale) {
     discography,
     instruments,
     songs,
-    ...splitMilestones(list<string>("formative"), locale),
+    ...splitMilestones(formative, locale),
     influences: stripSourcesDeep(pickLangArray(a, lang, "influences"), cite),
     family: objects(list<FamilyEntry>("family"), (note) => ({ relation: "", name: "", note })),
     // Some notes on collaborators were never translated; the name is shown without them.
