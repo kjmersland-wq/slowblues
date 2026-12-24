@@ -31,7 +31,7 @@ export const Route = createFileRoute("/artists/")({
     links: [
       { rel: "canonical", href: `${SITE}${artistsListPath(DEFAULT_LOCALE)}` },
       ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${artistsListPath(l)}` })),
-      { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistsListPath(DEFAULT_LOCALE)}` },
+      { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistsListPath("en")}` },
     ],
     scripts: [
       {

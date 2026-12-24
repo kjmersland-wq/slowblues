@@ -9,7 +9,8 @@ export const Route = createFileRoute("/accessibility")({
     { name: "description", content: "Tilgjengelighetserklæring for slow-blues.com — WCAG 2.1 AA, kjente begrensninger og hvordan du melder fra om problemer." },
     { property: "og:title", content: "Accessibility Statement — SlowBlues" },
     { property: "og:description", content: "WCAG-tilgjengelighet på Slow-Blues.com." },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/accessibility" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/accessibility" }] }),
 });
 
 function AccessibilityPage() {

@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
-import { SUPPORTED_LOCALES, artistDetailPath, artistsListPath, DEFAULT_LOCALE } from "@/lib/locale";
+import { SUPPORTED_LOCALES, advertisePath, artistDetailPath, artistsListPath } from "@/lib/locale";
+import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
+import { SHOP_ENABLED } from "@/lib/shop";
 import { FOUNDERS } from "@/data/gearFounders";
 
 const BASE_URL = "https://www.slow-blues.com";
@@ -37,8 +39,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         type SlugRow = { slug: string; updated_at: string | null };
         const [{ results: artists }, { results: reviews }, { results: concerts }] = await Promise.all([
           db.prepare("SELECT slug, updated_at FROM artists ORDER BY name ASC").all<SlugRow>(),
-          db.prepare("SELECT slug, updated_at FROM blues_reviews ORDER BY created_at DESC").all<SlugRow>(),
-          db.prepare("SELECT slug, updated_at FROM concerts ORDER BY event_date DESC").all<SlugRow>(),
+          db.prepare("SELECT slug, updated_at FROM blues_reviews WHERE status = 'published' ORDER BY created_at DESC").all<SlugRow>(),
+          db.prepare("SELECT slug, updated_at FROM concerts WHERE status = 'published' ORDER BY event_date DESC").all<SlugRow>(),
         ]);
 
         const urls: string[] = [];
@@ -69,6 +71,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           urls.push(buildUrl({ path: p, changefreq: "monthly", priority: "0.6" }));
         }
 
+        const quizCycles = await listPublishedCycles({ data: { limit: 24 } });
+
         // Static, single-locale pages
         // Note: /artists is intentionally NOT listed here -- it's emitted
         // once below, with full hreflang alternates, by the artist-list loop.
@@ -86,12 +90,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           { p: "/learn/gear", cf: "monthly", pr: "0.7" },
           { p: "/reviews", cf: "weekly", pr: "0.7" },
           { p: "/concerts", cf: "weekly", pr: "0.7" },
-          { p: "/editorial/images", cf: "monthly", pr: "0.4" },
           { p: "/about", cf: "monthly", pr: "0.6" },
-          { p: "/about/merch", cf: "monthly", pr: "0.5" },
+          { p: "/about/blues-organisations", cf: "monthly", pr: "0.5" },
+          ...(SHOP_ENABLED ? [{ p: "/about/merch", cf: "monthly", pr: "0.5" }] : []),
           { p: "/guestbook", cf: "weekly", pr: "0.5" },
           { p: "/contact", cf: "yearly", pr: "0.4" },
-          { p: "/quiz", cf: "monthly", pr: "0.5" },
+          // /quiz is noindex while the current cycle is unpublished
+          ...(quizCycles.some((c) => c.cycleNumber === getCycleNumber()) ? [{ p: "/quiz", cf: "weekly", pr: "0.5" }] : []),
           { p: "/quiz/archive", cf: "monthly", pr: "0.4" },
           { p: "/updates", cf: "weekly", pr: "0.4" },
           { p: "/accessibility", cf: "yearly", pr: "0.3" },
@@ -104,6 +109,10 @@ export const Route = createFileRoute("/sitemap.xml")({
         ];
         for (const s of staticPaths) {
           urls.push(buildUrl({ path: s.p, changefreq: s.cf, priority: s.pr }));
+        }
+
+        for (const c of quizCycles) {
+          urls.push(buildUrl({ path: `/quiz/cycle/${c.cycleKey}`, changefreq: "yearly", priority: "0.3" }));
         }
 
         // /support: English at /support, the other four at /no|sv|de|pl/support, all cross-referencing via hreflang
@@ -121,16 +130,15 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         // /about/advertise has $locale variants → declare hreflang alternates
         for (const loc of SUPPORTED_LOCALES) {
-          const prefix = loc === DEFAULT_LOCALE ? "" : `/${loc}`;
           urls.push(
             buildUrl({
-              path: `${prefix}/about/advertise`,
+              path: advertisePath(loc),
               changefreq: "monthly",
               priority: "0.5",
               alternates: [
                 ...SUPPORTED_LOCALES.map((l) => ({
                   hreflang: l,
-                  path: `${l === DEFAULT_LOCALE ? "" : `/${l}`}/about/advertise`,
+                  path: advertisePath(l),
                 })),
                 { hreflang: "x-default", path: "/about/advertise" },
               ],
@@ -147,7 +155,7 @@ export const Route = createFileRoute("/sitemap.xml")({
               priority: "0.9",
               alternates: [
                 ...SUPPORTED_LOCALES.map((l) => ({ hreflang: l, path: artistsListPath(l) })),
-                { hreflang: "x-default", path: artistsListPath(DEFAULT_LOCALE) },
+                { hreflang: "x-default", path: artistsListPath("en") },
               ],
             }),
           );
@@ -165,7 +173,7 @@ export const Route = createFileRoute("/sitemap.xml")({
                 priority: "0.7",
                 alternates: [
                   ...SUPPORTED_LOCALES.map((l) => ({ hreflang: l, path: artistDetailPath(l, a.slug) })),
-                  { hreflang: "x-default", path: artistDetailPath(DEFAULT_LOCALE, a.slug) },
+                  { hreflang: "x-default", path: artistDetailPath("en", a.slug) },
                 ],
               }),
             );

@@ -7,19 +7,23 @@ import { fetchGuestbookEntries, submitGuestbookEntry } from "@/lib/guestbook.fun
 
 export const Route = createFileRoute("/guestbook")({
   component: GuestbookPage,
+  // null = the database was unreachable; the page then shows its own error text.
+  loader: async () => ({ entries: await fetchGuestbookEntries().catch(() => null) }),
   head: () => ({ meta: [
     { title: "Guestbook — SlowBlues" },
     { name: "description", content: "Tell us your blues story — who turned you on, and why it stuck." },
     { property: "og:title", content: "Guestbook — SlowBlues" },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/guestbook" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/guestbook" }] }),
 });
 
 type Entry = { id: string; name: string; location: string | null; message: string; created_at: string };
 
 function GuestbookPage() {
   const { t, lang } = useI18n();
-  const [list, setList] = useState<Entry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { entries } = Route.useLoaderData();
+  const [list, setList] = useState<Entry[]>(entries ?? []);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [location, setLocation] = useState("");
@@ -46,7 +50,8 @@ function GuestbookPage() {
     setLoading(false);
   };
 
-  useEffect(() => { load(); }, []);
+  // Only retry in the browser if the server could not read the entries.
+  useEffect(() => { if (!entries) void load(); }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -18,6 +18,42 @@ export function artistDetailPath(locale: ArtistLocale, slug: string): string {
   return `${localePrefix(locale)}/artists/${slug}`;
 }
 
+// The homepage, /support and /about/advertise are English at the unprefixed URL
+// (artists are Norwegian there), with the other four languages under /no, /sv, /de, /pl.
+function englishDefaultPath(locale: ArtistLocale, path: string): string {
+  if (locale === "en") return path;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+export function homePath(locale: ArtistLocale): string {
+  return englishDefaultPath(locale, "/");
+}
+
+export function advertisePath(locale: ArtistLocale): string {
+  return englishDefaultPath(locale, "/about/advertise");
+}
+
+/**
+ * Maps any URL of a page that exists in all five languages to the same page in
+ * `locale`. Pages with a single URL for every language are returned as null.
+ */
+export function localizedPath(pathname: string, locale: ArtistLocale): string | null {
+  const path = pathname.replace(/^\/(?:no|en|sv|de|pl)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
+  if (path === "/" || path === "/support" || path === "/about/advertise") return englishDefaultPath(locale, path);
+  if (path === "/artists") return artistsListPath(locale);
+  const detail = /^\/artists\/([^/]+)$/.exec(path);
+  return detail ? artistDetailPath(locale, detail[1]) : null;
+}
+
+/** Open Graph wants language_TERRITORY, not a bare language code. */
+export const OG_LOCALE: Record<ArtistLocale, string> = {
+  no: "nb_NO",
+  en: "en_US",
+  sv: "sv_SE",
+  de: "de_DE",
+  pl: "pl_PL",
+};
+
 const LOCALE_LABELS: Record<ArtistLocale, string> = {
   no: "Norsk",
   en: "English",

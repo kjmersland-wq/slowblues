@@ -3,7 +3,8 @@ import { useI18n, type Lang } from "@/i18n";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
-import { artistDetailPath, artistsListPath } from "@/lib/locale";
+import { homePath, localizedPath } from "@/lib/locale";
+import { SHOP_ENABLED } from "@/lib/shop";
 
 const LANGS: { code: Lang; label: string; flag: string }[] = [
   { code: "no", label: "NO", flag: "🇳🇴" },
@@ -37,16 +38,9 @@ export function SiteHeader() {
     setLang(nextLang);
     setLangOpen(false);
 
-    const detailMatch = location.pathname.match(/^\/(?:([a-z]{2})\/)?artists\/([^/]+)$/i);
-    if (detailMatch) {
-      void navigate({ to: artistDetailPath(nextLang, detailMatch[2]) as any });
-      return;
-    }
-
-    const listMatch = location.pathname.match(/^\/(?:([a-z]{2})\/)?artists\/?$/i);
-    if (listMatch) {
-      void navigate({ to: artistsListPath(nextLang) as any });
-    }
+    // Pages with one URL per language have to change URL: there the path decides the language.
+    const target = localizedPath(location.pathname, nextLang);
+    if (target && target !== location.pathname) void navigate({ to: target as any });
   };
 
   type Item = { to: string; label: string };
@@ -75,7 +69,7 @@ export function SiteHeader() {
     { key: "about", label: t.nav.about, items: [
       { to: "/guestbook", label: t.nav.guestbook },
       { to: "/about/blues-organisations", label: t.nav.bluesOrganisations },
-      { to: "/about/merch", label: t.nav.merch },
+      ...(SHOP_ENABLED ? [{ to: "/about/merch", label: t.nav.merch }] : []),
       { to: "/about/advertise", label: t.nav.advertise },
       { to: "/support", label: t.nav.support },
       { to: "/contact", label: t.nav.contact },
@@ -86,7 +80,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 backdrop-blur bg-background/85 border-b border-border">
       <div className="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
-        <Link to="/" className="flex items-center gap-2 sm:gap-3 shrink min-w-0">
+        <Link to={homePath(lang) as any} className="flex items-center gap-2 sm:gap-3 shrink min-w-0">
           <img src={logoSB} alt="Slow-Blues.com — Global Blues Encyclopedia" className="h-9 sm:h-11 w-auto shrink-0" />
           <div className="hidden sm:block min-w-0">
             <div className="font-display text-lg tracking-wide leading-none truncate">SLOWBLUES</div>
@@ -95,7 +89,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1 text-sm">
-          <Link to="/" className="px-3 py-1.5 rounded-md hover:text-gold transition" activeOptions={{ exact: true }} activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
+          <Link to={homePath(lang) as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeOptions={{ exact: true }} activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
             {t.nav.home}
           </Link>
           {groups.map((g) => (
@@ -103,23 +97,22 @@ export function SiteHeader() {
               <button className="px-3 py-1.5 rounded-md hover:text-gold transition inline-flex items-center gap-1">
                 {g.label} <ChevronDown className="size-3" />
               </button>
-              {menu === g.key && (
-                <div className="absolute left-0 top-full pt-2 min-w-[200px]">
-                  <div className="bg-card border border-border rounded-md py-2 shadow-xl">
-                    {g.items.map((it) => (
-                      <Link key={it.to} to={it.to as any} className="block px-4 py-2 text-sm hover:bg-gold/10 hover:text-gold transition">
-                        {it.label}
-                      </Link>
-                    ))}
-                  </div>
+              {/* Always in the HTML (only hidden) so crawlers find the pages behind the menu */}
+              <div className={`absolute left-0 top-full pt-2 min-w-[200px] ${menu === g.key ? "" : "hidden"}`}>
+                <div className="bg-card border border-border rounded-md py-2 shadow-xl">
+                  {g.items.map((it) => (
+                    <Link key={it.to} to={(localizedPath(it.to, lang) ?? it.to) as any} className="block px-4 py-2 text-sm hover:bg-gold/10 hover:text-gold transition">
+                      {it.label}
+                    </Link>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
           ))}
           <Link to={"/reviews" as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
             {t.nav.reviews}
           </Link>
-          <Link to="/support" className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
+          <Link to={localizedPath("/support", lang) as any} className="px-3 py-1.5 rounded-md hover:text-gold transition" activeProps={{ className: "px-3 py-1.5 rounded-md bg-gold/10 text-gold" }}>
             {t.nav.support}
           </Link>
         </nav>
@@ -170,13 +163,13 @@ export function SiteHeader() {
         <div className="lg:hidden border-t border-border bg-background max-h-[calc(100vh-3.5rem)] overflow-y-auto">
           <div className="max-w-7xl mx-auto px-5 py-4 text-sm">
             <div className="flex flex-wrap gap-2 pb-3 mb-3 border-b border-border">
-              <Link to="/" onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">
+              <Link to={homePath(lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">
                 {t.nav.home}
               </Link>
               <Link to={"/reviews" as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-gold/15 border border-gold text-gold font-semibold">
                 {t.nav.reviews}
               </Link>
-              <Link to="/support" onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">
+              <Link to={localizedPath("/support", lang) as any} onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold">
                 {t.nav.support}
               </Link>
               <Link to="/search" onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold flex items-center gap-1.5">
@@ -189,7 +182,7 @@ export function SiteHeader() {
                   <div className="text-[10px] uppercase tracking-[0.18em] text-gold/70 mb-1.5">{g.label}</div>
                   <div className="flex flex-col">
                     {g.items.map((it) => (
-                      <Link key={it.to} to={it.to as any} onClick={() => setOpen(false)} className="py-1.5 hover:text-gold">
+                      <Link key={it.to} to={(localizedPath(it.to, lang) ?? it.to) as any} onClick={() => setOpen(false)} className="py-1.5 hover:text-gold">
                         {it.label}
                       </Link>
                     ))}

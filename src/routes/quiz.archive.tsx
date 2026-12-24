@@ -9,6 +9,8 @@ import { useI18n, tr } from "@/i18n";
 
 export const Route = createFileRoute("/quiz/archive")({
   component: QuizArchivePage,
+  // Server-rendered so crawlers see the links to every published cycle.
+  loader: () => listPublishedCycles({ data: { limit: 24 } }),
   head: () => ({
     meta: [
       { title: "Blues Quiz Archive — SlowBlues" },
@@ -16,17 +18,21 @@ export const Route = createFileRoute("/quiz/archive")({
       { property: "og:title", content: "Blues Quiz Archive — SlowBlues" },
       { property: "og:description", content: "Every quiz cycle archived. Replay previous rotations with original questions and explanations." },
       { property: "og:image", content: IMG.vinyl },
+      { property: "og:url", content: "https://www.slow-blues.com/quiz/archive" },
     ],
+    links: [{ rel: "canonical", href: "https://www.slow-blues.com/quiz/archive" }],
   }),
 });
 
 function QuizArchivePage() {
+  const initialCycles = Route.useLoaderData();
   const current = getCycleNumber();
   const { lang } = useI18n();
   const fetchCycles = useServerFn(listPublishedCycles);
   const { data, isLoading } = useQuery({
     queryKey: ["quiz-cycles", "archive"],
     queryFn: () => fetchCycles({ data: { limit: 24 } }),
+    initialData: initialCycles,
     staleTime: 10 * 60 * 1000,
   });
 

@@ -13,7 +13,8 @@ export const Route = createFileRoute("/compare")({
     { title: "Compare Blues Styles — SlowBlues" },
     { name: "description", content: "Place two blues styles side by side and see the differences." },
     { property: "og:title", content: "Compare Blues Styles — SlowBlues" },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/compare" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/compare" }] }),
 });
 
 function ComparePage() {

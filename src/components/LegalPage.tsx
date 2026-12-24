@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { MessageSquare } from "lucide-react";
 import { useI18n, tr } from "@/i18n";
+import { PUBLISHER } from "@/lib/publisher";
 
 export function LegalPage({
   eyebrow,
@@ -35,9 +36,11 @@ export function LegalPage({
         <aside className="mt-14 border-t border-border pt-8 text-sm">
           <p className="text-muted-foreground mb-3">
             {tr(lang, { no: "Utgiver", en: "Publisher", sv: "Utgivare", de: "Herausgeber", pl: "Wydawca" })}:{" "}
-            <span className="text-foreground/90">KM TECH LABS — Kjell Mersland</span> ·{" "}
-            {tr(lang, { no: "Org.nr.", en: "Reg. no.", sv: "Org.nr.", de: "Handelsreg.-Nr.", pl: "Nr rej." })} 934 044 029 ·{" "}
-            {tr(lang, { no: "Ansvarlig redaktør", en: "Editor in charge", sv: "Ansvarig utgivare", de: "Verantwortlicher Redakteur", pl: "Redaktor odpowiedzialny" })}: Kjell Mersland
+            <span className="text-foreground/90">{PUBLISHER.name}</span> ·{" "}
+            {tr(lang, PUBLISHER.country)} ·{" "}
+            {tr(lang, { no: "Ansvarlig redaktør", en: "Editor in charge", sv: "Ansvarig utgivare", de: "Verantwortlicher Redakteur", pl: "Redaktor odpowiedzialny" })}: {PUBLISHER.editor} ·{" "}
+            {tr(lang, { no: "Support", en: "Support", sv: "Support", de: "Support", pl: "Wsparcie" })}:{" "}
+            <a href={`mailto:${PUBLISHER.email}`} className="text-foreground/90 hover:text-gold">{PUBLISHER.email}</a>
           </p>
           <Link
             to="/contact"

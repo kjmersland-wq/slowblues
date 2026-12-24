@@ -14,6 +14,7 @@ import interLatin from "@/assets/fonts/inter-latin.woff2?url";
 import playfairLatin from "@/assets/fonts/playfair-latin.woff2?url";
 import { I18nProvider, useI18n, tr, routeLangFromPath } from "@/i18n";
 import { BookmarkBanner } from "@/components/BookmarkBanner";
+import { PUBLISHER } from "@/lib/publisher";
 
 function NotFoundComponent() {
   const { lang } = useI18n();
@@ -107,17 +108,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "Organization",
               "@id": "https://www.slow-blues.com/#organization",
-              name: "KM TECH LABS",
-              alternateName: "SlowBlues",
-              legalName: "KM TECH LABS — Kjell Mersland",
-              taxID: "934 044 029",
-              vatID: "NO934044029",
+              name: "SlowBlues",
               url: "https://www.slow-blues.com",
-              founder: { "@type": "Person", name: "Kjell Mersland" },
-              address: { "@type": "PostalAddress", addressCountry: "NO" },
+              founder: { "@type": "Person", name: PUBLISHER.name },
+              address: { "@type": "PostalAddress", addressCountry: PUBLISHER.countryCode },
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "editorial",
+                email: PUBLISHER.email,
                 url: "https://www.slow-blues.com/contact",
                 availableLanguage: ["Norwegian", "English", "German"],
               },

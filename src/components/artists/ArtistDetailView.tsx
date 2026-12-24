@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { SafeImage } from "@/components/SafeImage";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
-import { useArtist, useArtists, pickLang, pickLangArray, pickLangJsonb, type ArtistRecord, type Lang, type FamilyEntry, type InstrumentEntry, type CollaboratorEntry, type DiscographyEntry, type AwardEntry, type PressQuote } from "@/lib/artists";
+import { useArtist, pickLang, pickLangArray, pickLangJsonb, type ArtistRecord, type Lang, type FamilyEntry, type InstrumentEntry, type CollaboratorEntry, type DiscographyEntry, type AwardEntry, type PressQuote } from "@/lib/artists";
 import { fetchConcertReviewsByArtistSlug, type ConcertReview } from "@/lib/concertReviews.functions";
 import { resolveArtistImage } from "@/lib/artistImageMap";
-import { computeRelated } from "@/lib/relatedArtists";
+import { normName } from "@/lib/nameIndex";
 import { IMG } from "@/data/images";
 import { artistDetailPath, artistsListPath, type ArtistLocale } from "@/lib/locale";
-import { NameLink, useNameIndex } from "@/components/artists/NameLink";
+import { NameLink } from "@/components/artists/NameLink";
 import {
   ArrowLeft, Music, MapPin, Disc3, Calendar, Users, Star, Quote, Guitar,
   PlayCircle, Music2, Mic, Award, Sparkles, Globe, ExternalLink, Image as ImageIcon, BookOpen, Link2, Check, Phone,
@@ -29,12 +29,18 @@ const T = {
 
 const SONGS_TITLE: Record<string, string> = { no: "Lytt til sanger", en: "Play the songs", sv: "Lyssna på låtarna", de: "Songs anhören", pl: "Posłuchaj utworów" };
 
-export function ArtistDetailView({ slug, locale, initial }: { slug: string; locale: ArtistLocale; initial?: ArtistRecord | null }) {
+export function ArtistDetailView({ slug, locale, initial, related = [], nameLinks }: {
+  slug: string;
+  locale: ArtistLocale;
+  initial?: ArtistRecord | null;
+  related?: ArtistRecord[];
+  /** normalised name -> slug, for the names on this profile that have a profile of their own */
+  nameLinks?: Record<string, string>;
+}) {
   const lang = locale as Lang;
   const t = T[locale];
   const { data: a, loading, error } = useArtist(slug, initial);
-  const { data: all } = useArtists();
-  const nameIndex = useNameIndex(all);
+  const nameIndex = useMemo(() => new Map(Object.entries(nameLinks ?? {})), [nameLinks]);
   const [concertReviews, setConcertReviews] = useState<ConcertReview[]>([]);
 
   useEffect(() => {
@@ -61,7 +67,6 @@ export function ArtistDetailView({ slug, locale, initial }: { slug: string; loca
 
   const ownImg = resolveArtistImage(a.img);
   const heroImg = ownImg ?? IMG.muddyWaters;
-  const related = computeRelated(a, all ?? [], 8);
   const bio = pickLang(a, lang, "biography");
   const short = pickLang(a, lang, "short");
   const influence = pickLang(a, lang, "influence");
@@ -179,9 +184,15 @@ export function ArtistDetailView({ slug, locale, initial }: { slug: string; loca
         {influences.length > 0 && (
           <Section icon={Star} title={t.influences} tone="amber">
             <div className="flex flex-wrap gap-2">
-              {influences.map((inf, i) => (
-                <span key={i} className="px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-200 text-sm">{inf}</span>
-              ))}
+              {influences.map((inf, i) => {
+                const chip = "px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-200 text-sm";
+                const infSlug = nameIndex.get(normName(inf));
+                return infSlug ? (
+                  <Link key={i} to={artistDetailPath(locale, infSlug)} className={`${chip} hover:border-amber-400/70 transition`}>{inf}</Link>
+                ) : (
+                  <span key={i} className={chip}>{inf}</span>
+                );
+              })}
             </div>
           </Section>
         )}

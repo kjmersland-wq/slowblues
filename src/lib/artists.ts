@@ -281,7 +281,7 @@ export const fetchArtists = createServerFn({ method: "GET" }).handler(async () =
 // load was enough data volume to trip Cloudflare's Worker resource-limit
 // (Error 1102) -- this lean query is the fix; keep fetchArtists() (SELECT *)
 // only for the admin editor, which genuinely needs every field to edit them.
-const LIST_COLUMNS =
+export const LIST_COLUMNS =
   "id, slug, name, alt_name, birth_name, tag, era, region, country, img, image_credit, short, short_en, short_no, short_sv, short_de, short_pl, birth_place, styles, search_terms, instruments_simple";
 
 export const fetchArtistsForList = createServerFn({ method: "GET" }).handler(async () => {
