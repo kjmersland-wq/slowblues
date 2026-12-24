@@ -9,7 +9,8 @@ export const Route = createFileRoute("/copyright")({
     { name: "description", content: "Opphavsrettsinformasjon for slow-blues.com — redaksjonelt innhold, bilder, sitatrett og rapportering av brudd." },
     { property: "og:title", content: "Copyright Notice — SlowBlues" },
     { property: "og:description", content: "Opphavsrett og bruksvilkår for slow-blues.com." },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/copyright" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/copyright" }] }),
 });
 
 function CopyrightPage() {

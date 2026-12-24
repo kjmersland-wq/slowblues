@@ -6,6 +6,7 @@ import { activePartners, partnerDescription } from "@/data/partners";
 import { Handshake, Mail, Users, Globe, Tag, Mic, Music, ShoppingBag, MapPin, Sparkles, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { submitContactMessage } from "@/lib/contact.functions";
+import { SHOP_ENABLED } from "@/lib/shop";
 
 const OFFER_ICONS = [Mail, Sparkles, Tag, Mic, ShoppingBag, MapPin];
 
@@ -61,6 +62,7 @@ export function AdvertiseView() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {a.offers.map((o, i) => {
             const Icon = OFFER_ICONS[i] ?? Sparkles;
+            if (Icon === ShoppingBag && !SHOP_ENABLED) return null;
             return (
               <div key={i} className="border border-border rounded-xl p-6 bg-card/40 hover:border-gold/50 transition">
                 <div className="size-10 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-3">
@@ -126,7 +128,7 @@ export function AdvertiseView() {
             <input placeholder={a.contactOrg} value={form.org} onChange={(e) => setForm({ ...form, org: e.target.value })} maxLength={160} className="w-full px-4 py-2.5 bg-background border border-border rounded-md text-sm focus:border-gold outline-none" />
             <input required type="email" placeholder={a.contactEmail} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={200} className="w-full px-4 py-2.5 bg-background border border-border rounded-md text-sm focus:border-gold outline-none" />
             <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })} className="w-full px-4 py-2.5 bg-background border border-border rounded-md text-sm focus:border-gold outline-none">
-              {Object.entries(a.types).map(([k, v]) => <option key={k} value={k}>{v as string}</option>)}
+              {Object.entries(a.types).filter(([k]) => SHOP_ENABLED || k !== "merch").map(([k, v]) => <option key={k} value={k}>{v as string}</option>)}
             </select>
             <textarea required placeholder={a.contactMessage} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} maxLength={2000} rows={5} className="w-full px-4 py-2.5 bg-background border border-border rounded-md text-sm focus:border-gold outline-none" />
             <button disabled={sending} type="submit" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition disabled:opacity-60">

@@ -1,10 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { ArtistDetailView } from "@/components/artists/ArtistDetailView";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 import { buildArtistJsonLd, buildBreadcrumb } from "@/lib/artistJsonLd";
 import { pickLang, type Lang, type ArtistRecord } from "@/lib/artists";
-import { SUPPORTED_LOCALES, artistDetailPath, DEFAULT_LOCALE } from "@/lib/locale";
+import { SUPPORTED_LOCALES, artistDetailPath, DEFAULT_LOCALE, type ArtistLocale } from "@/lib/locale";
 import { loadArtistForHead } from "@/lib/artistHead.functions";
 
 export const LOCALE: Lang = DEFAULT_LOCALE;
@@ -29,14 +29,26 @@ const FALLBACK_DESC: Record<Lang, (name: string) => string> = {
 
 export const Route = createFileRoute("/artists/$slug")({
   component: Page,
-  loader: ({ params }) => loadArtistForHead({ data: { slug: params.slug } }),
+  loader: ({ params }) => loadArtistOr404(params.slug),
+  notFoundComponent: () => <ArtistNotFound locale={LOCALE} />,
   head: ({ params, loaderData }) => buildHead(params.slug, loaderData?.artist ?? null, LOCALE),
 });
 
+// An unknown slug must answer 404, not 200 with a "not found" text (a soft 404).
+export async function loadArtistOr404(slug: string) {
+  const data = await loadArtistForHead({ data: { slug } });
+  if (!data.artist) throw notFound();
+  return data;
+}
+
+export function ArtistNotFound({ locale }: { locale: ArtistLocale }) {
+  return <PageShell><ArtistDetailView slug="" locale={locale} initial={null} /></PageShell>;
+}
+
 function Page() {
   const { slug } = Route.useParams();
-  const { artist } = Route.useLoaderData();
-  return <PageShell><ArtistDetailView slug={slug} locale={LOCALE} initial={artist} /></PageShell>;
+  const { artist, ...links } = Route.useLoaderData();
+  return <PageShell><ArtistDetailView slug={slug} locale={LOCALE} initial={artist} {...links} /></PageShell>;
 }
 
 export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
@@ -56,7 +68,7 @@ export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
       links: [
         { rel: "canonical", href: canonical },
         ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${artistDetailPath(l, slug)}` })),
-        { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistDetailPath(DEFAULT_LOCALE, slug)}` },
+        { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistDetailPath("en", slug)}` },
       ],
     };
   }
@@ -93,7 +105,7 @@ export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
     links: [
       { rel: "canonical", href: canonical },
       ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${artistDetailPath(l, slug)}` })),
-      { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistDetailPath(DEFAULT_LOCALE, slug)}` },
+      { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistDetailPath("en", slug)}` },
     ],
     scripts: [
       ...jsonLd.map((node) => ({ type: "application/ld+json", children: JSON.stringify(node) })),

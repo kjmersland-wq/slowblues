@@ -1,33 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { useMemo } from "react";
 import { ExternalLink } from "lucide-react";
-import type { ArtistRecord } from "@/lib/artists";
+import { normName, type NameIndex } from "@/lib/nameIndex";
 import { artistDetailPath, type ArtistLocale } from "@/lib/locale";
-
-export type NameIndex = Map<string, string>; // normalised name -> slug
-
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\p{L}\p{N}\s]/gu, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-export function buildNameIndex(all: ArtistRecord[] | null | undefined): NameIndex {
-  const m = new Map<string, string>();
-  for (const a of all ?? []) {
-    if (a.name) m.set(norm(a.name), a.slug);
-    if (a.alt_name) m.set(norm(a.alt_name), a.slug);
-    if (a.birth_name) m.set(norm(a.birth_name), a.slug);
-  }
-  return m;
-}
-
-export function useNameIndex(all: ArtistRecord[] | null | undefined): NameIndex {
-  return useMemo(() => buildNameIndex(all), [all]);
-}
 
 /**
  * Render a person's name as:
@@ -46,7 +20,7 @@ export function NameLink({
   className?: string;
 }) {
   if (!name) return null;
-  const slug = index.get(norm(name));
+  const slug = index.get(normName(name));
   if (slug) {
     return (
       <Link to={artistDetailPath(locale, slug)} className={className}>

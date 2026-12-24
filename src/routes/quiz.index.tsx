@@ -12,7 +12,7 @@ import {
 } from "@/lib/quiz.server";
 import { getAllTimeLeaderboard, addToLeaderboard, type LeaderboardEntry } from "@/data/quizQuestions";
 import { useI18n, tr, type Lang } from "@/i18n";
-import { artistDetailPath } from "@/lib/locale";
+import { artistDetailPath, artistsListPath } from "@/lib/locale";
 
 export const Route = createFileRoute("/quiz/")({
   component: QuizPage,
@@ -31,9 +31,11 @@ export const Route = createFileRoute("/quiz/")({
       },
       { property: "og:title", content: published ? `Blues Quiz · ${key} — SlowBlues` : "Blues Quiz — SlowBlues" },
       { property: "og:image", content: IMG.vinyl },
+      { property: "og:url", content: "https://www.slow-blues.com/quiz" },
     ];
+    const links = [{ rel: "canonical", href: "https://www.slow-blues.com/quiz" }];
     // Nothing published yet -- don't send crawlers to an empty page.
-    return { meta: published ? base : [...base, { name: "robots", content: "noindex" }] };
+    return { meta: published ? base : [...base, { name: "robots", content: "noindex" }], links };
   },
 });
 
@@ -258,7 +260,7 @@ function QuizPage() {
             <button onClick={restart} className="flex items-center gap-2 px-5 py-2.5 rounded-md bg-gold text-primary-foreground font-medium hover:bg-gold/90">
               <RotateCcw className="size-4" /> {tr(lang, { no: "Spill igjen", en: "Play again", pl: "Zagraj ponownie", sv: "Spela igen", de: "Nochmal spielen" })}
             </button>
-            <Link to="/artists" className="px-5 py-2.5 rounded-md border border-border hover:border-gold/50 transition">
+            <Link to={artistsListPath(lang) as any} className="px-5 py-2.5 rounded-md border border-border hover:border-gold/50 transition">
               {tr(lang, { no: "Til artistene", en: "To the artists", pl: "Do artystów", sv: "Till artisterna", de: "Zu den Künstlern" })}
             </Link>
             <Link to="/" className="px-5 py-2.5 rounded-md border border-border hover:border-gold/50 transition">

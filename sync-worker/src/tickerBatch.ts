@@ -151,7 +151,7 @@ function memoriamText(name: string, year: number, age: number | null, short: Lan
 
 async function log(env: Env, batchKey: string, checkType: string, result: "pass" | "warn", detail: string) {
   try {
-    await env.DB.prepare(`INSERT INTO quiz_generation_log (id, cycle_number, check_type, result, detail) VALUES (?, ?, ?, ?, ?)`)
+    await env.db.prepare(`INSERT INTO quiz_generation_log (id, cycle_number, check_type, result, detail) VALUES (?, ?, ?, ?, ?)`)
       .bind(crypto.randomUUID(), 0, `ticker_${checkType}`, result, `[${batchKey}] ${detail}`)
       .run();
   } catch {
@@ -172,7 +172,7 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   const notes: string[] = [];
 
   const window = getCurrentBatchWindow();
-  const existing = await env.DB.prepare(`SELECT 1 FROM ticker_batches WHERE batch_key = ?`).bind(window.batchKey).first();
+  const existing = await env.db.prepare(`SELECT 1 FROM ticker_batches WHERE batch_key = ?`).bind(window.batchKey).first();
   if (existing) {
     notes.push(`${window.batchKey} already built — nothing to do.`);
     return { module: "ticker-batch", startedAt, finishedAt: new Date().toISOString(), artistsSeen: 0, artistsChanged: 0, errors, notes };
@@ -182,7 +182,7 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   const usedArtistKind = new Set<string>(); // `${slug}:${kind}` -- no duplicate artist+kind in one batch
 
   // ---- 1) Birthdays + 2) Memoriam, both derived from the same artists scan ----
-  const { results: artistRows } = await env.DB.prepare(
+  const { results: artistRows } = await env.db.prepare(
     `SELECT slug, name, born, died, country, short_en, short_no, short_sv, short_de, short_pl FROM artists`
   ).all<{ slug: string; name: string; born: string | null; died: string | null; country: string | null; short_en: string | null; short_no: string | null; short_sv: string | null; short_de: string | null; short_pl: string | null }>();
 
@@ -262,7 +262,7 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   // ---- 4) Reviews (35-day freshness window -- looser than RSS/new-profile) ----
   const REVIEW_WINDOW_DAYS = 35;
   try {
-    const { results } = await env.DB.prepare(
+    const { results } = await env.db.prepare(
       `SELECT slug, artist_name, album_title, total_score, verdict_en, verdict_no, verdict_sv, verdict_de, published_at
        FROM blues_reviews WHERE status = 'published' AND published_at >= datetime('now', ?)
        ORDER BY published_at DESC LIMIT 6`
@@ -282,7 +282,7 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   // ---- 5) Concerts (upcoming, nearest first, must have a real date) ----
   try {
     const today = new Date().toISOString().slice(0, 10);
-    const { results } = await env.DB.prepare(
+    const { results } = await env.db.prepare(
       `SELECT slug, title, artist_name, venue, city, country, event_date FROM concerts
        WHERE status = 'published' AND event_date >= ? ORDER BY event_date ASC LIMIT 6`
     ).bind(today).all<{ slug: string; title: string; artist_name: string | null; venue: string | null; city: string | null; country: string | null; event_date: string }>();
@@ -309,7 +309,7 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   // to syndicated foreign-language RSS content).
   const ENGLISH_SOURCES = new Set(["Living Blues"]);
   try {
-    const { results } = await env.DB.prepare(
+    const { results } = await env.db.prepare(
       `SELECT id, text, href, source FROM ticker_items WHERE (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY pinned DESC, COALESCE(published_at, created_at) DESC LIMIT 12`
     ).all<{ id: string; text: string; href: string | null; source: string }>();
     let count = 0;
@@ -333,7 +333,7 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   // reshuffle on every read, just each new batch) ----
   let quizPublished = false;
   try {
-    const row = await env.DB.prepare(`SELECT 1 FROM quiz_cycles WHERE status = 'published' AND period_start <= date('now') AND period_end >= date('now')`).first();
+    const row = await env.db.prepare(`SELECT 1 FROM quiz_cycles WHERE status = 'published' AND period_start <= date('now') AND period_end >= date('now')`).first();
     quizPublished = !!row;
   } catch {
     // leave false
@@ -376,13 +376,13 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   await log(env, window.batchKey, "count", merged.length >= MIN_ITEMS ? "pass" : "warn", `${merged.length} items (${memoriamPicked.length} memoriam, ${birthdayCandidates.length} birthdays available)`);
 
   // ---- Write the batch (locked from here on) ----
-  await env.DB.prepare(`INSERT INTO ticker_batches (batch_key, period_start, period_end, item_count) VALUES (?, ?, ?, ?)`)
+  await env.db.prepare(`INSERT INTO ticker_batches (batch_key, period_start, period_end, item_count) VALUES (?, ?, ?, ?)`)
     .bind(window.batchKey, window.periodStart, window.periodEnd, merged.length)
     .run();
 
   let position = 0;
   for (const it of merged) {
-    await env.DB.prepare(
+    await env.db.prepare(
       `INSERT INTO ticker_batch_items (id, batch_key, position, kind, flag, href, external, source_name, label_json, text_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(crypto.randomUUID(), window.batchKey, position++, it.kind, it.flag ?? null, it.href, it.external ? 1 : 0, it.sourceName ?? null, JSON.stringify(it.label), JSON.stringify(it.text))

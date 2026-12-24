@@ -9,8 +9,17 @@ import {
 } from "react";
 import { PlayCircle, X, ChevronLeft, ChevronRight, Loader2, Music2, Disc3 } from "lucide-react";
 import { searchYouTube, type YTVideo } from "@/lib/youtube.functions";
+import type { ArtistLocale } from "@/lib/locale";
 
 type Tab = "live" | "music";
+
+const LABELS: Record<ArtistLocale, { loading: string; live: string; music: string; empty: string; more: string; close: string; prev: string; next: string; discography: string }> = {
+  no: { loading: "Henter videoer fra YouTube…", live: "Konserter & live", music: "Album & musikk", empty: "Ingen videoer i denne kategorien.", more: "Last inn flere", close: "Lukk", prev: "Forrige", next: "Neste", discography: "Diskografi" },
+  en: { loading: "Loading videos from YouTube…", live: "Concerts & live", music: "Albums & music", empty: "No videos in this category.", more: "Load more", close: "Close", prev: "Previous", next: "Next", discography: "Discography" },
+  sv: { loading: "Hämtar videor från YouTube…", live: "Konserter & live", music: "Album & musik", empty: "Inga videor i den här kategorin.", more: "Ladda fler", close: "Stäng", prev: "Föregående", next: "Nästa", discography: "Diskografi" },
+  de: { loading: "Videos werden von YouTube geladen…", live: "Konzerte & Live", music: "Alben & Musik", empty: "Keine Videos in dieser Kategorie.", more: "Mehr laden", close: "Schließen", prev: "Zurück", next: "Weiter", discography: "Diskografie" },
+  pl: { loading: "Wczytywanie filmów z YouTube…", live: "Koncerty", music: "Albumy i muzyka", empty: "Brak filmów w tej kategorii.", more: "Wczytaj więcej", close: "Zamknij", prev: "Poprzedni", next: "Następny", discography: "Dyskografia" },
+};
 const TTL = 24 * 60 * 60 * 1000;
 
 const LIVE_RX = /\b(concert|live|konsert|show|festival|tour|gig|sesjon|session)\b/i;
@@ -74,10 +83,10 @@ async function fetchArtistVideos(name: string): Promise<YTVideo[]> {
   return merged;
 }
 
-function formatDate(iso: string): string {
+function formatDate(iso: string, locale: ArtistLocale): string {
   if (!iso) return "";
   try {
-    return new Date(iso).toLocaleDateString("no-NO", { year: "numeric", month: "short", day: "numeric" });
+    return new Date(iso).toLocaleDateString(locale === "no" ? "nb-NO" : locale, { year: "numeric", month: "short", day: "numeric" });
   } catch {
     return "";
   }
@@ -132,7 +141,9 @@ export function YTThumb({
   );
 }
 
-export function ArtistYouTube({ artistName, title = "Se & Lytt" }: { artistName: string; title?: string }) {
+/** Live YouTube search. Renders without a heading of its own; `onEmpty` fires when nothing was found. */
+export function ArtistYouTube({ artistName, locale, onEmpty }: { artistName: string; locale: ArtistLocale; onEmpty?: () => void }) {
+  const l = LABELS[locale];
   const [videos, setVideos] = useState<YTVideo[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -149,17 +160,19 @@ export function ArtistYouTube({ artistName, title = "Se & Lytt" }: { artistName:
         if (cancelled) return;
         setVideos(v);
         setLoading(false);
+        if (v.length === 0) onEmpty?.();
       })
       .catch((e) => {
         if (!cancelled) {
           setError(String(e?.message ?? e));
           setLoading(false);
+          onEmpty?.();
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [artistName]);
+  }, [artistName, onEmpty]);
 
   const filtered = useMemo(() => {
     if (tab === "live") return videos.filter((v) => LIVE_RX.test(v.title) || LIVE_RX.test(v.description));
@@ -195,12 +208,9 @@ export function ArtistYouTube({ artistName, title = "Se & Lytt" }: { artistName:
 
   if (loading) {
     return (
-      <section>
-        <SectionHeader title={title} />
-        <div className="flex items-center gap-2 text-muted-foreground">
-          <Loader2 className="size-4 animate-spin" /> Henter videoer fra YouTube…
-        </div>
-      </section>
+      <div className="flex items-center gap-2 text-muted-foreground">
+        <Loader2 className="size-4 animate-spin" /> {l.loading}
+      </div>
     );
   }
   if (error || videos.length === 0) {
@@ -210,20 +220,18 @@ export function ArtistYouTube({ artistName, title = "Se & Lytt" }: { artistName:
   const active = openIdx !== null ? filtered[openIdx] : null;
 
   return (
-    <section>
-      <SectionHeader title={title} count={videos.length} />
-
+    <div>
       <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-border">
         <TabBtn active={tab === "live"} onClick={() => setTab("live")}>
-          Konserter &amp; Live
+          {l.live}
         </TabBtn>
         <TabBtn active={tab === "music"} onClick={() => setTab("music")}>
-          Album &amp; Musikk
+          {l.music}
         </TabBtn>
       </div>
 
       {shown.length === 0 ? (
-        <p className="text-muted-foreground">Ingen videoer i denne kategorien.</p>
+        <p className="text-muted-foreground">{l.empty}</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {shown.map((v, i) => (
@@ -248,7 +256,7 @@ export function ArtistYouTube({ artistName, title = "Se & Lytt" }: { artistName:
               <div className="p-3">
                 <h4 className="text-sm font-medium line-clamp-2 mb-1">{v.title}</h4>
                 <div className="text-xs text-muted-foreground flex items-center justify-between">
-                  <span>{formatDate(v.publishedAt)}</span>
+                  <span>{formatDate(v.publishedAt, locale)}</span>
                   <span className="text-gold/80 truncate ml-2">{v.channelTitle}</span>
                 </div>
               </div>
@@ -264,7 +272,7 @@ export function ArtistYouTube({ artistName, title = "Se & Lytt" }: { artistName:
             onClick={() => setVisible((n) => n + 12)}
             className="px-5 py-2 rounded-lg border border-gold/40 bg-gold/10 text-gold hover:bg-gold/20 transition text-sm"
           >
-            Last inn flere ({filtered.length - visible})
+            {l.more} ({filtered.length - visible})
           </button>
         </div>
       )}
@@ -273,17 +281,19 @@ export function ArtistYouTube({ artistName, title = "Se & Lytt" }: { artistName:
         <VideoModal
           videoId={active.id}
           title={active.title}
-          subtitle={`${active.channelTitle} · ${formatDate(active.publishedAt)}`}
+          subtitle={`${active.channelTitle} · ${formatDate(active.publishedAt, locale)}`}
           onClose={close}
           onPrev={prev}
           onNext={next}
+          locale={locale}
         />
       )}
-    </section>
+    </div>
   );
 }
 
-function VideoModal({
+export function VideoModal({
+  locale,
   videoId,
   title,
   subtitle,
@@ -291,6 +301,7 @@ function VideoModal({
   onPrev,
   onNext,
 }: {
+  locale: ArtistLocale;
   videoId: string;
   title: string;
   subtitle?: string;
@@ -312,7 +323,7 @@ function VideoModal({
           onClose();
         }}
         className="absolute top-4 right-4 size-10 rounded-full bg-card/80 border border-border flex items-center justify-center hover:text-gold"
-        aria-label="Lukk"
+        aria-label={LABELS[locale].close}
       >
         <X className="size-5" />
       </button>
@@ -324,7 +335,7 @@ function VideoModal({
             onPrev();
           }}
           className="absolute left-4 top-1/2 -translate-y-1/2 size-12 rounded-full bg-card/80 border border-border flex items-center justify-center hover:text-gold"
-          aria-label="Forrige"
+          aria-label={LABELS[locale].prev}
         >
           <ChevronLeft className="size-6" />
         </button>
@@ -337,7 +348,7 @@ function VideoModal({
             onNext();
           }}
           className="absolute right-4 top-1/2 -translate-y-1/2 size-12 rounded-full bg-card/80 border border-border flex items-center justify-center hover:text-gold"
-          aria-label="Neste"
+          aria-label={LABELS[locale].next}
         >
           <ChevronRight className="size-6" />
         </button>
@@ -359,20 +370,6 @@ function VideoModal({
           {subtitle && <p className="text-sm text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
-    </div>
-  );
-}
-
-function SectionHeader({ title, count }: { title: string; count?: number }) {
-  return (
-    <div className="flex items-center gap-3 mb-4 flex-wrap">
-      <PlayCircle className="size-6 text-gold" />
-      <h2 className="font-display text-3xl text-gold">{title}</h2>
-      {typeof count === "number" && count > 0 && (
-        <span className="ml-1 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gold/15 border border-gold/40 text-gold">
-          {count} videoer
-        </span>
-      )}
     </div>
   );
 }
@@ -405,7 +402,7 @@ type DiscoCtx = {
 
 const DiscographyVideoContext = createContext<DiscoCtx | null>(null);
 
-export function DiscographyVideos({ children }: { children: React.ReactNode }) {
+export function DiscographyVideos({ children, locale }: { children: React.ReactNode; locale: ArtistLocale }) {
   const [list, setList] = useState<DiscoEntry[]>([]);
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
@@ -460,10 +457,11 @@ export function DiscographyVideos({ children }: { children: React.ReactNode }) {
         <VideoModal
           videoId={active.videoId}
           title={active.title}
-          subtitle={`Diskografi · ${activeIdx + 1} / ${list.length}`}
+          subtitle={`${LABELS[locale].discography} · ${activeIdx + 1} / ${list.length}`}
           onClose={close}
           onPrev={list.length > 1 ? prev : undefined}
           onNext={list.length > 1 ? next : undefined}
+          locale={locale}
         />
       )}
     </DiscographyVideoContext.Provider>
@@ -480,7 +478,9 @@ export function AlbumYouTubeCell({
   albumTitle,
   watchLabel = "Se",
   initialVideoId,
+  locale,
 }: {
+  locale: ArtistLocale;
   artistName: string;
   albumTitle: string;
   watchLabel?: string;
@@ -550,6 +550,7 @@ export function AlbumYouTubeCell({
           videoId={id}
           title={`${artistName} — ${albumTitle}`}
           onClose={() => setLocalOpen(false)}
+          locale={locale}
         />
       )}
     </>

@@ -1,17 +1,20 @@
 # SlowBlues
 
-> SlowBlues is an independent editorial blues archive — 330+ artist profiles, reviews, history, festivals, radio and gear, with a Nordic perspective on the Delta, Chicago and global blues tradition.
+> SlowBlues is an independent editorial blues archive — artist profiles, reviews, history, festivals, radio and gear, with a Nordic perspective on the Delta, Chicago and global blues tradition.
 
-SlowBlues is a multilingual (Norwegian, English, German, Swedish) reference site for blues music. It documents pioneers, modern voices, instruments, festivals, radio stations and culture surrounding the blues. Content is editorial, non-commercial and updated continuously.
+SlowBlues is a multilingual (Norwegian, English, Swedish, German, Polish) reference site for blues music. It documents pioneers, modern voices, instruments, festivals, radio stations and culture surrounding the blues. Content is editorial, non-commercial and updated continuously.
 
 ## Pages
 
 - [Home](/): Overview, latest editorial highlights and featured artists.
-- [Artists](/artists): Searchable archive of 330+ blues artist profiles.
-- [Blog](/blog): Reviews, interviews, deep dives, tour reports.
+- [Artists](/artists): Searchable archive of blues artist profiles, in Norwegian here and in English at /en/artists.
+- [Reviews](/reviews): Blues album reviews, scored out of 10.
+- [Concerts](/concerts): Blues concerts and festivals.
 - [History](/history): Timeline of the blues from field hollers to today.
+- [Guides](/guides): What the blues is, where to start, the 12-bar form, and styles and players compared.
 - [Styles](/styles): Delta vs Chicago vs Texas vs British blues styles.
-- [Festivals](/festivals): Major blues festivals in Norway, Europe and the US.
+- [Festivals](/festivals): Blues festivals in Norway, Europe and the US, with a page for each: dates, history and where it is held.
+- [Born This Week](/born-this-week): Blues artists with a birthday this week, and a page for each month of the year.
 - [Radio](/radio): Blues radio stations and weekly shows.
 - [Gear](/learn/gear): Guitars, amps, harmonicas and microphones that shaped the sound.
 - [Instruments](/instruments): The instruments of the blues.
@@ -20,13 +23,10 @@ SlowBlues is a multilingual (Norwegian, English, German, Swedish) reference site
 - [Watch](/watch) and [Listen](/listen): Curated video and audio.
 - [Compare](/compare): Side-by-side comparison of blues styles.
 - [About](/about): About SlowBlues and the editorial mission.
-- [Support](/support): Ways to support the archive.
 - [Contact](/contact): Editorial contact.
 
 ## Optional
 
-- [Newsletter](/newsletter): Periodic editorial newsletter archive.
 - [Quiz](/quiz): Blues knowledge quiz.
-- [Guestbook](/about/guestbook): Reader guestbook.
-- [Merch](/about/merch): Supporter merchandise.
+- [Guestbook](/guestbook): Reader guestbook.
 - [Privacy](/privacy), [Cookies](/cookies), [Terms](/terms), [GDPR](/gdpr), [Copyright](/copyright), [Accessibility](/accessibility): Legal and policy pages.

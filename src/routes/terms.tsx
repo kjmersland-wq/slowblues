@@ -9,7 +9,8 @@ export const Route = createFileRoute("/terms")({
     { name: "description", content: "Brukervilkår for slow-blues.com — bruk av innhold, ansvar, immaterielle rettigheter og lovvalg." },
     { property: "og:title", content: "Terms of Service — SlowBlues" },
     { property: "og:description", content: "Brukervilkår for Slow-Blues.com." },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/terms" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/terms" }] }),
 });
 
 function TermsPage() {

@@ -1,7 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useI18n, tr } from "@/i18n";
+import { homePath, localizedPath } from "@/lib/locale";
+import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
+import { SHOP_ENABLED } from "@/lib/shop";
 import { BookOpen, ExternalLink, Heart, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
+import { PUBLISHER } from "@/lib/publisher";
 
 export function SiteFooter() {
   const { t, lang } = useI18n();
@@ -21,8 +25,8 @@ export function SiteFooter() {
     { to: "/radio", label: t.nav.radio },
     { to: "/guestbook", label: t.nav.guestbook },
     { to: "/quiz", label: t.nav.quiz },
-    { to: "/about/merch", label: t.nav.merch },
-    { to: "/support", label: t.nav.support },
+    ...(SHOP_ENABLED ? [{ to: "/about/merch", label: t.nav.merch }] : []),
+    ...(SUPPORT_PAGE_ENABLED ? [{ to: "/support", label: t.nav.support }] : []),
   ];
 
   const legal: { to: any; label: string }[] = [
@@ -52,7 +56,7 @@ export function SiteFooter() {
 
       <div className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-4 md:grid-cols-2 gap-10">
         <div>
-          <Link to="/" className="flex items-center gap-3 mb-4">
+          <Link to={homePath(lang) as any} className="flex items-center gap-3 mb-4">
             <img src={logoSB} alt="SlowBlues logo" className="h-14 w-auto" />
             <span className="font-display text-xl">SLOWBLUES</span>
           </Link>
@@ -62,9 +66,9 @@ export function SiteFooter() {
               <Building2 className="size-3.5" aria-hidden="true" />
               <span className="tracking-[0.2em] text-[10px] uppercase">{t.footer.publisher}</span>
             </div>
-            <div itemProp="parentOrganization" className="font-medium text-foreground/90">KM TECH LABS — Kjell Mersland</div>
-            <div>{t.footer.orgNr} <span itemProp="taxID">934 044 029</span></div>
-            <div>{t.footer.editorInCharge} <span itemProp="publisher">Kjell Mersland</span></div>
+            <div itemProp="name" className="font-medium text-foreground/90">{PUBLISHER.name}</div>
+            <div>{tr(lang, PUBLISHER.country)}</div>
+            <div>{t.footer.editorInCharge} <span>{PUBLISHER.editor}</span></div>
             <div className="flex items-center gap-1.5 pt-1">
               <Mail className="size-3.5 text-gold" aria-hidden="true" />
               <span>{supportLabel}:</span>
@@ -77,7 +81,7 @@ export function SiteFooter() {
           <h3 className="font-display text-lg mb-4">{t.footer.explore}</h3>
           <ul className="space-y-1.5 text-sm">
             {explore.map((l) => (
-              <li key={l.to}><Link to={l.to as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
+              <li key={l.to}><Link to={(localizedPath(l.to, lang) ?? l.to) as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -86,7 +90,7 @@ export function SiteFooter() {
           <h3 className="font-display text-lg mb-4">{t.footer.legalHeading}</h3>
           <ul className="space-y-1.5 text-sm">
             {legal.map((l) => (
-              <li key={l.to}><Link to={l.to as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
+              <li key={l.to}><Link to={(localizedPath(l.to, lang) ?? l.to) as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
             ))}
           </ul>
           <Link
@@ -116,7 +120,7 @@ export function SiteFooter() {
 
       <div className="border-t border-border py-5 px-6 text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2 max-w-7xl mx-auto">
         <div className="flex items-center gap-2 text-center">
-          © {year} <span className="text-foreground/80">KM TECH LABS</span> · Slow-Blues.com <Heart className="size-3 text-gold" aria-hidden="true" /> {t.footer.rights}
+          © {year} <span className="text-foreground/80">{PUBLISHER.name}</span> · Slow-Blues.com <Heart className="size-3 text-gold" aria-hidden="true" /> {t.footer.rights}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <Link to="/copyright" className="hover:text-gold">© Copyright</Link>
@@ -126,8 +130,6 @@ export function SiteFooter() {
           <Link to="/terms" className="hover:text-gold">{termsLabel}</Link>
           <span aria-hidden="true">·</span>
           <a href="mailto:support@slow-blues.com" className="hover:text-gold">support@slow-blues.com</a>
-          <span aria-hidden="true">·</span>
-          <Link to="/login" className="hover:text-gold">Admin</Link>
         </div>
       </div>
     </footer>

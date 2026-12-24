@@ -5,6 +5,7 @@ import { IMG } from "@/data/images";
 import { Building2, Mail, MessageSquare, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { submitContactMessage } from "@/lib/contact.functions";
+import { PUBLISHER } from "@/lib/publisher";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -145,9 +146,9 @@ function ContactPage() {
         >
           <div>
             <div className="flex items-center gap-2 text-gold mb-1"><Building2 className="size-4" aria-hidden="true" /> <span className="font-display text-base">{t.footer.publisher}</span></div>
-            <p className="text-foreground/85">KM TECH LABS — Kjell Mersland</p>
-            <p className="text-muted-foreground">{t.footer.orgNr} 934 044 029</p>
-            <p className="text-muted-foreground">{t.footer.editorInCharge} Kjell Mersland</p>
+            <p className="text-foreground/85">{PUBLISHER.name}</p>
+            <p className="text-muted-foreground">{tr(lang, PUBLISHER.country)}</p>
+            <p className="text-muted-foreground">{t.footer.editorInCharge} {PUBLISHER.editor}</p>
           </div>
           <div>
             <div className="flex items-center gap-2 text-gold mb-1"><Mail className="size-4" aria-hidden="true" /> <span className="font-display text-base">{tr(lang, { no: "Support", en: "Support", sv: "Support", de: "Support", pl: "Wsparcie" })}</span></div>

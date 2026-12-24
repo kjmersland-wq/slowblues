@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { DONATIONS_ENABLED } from "@/lib/donations";
 
 // Creates a Stripe Checkout Session for the support box on /support and returns its URL.
 // Needs the STRIPE_SECRET_KEY secret (never sent to the browser).
@@ -27,6 +28,7 @@ const Input = z.object({
 export const createSupportCheckout = createServerFn({ method: "POST" })
   .inputValidator((d) => Input.parse(d))
   .handler(async ({ data }): Promise<{ url: string }> => {
+    if (!DONATIONS_ENABLED) throw new Error("Donations are turned off");
     const key = process.env["STRIPE_SECRET_KEY"];
     if (!key) {
       console.error("support checkout: STRIPE_SECRET_KEY is not set");

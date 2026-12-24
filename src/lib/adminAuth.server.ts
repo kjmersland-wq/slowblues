@@ -1,9 +1,8 @@
 // Replaces Supabase Auth. SlowBlues has a single shared admin account, so
 // instead of a users/sessions table we use one shared password (stored as a
-// hashed Cloudflare secret) and a stateless, HMAC-signed session cookie.
+// hashed secret) and a stateless, HMAC-signed session cookie.
 //
-// Required Cloudflare secrets (see checklist at the end of the migration
-// summary for the exact `wrangler secret put` commands):
+// Required environment variables (Vercel project settings):
 //   ADMIN_PASSWORD_HASH  — hex SHA-256 digest of the admin password
 //   SESSION_SECRET        — random string used to sign session cookies
 import { createMiddleware, createServerFn } from "@tanstack/react-start";

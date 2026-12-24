@@ -9,7 +9,8 @@ export const Route = createFileRoute("/disclaimer")({
     { name: "description", content: "Ansvarsfraskrivelse for innhold, eksterne lenker, bilder og kommersielle anbefalinger på slow-blues.com." },
     { property: "og:title", content: "Disclaimer — SlowBlues" },
     { property: "og:description", content: "Ansvarsfraskrivelse for slow-blues.com." },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/disclaimer" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/disclaimer" }] }),
 });
 
 function DisclaimerPage() {

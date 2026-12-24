@@ -1,3 +1,4 @@
+import { requireShop } from "@/lib/shop";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -7,6 +8,7 @@ import { fetchMerchCollection, type MerchProduct } from "@/lib/fourthwall.functi
 import { useI18n, tr } from "@/i18n";
 
 export const Route = createFileRoute("/about/merch/collection/$slug")({
+  beforeLoad: requireShop,
   component: CollectionPage,
   head: ({ params }) => ({
     meta: [

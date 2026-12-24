@@ -3,8 +3,9 @@
 Disse reglene leses ved starten av hver økt i dette repoet og overstyrer default-oppførsel. Redaktør: Kjell Mersland.
 
 ## Hosting & design
-- Hosting: Cloudflare / Wrangler. **Ikke Vercel.**
-  - Deploy: `npm run build` → `npx nitro deploy --prebuilt`.
+- Hosting: Vercel (prosjekt `slowblues`), database Turso (libSQL). `main` = produksjon; alt arbeid på egen branch (preview-deploy).
+  - Databasen nås via `getDB()` i `src/integrations/d1/client.ts` (env `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`, kun i Vercel / `.env.local`).
+  - Cloudflare-Workeren `tanstack-start-app` og D1 `slowblues` står urørt som rollback til minst 30 dager etter kutover. Ikke skriv nytt innhold til D1.
 - Design: Lovable-uttrykket røres ikke. Ingen redesign, ingen layout-endringer.
 - Ticker beholdes (look, tempo, gjestebok-lenke).
 - Eksisterende bilder røres ikke — aldri kjør bilde-pipeline på noe som allerede ligger på siden.

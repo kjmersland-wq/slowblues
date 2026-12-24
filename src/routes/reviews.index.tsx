@@ -1,13 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
+import { dict } from "@/i18n/dict";
+import { homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { PAGE_SEO, pageHead } from "@/lib/pageSeo";
+import { reviewPath } from "@/lib/reviewLocales";
 import { IMG } from "@/data/images";
 import { fetchPublishedReviews } from "@/lib/reviews.functions";
 import { CoverFallback } from "@/components/reviews/CoverFallback";
 import { Star } from "lucide-react";
 
-type Review = {
+export type Review = {
   id: string;
   slug: string;
   artist_slug: string | null;
@@ -19,29 +22,32 @@ type Review = {
   cover_image: string | null;
   title_en: string | null;
   title_no: string | null;
+  title_sv: string | null;
   title_de: string | null;
   verdict_en: string | null;
   verdict_no: string | null;
+  verdict_sv: string | null;
   verdict_de: string | null;
   score_songwriting: number | null;
   score_instrumentation: number | null;
   score_production: number | null;
   total_score: number | null;
   published_at: string | null;
+  has_no: number;
+  has_sv: number;
+  has_de: number;
 };
 
-export const Route = createFileRoute("/reviews/")({
-  component: ReviewsPage,
-  head: () => ({
-    meta: [
-      { title: "Album Reviews — SlowBlues" },
-      { name: "description", content: "In-depth blues album reviews, written and rated by editor Kjell Mersland." },
-      { property: "og:title", content: "Album Reviews — SlowBlues" },
-      { property: "og:description", content: "Browse SlowBlues' in-depth blues album reviews — Delta, Chicago, Texas and modern blues records, reviewed personally by editor Kjell Mersland." },
-      { property: "og:image", content: IMG.vinyl },
-      { property: "og:url", content: "https://www.slow-blues.com/reviews" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/reviews" }],
+export async function loadReviews() {
+  return { reviews: (await fetchPublishedReviews()) as Review[] };
+}
+
+const SITE = "https://www.slow-blues.com";
+
+export function reviewsHead(locale: ArtistLocale, reviews: Review[]) {
+  const url = `${SITE}${localizedPath("/reviews", locale)}`;
+  return {
+    ...pageHead("/reviews", locale),
     scripts: [
       {
         type: "application/ld+json",
@@ -49,32 +55,44 @@ export const Route = createFileRoute("/reviews/")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.slow-blues.com/" },
-            { "@type": "ListItem", position: 2, name: "Reviews", item: "https://www.slow-blues.com/reviews" },
+            { "@type": "ListItem", position: 1, name: "SlowBlues", item: `${SITE}${homePath(locale)}` },
+            { "@type": "ListItem", position: 2, name: dict[locale].nav.reviews, item: url },
           ],
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: PAGE_SEO["/reviews"].text[locale].title,
+          numberOfItems: reviews.length,
+          itemListElement: reviews.map((r, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${SITE}${reviewPath(r, locale)}`,
+            name: `${r.artist_name} — ${r.album_title}`,
+          })),
+        }),
+      },
     ],
-  }),
+  };
+}
+
+export const Route = createFileRoute("/reviews/")({
+  component: () => <ReviewsPage reviews={Route.useLoaderData().reviews} />,
+  // Server-rendered so crawlers see every review and its link in the first HTML.
+  loader: loadReviews,
+  head: ({ loaderData }) => reviewsHead("en", loaderData?.reviews ?? []),
 });
 
-function ReviewsPage() {
+export function ReviewsPage({ reviews }: { reviews: Review[] }) {
   const { t, lang } = useI18n();
-  const [reviews, setReviews] = useState<Review[] | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      const data = await fetchPublishedReviews();
-      setReviews((data ?? []) as Review[]);
-      setLoading(false);
-    })();
-  }, []);
 
   const pickTitle = (r: Review) =>
-    (lang === "de" && r.title_de) || (lang === "no" && r.title_no) || r.title_en || r.album_title;
+    (lang === "de" && r.title_de) || (lang === "no" && r.title_no) || (lang === "sv" && r.title_sv) || r.title_en || r.album_title;
   const pickVerdict = (r: Review) =>
-    (lang === "de" && r.verdict_de) || (lang === "no" && r.verdict_no) || r.verdict_en || "";
+    (lang === "de" && r.verdict_de) || (lang === "no" && r.verdict_no) || (lang === "sv" && r.verdict_sv) || r.verdict_en || "";
 
   return (
     <PageShell>
@@ -91,23 +109,20 @@ function ReviewsPage() {
         img={IMG.vinyl}
       />
       <section className="max-w-6xl mx-auto px-6 py-12">
-        {loading && <p className="text-sm text-muted-foreground text-center py-8">{tr(lang, { no: "Laster …", en: "Loading…", sv: "Läser in …", de: "Wird geladen …", pl: "Wczytywanie…" })}</p>}
-        {!loading && reviews?.length === 0 && (
+        {reviews.length === 0 && (
           <div className="text-center py-16 text-muted-foreground">
             <p>{tr(lang, { no: "Ingen anmeldelser publisert ennå.", en: "No reviews published yet.", sv: "Inga recensioner publicerade än.", de: "Noch keine Rezensionen veröffentlicht.", pl: "Nie opublikowano jeszcze żadnych recenzji." })}</p>
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {!loading &&
-            reviews?.map((r) => {
+          {reviews.map((r) => {
               const title = pickTitle(r);
               const verdict = pickVerdict(r);
               return (
                 <Link
                   key={r.id}
-                  to="/reviews/$slug"
-                  params={{ slug: r.slug }}
+                  to={reviewPath(r, lang) as any}
                   className="group flex flex-col bg-card/60 border border-border rounded-lg overflow-hidden hover:border-gold/50 transition"
                 >
                   <div className="relative aspect-square overflow-hidden">
