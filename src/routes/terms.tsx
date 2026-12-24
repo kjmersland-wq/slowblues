@@ -20,13 +20,13 @@ function TermsPage() {
       eyebrow={tr(lang, { no: "Brukervilkår", en: "Terms of Service", sv: "Användarvillkor", de: "Nutzungsbedingungen", pl: "Warunki korzystania" })}
       title="Terms of Service"
       lead={tr(lang, {
-        no: "Vilkår som regulerer din bruk av slow-blues.com, levert av Kjell Mersland.",
-        en: "Terms governing your use of slow-blues.com, provided by Kjell Mersland.",
-        sv: "Villkor som reglerar din användning av slow-blues.com, tillhandahållet av Kjell Mersland.",
-        de: "Bedingungen für Ihre Nutzung von slow-blues.com, bereitgestellt von Kjell Mersland.",
-        pl: "Warunki regulujące korzystanie z slow-blues.com, dostarczane przez Kjella Merslanda.",
+        no: "Vilkår som regulerer din bruk av slow-blues.com, levert av KM TECH LABS.",
+        en: "Terms governing your use of slow-blues.com, provided by KM TECH LABS.",
+        sv: "Villkor som reglerar din användning av slow-blues.com, tillhandahållet av KM TECH LABS.",
+        de: "Bedingungen für Ihre Nutzung von slow-blues.com, bereitgestellt von KM TECH LABS.",
+        pl: "Warunki regulujące korzystanie z slow-blues.com, dostarczane przez KM TECH LABS.",
       })}
-      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
+      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
     >
       <Section heading={tr(lang, { no: "1. Aksept av vilkår", en: "1. Acceptance of terms", sv: "1. Godkännande av villkor", de: "1. Annahme der Bedingungen", pl: "1. Akceptacja warunków" })}>
         <p>
@@ -43,11 +43,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "2. Tjenesten", en: "2. The service", sv: "2. Tjänsten", de: "2. Der Dienst", pl: "2. Serwis" })}>
         <p>
           {tr(lang, {
-            no: "Slow-Blues.com er et redaksjonelt nettarkiv om blues-musikk, drevet av Kjell Mersland, Polen. Tjenesten leveres «som den er», uten garanti for kontinuerlig tilgjengelighet.",
-            en: "SlowBlues.com is an editorial web archive about blues music, run by Kjell Mersland, Poland. The service is provided \"as is,\" with no guarantee of continuous availability.",
-            sv: "SlowBlues.com är ett redaktionellt webbarkiv om bluesmusik, drivet av Kjell Mersland, Polen. Tjänsten tillhandahålls \"i befintligt skick\", utan garanti för kontinuerlig tillgänglighet.",
-            de: "SlowBlues.com ist ein redaktionelles Webarchiv über Bluesmusik, betrieben von Kjell Mersland, Polen. Der Dienst wird \"wie besehen\" bereitgestellt, ohne Garantie für durchgehende Verfügbarkeit.",
-            pl: "SlowBlues.com to redakcyjne archiwum internetowe poświęcone muzyce bluesowej, prowadzone przez Kjella Merslanda, Polska. Usługa jest świadczona \"tak jak jest\", bez gwarancji ciągłej dostępności.",
+            no: "Slow-Blues.com er et redaksjonelt nettarkiv om blues-musikk, drevet av KM TECH LABS — Kjell Mersland, org.nr. 934 044 029. Tjenesten leveres «som den er», uten garanti for kontinuerlig tilgjengelighet.",
+            en: "SlowBlues.com is an editorial web archive about blues music, run by KM TECH LABS — Kjell Mersland, reg. no. 934 044 029. The service is provided \"as is,\" with no guarantee of continuous availability.",
+            sv: "SlowBlues.com är ett redaktionellt webbarkiv om bluesmusik, drivet av KM TECH LABS — Kjell Mersland, org.nr. 934 044 029. Tjänsten tillhandahålls \"i befintligt skick\", utan garanti för kontinuerlig tillgänglighet.",
+            de: "SlowBlues.com ist ein redaktionelles Webarchiv über Bluesmusik, betrieben von KM TECH LABS — Kjell Mersland, Handelsreg.-Nr. 934 044 029. Der Dienst wird \"wie besehen\" bereitgestellt, ohne Garantie für durchgehende Verfügbarkeit.",
+            pl: "SlowBlues.com to redakcyjne archiwum internetowe poświęcone muzyce bluesowej, prowadzone przez KM TECH LABS — Kjell Mersland, nr rej. 934 044 029. Usługa jest świadczona \"tak jak jest\", bez gwarancji ciągłej dostępności.",
           })}
         </p>
       </Section>
@@ -81,11 +81,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "4. Immaterielle rettigheter", en: "4. Intellectual property", sv: "4. Immateriella rättigheter", de: "4. Geistiges Eigentum", pl: "4. Własność intelektualna" })}>
         <p>
           {tr(lang, {
-            no: "Redaksjonelt innhold (tekst, layout, kode, valgte bilder) på slow-blues.com tilhører Kjell Mersland eller bidragsytere, og er opphavsrettslig beskyttet. Sitater er tillatt i tråd med god skikk og med tydelig kildehenvisning. Se også",
-            en: "Editorial content (text, layout, code, selected images) on slow-blues.com belongs to Kjell Mersland or contributors, and is protected by copyright law. Quotations are permitted in line with fair practice and with a clear source reference. See also",
-            sv: "Redaktionellt innehåll (text, layout, kod, utvalda bilder) på slow-blues.com tillhör Kjell Mersland eller medverkande, och är upphovsrättsligt skyddat. Citat är tillåtna i enlighet med god sed och med tydlig källhänvisning. Se även",
-            de: "Redaktionelle Inhalte (Text, Layout, Code, ausgewählte Bilder) auf slow-blues.com gehören Kjell Mersland oder Mitwirkenden und sind urheberrechtlich geschützt. Zitate sind im Rahmen guter Praxis und mit klarer Quellenangabe zulässig. Siehe auch",
-            pl: "Treści redakcyjne (tekst, układ, kod, wybrane obrazy) na slow-blues.com należą do Kjella Merslanda lub współtwórców i są chronione prawem autorskim. Cytaty są dozwolone zgodnie z dobrą praktyką i przy wyraźnym podaniu źródła. Zobacz także",
+            no: "Redaksjonelt innhold (tekst, layout, kode, valgte bilder) på slow-blues.com tilhører KM TECH LABS eller bidragsytere, og er beskyttet av åndsverkloven. Sitater er tillatt i tråd med god skikk og med tydelig kildehenvisning. Se også",
+            en: "Editorial content (text, layout, code, selected images) on slow-blues.com belongs to KM TECH LABS or contributors, and is protected by copyright law. Quotations are permitted in line with fair practice and with a clear source reference. See also",
+            sv: "Redaktionellt innehåll (text, layout, kod, utvalda bilder) på slow-blues.com tillhör KM TECH LABS eller medverkande, och skyddas av upphovsrättslagen. Citat är tillåtna i enlighet med god sed och med tydlig källhänvisning. Se även",
+            de: "Redaktionelle Inhalte (Text, Layout, Code, ausgewählte Bilder) auf slow-blues.com gehören KM TECH LABS oder Mitwirkenden und sind urheberrechtlich geschützt. Zitate sind im Rahmen guter Praxis und mit klarer Quellenangabe zulässig. Siehe auch",
+            pl: "Treści redakcyjne (tekst, układ, kod, wybrane obrazy) na slow-blues.com należą do KM TECH LABS lub współtwórców i są chronione prawem autorskim. Cytaty są dozwolone zgodnie z dobrą praktyką i przy wyraźnym podaniu źródła. Zobacz także",
           })}{" "}
           <a href="/copyright" className="text-gold hover:underline">Copyright Notice</a>.
         </p>
@@ -106,11 +106,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "6. Ansvarsbegrensning", en: "6. Limitation of liability", sv: "6. Ansvarsbegränsning", de: "6. Haftungsbeschränkung", pl: "6. Ograniczenie odpowiedzialności" })}>
         <p>
           {tr(lang, {
-            no: "Kjell Mersland er ikke ansvarlig for indirekte tap eller følgeskader som måtte oppstå ved bruk av slow-blues.com. Se også",
-            en: "Kjell Mersland is not liable for indirect losses or consequential damages that may arise from using slow-blues.com. See also",
-            sv: "Kjell Mersland ansvarar inte för indirekta förluster eller följdskador som kan uppstå vid användning av slow-blues.com. Se även",
-            de: "Kjell Mersland haftet nicht für indirekte Verluste oder Folgeschäden, die durch die Nutzung von slow-blues.com entstehen können. Siehe auch",
-            pl: "Kjell Mersland nie ponosi odpowiedzialności za straty pośrednie ani szkody następcze wynikające z korzystania z slow-blues.com. Zobacz także",
+            no: "KM TECH LABS er ikke ansvarlig for indirekte tap eller følgeskader som måtte oppstå ved bruk av slow-blues.com. Se også",
+            en: "KM TECH LABS is not liable for indirect losses or consequential damages that may arise from using slow-blues.com. See also",
+            sv: "KM TECH LABS ansvarar inte för indirekta förluster eller följdskador som kan uppstå vid användning av slow-blues.com. Se även",
+            de: "KM TECH LABS haftet nicht für indirekte Verluste oder Folgeschäden, die durch die Nutzung von slow-blues.com entstehen können. Siehe auch",
+            pl: "KM TECH LABS nie ponosi odpowiedzialności za straty pośrednie ani szkody następcze wynikające z korzystania z slow-blues.com. Zobacz także",
           })}{" "}
           <a href="/disclaimer" className="text-gold hover:underline">Disclaimer</a>.
         </p>
@@ -131,11 +131,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "8. Lovvalg og verneting", en: "8. Governing law and venue", sv: "8. Tillämplig lag och forum", de: "8. Anwendbares Recht und Gerichtsstand", pl: "8. Prawo właściwe i jurysdykcja" })}>
         <p>
           {tr(lang, {
-            no: "Disse vilkårene er underlagt polsk rett. Tvister søkes løst i minnelighet via vårt kontaktskjema. Kommer partene ikke til enighet, avgjøres saken av den kompetente domstolen der utgiveren bor i Polen. Er du forbruker, beholder du rettighetene du har etter ufravikelig lov i landet der du bor, også retten til å gå til sak der.",
-            en: "These terms are governed by Polish law. Disputes will first be sought resolved amicably via our contact form. If the parties cannot agree, the competent court where the publisher lives in Poland has jurisdiction. If you are a consumer, you keep the rights that mandatory law gives you in the country where you live, including the right to bring a case there.",
-            sv: "Dessa villkor regleras av polsk rätt. Tvister ska i första hand lösas i godo via vårt kontaktformulär. Om parterna inte kan enas avgörs tvisten av behörig domstol där utgivaren bor i Polen. Är du konsument behåller du de rättigheter som tvingande lag ger dig i landet där du bor, även rätten att väcka talan där.",
-            de: "Diese Bedingungen unterliegen polnischem Recht. Streitigkeiten sollen zunächst gütlich über unser Kontaktformular beigelegt werden. Können sich die Parteien nicht einigen, ist das Gericht am Wohnsitz des Herausgebers in Polen zuständig. Sind Sie Verbraucher, behalten Sie die Rechte, die Ihnen zwingendes Recht in dem Land gewährt, in dem Sie leben, einschließlich des Rechts, dort zu klagen.",
-            pl: "Niniejsze warunki podlegają prawu polskiemu. Spory będą w pierwszej kolejności rozstrzygane polubownie za pośrednictwem naszego formularza kontaktowego. Jeśli strony nie dojdą do porozumienia, właściwy jest sąd miejsca zamieszkania wydawcy w Polsce. Jeśli jesteś konsumentem, zachowujesz prawa wynikające z bezwzględnie obowiązujących przepisów kraju, w którym mieszkasz, w tym prawo do wniesienia tam sprawy.",
+            no: "Disse vilkårene er underlagt norsk rett. Tvister søkes løst i minnelighet via vårt kontaktskjema. Kommer partene ikke til enighet, er Kristiansand tingrett verneting.",
+            en: "These terms are governed by Norwegian law. Disputes will first be sought resolved amicably via our contact form. If the parties cannot agree, Kristiansand District Court has jurisdiction.",
+            sv: "Dessa villkor regleras av norsk rätt. Tvister ska i första hand lösas i godo via vårt kontaktformulär. Om parterna inte kan enas är Kristiansand tingrätt forum.",
+            de: "Diese Bedingungen unterliegen norwegischem Recht. Streitigkeiten sollen zunächst gütlich über unser Kontaktformular beigelegt werden. Können sich die Parteien nicht einigen, ist das Amtsgericht Kristiansand zuständig.",
+            pl: "Niniejsze warunki podlegają prawu norweskiemu. Spory będą w pierwszej kolejności rozstrzygane polubownie za pośrednictwem naszego formularza kontaktowego. Jeśli strony nie dojdą do porozumienia, właściwy jest sąd rejonowy w Kristiansand.",
           })}
         </p>
       </Section>

@@ -111,11 +111,11 @@ function ContactPage() {
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 accent-[var(--color-gold)]" />
             <span>
               {tr(lang, {
-                no: <>Jeg samtykker til at Kjell Mersland lagrer og behandler opplysningene i denne meldingen for å besvare henvendelsen, i tråd med <a href="/gdpr" className="text-gold hover:underline">GDPR-erklæringen</a>.</>,
-                en: <>I consent to Kjell Mersland storing and processing the information in this message to answer my inquiry, in line with the <a href="/gdpr" className="text-gold hover:underline">GDPR statement</a>.</>,
-                sv: <>Jag samtycker till att Kjell Mersland lagrar och behandlar uppgifterna i detta meddelande för att besvara min förfrågan, i enlighet med <a href="/gdpr" className="text-gold hover:underline">GDPR-förklaringen</a>.</>,
-                de: <>Ich stimme zu, dass Kjell Mersland die Angaben in dieser Nachricht speichert und verarbeitet, um meine Anfrage zu beantworten, gemäß der <a href="/gdpr" className="text-gold hover:underline">DSGVO-Erklärung</a>.</>,
-                pl: <>Wyrażam zgodę na przechowywanie i przetwarzanie przez Kjella Merslanda danych z tej wiadomości w celu udzielenia odpowiedzi, zgodnie z <a href="/gdpr" className="text-gold hover:underline">oświadczeniem RODO</a>.</>,
+                no: <>Jeg samtykker til at KM TECH LABS lagrer og behandler opplysningene i denne meldingen for å besvare henvendelsen, i tråd med <a href="/gdpr" className="text-gold hover:underline">GDPR-erklæringen</a>.</>,
+                en: <>I consent to KM TECH LABS storing and processing the information in this message to answer my inquiry, in line with the <a href="/gdpr" className="text-gold hover:underline">GDPR statement</a>.</>,
+                sv: <>Jag samtycker till att KM TECH LABS lagrar och behandlar uppgifterna i detta meddelande för att besvara min förfrågan, i enlighet med <a href="/gdpr" className="text-gold hover:underline">GDPR-förklaringen</a>.</>,
+                de: <>Ich stimme zu, dass KM TECH LABS die Angaben in dieser Nachricht speichert und verarbeitet, um meine Anfrage zu beantworten, gemäß der <a href="/gdpr" className="text-gold hover:underline">DSGVO-Erklärung</a>.</>,
+                pl: <>Wyrażam zgodę na przechowywanie i przetwarzanie przez KM TECH LABS danych z tej wiadomości w celu udzielenia odpowiedzi, zgodnie z <a href="/gdpr" className="text-gold hover:underline">oświadczeniem RODO</a>.</>,
               } as any)}
             </span>
           </label>

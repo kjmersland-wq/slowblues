@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, Section } from "@/components/LegalPage";
 import { useI18n, tr } from "@/i18n";
-import { PUBLISHER } from "@/lib/publisher";
 
 export const Route = createFileRoute("/copyright")({
   component: CopyrightPage,
@@ -28,9 +27,9 @@ function CopyrightPage() {
         de: "Was geschützt ist, was wiederverwendet werden darf — und wie Sie Verstöße melden.",
         pl: "Co jest chronione, co można ponownie wykorzystać — i jak zgłosić naruszenie.",
       })}
-      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
+      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
     >
-      <Section heading={`© ${year} ${PUBLISHER.name}`}>
+      <Section heading={`© ${year} KM TECH LABS`}>
         <p>
           {tr(lang, {
             no: "Alt redaksjonelt innhold på slow-blues.com — tekster, layout, kildekode, originale illustrasjoner og struktur — er opphavsrettslig beskyttet",
@@ -38,7 +37,7 @@ function CopyrightPage() {
             sv: "Allt redaktionellt innehåll på slow-blues.com — texter, layout, källkod, originalillustrationer och struktur — är upphovsrättsligt skyddat",
             de: "Alle redaktionellen Inhalte auf slow-blues.com — Texte, Layout, Quellcode, Originalillustrationen und Struktur — sind urheberrechtlich geschützt",
             pl: "Wszystkie treści redakcyjne na slow-blues.com — teksty, układ, kod źródłowy, oryginalne ilustracje i struktura — są chronione prawem autorskim",
-          })}{" "}© {year} {PUBLISHER.name}, {tr(lang, PUBLISHER.country)}.{" "}
+          })}{" "}© {year} KM TECH LABS — Kjell Mersland, {tr(lang, { no: "org.nr.", en: "reg. no.", sv: "org.nr.", de: "Handelsreg.-Nr.", pl: "nr rej." })} 934 044 029.{" "}
           {tr(lang, {
             no: "Alle rettigheter forbeholdt.",
             en: "All rights reserved.",
@@ -52,11 +51,11 @@ function CopyrightPage() {
       <Section heading={tr(lang, { no: "Sitatrett", en: "Right to quote", sv: "Citaträtt", de: "Zitatrecht", pl: "Prawo cytatu" })}>
         <p>
           {tr(lang, {
-            no: "Korte sitater er tillatt i tråd med sitatregelen i den polske opphavsrettsloven (art. 29), forutsatt at det er tydelig kildehenvisning og lenke tilbake til den relevante siden på slow-blues.com.",
-            en: "Short quotations are permitted under the quotation rule in the Polish Copyright Act (art. 29), provided there is a clear source reference and a link back to the relevant page on slow-blues.com.",
-            sv: "Korta citat är tillåtna enligt citaträtten i den polska upphovsrättslagen (art. 29), förutsatt att det finns tydlig källhänvisning och en länk tillbaka till den relevanta sidan på slow-blues.com.",
-            de: "Kurze Zitate sind gemäß der Zitatregel im polnischen Urheberrechtsgesetz (Art. 29) zulässig, sofern eine klare Quellenangabe und ein Link zur entsprechenden Seite auf slow-blues.com erfolgen.",
-            pl: "Krótkie cytaty są dozwolone zgodnie z prawem cytatu określonym w polskiej ustawie o prawie autorskim i prawach pokrewnych (art. 29), pod warunkiem podania wyraźnego źródła i linku zwrotnego do odpowiedniej strony na slow-blues.com.",
+            no: "Korte sitater er tillatt i tråd med åndsverklovens sitatregel (§ 29), forutsatt at det er tydelig kildehenvisning og lenke tilbake til den relevante siden på slow-blues.com.",
+            en: "Short quotations are permitted under the Norwegian Copyright Act's quotation rule (§ 29), provided there is a clear source reference and a link back to the relevant page on slow-blues.com.",
+            sv: "Korta citat är tillåtna enligt den norska upphovsrättslagens citaträtt (§ 29), förutsatt att det finns tydlig källhänvisning och en länk tillbaka till den relevanta sidan på slow-blues.com.",
+            de: "Kurze Zitate sind gemäß der norwegischen Zitatregel im Urheberrechtsgesetz (§ 29) zulässig, sofern eine klare Quellenangabe und ein Link zur entsprechenden Seite auf slow-blues.com erfolgen.",
+            pl: "Krótkie cytaty są dozwolone zgodnie z zasadą cytatu norweskiej ustawy o prawie autorskim (§ 29), pod warunkiem podania wyraźnego źródła i linku zwrotnego do odpowiedniej strony na slow-blues.com.",
           })}
         </p>
       </Section>
@@ -95,7 +94,7 @@ function CopyrightPage() {
           </li>
           <li>
             <strong>{tr(lang, { no: "Egne fotografier og illustrasjoner", en: "Original photographs and illustrations", sv: "Egna fotografier och illustrationer", de: "Eigene Fotografien und Illustrationen", pl: "Własne fotografie i ilustracje" })}:</strong>{" "}
-            © {PUBLISHER.name},{" "}
+            © KM TECH LABS,{" "}
             {tr(lang, {
               no: "ikke til gjenbruk uten skriftlig tillatelse.",
               en: "not for reuse without written permission.",
