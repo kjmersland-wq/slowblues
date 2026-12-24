@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { ArtistDetailView } from "@/components/artists/ArtistDetailView";
+import { artistShareCard } from "@/lib/artistShareCards";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 import { buildArtistJsonLd, buildBreadcrumb } from "@/lib/artistJsonLd";
 import { pickLang, type Lang, type ArtistRecord } from "@/lib/artists";
@@ -88,6 +89,8 @@ export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
   const heroImg = rawHeroImg && !/^https?:\/\//.test(rawHeroImg) ? `${SITE}${rawHeroImg}` : rawHeroImg;
   const jsonLd = buildArtistJsonLd(a as any, canonical, heroImg, locale);
   const breadcrumb = buildBreadcrumb(a as any, locale);
+  const shareCard = artistShareCard(slug);
+  const shareImg = heroImg ?? (shareCard ? `${SITE}${shareCard}` : null);
 
   return {
     meta: [
@@ -97,8 +100,8 @@ export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
       { property: "og:description", content: description },
       { property: "og:url", content: canonical },
       { property: "og:type", content: "profile" },
-      ...(heroImg ? [{ property: "og:image", content: heroImg }, { name: "twitter:image", content: heroImg }] : []),
-      { name: "twitter:card", content: heroImg ? "summary_large_image" : "summary" },
+      ...(shareImg ? [{ property: "og:image", content: shareImg }, { name: "twitter:image", content: shareImg }] : []),
+      { name: "twitter:card", content: shareImg ? "summary_large_image" : "summary" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],

@@ -788,7 +788,7 @@ function Timeline() {
             no: "Fra bomullsmarker til elektriske klubber",
             en: "From cotton fields to electric clubs", pl: "Od pól bawełny po elektryczne kluby",
             sv: "Från bomullsfält till elektriska klubbar",
-            de: "Von Baumwollfeldern zu elektrischen Clubs",
+            de: "Von Baumwoll\u00ADfeldern zu elektrischen Clubs",
           })}
         </h2>
         <p className="mt-4 text-muted-foreground">
