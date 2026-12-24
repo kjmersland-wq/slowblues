@@ -8,6 +8,7 @@ import { GUIDES_LABEL } from "@/lib/guidesLabel";
 import { homePath, localizedPath } from "@/lib/locale";
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
+import { AddToHomeScreen } from "@/components/AddToHomeScreen";
 
 const LANGS: { code: Lang; label: string; flag: string }[] = [
   { code: "no", label: "NO", flag: "🇳🇴" },
@@ -179,6 +180,7 @@ export function SiteHeader() {
               <Link to="/search" onClick={() => setOpen(false)} className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold flex items-center gap-1.5">
                 <Search className="size-3.5" aria-hidden="true" /> {t.nav.search}
               </Link>
+              <AddToHomeScreen className="px-3 py-1.5 rounded-full bg-card border border-gold/20 hover:border-gold hover:text-gold flex items-center gap-1.5" />
             </div>
             <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
               {groups.map((g) => (
