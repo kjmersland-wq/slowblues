@@ -259,22 +259,56 @@ async function fromTourLinks(db: Database): Promise<UpdateItem[]> {
   return out;
 }
 
+// Newly added artist profiles. One card per day, so a batch of new profiles
+// never pushes everything else out of the "active" section.
+async function fromNewArtists(db: Database): Promise<UpdateItem[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT slug, name, created_at FROM artists
+       WHERE created_at >= datetime('now', '-60 days')
+       ORDER BY created_at DESC, sort_order ASC LIMIT 100`,
+    )
+    .all<{ slug: string; name: string; created_at: string }>();
+
+  const byDay = new Map<string, { slug: string; name: string; created_at: string }[]>();
+  for (const a of results ?? []) {
+    const day = a.created_at.slice(0, 10);
+    byDay.set(day, [...(byDay.get(day) ?? []), a]);
+  }
+
+  return [...byDay].map(([day, artists]) => {
+    const single = artists.length === 1 ? artists[0] : undefined;
+    return {
+      id: `new-artists-${day}`,
+      type: "news" as const,
+      date: artists[0].created_at,
+      title: single
+        ? `New artist profile: ${single.name}`
+        : `${artists.length} new artist profiles: ${artists.map((a) => a.name).join(", ")}`,
+      artistName: single?.name,
+      artistHref: single ? `/artists/${single.slug}` : undefined,
+      href: single ? `/artists/${single.slug}` : "/artists",
+    };
+  });
+}
+
 export type ArtistUpdates = { active: UpdateItem[]; archive: UpdateItem[] };
 
 const MAX_ACTIVE = 8;
 const MAX_ARCHIVE = 60;
 
 export async function buildArtistUpdates(db: Database): Promise<ArtistUpdates> {
-  const [reviews, videos, concerts, news, releases, tours] = await Promise.all([
+  const [reviews, videos, concerts, news, releases, tours, newArtists] = await Promise.all([
     fromReviews(db).catch((e) => { console.error("updates: reviews source failed", e); return []; }),
     fromVideos(db).catch((e) => { console.error("updates: videos source failed", e); return []; }),
     fromConcerts(db).catch((e) => { console.error("updates: concerts source failed", e); return []; }),
     fromExternalNews(db).catch((e) => { console.error("updates: external news source failed", e); return []; }),
     fromDiscographyReleases(db).catch((e) => { console.error("updates: discography source failed", e); return []; }),
     fromTourLinks(db).catch((e) => { console.error("updates: tour-links source failed", e); return []; }),
+    fromNewArtists(db).catch((e) => { console.error("updates: new-artists source failed", e); return []; }),
   ]);
 
-  const all = [...reviews, ...videos, ...concerts, ...news, ...releases, ...tours];
+  const all = [...reviews, ...videos, ...concerts, ...news, ...releases, ...tours, ...newArtists];
 
   const seen = new Set<string>();
   const deduped: UpdateItem[] = [];

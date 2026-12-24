@@ -1,0 +1,938 @@
+{
+  "slug": "kaleo",
+  "name": "KALEO",
+  "tag": "Modern",
+  "era": "Modern Era",
+  "region": "Nordic",
+  "country": "Iceland",
+  "base_path": "/artists",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaleo-2_%2852988007798%29.jpg?width=1200",
+  "image_credit": "Photo: Tom Marvel, 2023 (Wikimedia Commons, CC BY 2.0)",
+  "styles": [
+    "Blues Rock",
+    "Nordic Blues",
+    "Roots Blues"
+  ],
+  "labels": [
+    "Sena",
+    "Elektra"
+  ],
+  "instruments_simple": [
+    "Vocals",
+    "Guitar",
+    "Resonator Guitar",
+    "Bass",
+    "Drums",
+    "Harmonica"
+  ],
+  "active_years": "2012–present",
+  "origin": "Mosfellsbær, Iceland",
+  "short": "Delta blues from lava country, with a voice that melts glaciers.",
+  "short_no": "Delta-blues fra lavalandet, med en stemme som får breen til å smelte.",
+  "biography_no": "Mosfellsbær ligger et steinkast fra Reykjavík, mellom lava og regn. Derfra kom det en gjeng kamerater med en sanger som høres ut som han er oppvokst på en veranda i Mississippi. KALEO betyr «stemmen» på hawaiisk. Når Jökull Júlíusson, eller JJ Julius Son, åpner munnen, skjønner du at de ikke tok navnet ut av lufta.\n\nBandet ble til i 2012, og første storsceneopplevelse var Iceland Airwaves samme høst. Så tok de en gammel islandsk perle, «Vor í Vaglaskógi», og sang den så sakte og vakkert at hele øya stoppet opp. Albumet «Kaleo» gikk til topps hjemme. I 2015 pakket de koffertene og dro til Austin i Texas.\n\nMed «A/B» i 2016 eksploderte det. «Way Down We Go» lå på førsteplass på den amerikanske alternativlista, og «No Good» ga Grammy-nominasjon. De spilte låta si nede i et vulkankrater, og siden på et flytende isfjell. Andre band bruker røykmaskin. De har også varmet opp for The Rolling Stones, to ganger.\n\n«Surface Sounds» kom i 2021, og «Mixed Emotions» i 2025 avslutter med en islandsk vuggevise som moren til JJ sang for ham. Der har du hele KALEO: resonatorgitar og svette først, mors stemme til slutt. Sett på «Save Yourself», og kjenn trekken fra isen.",
+  "influence_no": "KALEO førte resonatorgitaren og Delta-følelsen ut til et ungt publikum over hele verden. For mange var det første møte med blues.",
+  "seo_description_no": "KALEO: Delta-blues fra lavalandet, med en stemme som får breen til å smelte. Les historien, se videoene og gå gjennom platene.",
+  "short_en": "Delta blues from lava country, with a voice that melts glaciers.",
+  "biography_en": "Mosfellsbær lies a stone's throw from Reykjavík, between lava and rain. Out of there came a bunch of friends with a singer who sounds as if he grew up on a porch in Mississippi. KALEO means \"the voice\" in Hawaiian. When Jökull Júlíusson, or JJ Julius Son, opens his mouth, you realise they didn't pull the name out of thin air.\n\nThe band came together in 2012, and their first big stage was Iceland Airwaves that same autumn. Then they took an old Icelandic gem, \"Vor í Vaglaskógi\", and sang it so slowly and beautifully that the whole island stopped to listen. The album \"Kaleo\" went to the top at home. In 2015 they packed their bags and went to Austin, Texas.\n\nWith \"A/B\" in 2016 it all exploded. \"Way Down We Go\" went to number one on the American alternative chart, and \"No Good\" brought a Grammy nomination. They played one song down inside a volcano and later another out by an iceberg. Other bands use a smoke machine. They have also opened for The Rolling Stones, twice.\n\n\"Surface Sounds\" came in 2021, and \"Mixed Emotions\" from 2025 closes with an Icelandic lullaby JJ's mother used to sing to him. There you have all of KALEO: resonator guitar and sweat first, mother's voice at the end. Put on \"Save Yourself\" and feel the draught from the ice.",
+  "influence_en": "KALEO took the resonator guitar and the Delta feeling to a young audience all over the world. For many it was their first meeting with the blues.",
+  "seo_description_en": "KALEO: Delta blues from lava country, with a voice that melts glaciers. Read the story, watch the videos and dig through the records.",
+  "short_sv": "Deltablues från lavalandet, med en röst som får glaciären att smälta.",
+  "biography_sv": "Mosfellsbær ligger ett stenkast från Reykjavík, mellan lava och regn. Därifrån kom ett gäng kompisar med en sångare som låter som om han är uppvuxen på en veranda i Mississippi. KALEO betyder \"rösten\" på hawaiiska. När Jökull Júlíusson, eller JJ Julius Son, öppnar munnen förstår man att de inte tog namnet ur luften.\n\nBandet bildades 2012, och första stora scenen var Iceland Airwaves samma höst. Sedan tog de en gammal isländsk pärla, \"Vor í Vaglaskógi\", och sjöng den så långsamt och vackert att hela ön stannade upp. Albumet \"Kaleo\" gick upp i topp hemma. 2015 packade de väskorna och drog till Austin i Texas.\n\nMed \"A/B\" 2016 exploderade det. \"Way Down We Go\" blev etta på den amerikanska alternativlistan, och \"No Good\" gav en Grammynominering. De spelade en låt nere i en vulkan och senare en annan ute vid ett isberg. Andra band använder rökmaskin. De har också värmt upp för The Rolling Stones, två gånger.\n\n\"Surface Sounds\" kom 2021, och \"Mixed Emotions\" från 2025 slutar med en isländsk vaggvisa som JJ:s mamma sjöng för honom. Där har du hela KALEO: resonatorgitarr och svett först, mammas röst till sist. Sätt på \"Save Yourself\" och känn draget från isen.",
+  "influence_sv": "KALEO förde ut resonatorgitarren och Deltakänslan till en ung publik över hela världen. För många var det första mötet med blues.",
+  "seo_description_sv": "KALEO: Deltablues från lavalandet, med en röst som får glaciären att smälta. Läs historien, se videorna och gå igenom skivorna.",
+  "short_de": "Delta-Blues aus dem Lavaland, mit einer Stimme, bei der Gletscher schmelzen.",
+  "biography_de": "Mosfellsbær liegt einen Steinwurf von Reykjavík entfernt, zwischen Lava und Regen. Von dort kam ein Haufen Freunde mit einem Sänger, der klingt, als wäre er auf einer Veranda in Mississippi aufgewachsen. KALEO ist Hawaiisch und heißt „die Stimme“. Wenn Jökull Júlíusson alias JJ Julius Son den Mund aufmacht, weiß man, dass der Name nicht aus der Luft gegriffen ist.\n\n2012 fand sich die Band zusammen, die erste große Bühne war im selben Herbst Iceland Airwaves. Dann nahmen sie sich eine alte isländische Perle vor, „Vor í Vaglaskógi“, und sangen sie so langsam und schön, dass die ganze Insel innehielt. Das Album „Kaleo“ stand daheim auf Platz eins. 2015 packten sie die Koffer und zogen nach Austin, Texas.\n\n2016 ging mit „A/B“ alles durch die Decke. „Way Down We Go“ wurde Nummer eins der amerikanischen Alternative-Charts, „No Good“ brachte eine Grammy-Nominierung. Einen Song spielten sie unten in einem Vulkan, später einen anderen draußen bei einem Eisberg. Andere Bands haben eine Nebelmaschine. Und zweimal eröffneten sie für die Rolling Stones.\n\n2021 kam „Surface Sounds“, und „Mixed Emotions“ von 2025 endet mit einem isländischen Wiegenlied, das JJs Mutter ihm vorsang. Da hast du KALEO komplett: erst Resonatorgitarre und Schweiß, am Ende die Stimme der Mutter. Leg „Save Yourself“ auf und spür den kalten Hauch vom Eis.",
+  "influence_de": "KALEO brachten die Resonatorgitarre und das Delta-Gefühl zu einem jungen Publikum in aller Welt. Für viele war es die erste Begegnung mit dem Blues.",
+  "seo_description_de": "KALEO: Delta-Blues aus dem Lavaland, mit einer Stimme, bei der Gletscher schmelzen. Die Geschichte, die Videos und die Platten.",
+  "short_pl": "Blues z Delty prosto z krainy lawy, z głosem, od którego topnieją lodowce.",
+  "biography_pl": "Mosfellsbær leży o rzut kamieniem od Reykjavíku, między lawą a deszczem. Stamtąd wyszła paczka przyjaciół z wokalistą, który brzmi, jakby wychował się na werandzie w Mississippi. KALEO znaczy po hawajsku „głos”. Gdy Jökull Júlíusson, czyli JJ Julius Son, otwiera usta, wiadomo, że nazwa nie wzięła się z powietrza.\n\nZespół zebrał się w 2012 roku, a pierwszą dużą sceną był jesienią festiwal Iceland Airwaves. Potem wzięli starą islandzką perłę, „Vor í Vaglaskógi”, i zaśpiewali ją tak wolno i pięknie, że cała wyspa przystanęła. Album „Kaleo” trafił w kraju na pierwsze miejsce. W 2015 roku spakowali walizki i ruszyli do Austin w Teksasie.\n\nZ „A/B” w 2016 roku wszystko wybuchło. „Way Down We Go” stanęło na czele amerykańskiej listy alternatywnej, a „No Good” przyniosło nominację do Grammy. Jeden utwór zagrali w głębi wulkanu, inny później przy górze lodowej. Inne zespoły używają maszyny do dymu. Dwa razy otwierali też koncerty The Rolling Stones.\n\nW 2021 roku wyszło „Surface Sounds”, a „Mixed Emotions” z 2025 roku kończy się islandzką kołysanką, którą śpiewała JJ-owi mama. Oto całe KALEO: najpierw gitara rezofoniczna i pot, na końcu głos matki. Włącz „Save Yourself” i poczuj chłód od lodu.",
+  "influence_pl": "KALEO zanieśli gitarę rezofoniczną i klimat Delty młodej publiczności na całym świecie. Dla wielu było to pierwsze spotkanie z bluesem.",
+  "seo_description_pl": "KALEO: Blues z Delty prosto z krainy lawy, z głosem, od którego topnieją lodowce. Historia, wideo i przegląd płyt.",
+  "signature_songs": [
+    "Way Down We Go",
+    "No Good",
+    "Save Yourself",
+    "Broken Bones",
+    "Vor í Vaglaskógi"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "Way Down We Go",
+      "No Good",
+      "Save Yourself",
+      "Broken Bones",
+      "Vor í Vaglaskógi"
+    ],
+    "en": [
+      "Way Down We Go",
+      "No Good",
+      "Save Yourself",
+      "Broken Bones",
+      "Vor í Vaglaskógi"
+    ],
+    "sv": [
+      "Way Down We Go",
+      "No Good",
+      "Save Yourself",
+      "Broken Bones",
+      "Vor í Vaglaskógi"
+    ],
+    "de": [
+      "Way Down We Go",
+      "No Good",
+      "Save Yourself",
+      "Broken Bones",
+      "Vor í Vaglaskógi"
+    ],
+    "pl": [
+      "Way Down We Go",
+      "No Good",
+      "Save Yourself",
+      "Broken Bones",
+      "Vor í Vaglaskógi"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Delta blues",
+      "Islandsk folkemusikk"
+    ],
+    "en": [
+      "Delta blues",
+      "Icelandic folk music"
+    ],
+    "sv": [
+      "Deltablues",
+      "Isländsk folkmusik"
+    ],
+    "de": [
+      "Delta-Blues",
+      "Isländische Volksmusik"
+    ],
+    "pl": [
+      "Blues z Delty",
+      "Islandzki folk"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "2012: Bandet samles i Mosfellsbær.",
+      "2015: Flytter til Austin, Texas.",
+      "2016: «Way Down We Go» til topps på alternativlista i USA.",
+      "2017: Varmer opp for The Rolling Stones i Hamburg.",
+      "2025: «Mixed Emotions»."
+    ],
+    "en": [
+      "2012: The band comes together in Mosfellsbær.",
+      "2015: Moves to Austin, Texas.",
+      "2016: \"Way Down We Go\" tops the US alternative chart.",
+      "2017: Opens for The Rolling Stones in Hamburg.",
+      "2025: \"Mixed Emotions\"."
+    ],
+    "sv": [
+      "2012: Bandet samlas i Mosfellsbær.",
+      "2015: Flyttar till Austin, Texas.",
+      "2016: \"Way Down We Go\" toppar alternativlistan i USA.",
+      "2017: Värmer upp för The Rolling Stones i Hamburg.",
+      "2025: \"Mixed Emotions\"."
+    ],
+    "de": [
+      "2012: Die Band findet in Mosfellsbær zusammen.",
+      "2015: Umzug nach Austin, Texas.",
+      "2016: „Way Down We Go“ an der Spitze der US-Alternative-Charts.",
+      "2017: Vorgruppe der Rolling Stones in Hamburg.",
+      "2025: „Mixed Emotions“."
+    ],
+    "pl": [
+      "2012: Zespół zbiera się w Mosfellsbær.",
+      "2015: Przeprowadzka do Austin w Teksasie.",
+      "2016: „Way Down We Go” na szczycie alternatywnej listy w USA.",
+      "2017: Support przed The Rolling Stones w Hamburgu.",
+      "2025: „Mixed Emotions”."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "«Save Yourself» filmet de ved Fjallsárlón, mellom isfjellene. Prøv å holde gitaren stemt der.",
+      "De har også spilt i skyggen av Colosseum i Roma. Publikum slapp å møte løvene denne gangen."
+    ],
+    "en": [
+      "They filmed \"Save Yourself\" at Fjallsárlón, among the icebergs. Try keeping a guitar in tune there.",
+      "They have also played in the shadow of the Colosseum in Rome. This time nobody had to face the lions."
+    ],
+    "sv": [
+      "\"Save Yourself\" filmade de vid Fjallsárlón, bland isbergen. Försök hålla gitarren stämd där.",
+      "De har också spelat i skuggan av Colosseum i Rom. Den här gången slapp alla lejonen."
+    ],
+    "de": [
+      "„Save Yourself“ filmten sie am Fjallsárlón zwischen Eisbergen. Halt da mal eine Gitarre in Stimmung.",
+      "Auch am Kolosseum in Rom haben sie gespielt. Diesmal musste niemand zu den Löwen."
+    ],
+    "pl": [
+      "„Save Yourself” sfilmowali nad Fjallsárlón, wśród gór lodowych. Spróbuj tam utrzymać strój gitary.",
+      "Grali też przy Koloseum w Rzymie. Tym razem nikt nie musiał spotkać się z lwami."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "The Rolling Stones",
+        "note": "Oppvarming i Hamburg i 2017 og Philadelphia i 2024."
+      },
+      {
+        "name": "Eddie Spear & Shawn Everett",
+        "note": "Med på produksjonen av «Mixed Emotions»."
+      }
+    ],
+    "en": [
+      {
+        "name": "The Rolling Stones",
+        "note": "Support in Hamburg in 2017 and Philadelphia in 2024."
+      },
+      {
+        "name": "Eddie Spear & Shawn Everett",
+        "note": "Helped produce \"Mixed Emotions\"."
+      }
+    ],
+    "sv": [
+      {
+        "name": "The Rolling Stones",
+        "note": "Förband i Hamburg 2017 och Philadelphia 2024."
+      },
+      {
+        "name": "Eddie Spear & Shawn Everett",
+        "note": "Med och producerade \"Mixed Emotions\"."
+      }
+    ],
+    "de": [
+      {
+        "name": "The Rolling Stones",
+        "note": "Vorprogramm in Hamburg 2017 und Philadelphia 2024."
+      },
+      {
+        "name": "Eddie Spear & Shawn Everett",
+        "note": "Mitproduzenten von „Mixed Emotions“."
+      }
+    ],
+    "pl": [
+      {
+        "name": "The Rolling Stones",
+        "note": "Support w Hamburgu w 2017 i Filadelfii w 2024 roku."
+      },
+      {
+        "name": "Eddie Spear & Shawn Everett",
+        "note": "Współprodukcja „Mixed Emotions”."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [
+      {
+        "year": 2017,
+        "title": "Grammy Awards",
+        "category": "Nominert for beste rockframføring med «No Good»."
+      }
+    ],
+    "en": [
+      {
+        "year": 2017,
+        "title": "Grammy Awards",
+        "category": "Nominated for Best Rock Performance for \"No Good\"."
+      }
+    ],
+    "sv": [
+      {
+        "year": 2017,
+        "title": "Grammy Awards",
+        "category": "Nominerad för bästa rockframträdande med \"No Good\"."
+      }
+    ],
+    "de": [
+      {
+        "year": 2017,
+        "title": "Grammy Awards",
+        "category": "Nominiert für die beste Rock-Performance mit „No Good“."
+      }
+    ],
+    "pl": [
+      {
+        "year": 2017,
+        "title": "Grammy Awards",
+        "category": "Nominacja za najlepsze wykonanie rockowe za „No Good”."
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 2013,
+        "title": "Kaleo",
+        "label": "Sena",
+        "notes": "Med «Vor í Vaglaskógi».",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vokal, gitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1",
+        "sales": "Platina på Island"
+      },
+      {
+        "year": 2016,
+        "title": "A/B",
+        "label": "Elektra",
+        "notes": "Gjennombruddet, med «Way Down We Go» og «No Good».",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vokal, gitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": "0-7IHOXkiV8",
+        "chart": "US 16, CA 2, UK 27",
+        "sales": "Over én million, platina i USA"
+      },
+      {
+        "year": 2021,
+        "title": "Surface Sounds",
+        "label": "Elektra",
+        "notes": "Større lyd, samme stemme.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vokal, gitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trommer"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Munnspill"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1, CH 4, UK 34"
+      },
+      {
+        "year": 2025,
+        "title": "Mixed Emotions",
+        "label": "Elektra",
+        "notes": "Avslutter med mors vuggevise.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vokal, gitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trommer"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Munnspill"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Eddie Spear, Shawn Everett, JJ Julius Son",
+        "studio": "Nashville, Tennessee",
+        "chart": "IS 2, CH 39"
+      }
+    ],
+    "en": [
+      {
+        "year": 2013,
+        "title": "Kaleo",
+        "label": "Sena",
+        "notes": "With \"Vor í Vaglaskógi\".",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vocals, guitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1",
+        "sales": "Platinum in Iceland"
+      },
+      {
+        "year": 2016,
+        "title": "A/B",
+        "label": "Elektra",
+        "notes": "The breakthrough, with \"Way Down We Go\" and \"No Good\".",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vocals, guitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": "0-7IHOXkiV8",
+        "chart": "US 16, CA 2, UK 27",
+        "sales": "Over one million, platinum in the US"
+      },
+      {
+        "year": 2021,
+        "title": "Surface Sounds",
+        "label": "Elektra",
+        "notes": "A bigger sound, the same voice.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vocals, guitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Drums"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Harmonica"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1, CH 4, UK 34"
+      },
+      {
+        "year": 2025,
+        "title": "Mixed Emotions",
+        "label": "Elektra",
+        "notes": "Closes with a mother's lullaby.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Vocals, guitar"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Drums"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Harmonica"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Eddie Spear, Shawn Everett, JJ Julius Son",
+        "studio": "Nashville, Tennessee",
+        "chart": "IS 2, CH 39"
+      }
+    ],
+    "sv": [
+      {
+        "year": 2013,
+        "title": "Kaleo",
+        "label": "Sena",
+        "notes": "Med \"Vor í Vaglaskógi\".",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Sång, gitarr"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1",
+        "sales": "Platina på Island"
+      },
+      {
+        "year": 2016,
+        "title": "A/B",
+        "label": "Elektra",
+        "notes": "Genombrottet, med \"Way Down We Go\" och \"No Good\".",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Sång, gitarr"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": "0-7IHOXkiV8",
+        "chart": "US 16, CA 2, UK 27",
+        "sales": "Över en miljon, platina i USA"
+      },
+      {
+        "year": 2021,
+        "title": "Surface Sounds",
+        "label": "Elektra",
+        "notes": "Större ljud, samma röst.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Sång, gitarr"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trummor"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Munspel"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1, CH 4, UK 34"
+      },
+      {
+        "year": 2025,
+        "title": "Mixed Emotions",
+        "label": "Elektra",
+        "notes": "Slutar med mammas vaggvisa.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Sång, gitarr"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Trummor"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Munspel"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Eddie Spear, Shawn Everett, JJ Julius Son",
+        "studio": "Nashville, Tennessee",
+        "chart": "IS 2, CH 39"
+      }
+    ],
+    "de": [
+      {
+        "year": 2013,
+        "title": "Kaleo",
+        "label": "Sena",
+        "notes": "Mit „Vor í Vaglaskógi“.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Gesang, Gitarre"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1",
+        "sales": "Platin in Island"
+      },
+      {
+        "year": 2016,
+        "title": "A/B",
+        "label": "Elektra",
+        "notes": "Der Durchbruch, mit „Way Down We Go“ und „No Good“.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Gesang, Gitarre"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": "0-7IHOXkiV8",
+        "chart": "US 16, CA 2, UK 27",
+        "sales": "Über eine Million, Platin in den USA"
+      },
+      {
+        "year": 2021,
+        "title": "Surface Sounds",
+        "label": "Elektra",
+        "notes": "Größerer Sound, dieselbe Stimme.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Gesang, Gitarre"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Schlagzeug"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Mundharmonika"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1, CH 4, UK 34"
+      },
+      {
+        "year": 2025,
+        "title": "Mixed Emotions",
+        "label": "Elektra",
+        "notes": "Endet mit Mutters Wiegenlied.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Gesang, Gitarre"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Schlagzeug"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Mundharmonika"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Eddie Spear, Shawn Everett, JJ Julius Son",
+        "studio": "Nashville, Tennessee",
+        "chart": "IS 2, CH 39"
+      }
+    ],
+    "pl": [
+      {
+        "year": 2013,
+        "title": "Kaleo",
+        "label": "Sena",
+        "notes": "Z „Vor í Vaglaskógi”.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Śpiew, gitara"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1",
+        "sales": "Platyna w Islandii"
+      },
+      {
+        "year": 2016,
+        "title": "A/B",
+        "label": "Elektra",
+        "notes": "Przełom, z „Way Down We Go” i „No Good”.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Śpiew, gitara"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": "0-7IHOXkiV8",
+        "chart": "US 16, CA 2, UK 27",
+        "sales": "Ponad milion, platyna w USA"
+      },
+      {
+        "year": 2021,
+        "title": "Surface Sounds",
+        "label": "Elektra",
+        "notes": "Większe brzmienie, ten sam głos.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Śpiew, gitara"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Perkusja"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Harmonijka"
+          }
+        ],
+        "youtube_id": "",
+        "chart": "IS 1, CH 4, UK 34"
+      },
+      {
+        "year": 2025,
+        "title": "Mixed Emotions",
+        "label": "Elektra",
+        "notes": "Kończy się kołysanką mamy.",
+        "musicians": [
+          {
+            "name": "Jökull Júlíusson",
+            "instrument": "Śpiew, gitara"
+          },
+          {
+            "name": "Rubin Pollock",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Daníel Ægir Kristjánsson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Davíð Antonsson",
+            "instrument": "Perkusja"
+          },
+          {
+            "name": "Þorleifur Gaukur Davíðsson",
+            "instrument": "Harmonijka"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Eddie Spear, Shawn Everett, JJ Julius Son",
+        "studio": "Nashville, Tennessee",
+        "chart": "IS 2, CH 39"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Way Down We Go (Official Music Video)",
+      "youtube_id": "0-7IHOXkiV8",
+      "channel": "KALEO"
+    },
+    {
+      "kind": "more",
+      "title": "Save Yourself (Live at Fjallsárlón)",
+      "youtube_id": "oCi0RHLrauU",
+      "channel": "KALEO"
+    },
+    {
+      "kind": "more",
+      "title": "Way Down We Go (live by the Colosseum)",
+      "youtube_id": "dA0qzIyJ3lk",
+      "channel": "KALEO"
+    },
+    {
+      "kind": "more",
+      "title": "Way Down We Go (live at KROQ)",
+      "youtube_id": "ZOZFvoeMWek",
+      "channel": "KALEO"
+    },
+    {
+      "kind": "more",
+      "title": "Live at Pinkpop 2022",
+      "youtube_id": "hE6J6MDN8Po",
+      "channel": "3voor12"
+    },
+    {
+      "kind": "more",
+      "title": "Way Down We Go (live on 89.3 The Current)",
+      "youtube_id": "sZ5SI6n1Ljs",
+      "channel": "The Current"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Way Down We Go",
+      "youtube_id": "0-7IHOXkiV8",
+      "channel": "KALEO"
+    },
+    {
+      "title": "Save Yourself (Live)",
+      "youtube_id": "oCi0RHLrauU",
+      "channel": "KALEO"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Kaleo — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kaleo_(band)"
+    },
+    {
+      "title": "KALEO — Red Light Management",
+      "url": "https://redlightmanagement.com/artists/kaleo/"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=KALEO"
+    }
+  ],
+  "related_slugs": [
+    "the-vintage-caravan",
+    "bjorn-berge",
+    "son-house",
+    "daniel-norgren"
+  ],
+  "booking_info": {
+    "booking_agency": "WME",
+    "agent_name": "Seth Seigle (Nord-Amerika), Sean McHugh (resten av verden)",
+    "booking_email": "smchugh@wmeagency.com",
+    "booking_phone": null,
+    "booking_url": "https://redlightmanagement.com/artists/kaleo/",
+    "source_url": "https://redlightmanagement.com/artists/kaleo/",
+    "note": "Nord-Amerika: SSeigle@wmeagency.com. Management: Red Light Management, steve.markoff@redlightmanagement.com."
+  }
+}

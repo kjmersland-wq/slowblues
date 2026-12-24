@@ -1,0 +1,909 @@
+{
+  "slug": "bror-gunnar-jansson",
+  "name": "Bror Gunnar Jansson",
+  "tag": "Modern",
+  "era": "Modern Era",
+  "region": "Nordic",
+  "country": "Sweden",
+  "base_path": "/artists",
+  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Bror_Gunnar_Jansson_2017.jpg?width=1200",
+  "image_credit": "Photo: Sofie Sigrinn, 2017 (Wikimedia Commons, CC BY-SA 4.0)",
+  "styles": [
+    "Nordic Blues",
+    "Delta Blues",
+    "Roots Blues"
+  ],
+  "labels": [
+    "The Greatest Records",
+    "Normandeep Blues Records",
+    "Playground"
+  ],
+  "instruments_simple": [
+    "Vocals",
+    "Guitar",
+    "Drums"
+  ],
+  "active_years": "2012–present",
+  "origin": "Gothenburg, Sweden",
+  "born": "July 7, 1986, Lerum, Sweden",
+  "birth_place": "Lerum, Sweden",
+  "website_url": "https://brorgunnar.com",
+  "short": "One man, a whole band, and a murder or two in the lyrics.",
+  "short_no": "Ett menneske, ett helt band, og et mord eller to i teksten.",
+  "biography_no": "Han sitter på en stol i dress, med tromme under foten og gitar i fanget. Ser snill ut. Så åpner han munnen, og du ser deg over skulderen. Bror Gunnar Jansson fra Göteborg er et enmannsband, men det høres ut som en hel begravelse med fest etterpå.\n\nMusikken fikk han inn med melka. Faren Kjell Jansson er bassist og har spilt med navn som Chet Baker og Dexter Gordon, søsteren spiller fiolin, og bestefar Bror hadde trekkspill. Selv valgte han den gamle Delta-bluesen og bygde den om til sin egen, med svenske skoger, ulver og virkelige forbrytelser i tekstene.\n\nDebuten kom i 2012, og med «Moan Snake Moan» åpnet Frankrike armene. Det prestisjetunge Charles Cros-akademiet ga den sitt Coup de Cœur, og han har solgt over 25 000 plater der nede. Franskmenn vet å sette pris på mørk sjokolade. Siden kom «And the Great Unknown» og «They Found My Body in a Bag», som er akkurat så koselig som den høres ut.\n\nI 2022 ga han ut en hel plate til ære for Blind Willie Johnson, og på «People!» fra 2025 er det mer band i bildet. Men kjernen er den samme: en mann, en stol og en fot som ikke gir seg. Hør «God Have Mercy» med lyset på.",
+  "influence_no": "Jansson har gjort enmannsbandet farlig igjen, og gitt Delta-bluesen en svensk skog å gå seg vill i.",
+  "seo_description_no": "Bror Gunnar Jansson: Ett menneske, ett helt band, og et mord eller to i teksten. Les historien, se videoene og gå gjennom platene.",
+  "short_en": "One man, a whole band, and a murder or two in the lyrics.",
+  "biography_en": "He sits on a chair in a suit, a drum under his foot and a guitar in his lap. Looks kind. Then he opens his mouth, and you glance over your shoulder. Bror Gunnar Jansson from Gothenburg is a one-man band, but he sounds like a whole funeral with the party afterwards.\n\nMusic came with the milk. His father, Kjell Jansson, is a bass player who has worked with names like Chet Baker and Dexter Gordon, his sister plays the violin, and grandfather Bror had an accordion. He himself chose the old Delta blues and rebuilt it as his own, with Swedish forests, wolves and real crimes in the lyrics.\n\nThe debut came in 2012, and with \"Moan Snake Moan\" France opened its arms. The prestigious Charles Cros academy gave it its Coup de Cœur, and he has sold more than 25,000 records down there. The French know how to appreciate dark chocolate. Then came \"And the Great Unknown\" and \"They Found My Body in a Bag\", which is exactly as cosy as it sounds.\n\nIn 2022 he put out a whole record in honour of Blind Willie Johnson, and on \"People!\" from 2025 there is more of a band in the picture. But the core is the same: a man, a chair and a foot that won't quit. Listen to \"God Have Mercy\" with the lights on.",
+  "influence_en": "Jansson has made the one-man band dangerous again and given the Delta blues a Swedish forest to get lost in.",
+  "seo_description_en": "Bror Gunnar Jansson: One man, a whole band, and a murder or two in the lyrics. Read the story, watch the videos and dig through the records.",
+  "short_sv": "En man, ett helt band, och ett mord eller två i texten.",
+  "biography_sv": "Han sitter på en stol i kostym, med trumma under foten och gitarr i knät. Ser snäll ut. Så öppnar han munnen, och man kastar en blick över axeln. Bror Gunnar Jansson från Göteborg är ett enmansband, men det låter som en hel begravning med fest efteråt.\n\nMusiken fick han med modersmjölken. Pappa Kjell Jansson är basist och har spelat med namn som Chet Baker och Dexter Gordon, systern spelar fiol, och farfar Bror hade dragspel. Själv valde han den gamla Deltabluesen och byggde om den till sin egen, med svenska skogar, vargar och verkliga brott i texterna.\n\nDebuten kom 2012, och med \"Moan Snake Moan\" öppnade Frankrike famnen. Den prestigefyllda Charles Cros-akademin gav den sitt Coup de Cœur, och han har sålt över 25 000 skivor där nere. Fransmännen vet att uppskatta mörk choklad. Sedan kom \"And the Great Unknown\" och \"They Found My Body in a Bag\", som är precis så mysig som den låter.\n\n2022 gav han ut en hel skiva till Blind Willie Johnsons ära, och på \"People!\" från 2025 är det mer band i bilden. Men kärnan är densamma: en man, en stol och en fot som inte ger sig. Lyssna på \"God Have Mercy\" med lampan tänd.",
+  "influence_sv": "Jansson har gjort enmansbandet farligt igen och gett Deltabluesen en svensk skog att gå vilse i.",
+  "seo_description_sv": "Bror Gunnar Jansson: En man, ett helt band, och ett mord eller två i texten. Läs historien, se videorna och gå igenom skivorna.",
+  "short_de": "Ein Mann, eine ganze Band und ein, zwei Morde im Text.",
+  "biography_de": "Er sitzt im Anzug auf einem Stuhl, eine Trommel unter dem Fuß, die Gitarre auf dem Schoß. Sieht nett aus. Dann macht er den Mund auf, und man schaut über die Schulter. Bror Gunnar Jansson aus Göteborg ist eine Ein-Mann-Band, aber er klingt wie eine ganze Beerdigung samt Feier danach.\n\nDie Musik bekam er mit der Muttermilch. Vater Kjell Jansson ist Bassist und spielte mit Größen wie Chet Baker und Dexter Gordon, die Schwester spielt Geige, und Großvater Bror hatte ein Akkordeon. Er selbst entschied sich für den alten Delta-Blues und baute ihn zu seinem eigenen um, mit schwedischen Wäldern, Wölfen und echten Verbrechen in den Texten.\n\n2012 kam das Debüt, und bei „Moan Snake Moan“ breitete Frankreich die Arme aus. Die angesehene Académie Charles Cros verlieh ihr einen Coup de Cœur, und über 25.000 Platten hat er dort verkauft. Die Franzosen wissen dunkle Schokolade eben zu schätzen. Danach kamen „And the Great Unknown“ und „They Found My Body in a Bag“, und Letzteres ist genauso gemütlich, wie es klingt.\n\n2022 widmete er Blind Willie Johnson eine ganze Platte, und auf „People!“ von 2025 ist mehr Band zu hören. Der Kern bleibt: ein Mann, ein Stuhl und ein Fuß, der nicht aufhört. Hör „God Have Mercy“ lieber bei Licht.",
+  "influence_de": "Jansson hat die Ein-Mann-Band wieder gefährlich gemacht und dem Delta-Blues einen schwedischen Wald zum Verlaufen geschenkt.",
+  "seo_description_de": "Bror Gunnar Jansson: Ein Mann, eine ganze Band und ein, zwei Morde im Text. Die Geschichte, die Videos und die Platten.",
+  "short_pl": "Jeden człowiek, cały zespół i morderstwo albo dwa w tekście.",
+  "biography_pl": "Siedzi na krześle w garniturze, pod stopą bęben, na kolanach gitara. Wygląda na miłego. Potem otwiera usta i oglądasz się za siebie. Bror Gunnar Jansson z Göteborga to jednoosobowa orkiestra, ale brzmi jak cały pogrzeb razem ze stypą.\n\nMuzykę wyssał z mlekiem matki. Ojciec, Kjell Jansson, jest kontrabasistą i grał z takimi postaciami jak Chet Baker i Dexter Gordon, siostra gra na skrzypcach, a dziadek Bror miał akordeon. On sam wybrał stary blues z Delty i przebudował go po swojemu, ze szwedzkim lasem, wilkami i prawdziwymi zbrodniami w tekstach.\n\nDebiut wyszedł w 2012 roku, a przy „Moan Snake Moan” Francja otworzyła ramiona. Prestiżowa Akademia Charles'a Crosa przyznała płycie Coup de Cœur, a on sprzedał tam ponad 25 tysięcy albumów. Francuzi znają się na gorzkiej czekoladzie. Potem były „And the Great Unknown” i „They Found My Body in a Bag”, dokładnie tak przytulne, jak brzmi tytuł.\n\nW 2022 roku nagrał całą płytę ku czci Blind Williego Johnsona, a na „People!” z 2025 roku słychać więcej zespołu. Sedno się nie zmienia: człowiek, krzesło i stopa, która nie odpuszcza. „God Have Mercy” słuchaj przy zapalonym świetle.",
+  "influence_pl": "Jansson sprawił, że jednoosobowa orkiestra znów jest niebezpieczna, i dał bluesowi z Delty szwedzki las, w którym można zabłądzić.",
+  "seo_description_pl": "Bror Gunnar Jansson: Jeden człowiek, cały zespół i morderstwo albo dwa w tekście. Historia, wideo i przegląd płyt.",
+  "signature_songs": [
+    "God Have Mercy",
+    "Moan Snake Moan",
+    "Killer on the Loose",
+    "Body in a Bag"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "God Have Mercy",
+      "Moan Snake Moan",
+      "Killer on the Loose",
+      "Body in a Bag"
+    ],
+    "en": [
+      "God Have Mercy",
+      "Moan Snake Moan",
+      "Killer on the Loose",
+      "Body in a Bag"
+    ],
+    "sv": [
+      "God Have Mercy",
+      "Moan Snake Moan",
+      "Killer on the Loose",
+      "Body in a Bag"
+    ],
+    "de": [
+      "God Have Mercy",
+      "Moan Snake Moan",
+      "Killer on the Loose",
+      "Body in a Bag"
+    ],
+    "pl": [
+      "God Have Mercy",
+      "Moan Snake Moan",
+      "Killer on the Loose",
+      "Body in a Bag"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Muddy Waters",
+      "Charley Patton",
+      "Blind Willie Johnson",
+      "Delta blues"
+    ],
+    "en": [
+      "Muddy Waters",
+      "Charley Patton",
+      "Blind Willie Johnson",
+      "Delta blues"
+    ],
+    "sv": [
+      "Muddy Waters",
+      "Charley Patton",
+      "Blind Willie Johnson",
+      "Deltablues"
+    ],
+    "de": [
+      "Muddy Waters",
+      "Charley Patton",
+      "Blind Willie Johnson",
+      "Delta-Blues"
+    ],
+    "pl": [
+      "Muddy Waters",
+      "Charley Patton",
+      "Blind Willie Johnson",
+      "Blues z Delty"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "2012: Debutalbumet kommer ut.",
+      "2014: «Moan Snake Moan» slår an i Frankrike.",
+      "2019: «They Found My Body in a Bag».",
+      "2022: Hyller Blind Willie Johnson.",
+      "2025: «People!» med ni nye låter."
+    ],
+    "en": [
+      "2012: The debut album is released.",
+      "2014: \"Moan Snake Moan\" catches on in France.",
+      "2019: \"They Found My Body in a Bag\".",
+      "2022: Salutes Blind Willie Johnson.",
+      "2025: \"People!\" with nine new songs."
+    ],
+    "sv": [
+      "2012: Debutalbumet släpps.",
+      "2014: \"Moan Snake Moan\" slår igenom i Frankrike.",
+      "2019: \"They Found My Body in a Bag\".",
+      "2022: Hyllar Blind Willie Johnson.",
+      "2025: \"People!\" med nio nya låtar."
+    ],
+    "de": [
+      "2012: Das Debütalbum erscheint.",
+      "2014: „Moan Snake Moan“ kommt in Frankreich an.",
+      "2019: „They Found My Body in a Bag“.",
+      "2022: Verneigt sich vor Blind Willie Johnson.",
+      "2025: „People!“ mit neun neuen Songs."
+    ],
+    "pl": [
+      "2012: Ukazuje się debiutancki album.",
+      "2014: „Moan Snake Moan” zdobywa Francję.",
+      "2019: „They Found My Body in a Bag”.",
+      "2022: Składa hołd Blind Williemu Johnsonowi.",
+      "2025: „People!” z dziewięcioma nowymi utworami."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "Han ga en gang ut en åttetommers plate i bare 49 eksemplarer. Den femtiende har noen sikkert drept for.",
+      "Flere av låtene bygger på virkelige kriminalsaker. Han leser avisa på en annen måte enn oss."
+    ],
+    "en": [
+      "He once released an eight-inch record in just 49 copies. Someone has probably killed for the fiftieth.",
+      "Several of the songs are built on real criminal cases. He reads the paper differently from the rest of us."
+    ],
+    "sv": [
+      "Han gav en gång ut en åttatumsskiva i bara 49 exemplar. Den femtionde har någon säkert mördat för.",
+      "Flera av låtarna bygger på verkliga brottsfall. Han läser tidningen på ett annat sätt än vi."
+    ],
+    "de": [
+      "Er brachte einmal eine Acht-Zoll-Platte in nur 49 Exemplaren heraus. Für das fünfzigste hat bestimmt jemand gemordet.",
+      "Mehrere Songs beruhen auf echten Kriminalfällen. Er liest die Zeitung anders als wir."
+    ],
+    "pl": [
+      "Wydał kiedyś ośmiocalową płytę w zaledwie 49 egzemplarzach. Za pięćdziesiąty pewnie ktoś zabił.",
+      "Kilka piosenek opiera się na prawdziwych sprawach kryminalnych. On inaczej czyta gazetę niż my."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Det Blev Handgemäng",
+        "note": "Bandet hans når én mann ikke er nok."
+      }
+    ],
+    "en": [
+      {
+        "name": "Det Blev Handgemäng",
+        "note": "His band for when one man isn't enough."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Det Blev Handgemäng",
+        "note": "Hans band när en man inte räcker."
+      }
+    ],
+    "de": [
+      {
+        "name": "Det Blev Handgemäng",
+        "note": "Seine Band, wenn ein Mann nicht genügt."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Det Blev Handgemäng",
+        "note": "Jego zespół, gdy jeden człowiek to za mało."
+      }
+    ]
+  },
+  "family_i18n": {
+    "no": [
+      {
+        "relation": "Far",
+        "name": "Kjell Jansson",
+        "note": "Bassist med lang fartstid i jazzen."
+      }
+    ],
+    "en": [
+      {
+        "relation": "Father",
+        "name": "Kjell Jansson",
+        "note": "Bassist with many years in jazz."
+      }
+    ],
+    "sv": [
+      {
+        "relation": "Far",
+        "name": "Kjell Jansson",
+        "note": "Basist med lång erfarenhet i jazzen."
+      }
+    ],
+    "de": [
+      {
+        "relation": "Vater",
+        "name": "Kjell Jansson",
+        "note": "Bassist mit vielen Jahren Jazz auf dem Buckel."
+      }
+    ],
+    "pl": [
+      {
+        "relation": "Ojciec",
+        "name": "Kjell Jansson",
+        "note": "Kontrabasista z długim jazzowym stażem."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [
+      {
+        "year": 2014,
+        "title": "Académie Charles Cros",
+        "category": "Coup de Cœur for «Moan Snake Moan»."
+      }
+    ],
+    "en": [
+      {
+        "year": 2014,
+        "title": "Académie Charles Cros",
+        "category": "Coup de Cœur for \"Moan Snake Moan\"."
+      }
+    ],
+    "sv": [
+      {
+        "year": 2014,
+        "title": "Académie Charles Cros",
+        "category": "Coup de Cœur för \"Moan Snake Moan\"."
+      }
+    ],
+    "de": [
+      {
+        "year": 2014,
+        "title": "Académie Charles Cros",
+        "category": "Coup de Cœur für „Moan Snake Moan“."
+      }
+    ],
+    "pl": [
+      {
+        "year": 2014,
+        "title": "Académie Charles Cros",
+        "category": "Coup de Cœur za „Moan Snake Moan”."
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 2012,
+        "title": "Bror Gunnar Jansson",
+        "label": "The Greatest Records",
+        "notes": "Debuten, mørk og naken.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Moan Snake Moan",
+        "label": "Normandeep Blues Records",
+        "notes": "Coup de Cœur fra Académie Charles Cros.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2017,
+        "title": "And the Great Unknown, Part I & II",
+        "label": "Normandeep Blues Records",
+        "notes": "To deler, én lang skygge.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2019,
+        "title": "They Found My Body in a Bag",
+        "label": "Playground",
+        "notes": "Krim på vinyl.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": "9nMprQ4jhvo"
+      },
+      {
+        "year": 2021,
+        "title": "Faceless Evil, Nameless Fear",
+        "label": "Playground",
+        "notes": "Tittelen lover ikke for mye.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2022,
+        "title": "For Blind Willie",
+        "label": null,
+        "notes": "Et dypt bukk for Blind Willie Johnson.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2024,
+        "title": "Moan Snake Moan, Part I–III",
+        "label": null,
+        "notes": "Slangen vender tilbake.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": "hNeZ8eGIZfk"
+      },
+      {
+        "year": 2025,
+        "title": "People!",
+        "label": null,
+        "notes": "Ni låter om oss mennesker.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vokal, gitar"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "en": [
+      {
+        "year": 2012,
+        "title": "Bror Gunnar Jansson",
+        "label": "The Greatest Records",
+        "notes": "The debut, dark and bare.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Moan Snake Moan",
+        "label": "Normandeep Blues Records",
+        "notes": "Coup de Cœur from the Académie Charles Cros.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2017,
+        "title": "And the Great Unknown, Part I & II",
+        "label": "Normandeep Blues Records",
+        "notes": "Two parts, one long shadow.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2019,
+        "title": "They Found My Body in a Bag",
+        "label": "Playground",
+        "notes": "Crime on vinyl.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": "9nMprQ4jhvo"
+      },
+      {
+        "year": 2021,
+        "title": "Faceless Evil, Nameless Fear",
+        "label": "Playground",
+        "notes": "The title doesn't oversell it.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2022,
+        "title": "For Blind Willie",
+        "label": null,
+        "notes": "A deep bow to Blind Willie Johnson.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2024,
+        "title": "Moan Snake Moan, Part I–III",
+        "label": null,
+        "notes": "The snake returns.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": "hNeZ8eGIZfk"
+      },
+      {
+        "year": 2025,
+        "title": "People!",
+        "label": null,
+        "notes": "Nine songs about us humans.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Vocals, guitar"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "sv": [
+      {
+        "year": 2012,
+        "title": "Bror Gunnar Jansson",
+        "label": "The Greatest Records",
+        "notes": "Debuten, mörk och naken.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Moan Snake Moan",
+        "label": "Normandeep Blues Records",
+        "notes": "Coup de Cœur från Académie Charles Cros.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2017,
+        "title": "And the Great Unknown, Part I & II",
+        "label": "Normandeep Blues Records",
+        "notes": "Två delar, en lång skugga.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2019,
+        "title": "They Found My Body in a Bag",
+        "label": "Playground",
+        "notes": "Krim på vinyl.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": "9nMprQ4jhvo"
+      },
+      {
+        "year": 2021,
+        "title": "Faceless Evil, Nameless Fear",
+        "label": "Playground",
+        "notes": "Titeln lovar inte för mycket.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2022,
+        "title": "For Blind Willie",
+        "label": null,
+        "notes": "En djup bugning för Blind Willie Johnson.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2024,
+        "title": "Moan Snake Moan, Part I–III",
+        "label": null,
+        "notes": "Ormen är tillbaka.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": "hNeZ8eGIZfk"
+      },
+      {
+        "year": 2025,
+        "title": "People!",
+        "label": null,
+        "notes": "Nio låtar om oss människor.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Sång, gitarr"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "de": [
+      {
+        "year": 2012,
+        "title": "Bror Gunnar Jansson",
+        "label": "The Greatest Records",
+        "notes": "Das Debüt, dunkel und nackt.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Moan Snake Moan",
+        "label": "Normandeep Blues Records",
+        "notes": "Coup de Cœur der Académie Charles Cros.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2017,
+        "title": "And the Great Unknown, Part I & II",
+        "label": "Normandeep Blues Records",
+        "notes": "Zwei Teile, ein langer Schatten.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2019,
+        "title": "They Found My Body in a Bag",
+        "label": "Playground",
+        "notes": "Krimi auf Vinyl.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": "9nMprQ4jhvo"
+      },
+      {
+        "year": 2021,
+        "title": "Faceless Evil, Nameless Fear",
+        "label": "Playground",
+        "notes": "Der Titel verspricht nicht zu viel.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2022,
+        "title": "For Blind Willie",
+        "label": null,
+        "notes": "Eine tiefe Verbeugung vor Blind Willie Johnson.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2024,
+        "title": "Moan Snake Moan, Part I–III",
+        "label": null,
+        "notes": "Die Schlange kehrt zurück.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": "hNeZ8eGIZfk"
+      },
+      {
+        "year": 2025,
+        "title": "People!",
+        "label": null,
+        "notes": "Neun Songs über uns Menschen.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Gesang, Gitarre"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "pl": [
+      {
+        "year": 2012,
+        "title": "Bror Gunnar Jansson",
+        "label": "The Greatest Records",
+        "notes": "Debiut, mroczny i surowy.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Moan Snake Moan",
+        "label": "Normandeep Blues Records",
+        "notes": "Coup de Cœur Akademii Charles'a Crosa.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2017,
+        "title": "And the Great Unknown, Part I & II",
+        "label": "Normandeep Blues Records",
+        "notes": "Dwie części, jeden długi cień.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2019,
+        "title": "They Found My Body in a Bag",
+        "label": "Playground",
+        "notes": "Kryminał na winylu.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": "9nMprQ4jhvo"
+      },
+      {
+        "year": 2021,
+        "title": "Faceless Evil, Nameless Fear",
+        "label": "Playground",
+        "notes": "Tytuł nie obiecuje za dużo.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2022,
+        "title": "For Blind Willie",
+        "label": null,
+        "notes": "Głęboki ukłon dla Blind Williego Johnsona.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2024,
+        "title": "Moan Snake Moan, Part I–III",
+        "label": null,
+        "notes": "Wąż powraca.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": "hNeZ8eGIZfk"
+      },
+      {
+        "year": 2025,
+        "title": "People!",
+        "label": null,
+        "notes": "Dziewięć piosenek o nas, ludziach.",
+        "musicians": [
+          {
+            "name": "Bror Gunnar Jansson",
+            "instrument": "Śpiew, gitara"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "God Have Mercy",
+      "youtube_id": "NDTtxnXxB60",
+      "channel": "Bror Gunnar Jansson"
+    },
+    {
+      "kind": "more",
+      "title": "Moan Snake Moan, Pt. III",
+      "youtube_id": "hNeZ8eGIZfk",
+      "channel": "Bror Gunnar Jansson"
+    },
+    {
+      "kind": "more",
+      "title": "Killer on the Loose",
+      "youtube_id": "7BySVOM-GGw",
+      "channel": "Bror Gunnar Jansson"
+    },
+    {
+      "kind": "more",
+      "title": "Body in a Bag",
+      "youtube_id": "9nMprQ4jhvo",
+      "channel": "Bror Gunnar Jansson"
+    },
+    {
+      "kind": "more",
+      "title": "Mystery Train",
+      "youtube_id": "4CU4mJw6b2M",
+      "channel": "Bror Gunnar Jansson"
+    },
+    {
+      "kind": "more",
+      "title": "Blues for Belton",
+      "youtube_id": "8sJWIY09CUQ",
+      "channel": "Bror Gunnar Jansson"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Cotton-Eyed Joe",
+      "youtube_id": "Pl0vFkUIvKE",
+      "channel": "Bror Gunnar Jansson"
+    },
+    {
+      "title": "Right Place Wrong Time",
+      "youtube_id": "f_USeSwPG5E",
+      "channel": "Bror Gunnar Jansson"
+    },
+    {
+      "title": "Please!",
+      "youtube_id": "7b_DXA_J5N8",
+      "channel": "Bror Gunnar Jansson"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Bror Gunnar Jansson — Heyday Media Group",
+      "url": "https://www.heydaymediagroup.com/"
+    },
+    {
+      "title": "Bror Gunnar Jansson — Manmade Music",
+      "url": "https://manmade-music.com/2026/10/10/bror-gunnar-jansson"
+    },
+    {
+      "title": "Bror Gunnar Jansson — official site",
+      "url": "https://brorgunnar.com"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Bror+Gunnar+Jansson"
+    }
+  ],
+  "related_slugs": [
+    "blind-willie-johnson",
+    "muddy-waters",
+    "daniel-norgren",
+    "son-house"
+  ],
+  "booking_info": {
+    "booking_agency": "Heyday Media Group",
+    "agent_name": null,
+    "booking_email": null,
+    "booking_phone": null,
+    "booking_url": "https://www.heydaymediagroup.com/contact",
+    "source_url": "https://www.heydaymediagroup.com/contact",
+    "note": null
+  }
+}
