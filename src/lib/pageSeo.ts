@@ -1,0 +1,74 @@
+import { IMG } from "@/data/images";
+import { OG_LOCALE, SUPPORTED_LOCALES, localizedPath, type ArtistLocale } from "@/lib/locale";
+
+const SITE = "https://www.slow-blues.com";
+
+type PageText = { title: string; description: string };
+
+// Pages with the same content in all five languages: English at the unprefixed
+// URL, the others at /no, /sv, /de and /pl.
+export const PAGE_SEO = {
+  "/history": {
+    image: IMG.cottonField,
+    text: {
+      en: { title: "The Story of the Blues — SlowBlues", description: "From Mississippi cotton fields to Chicago's electric clubs — the real story of the blues, one chapter at a time." },
+      no: { title: "Bluesens historie, fra 1865 til i dag — SlowBlues", description: "Fra bomullsmarkene i Mississippi til de elektriske klubbene i Chicago: historien om bluesen, kapittel for kapittel, med tidslinje år for år." },
+      sv: { title: "Bluesens historia, från 1865 till i dag — SlowBlues", description: "Från bomullsfälten i Mississippi till de elektriska klubbarna i Chicago: berättelsen om bluesen, kapitel för kapitel, med tidslinje år för år." },
+      de: { title: "Die Geschichte des Blues, von 1865 bis heute — SlowBlues", description: "Von den Baumwollfeldern in Mississippi bis zu den elektrischen Clubs in Chicago: die Geschichte des Blues, Kapitel für Kapitel, mit Zeitleiste Jahr für Jahr." },
+      pl: { title: "Historia bluesa od 1865 roku do dziś — SlowBlues", description: "Od pól bawełny w Missisipi po elektryczne kluby Chicago: historia bluesa, rozdział po rozdziale, z osią czasu rok po roku." },
+    },
+  },
+  "/styles": {
+    image: IMG.guitar,
+    text: {
+      en: { title: "Blues Styles Explained: Delta, Chicago, Texas & More — SlowBlues", description: "Delta, Chicago, Texas, British, Piedmont, Jump, Soul, Modern — the dialects of the blues, and what makes each one sing." },
+      no: { title: "Bluesstiler forklart: Delta, Chicago, Texas og flere — SlowBlues", description: "Delta, Chicago, Texas, britisk, Piedmont, jump, soul og moderne: bluesens dialekter, hvordan de låter, og hvem du bør høre på." },
+      sv: { title: "Bluesstilar förklarade: Delta, Chicago, Texas och fler — SlowBlues", description: "Delta, Chicago, Texas, brittisk, Piedmont, jump, soul och modern: bluesens dialekter, hur de låter och vem du bör lyssna på." },
+      de: { title: "Blues-Stile erklärt: Delta, Chicago, Texas und mehr — SlowBlues", description: "Delta, Chicago, Texas, British, Piedmont, Jump, Soul und Modern: die Dialekte des Blues, wie sie klingen und wen man hören sollte." },
+      pl: { title: "Style bluesa: Delta, Chicago, Teksas i inne — SlowBlues", description: "Delta, Chicago, Teksas, brytyjski, Piedmont, jump, soul i współczesny: dialekty bluesa, jak brzmią i kogo warto posłuchać." },
+    },
+  },
+  "/festivals": {
+    image: IMG.crowd,
+    text: {
+      en: { title: "Blues Festivals in Europe and the USA — SlowBlues", description: "The blues festivals worth packing a bag for — from Notodden, Mandal and Skånevik to Chicago, Memphis and Helena, Arkansas." },
+      no: { title: "Bluesfestivaler i Norge, Europa og USA — SlowBlues", description: "Bluesfestivalene det er verdt å pakke kofferten for, fra Notodden, Mandal og Skånevik til Chicago, Memphis og Helena i Arkansas." },
+      sv: { title: "Bluesfestivaler i Europa och USA — SlowBlues", description: "Bluesfestivalerna som är värda att packa väskan för, från Notodden, Mandal och Skånevik till Chicago, Memphis och Helena i Arkansas." },
+      de: { title: "Bluesfestivals in Europa und den USA — SlowBlues", description: "Bluesfestivals, für die sich das Kofferpacken lohnt: von Notodden, Mandal und Skånevik bis Chicago, Memphis und Helena in Arkansas." },
+      pl: { title: "Festiwale bluesowe w Europie i USA — SlowBlues", description: "Festiwale bluesowe, dla których warto spakować walizkę: od Notodden, Mandal i Skånevik po Chicago, Memphis i Helenę w Arkansas." },
+    },
+  },
+  "/reviews": {
+    image: IMG.vinyl,
+    text: {
+      en: { title: "Blues Album Reviews — SlowBlues", description: "In-depth blues album reviews, written and rated by editor Kjell Mersland." },
+      no: { title: "Anmeldelser av bluesplater — SlowBlues", description: "Grundige anmeldelser av bluesalbum, skrevet og vurdert av redaktør Kjell Mersland." },
+      sv: { title: "Recensioner av bluesskivor — SlowBlues", description: "Grundliga recensioner av bluesalbum, skrivna och betygsatta av redaktör Kjell Mersland." },
+      de: { title: "Rezensionen von Bluesalben — SlowBlues", description: "Ausführliche Rezensionen von Bluesalben, geschrieben und bewertet von Redakteur Kjell Mersland." },
+      pl: { title: "Recenzje płyt bluesowych — SlowBlues", description: "Szczegółowe recenzje płyt bluesowych, napisane i ocenione przez redaktora Kjella Merslanda." },
+    },
+  },
+} satisfies Record<string, { image: string; text: Record<ArtistLocale, PageText> }>;
+
+export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
+  const { image, text } = PAGE_SEO[path];
+  const { title, description } = text[locale];
+  const url = `${SITE}${localizedPath(path, locale)}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:image", content: image },
+      { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: OG_LOCALE[locale] },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${localizedPath(path, l)}` })),
+      { rel: "alternate", hreflang: "x-default", href: `${SITE}${localizedPath(path, "en")}` },
+    ],
+  };
+}

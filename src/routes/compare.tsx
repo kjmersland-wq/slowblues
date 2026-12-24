@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { STYLES } from "@/data/blues";
+import { styleIn } from "@/data/styleText";
 import { IMG } from "@/data/images";
 import { STYLE_EXAMPLES } from "@/data/styleExamples";
 import { useRef, useState } from "react";
@@ -21,8 +22,8 @@ function ComparePage() {
   const { t, lang } = useI18n();
   const [a, setA] = useState(STYLES[0].slug);
   const [b, setB] = useState(STYLES[1].slug);
-  const A = STYLES.find((s) => s.slug === a)!;
-  const B = STYLES.find((s) => s.slug === b)!;
+  const A = styleIn(STYLES.find((s) => s.slug === a)!, lang);
+  const B = styleIn(STYLES.find((s) => s.slug === b)!, lang);
 
   return (
     <PageShell>
@@ -39,9 +40,9 @@ function ComparePage() {
               <StyleName slug={s.slug} name={s.name} lang={lang} />
               <p className="text-sm text-muted-foreground mb-4">📍 {s.origin}</p>
               <p className="text-foreground/85 leading-relaxed mb-5">{s.desc}</p>
-              <Row label="Instruments" value={s.instruments.join(", ")} />
-              <Row label="Feel" value={s.feel} />
-              <Row label="Key artists" value={s.artists.join(" · ")} />
+              <Row label={tr(lang, { no: "Instrumenter", en: "Instruments", sv: "Instrument", de: "Instrumente", pl: "Instrumenty" })} value={s.instruments.join(", ")} />
+              <Row label={tr(lang, { no: "Lyd", en: "Feel", sv: "Ljud", de: "Klang", pl: "Brzmienie" })} value={s.feel} />
+              <Row label={tr(lang, { no: "Sentrale artister", en: "Key artists", sv: "Centrala artister", de: "Wichtige Künstler", pl: "Kluczowi artyści" })} value={s.artists.join(" · ")} />
             </div>
           ))}
         </div>

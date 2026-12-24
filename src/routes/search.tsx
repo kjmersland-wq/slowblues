@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n } from "@/i18n";
+import { localizedPath } from "@/lib/locale";
 import { siteSearch, type SearchResult } from "@/lib/search.functions";
 
 type SearchParams = { q?: string };
@@ -136,7 +137,7 @@ function SearchPage() {
                 {results.map((r) => (
                   <li key={r.id}>
                     <Link
-                      to={r.href as any}
+                      to={(localizedPath(r.href, lang) ?? r.href) as any}
                       className="flex items-center justify-between gap-3 bg-card/60 border border-border rounded-lg px-4 py-3 hover:border-gold/40 transition"
                     >
                       <span className="min-w-0">

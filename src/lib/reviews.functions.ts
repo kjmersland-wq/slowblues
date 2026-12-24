@@ -1,14 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
 import { parseJsonColumn } from "@/integrations/d1/client";
+import { REVIEW_LANGUAGE_COLUMNS } from "@/lib/reviewLocales";
 
 const LIST_COLUMNS =
-  "id,slug,artist_slug,artist_name,album_title,release_year,label,blues_style,cover_image,title_en,title_no,title_de,verdict_en,verdict_no,verdict_de,score_songwriting,score_instrumentation,score_production,total_score,published_at";
+  "id,slug,artist_slug,artist_name,album_title,release_year,label,blues_style,cover_image,title_en,title_no,title_sv,title_de,verdict_en,verdict_no,verdict_sv,verdict_de,score_songwriting,score_instrumentation,score_production,total_score,published_at";
 
 export const fetchPublishedReviews = createServerFn({ method: "GET" }).handler(async () => {
   const db = getDB();
   const { results } = await db
-    .prepare(`SELECT ${LIST_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY published_at DESC LIMIT 100`)
+    .prepare(`SELECT ${LIST_COLUMNS},${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY published_at DESC LIMIT 100`)
     .all<Record<string, any>>();
   return results ?? [];
 });
