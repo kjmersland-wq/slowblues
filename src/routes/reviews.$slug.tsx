@@ -4,11 +4,13 @@ import { PageShell } from "@/components/PageShell";
 import { CoverFallback } from "@/components/reviews/CoverFallback";
 import { fetchPublishedReviewBySlug } from "@/lib/reviews.functions";
 import { useI18n, tr } from "@/i18n";
-import { artistDetailPath } from "@/lib/locale";
+import { dict } from "@/i18n/dict";
+import { OG_LOCALE, artistDetailPath, homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { reviewLocales } from "@/lib/reviewLocales";
 import { Star, ArrowLeft, Calendar, Music } from "lucide-react";
 
 
-type Review = {
+export type Review = {
   id: string;
   slug: string;
   artist_slug: string | null;
@@ -46,9 +48,11 @@ type Review = {
   published_at: string | null;
   seo_title_en: string | null;
   seo_title_no: string | null;
+  seo_title_sv: string | null;
   seo_title_de: string | null;
   seo_description_en: string | null;
   seo_description_no: string | null;
+  seo_description_sv: string | null;
   seo_description_de: string | null;
 };
 
@@ -61,103 +65,121 @@ async function fetchReview(slug: string): Promise<Review | null> {
 }
 
 export const Route = createFileRoute("/reviews/$slug")({
-  component: ReviewDetailPage,
-  loader: async ({ params }) => {
-    const review = await fetchReview(params.slug);
-    if (!review) throw notFound();
-    return { review };
-  },
-  head: ({ params, loaderData }) => {
-    const r = loaderData?.review;
-    const canonical = `${SITE}/reviews/${params.slug}`;
-    if (!r) {
-      return { meta: [{ title: "Review — SlowBlues" }], links: [{ rel: "canonical", href: canonical }] };
-    }
-    const scoreLabel = r.total_score != null ? ` (${r.total_score.toFixed(1)})` : "";
-    const title = r.seo_title_en || `${r.artist_name} — ${r.album_title}${scoreLabel} | SlowBlues`;
-    const description =
-      r.seo_description_en || r.verdict_en || `${r.artist_name}'s ${r.album_title} — the verdict, on SlowBlues.`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:url", content: canonical },
-        { property: "og:type", content: "article" },
-        ...(r.cover_image
-          ? [
-              { property: "og:image", content: r.cover_image },
-              { name: "twitter:image", content: r.cover_image },
-              { name: "twitter:card", content: "summary_large_image" },
-            ]
-          : []),
-      ],
-      links: [{ rel: "canonical", href: canonical }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Review",
-            itemReviewed: {
-              "@type": "MusicAlbum",
-              name: r.album_title,
-              byArtist: { "@type": "MusicGroup", name: r.artist_name },
-              datePublished: r.release_year?.toString(),
-              ...(r.blues_style ? { genre: r.blues_style } : {}),
-              ...(r.label ? { recordLabel: r.label } : {}),
-              ...(r.cover_image ? { image: r.cover_image } : {}),
-            },
-            reviewRating: r.total_score
-              ? { "@type": "Rating", ratingValue: r.total_score, bestRating: 10, worstRating: 0 }
-              : undefined,
-            author: { "@type": "Person", name: r.reviewer || "Kjell Mersland" },
-            datePublished: r.published_at,
-            reviewBody: r.verdict_en ?? r.body_en?.slice(0, 280),
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-              { "@type": "ListItem", position: 2, name: "Reviews", item: `${SITE}/reviews` },
-              { "@type": "ListItem", position: 3, name: r.album_title, item: canonical },
-            ],
-          }),
-        },
-      ],
-    };
-  },
-  notFoundComponent: () => {
-    const { lang } = useI18n();
-    return (
-      <PageShell>
-        <div className="max-w-2xl mx-auto px-6 py-24 text-center">
-          <h1 className="font-display text-3xl mb-3">
-            {tr(lang, { no: "Fant ikke anmeldelsen", en: "Review not found", sv: "Recensionen hittades inte", de: "Rezension nicht gefunden", pl: "Nie znaleziono recenzji" })}
-          </h1>
-          <p className="text-muted-foreground mb-6">
-            {tr(lang, {
-              no: "Denne anmeldelsen kan ha blitt flyttet, eller er ikke publisert ennå.",
-              en: "This review may have been moved or is not yet published.",
-              sv: "Den här recensionen kan ha flyttats eller är inte publicerad än.",
-              de: "Diese Rezension wurde möglicherweise verschoben oder ist noch nicht veröffentlicht.",
-              pl: "Ta recenzja mogła zostać przeniesiona lub nie została jeszcze opublikowana.",
-            })}
-          </p>
-          <Link to="/reviews" className="text-gold hover:underline">← {tr(lang, { no: "Alle anmeldelser", en: "All reviews", sv: "Alla recensioner", de: "Alle Rezensionen", pl: "Wszystkie recenzje" })}</Link>
-        </div>
-      </PageShell>
-    );
-  },
+  component: () => <ReviewDetailPage review={Route.useLoaderData().review} />,
+  loader: ({ params }) => loadReviewOr404(params.slug),
+  head: ({ params, loaderData }) => reviewHead("en", params.slug, loaderData?.review),
+  notFoundComponent: ReviewNotFound,
 });
 
-function ReviewDetailPage() {
-  const { review } = Route.useLoaderData();
+export async function loadReviewOr404(slug: string) {
+  const review = await fetchReview(slug);
+  if (!review) throw notFound();
+  return { review };
+}
+
+export function reviewHead(locale: ArtistLocale, slug: string, r: Review | undefined) {
+  const canonical = `${SITE}${localizedPath(`/reviews/${slug}`, locale)}`;
+  if (!r) {
+    return { meta: [{ title: "Review — SlowBlues" }], links: [{ rel: "canonical", href: canonical }] };
+  }
+  const scoreLabel = r.total_score != null ? ` (${r.total_score.toFixed(1)})` : "";
+  const own = (field: "seo_title" | "seo_description" | "verdict" | "body") =>
+    locale === "pl" ? null : (r[`${field}_${locale}`] ?? null);
+  const locales = reviewLocales(r);
+  const title = own("seo_title") || `${r.artist_name} — ${r.album_title}${scoreLabel} | SlowBlues`;
+  const description =
+    own("seo_description") || own("verdict") || `${r.artist_name}'s ${r.album_title} — the verdict, on SlowBlues.`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: canonical },
+      { property: "og:type", content: "article" },
+      { property: "og:locale", content: OG_LOCALE[locale] },
+      ...(r.cover_image
+        ? [
+            { property: "og:image", content: r.cover_image },
+            { name: "twitter:image", content: r.cover_image },
+            { name: "twitter:card", content: "summary_large_image" },
+          ]
+        : []),
+    ],
+    links: [
+      { rel: "canonical", href: canonical },
+      ...(locales.length > 1
+        ? [...locales.map((l) => ({ hreflang: l as string, l })), { hreflang: "x-default", l: "en" as const }].map((a) => ({
+            rel: "alternate",
+            hreflang: a.hreflang,
+            href: `${SITE}${localizedPath(`/reviews/${slug}`, a.l)}`,
+          }))
+        : []),
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Review",
+          itemReviewed: {
+            "@type": "MusicAlbum",
+            name: r.album_title,
+            byArtist: { "@type": "MusicGroup", name: r.artist_name },
+            datePublished: r.release_year?.toString(),
+            ...(r.blues_style ? { genre: r.blues_style } : {}),
+            ...(r.label ? { recordLabel: r.label } : {}),
+            ...(r.cover_image ? { image: r.cover_image } : {}),
+          },
+          reviewRating: r.total_score
+            ? { "@type": "Rating", ratingValue: r.total_score, bestRating: 10, worstRating: 0 }
+            : undefined,
+          author: { "@type": "Person", name: r.reviewer || "Kjell Mersland" },
+          datePublished: r.published_at,
+          inLanguage: locale,
+          reviewBody: own("verdict") ?? own("body")?.slice(0, 280),
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "SlowBlues", item: `${SITE}${homePath(locale)}` },
+            { "@type": "ListItem", position: 2, name: dict[locale].nav.reviews, item: `${SITE}${localizedPath("/reviews", locale)}` },
+            { "@type": "ListItem", position: 3, name: r.album_title, item: canonical },
+          ],
+        }),
+      },
+    ],
+  };
+}
+
+export function ReviewNotFound() {
+  const { lang } = useI18n();
+  return (
+    <PageShell>
+      <div className="max-w-2xl mx-auto px-6 py-24 text-center">
+        <h1 className="font-display text-3xl mb-3">
+          {tr(lang, { no: "Fant ikke anmeldelsen", en: "Review not found", sv: "Recensionen hittades inte", de: "Rezension nicht gefunden", pl: "Nie znaleziono recenzji" })}
+        </h1>
+        <p className="text-muted-foreground mb-6">
+          {tr(lang, {
+            no: "Denne anmeldelsen kan ha blitt flyttet, eller er ikke publisert ennå.",
+            en: "This review may have been moved or is not yet published.",
+            sv: "Den här recensionen kan ha flyttats eller är inte publicerad än.",
+            de: "Diese Rezension wurde möglicherweise verschoben oder ist noch nicht veröffentlicht.",
+            pl: "Ta recenzja mogła zostać przeniesiona lub nie została jeszcze opublikowana.",
+          })}
+        </p>
+        <Link to={localizedPath("/reviews", lang) as any} className="text-gold hover:underline">← {tr(lang, { no: "Alle anmeldelser", en: "All reviews", sv: "Alla recensioner", de: "Alle Rezensionen", pl: "Wszystkie recenzje" })}</Link>
+      </div>
+    </PageShell>
+  );
+}
+
+export function ReviewDetailPage({ review }: { review: Review }) {
   const { lang } = useI18n();
 
   const pick = (en: string | null, no: string | null, sv: string | null, de: string | null) => {
@@ -183,7 +205,7 @@ function ReviewDetailPage() {
   return (
     <PageShell>
       <article className="max-w-4xl mx-auto px-6 pt-10 pb-20">
-        <Link to="/reviews" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-gold mb-8">
+        <Link to={localizedPath("/reviews", lang) as any} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-gold mb-8">
           <ArrowLeft className="size-4" /> {tr(lang, { no: "Alle anmeldelser", en: "All reviews", sv: "Alla recensioner", de: "Alle Rezensionen", pl: "Wszystkie recenzje" })}
         </Link>
 

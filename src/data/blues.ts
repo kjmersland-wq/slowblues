@@ -367,19 +367,31 @@ export const STYLES: Style[] = [
   { slug: "modern-electric", name: "Modern Electric", era: "1990s–today", origin: "Worldwide", instruments: ["Electric guitar", "Bass", "Drums", "Vocals"], feel: "High-fidelity, eclectic, rock-influenced", artists: ["Joe Bonamassa", "Gary Clark Jr.", "Larkin Poe", "Walter Trout"], desc: "Today's torchbearers — drawing on every era, plugged into modern amps and modern audiences." },
 ];
 
-type Festival = { name: string; country: string; month: string; city: string; url?: string };
+export type Festival = {
+  name: string;
+  country: string;
+  month: string;
+  city: string;
+  url?: string;
+  /** Has its own page at /festivals/<slug>, with text in festivalPages.ts. */
+  slug?: string;
+  /** Next edition, only when the organiser or the venue has announced it. */
+  start?: string;
+  end?: string;
+};
 
 export const FESTIVALS: Festival[] = [
-  { name: "Notodden Blues Festival", country: "🇳🇴 Norway", month: "August", city: "Notodden", url: "https://bluesfest.no" },
+  { slug: "notodden-blues-festival", name: "Notodden Blues Festival", country: "🇳🇴 Norway", month: "August", city: "Notodden", url: "https://www.bluesfest.no/", start: "2027-08-05", end: "2027-08-08" },
   { name: "Mandal Blues Festival", country: "🇳🇴 Norway", month: "August", city: "Mandal" },
-  { name: "Skånevik Bluesfestival", country: "🇳🇴 Norway", month: "July", city: "Skånevik" },
-  { name: "Memphis in May / Beale Street Music Festival", country: "🇺🇸 USA", month: "May", city: "Memphis, TN", url: "https://memphisinmay.org" },
-  { name: "Chicago Blues Festival", country: "🇺🇸 USA", month: "June", city: "Chicago, IL" },
-  { name: "King Biscuit Blues Festival", country: "🇺🇸 USA", month: "October", city: "Helena, AR", url: "https://kingbiscuitfestival.com" },
-  { name: "Cognac Blues Passions", country: "🇫🇷 France", month: "July", city: "Cognac", url: "https://www.bluespassions.com" },
-  { name: "Mississippi Valley Blues Festival", country: "🇺🇸 USA", month: "July", city: "Davenport, IA", url: "https://mvbs.org" },
-  { name: "Moulin Blues Ospel", country: "🇳🇱 Netherlands", month: "May", city: "Ospel", url: "https://moulinblues.nl" },
-  { name: "European Blues Challenge", country: "🇪🇺 Europe", month: "April", city: "Katowice 2026" },
+  { slug: "skanevik-bluesfestival", name: "Skånevik Bluesfestival", country: "🇳🇴 Norway", month: "July", city: "Skånevik", url: "https://www.skaanevik-blues.com/", start: "2027-07-01", end: "2027-07-03" },
+  { slug: "memphis-in-may", name: "Memphis in May / Beale Street Music Festival", country: "🇺🇸 USA", month: "May", city: "Memphis, TN", url: "https://memphisinmay.org" },
+  { slug: "chicago-blues-festival", name: "Chicago Blues Festival", country: "🇺🇸 USA", month: "June", city: "Chicago, IL", url: "https://www.chicago.gov/city/en/depts/dca/supp_info/chicago_blues_festival.html" },
+  { slug: "king-biscuit-blues-festival", name: "King Biscuit Blues Festival", country: "🇺🇸 USA", month: "October", city: "Helena, AR", url: "https://kingbiscuitfestival.com" },
+  { slug: "cognac-blues-passions", name: "Cognac Blues Passions", country: "🇫🇷 France", month: "July", city: "Cognac", url: "https://bluespassions.com/", start: "2027-06-30", end: "2027-07-03" },
+  { slug: "mississippi-valley-blues-festival", name: "Mississippi Valley Blues Festival", country: "🇺🇸 USA", month: "September", city: "Davenport, IA", url: "https://mvbs.org" },
+  { slug: "moulin-blues-ospel", name: "Moulin Blues Ospel", country: "🇳🇱 Netherlands", month: "May", city: "Ospel", url: "https://www.moulinblues.nl/en/", start: "2027-05-07", end: "2027-05-08" },
+  { slug: "european-blues-challenge", name: "European Blues Challenge", country: "🇵🇹 Portugal", month: "April", city: "Vila do Conde", url: "https://europeanbluesunion.com/experience-ebc2027-in-vila-do-conde-portugal-official-visitor-event-guide/", start: "2027-04-08", end: "2027-04-10" },
+  { slug: "rawa-blues-festival", name: "Rawa Blues Festival", country: "🇵🇱 Poland", month: "October", city: "Katowice", url: "https://www.rawablues.com/", start: "2027-10-09", end: "2027-10-09" },
 ];
 
 export const RADIO_SHOWS = [
@@ -534,7 +546,7 @@ export const WORLD_PINS: WorldPin[] = [
 
   // ===== Festivals =====
   { name: "Notodden Bluesfestival", lat: 59.56, lng: 9.26, type: "Europe's leading blues festival (Aug)", category: "festival", url: "https://www.bluesfest.no/" },
-  { name: "European Blues Challenge", lat: 50.26, lng: 19.02, type: "Katowice 2026", category: "festival", url: "https://europeanbluesunion.com/14th-european-blues-challenge-2026/" },
+  { name: "European Blues Challenge", lat: 41.35, lng: -8.74, type: "Vila do Conde, Portugal (April 2027)", category: "festival", url: "https://europeanbluesunion.com/experience-ebc2027-in-vila-do-conde-portugal-official-visitor-event-guide/" },
   { name: "Rawa Blues Festival", lat: 50.2578, lng: 19.0175, type: "Katowice — world's biggest indoor blues festival (Oct)", category: "festival", url: "https://www.rawablues.com/", genre: "Blues", city: "Katowice", country: "Poland", description: "Running since 1994, the world's largest indoor blues festival — now staged at NOSPR after decades at Spodek." },
   { name: "Skånevik Bluesfestival", lat: 59.731, lng: 5.965, type: "Norwegian fjord blues — 30 years of rock, soul & blues", category: "festival", url: "https://www.skaanevik-blues.com/" },
   { name: "Sunflower River Blues Festival", lat: 34.200, lng: -90.580, type: "Clarksdale, MS (Aug)", category: "festival", url: "https://sunflowerfest.org/" },

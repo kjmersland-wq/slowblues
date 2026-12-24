@@ -1,3 +1,5 @@
+import { DONATIONS_ENABLED } from "@/lib/donations";
+import { SHOP_ENABLED } from "@/lib/shop";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { Building2, Mail, Globe, Headphones } from "lucide-react";
@@ -5,6 +7,21 @@ import { useI18n, tr } from "@/i18n";
 import { fetchArtistStats } from "@/lib/artists";
 import { MigrationNotice } from "@/components/MigrationAnnouncement";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
+import { PUBLISHER } from "@/lib/publisher";
+
+/** Closing sentence on what pays for the site, empty while donations and the shop are both off. */
+function funding(both: string, donations: string, merch: string, rest: string): string {
+  const who = DONATIONS_ENABLED && SHOP_ENABLED ? both : DONATIONS_ENABLED ? donations : SHOP_ENABLED ? merch : null;
+  return who ? ` ${who} ${rest}` : "";
+}
+
+const fundedBy = {
+  no: funding("Merch og donasjoner betaler", "Donasjoner betaler", "Merch betaler", "for drift og hosting."),
+  en: funding("Merch and donations pay", "Donations pay", "Merch pays", "for running and hosting the site."),
+  sv: funding("Merch och donationer betalar", "Donationer betalar", "Merch betalar", "för drift och hosting."),
+  de: funding("Merch und Spenden bezahlen", "Spenden bezahlen", "Merch bezahlt", "Betrieb und Hosting."),
+  pl: funding("Gadżety i darowizny opłacają", "Darowizny opłacają", "Gadżety opłacają", "utrzymanie i hosting."),
+};
 
 export const Route = createFileRoute("/about/")({
   component: AboutPage,
@@ -14,9 +31,9 @@ export const Route = createFileRoute("/about/")({
     return {
     meta: [
       { title: "Om SlowBlues — Norges blues-arkiv" },
-      { name: "description", content: `Slow-Blues.com er et redaksjonelt arkiv for blues — ${n}artistprofiler, anmeldelser og historikk. Utgitt av KM TECH LABS, redigert av Kjell Mersland.` },
+      { name: "description", content: `Slow-Blues.com er et redaksjonelt arkiv for blues — ${n}artistprofiler, anmeldelser og historikk. Utgitt og redigert av Kjell Mersland.` },
       { property: "og:title", content: "Om SlowBlues" },
-      { property: "og:description", content: `Redaksjonelt blues-arkiv utgitt av KM TECH LABS — ${n}artistprofiler, anmeldelser og historikk.` },
+      { property: "og:description", content: `Redaksjonelt blues-arkiv utgitt av Kjell Mersland — ${n}artistprofiler, anmeldelser og historikk.` },
       { property: "og:url", content: "https://www.slow-blues.com/about" },
       { property: "og:type", content: "website" },
     ],
@@ -49,11 +66,11 @@ function AboutPage() {
           <h2 className="font-display text-2xl text-gold mb-3">{tr(lang, { no: "Hva vi gjør", en: "What we do", sv: "Vad vi gör", de: "Was wir tun", pl: "Co robimy" })}</h2>
           <p>
             {tr(lang, {
-              no: `Slow-Blues.com er min samling av alt jeg er glad i med bluesen: over ${n} artister, festivaler, et verdenskart, radio, anmeldelser og historier — med kilder, så du kan grave videre selv. Merch og donasjoner betaler for drift og hosting.`,
-              en: `Slow-Blues.com is my collection of everything I love about the blues: over ${n} artists, festivals, a world map, radio, reviews and stories — with sources, so you can keep digging yourself. Merch and donations pay for running and hosting the site.`,
-              sv: `Slow-Blues.com är min samling av allt jag älskar med bluesen: över ${n} artister, festivaler, en världskarta, radio, recensioner och berättelser — med källor, så att du kan gräva vidare själv. Merch och donationer betalar för drift och hosting.`,
-              de: `Slow-Blues.com ist meine Sammlung von allem, was ich am Blues liebe: über ${n} Künstler, Festivals, eine Weltkarte, Radio, Rezensionen und Geschichten — mit Quellen, damit du selbst weitergraben kannst. Merch und Spenden bezahlen Betrieb und Hosting.`,
-              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ponad ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, żebyś mógł/mogła kopać dalej na własną rękę. Gadżety i darowizny opłacają utrzymanie i hosting.`,
+              no: `Slow-Blues.com er min samling av alt jeg er glad i med bluesen: over ${n} artister, festivaler, et verdenskart, radio, anmeldelser og historier — med kilder, så du kan grave videre selv.${fundedBy.no}`,
+              en: `Slow-Blues.com is my collection of everything I love about the blues: over ${n} artists, festivals, a world map, radio, reviews and stories — with sources, so you can keep digging yourself.${fundedBy.en}`,
+              sv: `Slow-Blues.com är min samling av allt jag älskar med bluesen: över ${n} artister, festivaler, en världskarta, radio, recensioner och berättelser — med källor, så att du kan gräva vidare själv.${fundedBy.sv}`,
+              de: `Slow-Blues.com ist meine Sammlung von allem, was ich am Blues liebe: über ${n} Künstler, Festivals, eine Weltkarte, Radio, Rezensionen und Geschichten — mit Quellen, damit du selbst weitergraben kannst.${fundedBy.de}`,
+              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ponad ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, żebyś mógł/mogła kopać dalej na własną rękę.${fundedBy.pl}`,
             })}
           </p>
         </div>
@@ -65,9 +82,8 @@ function AboutPage() {
           <div className="grid sm:grid-cols-2 gap-4 not-italic">
             <div className="rounded-lg border border-border bg-card/50 p-4">
               <div className="flex items-center gap-2 text-gold mb-1.5"><Building2 className="size-4" aria-hidden="true" /><span className="text-[10px] tracking-[0.25em] uppercase">{tr(lang, { no: "Utgiver", en: "Publisher", sv: "Utgivare", de: "Herausgeber", pl: "Wydawca" })}</span></div>
-              <p className="font-medium">KM TECH LABS — Kjell Mersland</p>
-              <p className="text-sm text-muted-foreground">{tr(lang, { no: "Org.nr. 934 044 029", en: "Reg. no. 934 044 029", sv: "Org.nr 934 044 029", de: "Handelsreg.-Nr. 934 044 029", pl: "Nr rej. 934 044 029" })}</p>
-              <p className="text-sm text-muted-foreground">{tr(lang, { no: "Norge", en: "Norway", sv: "Norge", de: "Norwegen", pl: "Norwegia" })}</p>
+              <p className="font-medium">{PUBLISHER.name}</p>
+              <p className="text-sm text-muted-foreground">{tr(lang, PUBLISHER.country)}</p>
             </div>
             <div className="rounded-lg border border-border bg-card/50 p-4">
               <div className="flex items-center gap-2 text-gold mb-1.5"><Headphones className="size-4" aria-hidden="true" /><span className="text-[10px] tracking-[0.25em] uppercase">{tr(lang, { no: "Ansvarlig redaktør", en: "Editor in charge", sv: "Ansvarig utgivare", de: "Verantwortlicher Redakteur", pl: "Redaktor odpowiedzialny" })}</span></div>
@@ -122,11 +138,11 @@ function AboutPage() {
 
         <div className="text-sm text-muted-foreground border-t border-border pt-6 flex items-center gap-2">
           <Globe className="size-4" aria-hidden="true" /> {tr(lang, {
-            no: "slow-blues.com — utgitt fra Norge, lest verden over.",
-            en: "slow-blues.com — published from Norway, read around the world.",
-            sv: "slow-blues.com — utgivet från Norge, läst över hela världen.",
-            de: "slow-blues.com — herausgegeben aus Norwegen, gelesen auf der ganzen Welt.",
-            pl: "slow-blues.com — wydawane w Norwegii, czytane na całym świecie.",
+            no: "slow-blues.com — utgitt fra Polen, lest verden over.",
+            en: "slow-blues.com — published from Poland, read around the world.",
+            sv: "slow-blues.com — utgivet från Polen, läst över hela världen.",
+            de: "slow-blues.com — herausgegeben aus Polen, gelesen auf der ganzen Welt.",
+            pl: "slow-blues.com — wydawane w Polsce, czytane na całym świecie.",
           })}
         </div>
       </section>

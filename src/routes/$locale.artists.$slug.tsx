@@ -1,15 +1,16 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { ArtistDetailView } from "@/components/artists/ArtistDetailView";
 import { isLocale, type ArtistLocale } from "@/lib/locale";
-import { buildHead } from "./artists.$slug";
-import { loadArtistForHead } from "@/lib/artistHead.functions";
+import { ArtistNotFound, buildHead, loadArtistOr404 } from "./artists.$slug";
 
 export const Route = createFileRoute("/$locale/artists/$slug")({
   beforeLoad: ({ params }) => {
-    if (!isLocale(params.locale) || params.locale === "no") throw notFound();
+    if (params.locale === "no") throw redirect({ to: "/artists/$slug", params: { slug: params.slug }, statusCode: 301 });
+    if (!isLocale(params.locale)) throw notFound();
   },
-  loader: ({ params }) => loadArtistForHead({ data: { slug: params.slug } }),
+  loader: ({ params }) => loadArtistOr404(params.slug),
+  notFoundComponent: LocalizedNotFound,
   component: Page,
   head: ({ params, loaderData }) => {
     const locale = (isLocale(params.locale) ? params.locale : "en") as ArtistLocale;
@@ -17,9 +18,14 @@ export const Route = createFileRoute("/$locale/artists/$slug")({
   },
 });
 
+function LocalizedNotFound() {
+  const { locale } = Route.useParams();
+  return <ArtistNotFound locale={isLocale(locale) ? locale : "en"} />;
+}
+
 function Page() {
   const { slug, locale } = Route.useParams();
-  const { artist } = Route.useLoaderData();
+  const { artist, ...links } = Route.useLoaderData();
   const loc = (isLocale(locale) ? locale : "en") as ArtistLocale;
-  return <PageShell><ArtistDetailView slug={slug} locale={loc} initial={artist} /></PageShell>;
+  return <PageShell><ArtistDetailView slug={slug} locale={loc} initial={artist} {...links} /></PageShell>;
 }

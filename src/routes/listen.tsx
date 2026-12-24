@@ -11,7 +11,8 @@ export const Route = createFileRoute("/listen")({
     { name: "description", content: "Playlists for every mood — classic cuts and new favourites, curated by SlowBlues." },
     { property: "og:title", content: "Listen — Essential Blues Recordings | SlowBlues" },
     { property: "og:image", content: IMG.vinyl },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/listen" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/listen" }] }),
 });
 
 const PLAYLISTS = [

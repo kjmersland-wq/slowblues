@@ -18,25 +18,29 @@ import { artistDetailPath } from "@/lib/locale";
 
 export const Route = createFileRoute("/quiz/cycle/$cycle")({
   component: CyclePage,
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const match = /^C-(\d{1,4})$/.exec(params.cycle);
     if (!match) throw notFound();
     const num = parseInt(match[1], 10);
     if (!num || num < 1 || num > getCycleNumber()) throw notFound();
-    return { cycleNumber: num };
+    return { cycleNumber: num, cycle: await getPublishedCycle({ data: { cycleNumber: num } }) };
   },
   head: ({ loaderData }) => {
     const n = loaderData?.cycleNumber ?? 1;
     const key = getCycleKey(n);
     const range = formatCycleRange(n);
+    const url = `https://www.slow-blues.com/quiz/cycle/${key}`;
     return {
       meta: [
         { title: `Blues Quiz ${key} (${range}) — SlowBlues` },
         { name: "description", content: `Blues quiz cycle ${key} (${range}). 30 curated questions across easy, medium and hard.` },
         { property: "og:title", content: `Blues Quiz ${key} — SlowBlues` },
         { property: "og:image", content: IMG.vinyl },
-        { name: "robots", content: "index,follow" },
+        { property: "og:url", content: url },
+        // An unpublished cycle is an empty page -- keep it out of the index.
+        { name: "robots", content: loaderData?.cycle?.meta ? "index,follow" : "noindex" },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
 });
@@ -48,7 +52,7 @@ const DIFFICULTIES: { id: QuizDifficulty; label: { no: string; en: string; sv: s
 ];
 
 function CyclePage() {
-  const { cycleNumber } = Route.useLoaderData();
+  const { cycleNumber, cycle } = Route.useLoaderData();
   const { lang } = useI18n();
   const localeStr = lang === "no" ? "nb-NO" : lang === "sv" ? "sv-SE" : lang === "de" ? "de-DE" : lang === "pl" ? "pl-PL" : "en";
   const [difficulty, setDifficulty] = useState<QuizDifficulty>("medium");
@@ -57,6 +61,7 @@ function CyclePage() {
   const { data, isLoading } = useQuery({
     queryKey: ["quiz-cycle", cycleNumber],
     queryFn: () => fetchCycle({ data: { cycleNumber } }),
+    initialData: cycle,
     staleTime: Infinity, // published cycles are immutable snapshots
   });
 

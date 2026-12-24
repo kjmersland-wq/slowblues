@@ -87,7 +87,8 @@ export const Route = createFileRoute("/concerts/$slug")({
             ...(c.artist_name
               ? { performer: { "@type": "MusicGroup", name: c.artist_name } }
               : {}),
-            ...(c.ticket_url
+            // Tickets are only on sale until the show is over.
+            ...(c.ticket_url && new Date(c.end_date ?? c.event_date).getTime() > Date.now() - 86_400_000
               ? { offers: { "@type": "Offer", url: c.ticket_url, availability: "https://schema.org/InStock" } }
               : {}),
           }

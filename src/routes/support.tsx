@@ -4,7 +4,9 @@ import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
 import { createSupportCheckout } from "@/lib/support.functions";
+import { DONATIONS_ENABLED, requireSupportPage } from "@/lib/donations";
 import { supportHead } from "@/lib/supportSeo";
+import { SHOP_ENABLED } from "@/lib/shop";
 import { Coffee, Heart, ShoppingBag, Share2, ArrowRight, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
@@ -13,6 +15,7 @@ const WEAR_THE_BLUES_PRODUCT_URL = "https://merch.slow-blues.com/products/wear-t
 const QUICK_ADD = [5, 10, 20] as const;
 
 export const Route = createFileRoute("/support")({
+  beforeLoad: () => requireSupportPage("en"),
   component: SupportPage,
   head: () => supportHead("en"),
 });
@@ -60,48 +63,52 @@ export function SupportPage() {
         </div>
         <p className="text-muted-foreground leading-relaxed">
           {tr(lang, {
-            no: "SlowBlues er et uavhengig arkiv — ingen eiere bak seg, og ingen displayannonser i artistartiklene. Vi driver dette fordi vi elsker bluesen. Merch er det som faktisk holder arkivet i gang — hvert kjøp går rett til drift, research og nye artistprofiler.",
-            en: "SlowBlues is an independent archive — no owners behind it, and no display ads in the artist articles. We run this because we love the blues. Merch is what actually keeps the archive going — every purchase goes straight to hosting, research and new artist profiles.",
-            sv: "SlowBlues är ett oberoende arkiv — inga ägare bakom sig, och inga displayannonser i artistartiklarna. Vi driver det här för att vi älskar bluesen. Merch är det som faktiskt håller arkivet igång — varje köp går direkt till drift, research och nya artistprofiler.",
-            de: "SlowBlues ist ein unabhängiges Archiv — keine Eigentümer dahinter und keine Display-Werbung in den Künstlerartikeln. Wir betreiben das, weil wir den Blues lieben. Merch ist es, was das Archiv tatsächlich am Laufen hält — jeder Kauf fließt direkt in Hosting, Recherche und neue Künstlerprofile.",
-            pl: "SlowBlues to niezależne archiwum — bez właścicieli i bez reklam displayowych w artykułach o artystach. Prowadzimy to, bo kochamy bluesa. To merch faktycznie utrzymuje archiwum przy życiu — każdy zakup trafia bezpośrednio na hosting, research i nowe profile artystów.",
+            no: "SlowBlues er et uavhengig arkiv — ingen eiere bak seg, og ingen displayannonser i artistartiklene. Vi driver dette fordi vi elsker bluesen." + (SHOP_ENABLED ? " Merch er det som faktisk holder arkivet i gang — hvert kjøp går rett til drift, research og nye artistprofiler." : " Støtten går rett til drift, research og nye artistprofiler."),
+            en: "SlowBlues is an independent archive — no owners behind it, and no display ads in the artist articles. We run this because we love the blues." + (SHOP_ENABLED ? " Merch is what actually keeps the archive going — every purchase goes straight to hosting, research and new artist profiles." : " Your support goes straight to hosting, research and new artist profiles."),
+            sv: "SlowBlues är ett oberoende arkiv — inga ägare bakom sig, och inga displayannonser i artistartiklarna. Vi driver det här för att vi älskar bluesen." + (SHOP_ENABLED ? " Merch är det som faktiskt håller arkivet igång — varje köp går direkt till drift, research och nya artistprofiler." : " Stödet går direkt till drift, research och nya artistprofiler."),
+            de: "SlowBlues ist ein unabhängiges Archiv — keine Eigentümer dahinter und keine Display-Werbung in den Künstlerartikeln. Wir betreiben das, weil wir den Blues lieben." + (SHOP_ENABLED ? " Merch ist es, was das Archiv tatsächlich am Laufen hält — jeder Kauf fließt direkt in Hosting, Recherche und neue Künstlerprofile." : " Deine Unterstützung fließt direkt in Hosting, Recherche und neue Künstlerprofile."),
+            pl: "SlowBlues to niezależne archiwum — bez właścicieli i bez reklam displayowych w artykułach o artystach. Prowadzimy to, bo kochamy bluesa." + (SHOP_ENABLED ? " To merch faktycznie utrzymuje archiwum przy życiu — każdy zakup trafia bezpośrednio na hosting, research i nowe profile artystów." : " Twoje wsparcie trafia bezpośrednio na hosting, research i nowe profile artystów."),
           })}
         </p>
       </section>
 
       {/* Merch — main CTA */}
-      <section className="max-w-3xl mx-auto px-6 py-12">
-        <div className="relative bg-card/60 border border-gold/40 rounded-2xl p-8 sm:p-10 text-center shadow-[0_0_60px_-30px_var(--color-gold)]">
-          <div className="mx-auto size-16 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-5">
-            <ShoppingBag className="size-7 text-gold" />
+      {SHOP_ENABLED && (
+        <section className="max-w-3xl mx-auto px-6 py-12">
+          <div className="relative bg-card/60 border border-gold/40 rounded-2xl p-8 sm:p-10 text-center shadow-[0_0_60px_-30px_var(--color-gold)]">
+            <div className="mx-auto size-16 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-5">
+              <ShoppingBag className="size-7 text-gold" />
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl mb-3">
+              {tr(lang, { no: "Støtt oss ved å kjøpe merch", en: "Support us by buying merch", sv: "Stötta oss genom att köpa merch", de: "Unterstütze uns durch den Kauf von Merch", pl: "Wesprzyj nas, kupując gadżety" })}
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto mb-7">
+              {tr(lang, {
+                no: "T-skjorter, plakater, vinyl og handlenett — premium print-on-demand, sendt over hele verden.",
+                en: "T-shirts, posters, vinyl and tote bags — premium print-on-demand, shipped worldwide.",
+                sv: "T-shirts, affischer, vinyl och tygkassar — premium print-on-demand, skickas över hela världen.",
+                de: "T-Shirts, Poster, Vinyl und Stoffbeutel — Premium-Print-on-Demand, weltweiter Versand.",
+                pl: "Koszulki, plakaty, winyle i torby — druk na żądanie premium, wysyłka na cały świat.",
+              })}
+            </p>
+            <a
+              href={WEAR_THE_BLUES_PRODUCT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition shadow-lg shadow-gold/20"
+            >
+              {t.pages.support.buyMerch} <ArrowRight className="size-4" />
+            </a>
           </div>
-          <h2 className="font-display text-3xl md:text-4xl mb-3">
-            {tr(lang, { no: "Støtt oss ved å kjøpe merch", en: "Support us by buying merch", sv: "Stötta oss genom att köpa merch", de: "Unterstütze uns durch den Kauf von Merch", pl: "Wesprzyj nas, kupując gadżety" })}
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto mb-7">
-            {tr(lang, {
-              no: "T-skjorter, plakater, vinyl og handlenett — premium print-on-demand, sendt over hele verden.",
-              en: "T-shirts, posters, vinyl and tote bags — premium print-on-demand, shipped worldwide.",
-              sv: "T-shirts, affischer, vinyl och tygkassar — premium print-on-demand, skickas över hela världen.",
-              de: "T-Shirts, Poster, Vinyl und Stoffbeutel — Premium-Print-on-Demand, weltweiter Versand.",
-              pl: "Koszulki, plakaty, winyle i torby — druk na żądanie premium, wysyłka na cały świat.",
-            })}
-          </p>
-          <a
-            href={WEAR_THE_BLUES_PRODUCT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition shadow-lg shadow-gold/20"
-          >
-            {t.pages.support.buyMerch} <ArrowRight className="size-4" />
-          </a>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Support box — amount, quick picks, monthly toggle, one button */}
-      <section className="max-w-xl mx-auto px-6 pb-12">
-        <SupportBox />
-      </section>
+      {DONATIONS_ENABLED && (
+        <section className="max-w-xl mx-auto px-6 pb-12">
+          <SupportBox />
+        </section>
+      )}
 
       {/* Share the site */}
       <section className="max-w-md mx-auto px-6 pb-12">

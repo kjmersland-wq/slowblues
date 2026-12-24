@@ -32,3 +32,8 @@ dist-ssr
 *.sw?
 .mb-cache/
 out/
+
+# Vercel
+.vercel/
+.env*.local
+.env.turso

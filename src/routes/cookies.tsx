@@ -9,7 +9,8 @@ export const Route = createFileRoute("/cookies")({
     { name: "description", content: "Slik bruker Slow-Blues.com informasjonskapsler og lokal lagring. Vi bruker ingen markedsførings- eller sporingscookies." },
     { property: "og:title", content: "Cookie Policy — SlowBlues" },
     { property: "og:description", content: "Cookie-policy for Slow-Blues.com." },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/cookies" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/cookies" }] }),
 });
 
 function CookiesPage() {

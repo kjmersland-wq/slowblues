@@ -1,8 +1,10 @@
 // Sends contact-form notifications via Gmail SMTP using an app password —
 // no third-party email provider. Requires GMAIL_USER + GMAIL_APP_PASSWORD
-// as Cloudflare secrets (wrangler secret put ...) / .dev.vars locally.
-// `cloudflare:sockets` (which worker-mailer relies on) is only available
-// inside the Workers runtime, so this is a no-op during plain `vite dev`.
+// as Vercel environment variables (.env.local for local dev).
+// nodemailer needs raw TCP sockets, so this must run on the Node.js runtime
+// (Vercel Functions default), never on the Edge runtime.
+import nodemailer from "nodemailer";
+
 import { tr, type Lang } from "@/i18n";
 
 type MailMessage = {
@@ -22,17 +24,21 @@ async function sendGmail(message: MailMessage): Promise<void> {
     return;
   }
 
-  const { WorkerMailer } = await import("worker-mailer");
-  await WorkerMailer.send(
-    {
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      credentials: { username: user, password: pass },
-      authType: "login",
-    },
-    message,
-  );
+  const fmt = (a: { name?: string; email: string }) => (a.name ? { name: a.name, address: a.email } : a.email);
+  const transport = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: { user, pass },
+  });
+  await transport.sendMail({
+    from: fmt(message.from),
+    to: fmt(message.to),
+    replyTo: message.reply ? fmt(message.reply) : undefined,
+    subject: message.subject,
+    text: message.text,
+    html: message.html,
+  });
 }
 
 type ContactEmailInput = { name: string; email: string; message: string; subject: string };

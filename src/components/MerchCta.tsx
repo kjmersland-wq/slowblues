@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ShoppingBag, ArrowRight } from "lucide-react";
+import { SHOP_ENABLED } from "@/lib/shop";
 import { useI18n, tr } from "@/i18n";
 
 /**
@@ -9,6 +10,11 @@ import { useI18n, tr } from "@/i18n";
  * with <PageShell hideMerchCta>.
  */
 export function MerchCta() {
+  if (!SHOP_ENABLED) return null;
+  return <MerchBanner />;
+}
+
+function MerchBanner() {
   const { lang } = useI18n();
   return (
     <section className="max-w-5xl mx-auto px-6 py-10">

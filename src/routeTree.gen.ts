@@ -16,7 +16,6 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as CopyrightRouteImport } from './routes/copyright'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
-import { Route as FestivalsRouteImport } from './routes/festivals'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GdprRouteImport } from './routes/gdpr'
 import { Route as GuestbookRouteImport } from './routes/guestbook'
@@ -35,6 +34,8 @@ import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as WatchRouteImport } from './routes/watch'
 import { Route as WorldmapRouteImport } from './routes/worldmap'
 import { Route as LocaleIndexRouteImport } from './routes/$locale.index'
+import { Route as LocaleHistoryRouteImport } from './routes/$locale.history'
+import { Route as LocaleStylesRouteImport } from './routes/$locale.styles'
 import { Route as LocaleSupportRouteImport } from './routes/$locale.support'
 import { Route as AboutIndexRouteImport } from './routes/about.index'
 import { Route as AboutAdvertiseRouteImport } from './routes/about.advertise'
@@ -54,10 +55,16 @@ import { Route as AdminWikidataRouteImport } from './routes/admin.wikidata'
 import { Route as ApiTickerRouteImport } from './routes/api.ticker'
 import { Route as ArtistsIndexRouteImport } from './routes/artists.index'
 import { Route as ArtistsSlugRouteImport } from './routes/artists.$slug'
+import { Route as BornThisWeekIndexRouteImport } from './routes/born-this-week.index'
+import { Route as BornThisWeekMonthRouteImport } from './routes/born-this-week.$month'
 import { Route as ConcertsIndexRouteImport } from './routes/concerts.index'
 import { Route as ConcertsSlugRouteImport } from './routes/concerts.$slug'
 import { Route as EditorialImagesRouteImport } from './routes/editorial.images'
 import { Route as ExperienceMediaRouteImport } from './routes/experience.media'
+import { Route as FestivalsIndexRouteImport } from './routes/festivals.index'
+import { Route as FestivalsSlugRouteImport } from './routes/festivals.$slug'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as LearnGearRouteImport } from './routes/learn.gear'
 import { Route as LearnStylesRouteImport } from './routes/learn.styles'
 import { Route as QuizIndexRouteImport } from './routes/quiz.index'
@@ -67,9 +74,18 @@ import { Route as ReviewsSlugRouteImport } from './routes/reviews.$slug'
 import { Route as LocaleAboutAdvertiseRouteImport } from './routes/$locale.about.advertise'
 import { Route as LocaleArtistsIndexRouteImport } from './routes/$locale.artists.index'
 import { Route as LocaleArtistsSlugRouteImport } from './routes/$locale.artists.$slug'
+import { Route as LocaleBornThisWeekIndexRouteImport } from './routes/$locale.born-this-week.index'
+import { Route as LocaleBornThisWeekMonthRouteImport } from './routes/$locale.born-this-week.$month'
+import { Route as LocaleFestivalsIndexRouteImport } from './routes/$locale.festivals.index'
+import { Route as LocaleFestivalsSlugRouteImport } from './routes/$locale.festivals.$slug'
+import { Route as LocaleGuidesIndexRouteImport } from './routes/$locale.guides.index'
+import { Route as LocaleGuidesSlugRouteImport } from './routes/$locale.guides.$slug'
+import { Route as LocaleReviewsIndexRouteImport } from './routes/$locale.reviews.index'
+import { Route as LocaleReviewsSlugRouteImport } from './routes/$locale.reviews.$slug'
 import { Route as AboutMerchSlugRouteImport } from './routes/about.merch.$slug'
 import { Route as AdminArtistsSlugRouteImport } from './routes/admin.artists.$slug'
 import { Route as AdminArtistsNewRouteImport } from './routes/admin.artists.new'
+import { Route as ApiCronChainRouteImport } from './routes/api.cron.$chain'
 import { Route as ApiPublicFourthwallWebhookRouteImport } from './routes/api/public/fourthwall-webhook'
 import { Route as LearnGearIdRouteImport } from './routes/learn.gear.$id'
 import { Route as LearnPlayIndexRouteImport } from './routes/learn.play.index'
@@ -112,11 +128,6 @@ const CopyrightRoute = CopyrightRouteImport.update({
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FestivalsRoute = FestivalsRouteImport.update({
-  id: '/festivals',
-  path: '/festivals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -207,6 +218,16 @@ const WorldmapRoute = WorldmapRouteImport.update({
 const LocaleIndexRoute = LocaleIndexRouteImport.update({
   id: '/$locale/',
   path: '/$locale/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleHistoryRoute = LocaleHistoryRouteImport.update({
+  id: '/$locale/history',
+  path: '/$locale/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleStylesRoute = LocaleStylesRouteImport.update({
+  id: '/$locale/styles',
+  path: '/$locale/styles',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleSupportRoute = LocaleSupportRouteImport.update({
@@ -304,6 +325,16 @@ const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
   path: '/artists/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BornThisWeekIndexRoute = BornThisWeekIndexRouteImport.update({
+  id: '/born-this-week/',
+  path: '/born-this-week/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BornThisWeekMonthRoute = BornThisWeekMonthRouteImport.update({
+  id: '/born-this-week/$month',
+  path: '/born-this-week/$month',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConcertsIndexRoute = ConcertsIndexRouteImport.update({
   id: '/concerts/',
   path: '/concerts/',
@@ -322,6 +353,26 @@ const EditorialImagesRoute = EditorialImagesRouteImport.update({
 const ExperienceMediaRoute = ExperienceMediaRouteImport.update({
   id: '/experience/media',
   path: '/experience/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FestivalsIndexRoute = FestivalsIndexRouteImport.update({
+  id: '/festivals/',
+  path: '/festivals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FestivalsSlugRoute = FestivalsSlugRouteImport.update({
+  id: '/festivals/$slug',
+  path: '/festivals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnGearRoute = LearnGearRouteImport.update({
@@ -369,6 +420,46 @@ const LocaleArtistsSlugRoute = LocaleArtistsSlugRouteImport.update({
   path: '/$locale/artists/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleBornThisWeekIndexRoute = LocaleBornThisWeekIndexRouteImport.update({
+  id: '/$locale/born-this-week/',
+  path: '/$locale/born-this-week/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleBornThisWeekMonthRoute = LocaleBornThisWeekMonthRouteImport.update({
+  id: '/$locale/born-this-week/$month',
+  path: '/$locale/born-this-week/$month',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleFestivalsIndexRoute = LocaleFestivalsIndexRouteImport.update({
+  id: '/$locale/festivals/',
+  path: '/$locale/festivals/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleFestivalsSlugRoute = LocaleFestivalsSlugRouteImport.update({
+  id: '/$locale/festivals/$slug',
+  path: '/$locale/festivals/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleGuidesIndexRoute = LocaleGuidesIndexRouteImport.update({
+  id: '/$locale/guides/',
+  path: '/$locale/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleGuidesSlugRoute = LocaleGuidesSlugRouteImport.update({
+  id: '/$locale/guides/$slug',
+  path: '/$locale/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleReviewsIndexRoute = LocaleReviewsIndexRouteImport.update({
+  id: '/$locale/reviews/',
+  path: '/$locale/reviews/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleReviewsSlugRoute = LocaleReviewsSlugRouteImport.update({
+  id: '/$locale/reviews/$slug',
+  path: '/$locale/reviews/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutMerchSlugRoute = AboutMerchSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -383,6 +474,11 @@ const AdminArtistsNewRoute = AdminArtistsNewRouteImport.update({
   id: '/new',
   path: '/new',
   getParentRoute: () => AdminArtistsRoute,
+} as any)
+const ApiCronChainRoute = ApiCronChainRouteImport.update({
+  id: '/api/cron/$chain',
+  path: '/api/cron/$chain',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicFourthwallWebhookRoute =
   ApiPublicFourthwallWebhookRouteImport.update({
@@ -436,7 +532,6 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/copyright': typeof CopyrightRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/festivals': typeof FestivalsRoute
   '/gallery': typeof GalleryRoute
   '/gdpr': typeof GdprRoute
   '/guestbook': typeof GuestbookRoute
@@ -454,6 +549,8 @@ export interface FileRoutesByFullPath {
   '/updates': typeof UpdatesRoute
   '/watch': typeof WatchRoute
   '/worldmap': typeof WorldmapRoute
+  '/$locale/history': typeof LocaleHistoryRoute
+  '/$locale/styles': typeof LocaleStylesRoute
   '/$locale/support': typeof LocaleSupportRoute
   '/about/advertise': typeof AboutAdvertiseRoute
   '/about/blues-organisations': typeof AboutBluesOrganisationsRoute
@@ -470,9 +567,12 @@ export interface FileRoutesByFullPath {
   '/admin/wikidata': typeof AdminWikidataRoute
   '/api/ticker': typeof ApiTickerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/born-this-week/$month': typeof BornThisWeekMonthRoute
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/editorial/images': typeof EditorialImagesRoute
   '/experience/media': typeof ExperienceMediaRoute
+  '/festivals/$slug': typeof FestivalsSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/gear': typeof LearnGearRouteWithChildren
   '/learn/styles': typeof LearnStylesRoute
   '/quiz/archive': typeof QuizArchiveRoute
@@ -481,20 +581,32 @@ export interface FileRoutesByFullPath {
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
+  '/born-this-week/': typeof BornThisWeekIndexRoute
   '/concerts/': typeof ConcertsIndexRoute
+  '/festivals/': typeof FestivalsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/quiz/': typeof QuizIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/born-this-week/$month': typeof LocaleBornThisWeekMonthRoute
+  '/$locale/festivals/$slug': typeof LocaleFestivalsSlugRoute
+  '/$locale/guides/$slug': typeof LocaleGuidesSlugRoute
+  '/$locale/reviews/$slug': typeof LocaleReviewsSlugRoute
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
   '/admin/artists/new': typeof AdminArtistsNewRoute
+  '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/play/guitar': typeof LearnPlayGuitarRoute
   '/learn/play/harmonica': typeof LearnPlayHarmonicaRoute
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/artists/': typeof LocaleArtistsIndexRoute
+  '/$locale/born-this-week/': typeof LocaleBornThisWeekIndexRoute
+  '/$locale/festivals/': typeof LocaleFestivalsIndexRoute
+  '/$locale/guides/': typeof LocaleGuidesIndexRoute
+  '/$locale/reviews/': typeof LocaleReviewsIndexRoute
   '/learn/play/': typeof LearnPlayIndexRoute
   '/about/merch/collection/$slug': typeof AboutMerchCollectionSlugRoute
   '/learn/play/feedback/delete/$token': typeof LearnPlayFeedbackDeleteTokenRoute
@@ -507,7 +619,6 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/copyright': typeof CopyrightRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/festivals': typeof FestivalsRoute
   '/gallery': typeof GalleryRoute
   '/gdpr': typeof GdprRoute
   '/guestbook': typeof GuestbookRoute
@@ -525,6 +636,8 @@ export interface FileRoutesByTo {
   '/updates': typeof UpdatesRoute
   '/watch': typeof WatchRoute
   '/worldmap': typeof WorldmapRoute
+  '/$locale/history': typeof LocaleHistoryRoute
+  '/$locale/styles': typeof LocaleStylesRoute
   '/$locale/support': typeof LocaleSupportRoute
   '/about/advertise': typeof AboutAdvertiseRoute
   '/about/blues-organisations': typeof AboutBluesOrganisationsRoute
@@ -541,9 +654,12 @@ export interface FileRoutesByTo {
   '/admin/wikidata': typeof AdminWikidataRoute
   '/api/ticker': typeof ApiTickerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/born-this-week/$month': typeof BornThisWeekMonthRoute
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/editorial/images': typeof EditorialImagesRoute
   '/experience/media': typeof ExperienceMediaRoute
+  '/festivals/$slug': typeof FestivalsSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/gear': typeof LearnGearRouteWithChildren
   '/learn/styles': typeof LearnStylesRoute
   '/quiz/archive': typeof QuizArchiveRoute
@@ -552,20 +668,32 @@ export interface FileRoutesByTo {
   '/about': typeof AboutIndexRoute
   '/admin': typeof AdminIndexRoute
   '/artists': typeof ArtistsIndexRoute
+  '/born-this-week': typeof BornThisWeekIndexRoute
   '/concerts': typeof ConcertsIndexRoute
+  '/festivals': typeof FestivalsIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/quiz': typeof QuizIndexRoute
   '/reviews': typeof ReviewsIndexRoute
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/born-this-week/$month': typeof LocaleBornThisWeekMonthRoute
+  '/$locale/festivals/$slug': typeof LocaleFestivalsSlugRoute
+  '/$locale/guides/$slug': typeof LocaleGuidesSlugRoute
+  '/$locale/reviews/$slug': typeof LocaleReviewsSlugRoute
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
   '/admin/artists/new': typeof AdminArtistsNewRoute
+  '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/play/guitar': typeof LearnPlayGuitarRoute
   '/learn/play/harmonica': typeof LearnPlayHarmonicaRoute
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/artists': typeof LocaleArtistsIndexRoute
+  '/$locale/born-this-week': typeof LocaleBornThisWeekIndexRoute
+  '/$locale/festivals': typeof LocaleFestivalsIndexRoute
+  '/$locale/guides': typeof LocaleGuidesIndexRoute
+  '/$locale/reviews': typeof LocaleReviewsIndexRoute
   '/learn/play': typeof LearnPlayIndexRoute
   '/about/merch/collection/$slug': typeof AboutMerchCollectionSlugRoute
   '/learn/play/feedback/delete/$token': typeof LearnPlayFeedbackDeleteTokenRoute
@@ -579,7 +707,6 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/copyright': typeof CopyrightRoute
   '/disclaimer': typeof DisclaimerRoute
-  '/festivals': typeof FestivalsRoute
   '/gallery': typeof GalleryRoute
   '/gdpr': typeof GdprRoute
   '/guestbook': typeof GuestbookRoute
@@ -597,6 +724,8 @@ export interface FileRoutesById {
   '/updates': typeof UpdatesRoute
   '/watch': typeof WatchRoute
   '/worldmap': typeof WorldmapRoute
+  '/$locale/history': typeof LocaleHistoryRoute
+  '/$locale/styles': typeof LocaleStylesRoute
   '/$locale/support': typeof LocaleSupportRoute
   '/about/advertise': typeof AboutAdvertiseRoute
   '/about/blues-organisations': typeof AboutBluesOrganisationsRoute
@@ -613,9 +742,12 @@ export interface FileRoutesById {
   '/admin/wikidata': typeof AdminWikidataRoute
   '/api/ticker': typeof ApiTickerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/born-this-week/$month': typeof BornThisWeekMonthRoute
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/editorial/images': typeof EditorialImagesRoute
   '/experience/media': typeof ExperienceMediaRoute
+  '/festivals/$slug': typeof FestivalsSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/learn/gear': typeof LearnGearRouteWithChildren
   '/learn/styles': typeof LearnStylesRoute
   '/quiz/archive': typeof QuizArchiveRoute
@@ -624,20 +756,32 @@ export interface FileRoutesById {
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
+  '/born-this-week/': typeof BornThisWeekIndexRoute
   '/concerts/': typeof ConcertsIndexRoute
+  '/festivals/': typeof FestivalsIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/quiz/': typeof QuizIndexRoute
   '/reviews/': typeof ReviewsIndexRoute
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/born-this-week/$month': typeof LocaleBornThisWeekMonthRoute
+  '/$locale/festivals/$slug': typeof LocaleFestivalsSlugRoute
+  '/$locale/guides/$slug': typeof LocaleGuidesSlugRoute
+  '/$locale/reviews/$slug': typeof LocaleReviewsSlugRoute
   '/about/merch/$slug': typeof AboutMerchSlugRoute
   '/admin/artists/$slug': typeof AdminArtistsSlugRoute
   '/admin/artists/new': typeof AdminArtistsNewRoute
+  '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/play/guitar': typeof LearnPlayGuitarRoute
   '/learn/play/harmonica': typeof LearnPlayHarmonicaRoute
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/artists/': typeof LocaleArtistsIndexRoute
+  '/$locale/born-this-week/': typeof LocaleBornThisWeekIndexRoute
+  '/$locale/festivals/': typeof LocaleFestivalsIndexRoute
+  '/$locale/guides/': typeof LocaleGuidesIndexRoute
+  '/$locale/reviews/': typeof LocaleReviewsIndexRoute
   '/learn/play/': typeof LearnPlayIndexRoute
   '/about/merch/collection/$slug': typeof AboutMerchCollectionSlugRoute
   '/learn/play/feedback/delete/$token': typeof LearnPlayFeedbackDeleteTokenRoute
@@ -652,7 +796,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/copyright'
     | '/disclaimer'
-    | '/festivals'
     | '/gallery'
     | '/gdpr'
     | '/guestbook'
@@ -670,6 +813,8 @@ export interface FileRouteTypes {
     | '/updates'
     | '/watch'
     | '/worldmap'
+    | '/$locale/history'
+    | '/$locale/styles'
     | '/$locale/support'
     | '/about/advertise'
     | '/about/blues-organisations'
@@ -686,9 +831,12 @@ export interface FileRouteTypes {
     | '/admin/wikidata'
     | '/api/ticker'
     | '/artists/$slug'
+    | '/born-this-week/$month'
     | '/concerts/$slug'
     | '/editorial/images'
     | '/experience/media'
+    | '/festivals/$slug'
+    | '/guides/$slug'
     | '/learn/gear'
     | '/learn/styles'
     | '/quiz/archive'
@@ -697,20 +845,32 @@ export interface FileRouteTypes {
     | '/about/'
     | '/admin/'
     | '/artists/'
+    | '/born-this-week/'
     | '/concerts/'
+    | '/festivals/'
+    | '/guides/'
     | '/quiz/'
     | '/reviews/'
     | '/$locale/about/advertise'
     | '/$locale/artists/$slug'
+    | '/$locale/born-this-week/$month'
+    | '/$locale/festivals/$slug'
+    | '/$locale/guides/$slug'
+    | '/$locale/reviews/$slug'
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
     | '/admin/artists/new'
+    | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
     | '/learn/gear/$id'
     | '/learn/play/guitar'
     | '/learn/play/harmonica'
     | '/quiz/cycle/$cycle'
     | '/$locale/artists/'
+    | '/$locale/born-this-week/'
+    | '/$locale/festivals/'
+    | '/$locale/guides/'
+    | '/$locale/reviews/'
     | '/learn/play/'
     | '/about/merch/collection/$slug'
     | '/learn/play/feedback/delete/$token'
@@ -723,7 +883,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/copyright'
     | '/disclaimer'
-    | '/festivals'
     | '/gallery'
     | '/gdpr'
     | '/guestbook'
@@ -741,6 +900,8 @@ export interface FileRouteTypes {
     | '/updates'
     | '/watch'
     | '/worldmap'
+    | '/$locale/history'
+    | '/$locale/styles'
     | '/$locale/support'
     | '/about/advertise'
     | '/about/blues-organisations'
@@ -757,9 +918,12 @@ export interface FileRouteTypes {
     | '/admin/wikidata'
     | '/api/ticker'
     | '/artists/$slug'
+    | '/born-this-week/$month'
     | '/concerts/$slug'
     | '/editorial/images'
     | '/experience/media'
+    | '/festivals/$slug'
+    | '/guides/$slug'
     | '/learn/gear'
     | '/learn/styles'
     | '/quiz/archive'
@@ -768,20 +932,32 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/artists'
+    | '/born-this-week'
     | '/concerts'
+    | '/festivals'
+    | '/guides'
     | '/quiz'
     | '/reviews'
     | '/$locale/about/advertise'
     | '/$locale/artists/$slug'
+    | '/$locale/born-this-week/$month'
+    | '/$locale/festivals/$slug'
+    | '/$locale/guides/$slug'
+    | '/$locale/reviews/$slug'
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
     | '/admin/artists/new'
+    | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
     | '/learn/gear/$id'
     | '/learn/play/guitar'
     | '/learn/play/harmonica'
     | '/quiz/cycle/$cycle'
     | '/$locale/artists'
+    | '/$locale/born-this-week'
+    | '/$locale/festivals'
+    | '/$locale/guides'
+    | '/$locale/reviews'
     | '/learn/play'
     | '/about/merch/collection/$slug'
     | '/learn/play/feedback/delete/$token'
@@ -794,7 +970,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/copyright'
     | '/disclaimer'
-    | '/festivals'
     | '/gallery'
     | '/gdpr'
     | '/guestbook'
@@ -812,6 +987,8 @@ export interface FileRouteTypes {
     | '/updates'
     | '/watch'
     | '/worldmap'
+    | '/$locale/history'
+    | '/$locale/styles'
     | '/$locale/support'
     | '/about/advertise'
     | '/about/blues-organisations'
@@ -828,9 +1005,12 @@ export interface FileRouteTypes {
     | '/admin/wikidata'
     | '/api/ticker'
     | '/artists/$slug'
+    | '/born-this-week/$month'
     | '/concerts/$slug'
     | '/editorial/images'
     | '/experience/media'
+    | '/festivals/$slug'
+    | '/guides/$slug'
     | '/learn/gear'
     | '/learn/styles'
     | '/quiz/archive'
@@ -839,20 +1019,32 @@ export interface FileRouteTypes {
     | '/about/'
     | '/admin/'
     | '/artists/'
+    | '/born-this-week/'
     | '/concerts/'
+    | '/festivals/'
+    | '/guides/'
     | '/quiz/'
     | '/reviews/'
     | '/$locale/about/advertise'
     | '/$locale/artists/$slug'
+    | '/$locale/born-this-week/$month'
+    | '/$locale/festivals/$slug'
+    | '/$locale/guides/$slug'
+    | '/$locale/reviews/$slug'
     | '/about/merch/$slug'
     | '/admin/artists/$slug'
     | '/admin/artists/new'
+    | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
     | '/learn/gear/$id'
     | '/learn/play/guitar'
     | '/learn/play/harmonica'
     | '/quiz/cycle/$cycle'
     | '/$locale/artists/'
+    | '/$locale/born-this-week/'
+    | '/$locale/festivals/'
+    | '/$locale/guides/'
+    | '/$locale/reviews/'
     | '/learn/play/'
     | '/about/merch/collection/$slug'
     | '/learn/play/feedback/delete/$token'
@@ -866,7 +1058,6 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   CopyrightRoute: typeof CopyrightRoute
   DisclaimerRoute: typeof DisclaimerRoute
-  FestivalsRoute: typeof FestivalsRoute
   GalleryRoute: typeof GalleryRoute
   GdprRoute: typeof GdprRoute
   GuestbookRoute: typeof GuestbookRoute
@@ -884,6 +1075,8 @@ export interface RootRouteChildren {
   UpdatesRoute: typeof UpdatesRoute
   WatchRoute: typeof WatchRoute
   WorldmapRoute: typeof WorldmapRoute
+  LocaleHistoryRoute: typeof LocaleHistoryRoute
+  LocaleStylesRoute: typeof LocaleStylesRoute
   LocaleSupportRoute: typeof LocaleSupportRoute
   AboutAdvertiseRoute: typeof AboutAdvertiseRoute
   AboutBluesOrganisationsRoute: typeof AboutBluesOrganisationsRoute
@@ -900,9 +1093,12 @@ export interface RootRouteChildren {
   AdminWikidataRoute: typeof AdminWikidataRoute
   ApiTickerRoute: typeof ApiTickerRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
+  BornThisWeekMonthRoute: typeof BornThisWeekMonthRoute
   ConcertsSlugRoute: typeof ConcertsSlugRoute
   EditorialImagesRoute: typeof EditorialImagesRoute
   ExperienceMediaRoute: typeof ExperienceMediaRoute
+  FestivalsSlugRoute: typeof FestivalsSlugRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   LearnGearRoute: typeof LearnGearRouteWithChildren
   LearnStylesRoute: typeof LearnStylesRoute
   QuizArchiveRoute: typeof QuizArchiveRoute
@@ -911,16 +1107,28 @@ export interface RootRouteChildren {
   AboutIndexRoute: typeof AboutIndexRoute
   AdminIndexRoute: typeof AdminIndexRoute
   ArtistsIndexRoute: typeof ArtistsIndexRoute
+  BornThisWeekIndexRoute: typeof BornThisWeekIndexRoute
   ConcertsIndexRoute: typeof ConcertsIndexRoute
+  FestivalsIndexRoute: typeof FestivalsIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   QuizIndexRoute: typeof QuizIndexRoute
   ReviewsIndexRoute: typeof ReviewsIndexRoute
   LocaleAboutAdvertiseRoute: typeof LocaleAboutAdvertiseRoute
   LocaleArtistsSlugRoute: typeof LocaleArtistsSlugRoute
+  LocaleBornThisWeekMonthRoute: typeof LocaleBornThisWeekMonthRoute
+  LocaleFestivalsSlugRoute: typeof LocaleFestivalsSlugRoute
+  LocaleGuidesSlugRoute: typeof LocaleGuidesSlugRoute
+  LocaleReviewsSlugRoute: typeof LocaleReviewsSlugRoute
+  ApiCronChainRoute: typeof ApiCronChainRoute
   ApiPublicFourthwallWebhookRoute: typeof ApiPublicFourthwallWebhookRoute
   LearnPlayGuitarRoute: typeof LearnPlayGuitarRoute
   LearnPlayHarmonicaRoute: typeof LearnPlayHarmonicaRoute
   QuizCycleCycleRoute: typeof QuizCycleCycleRoute
   LocaleArtistsIndexRoute: typeof LocaleArtistsIndexRoute
+  LocaleBornThisWeekIndexRoute: typeof LocaleBornThisWeekIndexRoute
+  LocaleFestivalsIndexRoute: typeof LocaleFestivalsIndexRoute
+  LocaleGuidesIndexRoute: typeof LocaleGuidesIndexRoute
+  LocaleReviewsIndexRoute: typeof LocaleReviewsIndexRoute
   LearnPlayIndexRoute: typeof LearnPlayIndexRoute
   LearnPlayFeedbackDeleteTokenRoute: typeof LearnPlayFeedbackDeleteTokenRoute
 }
@@ -974,13 +1182,6 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof DisclaimerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/festivals': {
-      id: '/festivals'
-      path: '/festivals'
-      fullPath: '/festivals'
-      preLoaderRoute: typeof FestivalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -1107,6 +1308,20 @@ declare module '@tanstack/react-router' {
       path: '/$locale'
       fullPath: '/$locale/'
       preLoaderRoute: typeof LocaleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/history': {
+      id: '/$locale/history'
+      path: '/$locale/history'
+      fullPath: '/$locale/history'
+      preLoaderRoute: typeof LocaleHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/styles': {
+      id: '/$locale/styles'
+      path: '/$locale/styles'
+      fullPath: '/$locale/styles'
+      preLoaderRoute: typeof LocaleStylesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/support': {
@@ -1242,6 +1457,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtistsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/born-this-week/': {
+      id: '/born-this-week/'
+      path: '/born-this-week'
+      fullPath: '/born-this-week/'
+      preLoaderRoute: typeof BornThisWeekIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/born-this-week/$month': {
+      id: '/born-this-week/$month'
+      path: '/born-this-week/$month'
+      fullPath: '/born-this-week/$month'
+      preLoaderRoute: typeof BornThisWeekMonthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/concerts/': {
       id: '/concerts/'
       path: '/concerts'
@@ -1268,6 +1497,34 @@ declare module '@tanstack/react-router' {
       path: '/experience/media'
       fullPath: '/experience/media'
       preLoaderRoute: typeof ExperienceMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/festivals/': {
+      id: '/festivals/'
+      path: '/festivals'
+      fullPath: '/festivals/'
+      preLoaderRoute: typeof FestivalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/festivals/$slug': {
+      id: '/festivals/$slug'
+      path: '/festivals/$slug'
+      fullPath: '/festivals/$slug'
+      preLoaderRoute: typeof FestivalsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/gear': {
@@ -1333,6 +1590,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocaleArtistsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale/born-this-week/': {
+      id: '/$locale/born-this-week/'
+      path: '/$locale/born-this-week'
+      fullPath: '/$locale/born-this-week/'
+      preLoaderRoute: typeof LocaleBornThisWeekIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/born-this-week/$month': {
+      id: '/$locale/born-this-week/$month'
+      path: '/$locale/born-this-week/$month'
+      fullPath: '/$locale/born-this-week/$month'
+      preLoaderRoute: typeof LocaleBornThisWeekMonthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/festivals/': {
+      id: '/$locale/festivals/'
+      path: '/$locale/festivals'
+      fullPath: '/$locale/festivals/'
+      preLoaderRoute: typeof LocaleFestivalsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/festivals/$slug': {
+      id: '/$locale/festivals/$slug'
+      path: '/$locale/festivals/$slug'
+      fullPath: '/$locale/festivals/$slug'
+      preLoaderRoute: typeof LocaleFestivalsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/guides/': {
+      id: '/$locale/guides/'
+      path: '/$locale/guides'
+      fullPath: '/$locale/guides/'
+      preLoaderRoute: typeof LocaleGuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/guides/$slug': {
+      id: '/$locale/guides/$slug'
+      path: '/$locale/guides/$slug'
+      fullPath: '/$locale/guides/$slug'
+      preLoaderRoute: typeof LocaleGuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/reviews/': {
+      id: '/$locale/reviews/'
+      path: '/$locale/reviews'
+      fullPath: '/$locale/reviews/'
+      preLoaderRoute: typeof LocaleReviewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/reviews/$slug': {
+      id: '/$locale/reviews/$slug'
+      path: '/$locale/reviews/$slug'
+      fullPath: '/$locale/reviews/$slug'
+      preLoaderRoute: typeof LocaleReviewsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about/merch/$slug': {
       id: '/about/merch/$slug'
       path: '/$slug'
@@ -1353,6 +1666,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/artists/new'
       preLoaderRoute: typeof AdminArtistsNewRouteImport
       parentRoute: typeof AdminArtistsRoute
+    }
+    '/api/cron/$chain': {
+      id: '/api/cron/$chain'
+      path: '/api/cron/$chain'
+      fullPath: '/api/cron/$chain'
+      preLoaderRoute: typeof ApiCronChainRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/fourthwall-webhook': {
       id: '/api/public/fourthwall-webhook'
@@ -1461,7 +1781,6 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   CopyrightRoute: CopyrightRoute,
   DisclaimerRoute: DisclaimerRoute,
-  FestivalsRoute: FestivalsRoute,
   GalleryRoute: GalleryRoute,
   GdprRoute: GdprRoute,
   GuestbookRoute: GuestbookRoute,
@@ -1479,6 +1798,8 @@ const rootRouteChildren: RootRouteChildren = {
   UpdatesRoute: UpdatesRoute,
   WatchRoute: WatchRoute,
   WorldmapRoute: WorldmapRoute,
+  LocaleHistoryRoute: LocaleHistoryRoute,
+  LocaleStylesRoute: LocaleStylesRoute,
   LocaleSupportRoute: LocaleSupportRoute,
   AboutAdvertiseRoute: AboutAdvertiseRoute,
   AboutBluesOrganisationsRoute: AboutBluesOrganisationsRoute,
@@ -1495,9 +1816,12 @@ const rootRouteChildren: RootRouteChildren = {
   AdminWikidataRoute: AdminWikidataRoute,
   ApiTickerRoute: ApiTickerRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
+  BornThisWeekMonthRoute: BornThisWeekMonthRoute,
   ConcertsSlugRoute: ConcertsSlugRoute,
   EditorialImagesRoute: EditorialImagesRoute,
   ExperienceMediaRoute: ExperienceMediaRoute,
+  FestivalsSlugRoute: FestivalsSlugRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   LearnGearRoute: LearnGearRouteWithChildren,
   LearnStylesRoute: LearnStylesRoute,
   QuizArchiveRoute: QuizArchiveRoute,
@@ -1506,16 +1830,28 @@ const rootRouteChildren: RootRouteChildren = {
   AboutIndexRoute: AboutIndexRoute,
   AdminIndexRoute: AdminIndexRoute,
   ArtistsIndexRoute: ArtistsIndexRoute,
+  BornThisWeekIndexRoute: BornThisWeekIndexRoute,
   ConcertsIndexRoute: ConcertsIndexRoute,
+  FestivalsIndexRoute: FestivalsIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   QuizIndexRoute: QuizIndexRoute,
   ReviewsIndexRoute: ReviewsIndexRoute,
   LocaleAboutAdvertiseRoute: LocaleAboutAdvertiseRoute,
   LocaleArtistsSlugRoute: LocaleArtistsSlugRoute,
+  LocaleBornThisWeekMonthRoute: LocaleBornThisWeekMonthRoute,
+  LocaleFestivalsSlugRoute: LocaleFestivalsSlugRoute,
+  LocaleGuidesSlugRoute: LocaleGuidesSlugRoute,
+  LocaleReviewsSlugRoute: LocaleReviewsSlugRoute,
+  ApiCronChainRoute: ApiCronChainRoute,
   ApiPublicFourthwallWebhookRoute: ApiPublicFourthwallWebhookRoute,
   LearnPlayGuitarRoute: LearnPlayGuitarRoute,
   LearnPlayHarmonicaRoute: LearnPlayHarmonicaRoute,
   QuizCycleCycleRoute: QuizCycleCycleRoute,
   LocaleArtistsIndexRoute: LocaleArtistsIndexRoute,
+  LocaleBornThisWeekIndexRoute: LocaleBornThisWeekIndexRoute,
+  LocaleFestivalsIndexRoute: LocaleFestivalsIndexRoute,
+  LocaleGuidesIndexRoute: LocaleGuidesIndexRoute,
+  LocaleReviewsIndexRoute: LocaleReviewsIndexRoute,
   LearnPlayIndexRoute: LearnPlayIndexRoute,
   LearnPlayFeedbackDeleteTokenRoute: LearnPlayFeedbackDeleteTokenRoute,
 }
