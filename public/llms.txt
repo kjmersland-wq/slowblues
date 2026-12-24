@@ -28,5 +28,4 @@ SlowBlues is a multilingual (Norwegian, English, Swedish, German, Polish) refere
 
 - [Quiz](/quiz): Blues knowledge quiz.
 - [Guestbook](/guestbook): Reader guestbook.
-- [Merch](/about/merch): Supporter merchandise.
 - [Privacy](/privacy), [Cookies](/cookies), [Terms](/terms), [GDPR](/gdpr), [Copyright](/copyright), [Accessibility](/accessibility): Legal and policy pages.

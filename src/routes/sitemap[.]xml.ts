@@ -4,6 +4,7 @@ import { getDB } from "@/integrations/d1/client";
 import { SUPPORTED_LOCALES, advertisePath, artistDetailPath, artistsListPath } from "@/lib/locale";
 import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
+import { SHOP_ENABLED } from "@/lib/shop";
 import { FOUNDERS } from "@/data/gearFounders";
 
 const BASE_URL = "https://www.slow-blues.com";
@@ -91,7 +92,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { p: "/concerts", cf: "weekly", pr: "0.7" },
           { p: "/about", cf: "monthly", pr: "0.6" },
           { p: "/about/blues-organisations", cf: "monthly", pr: "0.5" },
-          { p: "/about/merch", cf: "monthly", pr: "0.5" },
+          ...(SHOP_ENABLED ? [{ p: "/about/merch", cf: "monthly", pr: "0.5" }] : []),
           { p: "/guestbook", cf: "weekly", pr: "0.5" },
           { p: "/contact", cf: "yearly", pr: "0.4" },
           // /quiz is noindex while the current cycle is unpublished

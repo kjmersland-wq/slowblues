@@ -19,6 +19,7 @@ import { IMG } from "@/data/images";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { artistDetailPath, artistsListPath } from "@/lib/locale";
 import { homeHead } from "@/lib/homeSeo";
+import { SHOP_ENABLED } from "@/lib/shop";
 import heroJukeImg from "@/assets/hero-juke.webp";
 import heroDeltaImg from "@/assets/hero-delta.webp";
 import heroGuitarImg from "@/assets/hero-guitar.webp";
@@ -332,7 +333,7 @@ export function Home({ stats }: { stats: HomeStats }) {
       <HomeFilmSection />
       <Join hasQuiz={stats.hasQuiz} />
       <ThreeNames />
-      <MerchDrop />
+      {SHOP_ENABLED && <MerchDrop />}
       <Timeline />
       <Voices voices={stats.voices} />
       <DeltaVsChicago />
@@ -405,9 +406,11 @@ function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, body, showBu
             <Link to={artistsListPath(lang) as any} className="px-7 py-3.5 rounded-md bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition">
               {tr(lang, { no: "Utforsk artister", en: "Explore artists", pl: "Odkryj artystów", sv: "Utforska artister", de: "Künstler entdecken" })}
             </Link>
-            <a href="#support" className="px-7 py-3.5 rounded-md border border-gold/60 text-foreground hover:bg-gold/10 transition flex items-center gap-2">
-              <ShoppingBag className="size-4" /> {tr(lang, { no: "Kjøp blues-merch", en: "Shop Blues Merch", pl: "Kup Blues Merch", sv: "Köp blues-merch", de: "Blues-Merch kaufen" })}
-            </a>
+            {SHOP_ENABLED && (
+              <a href="#support" className="px-7 py-3.5 rounded-md border border-gold/60 text-foreground hover:bg-gold/10 transition flex items-center gap-2">
+                <ShoppingBag className="size-4" /> {tr(lang, { no: "Kjøp blues-merch", en: "Shop Blues Merch", pl: "Kup Blues Merch", sv: "Köp blues-merch", de: "Blues-Merch kaufen" })}
+              </a>
+            )}
             <Link to="/listen" className="px-7 py-3.5 rounded-md border border-gold/40 text-foreground hover:bg-gold/10 transition flex items-center gap-2">
               <Play className="size-4" /> {tr(lang, { no: "Lytt", en: "Listen", pl: "Słuchaj", sv: "Lyssna", de: "Hören" })}
             </Link>
@@ -578,10 +581,10 @@ function Ticker() {
 function Join({ hasQuiz }: { hasQuiz: boolean }) {
   const { lang } = useI18n();
   const items = [
-    { icon: ShoppingBag,
+    ...(SHOP_ENABLED ? [{ icon: ShoppingBag,
       title: tr(lang, { no: "Blues-merch", en: "Blues Merch", pl: "Blues Merch", sv: "Blues-merch", de: "Blues-Merch" }),
       desc: tr(lang, { no: "T-skjorter, plakater og vinyl for den ekte bluesfanen.", en: "T-shirts, posters and vinyl for the true blues fan.", pl: "Koszulki, plakaty i winyle dla prawdziwego fana bluesa.", sv: "T-shirts, posters och vinyl för den äkta bluesfantasten.", de: "T-Shirts, Poster und Vinyl für den echten Blues-Fan." }),
-      href: "https://merch.slow-blues.com/products/wear-the-blues-tee", isNew: true },
+      href: "https://merch.slow-blues.com/products/wear-the-blues-tee", isNew: true }] : []),
     { icon: HelpCircle,
       title: tr(lang, { no: "Blues-quiz", en: "Blues Quiz", pl: "Bluesowy quiz", sv: "Blues-quiz", de: "Blues-Quiz" }),
       desc: hasQuiz
@@ -606,7 +609,7 @@ function Join({ hasQuiz }: { hasQuiz: boolean }) {
           {tr(lang, { no: "Mer enn en nettside — et fellesskap for bluesen.", en: "More than a website — a community for the blues.", pl: "Więcej niż strona internetowa — społeczność bluesa.", sv: "Mer än en webbplats — en gemenskap för bluesen.", de: "Mehr als eine Website — eine Gemeinschaft für den Blues." })}
         </p>
       </div>
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className={`grid gap-6 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2 max-w-4xl mx-auto"}`}>
         {items.map((it) => {
           const badge = "isNew" in it && it.isNew && (
             <span className="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-gold text-primary-foreground text-[10px] font-semibold tracking-wide uppercase">

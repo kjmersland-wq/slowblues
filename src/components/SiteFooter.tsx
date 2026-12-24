@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useI18n, tr } from "@/i18n";
 import { homePath, localizedPath } from "@/lib/locale";
+import { SHOP_ENABLED } from "@/lib/shop";
 import { BookOpen, ExternalLink, Heart, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
 
@@ -22,7 +23,7 @@ export function SiteFooter() {
     { to: "/radio", label: t.nav.radio },
     { to: "/guestbook", label: t.nav.guestbook },
     { to: "/quiz", label: t.nav.quiz },
-    { to: "/about/merch", label: t.nav.merch },
+    ...(SHOP_ENABLED ? [{ to: "/about/merch", label: t.nav.merch }] : []),
     { to: "/support", label: t.nav.support },
   ];
 

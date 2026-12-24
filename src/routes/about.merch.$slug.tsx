@@ -1,3 +1,4 @@
+import { requireShop } from "@/lib/shop";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +10,7 @@ import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import { useI18n, tr } from "@/i18n";
 
 export const Route = createFileRoute("/about/merch/$slug")({
+  beforeLoad: requireShop,
   component: ProductPage,
   head: ({ params }) => ({
     meta: [

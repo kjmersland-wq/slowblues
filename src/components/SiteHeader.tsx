@@ -4,6 +4,7 @@ import { Search, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
 import { homePath, localizedPath } from "@/lib/locale";
+import { SHOP_ENABLED } from "@/lib/shop";
 
 const LANGS: { code: Lang; label: string; flag: string }[] = [
   { code: "no", label: "NO", flag: "🇳🇴" },
@@ -68,7 +69,7 @@ export function SiteHeader() {
     { key: "about", label: t.nav.about, items: [
       { to: "/guestbook", label: t.nav.guestbook },
       { to: "/about/blues-organisations", label: t.nav.bluesOrganisations },
-      { to: "/about/merch", label: t.nav.merch },
+      ...(SHOP_ENABLED ? [{ to: "/about/merch", label: t.nav.merch }] : []),
       { to: "/about/advertise", label: t.nav.advertise },
       { to: "/support", label: t.nav.support },
       { to: "/contact", label: t.nav.contact },
