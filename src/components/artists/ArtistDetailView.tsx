@@ -20,6 +20,7 @@ import {
 } from "@/lib/artistProfile";
 import type { ArtistLink } from "@/lib/artistHead.functions";
 import { moodTags, techniqueTags } from "@/lib/artistMood";
+import { isGroup } from "@/lib/artistJsonLd";
 import { bioChapters, isPullQuote } from "@/lib/bioChapters";
 import { localizeCredit, localizeGenres, localizeInstrumentCategory, localizePlace, noteFitsLocale } from "@/lib/artistTerms";
 import {
@@ -186,8 +187,8 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
 
   return (
     <>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-10">
-        <Link to={artistsListPath(locale)} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-gold mb-5">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-7">
+        <Link to={artistsListPath(locale)} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-gold mb-4">
           <ArrowLeft className="size-4" /> {t.back}
         </Link>
         <ArtistHero
@@ -196,6 +197,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
           locale={locale}
           t={t}
           image={resolveArtistImage(a.img) ?? null}
+          group={!a.born || isGroup(a)}
           imageCredit={a.image_credit && !/ai-generated/i.test(a.image_credit) ? localizeCredit(a.image_credit, locale) : a.image_credit}
           subtitle={subtitleParts(a, locale)}
           facts={facts}
@@ -206,11 +208,11 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
 
       <ArtistTabs key={slug} tabs={tabs} label={t.sections} />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20 space-y-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-20 space-y-16">
         <Section id={SECTION.overview} title={t.overview}>
           <div className={`grid gap-6 items-start ${overviewCards === 2 ? "lg:grid-cols-[1.5fr_1fr_1fr]" : overviewCards === 1 ? "lg:grid-cols-[2fr_1fr]" : ""}`}>
             <div className="max-w-2xl space-y-4 text-[17px] leading-relaxed text-foreground/90">
-              {profile.intro && <p>{profile.intro}</p>}
+              {profile.intro.map((p) => <p key={p}>{p}</p>)}
               <dl className="space-y-3 border-t border-border pt-4 text-sm">
                 <TagRow label={t.influencedBy}>
                   {influences.map((name) => {
@@ -223,7 +225,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
                   })}
                 </TagRow>
                 <TagRow label={t.inspired}>
-                  {inspired.slice(0, 10).map((o) => (
+                  {inspired.slice(0, 8).map((o) => (
                     <Link key={o.slug} to={artistDetailPath(locale, o.slug)} className={`${CHIP} ${CHIP_LINK}`}>{o.name}</Link>
                   ))}
                 </TagRow>
@@ -256,7 +258,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
             )}
             {milestones.length > 0 && (
               <Panel title={t.milestones}>
-                <ol className="ml-1 space-y-4 border-l border-border">
+                <ol className="ml-1 space-y-3 border-l border-border">
                   {milestones.map((m, i) => (
                     <li key={i} className="relative pl-5">
                       <span aria-hidden="true" className="absolute -left-[4.5px] top-1.5 size-2 rounded-full bg-gold" />
@@ -640,7 +642,7 @@ function isNotActive(a: ArtistRecord): boolean {
 function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-32">
-      <h2 className="mb-5 font-display text-2xl sm:text-3xl">{title}</h2>
+      <h2 className="mb-4 font-display text-2xl sm:text-3xl">{title}</h2>
       {children}
     </section>
   );

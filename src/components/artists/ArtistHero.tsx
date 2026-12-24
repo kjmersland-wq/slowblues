@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, Play, Sparkles } from "lucide-react";
 import { SafeImage } from "@/components/SafeImage";
 import { ArtistInitialsPlaceholder } from "@/components/artists/ArtistInitialsPlaceholder";
@@ -16,6 +16,7 @@ export function ArtistHero({
   locale,
   t,
   image,
+  group,
   imageCredit,
   subtitle,
   facts,
@@ -27,6 +28,8 @@ export function ArtistHero({
   locale: ArtistLocale;
   t: ProfileLabels;
   image: string | null;
+  /** more than one face to keep inside the frame */
+  group: boolean;
   imageCredit: string | null;
   subtitle: string[];
   facts: Fact[];
@@ -39,22 +42,9 @@ export function ArtistHero({
       <figure className="mx-auto w-full max-w-[350px]">
         <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
           {image ? (
-            <>
-              <SafeImage
-                src={image}
-                alt=""
-                className="absolute inset-0 size-full object-cover blur-2xl scale-110 opacity-40"
-                loading="eager"
-              />
-              <SafeImage
-                src={image}
-                alt={name}
-                className="relative size-full object-contain"
-                loading="eager"
-              />
-            </>
+            <Portrait key={image} src={image} name={name} group={group} />
           ) : (
-            <ArtistInitialsPlaceholder name={name} className="absolute inset-0" />
+            <ArtistInitialsPlaceholder name={name} className="size-full" />
           )}
         </div>
         {image && imageCredit && (
@@ -125,6 +115,48 @@ export function ArtistHero({
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+// Faces sit near the middle of a photo and high up in a tall one, so this crop keeps them.
+// Very wide photos, and wide ones of a band, would lose people at the sides: those are shown
+// whole on a blurred copy of themselves.
+const MAX_RATIO = { person: 1.55, group: 1.2 };
+
+function Portrait({ src, name, group }: { src: string; name: string; group: boolean }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [whole, setWhole] = useState(group);
+
+  useEffect(() => {
+    const img = frame.current?.querySelector<HTMLImageElement>("img[data-portrait]");
+    if (!img) return;
+    const measure = () => {
+      if (img.naturalHeight > 0)
+        setWhole(img.naturalWidth / img.naturalHeight > MAX_RATIO[group ? "group" : "person"]);
+    };
+    measure(); // it may have loaded before the page became interactive
+    img.addEventListener("load", measure);
+    return () => img.removeEventListener("load", measure);
+  }, [group]);
+
+  return (
+    <div ref={frame} className="absolute inset-0">
+      {whole && (
+        <SafeImage
+          src={src}
+          alt=""
+          className="absolute inset-0 size-full object-cover blur-2xl scale-110 opacity-40"
+          loading="eager"
+        />
+      )}
+      <SafeImage
+        src={src}
+        alt={name}
+        data-portrait=""
+        className={`relative size-full ${whole ? "object-contain" : "object-cover object-[50%_15%]"}`}
+        loading="eager"
+      />
     </div>
   );
 }
