@@ -29,7 +29,7 @@ function GdprPage() {
         de: "Wie wir personenbezogene Daten gemäß der EU-Verordnung 2016/679 (DSGVO) und dem norwegischen Datenschutzgesetz verarbeiten.",
         pl: "Jak przetwarzamy dane osobowe zgodnie z rozporządzeniem UE 2016/679 (RODO) i norweską ustawą o ochronie danych osobowych.",
       })}
-      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
+      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
     >
       <Section heading={tr(lang, { no: "Behandlingsansvarlig", en: "Data controller", sv: "Personuppgiftsansvarig", de: "Verantwortlicher", pl: "Administrator danych" })}>
         <p>
@@ -256,7 +256,9 @@ function GdprPage() {
           })}
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
-          <li><strong>Cloudflare</strong> — {tr(lang, { no: "hosting, database (D1) og sikkerhet.", en: "hosting, database (D1) and security.", sv: "hosting, databas (D1) och säkerhet.", de: "Hosting, Datenbank (D1) und Sicherheit.", pl: "hosting, baza danych (D1) i bezpieczeństwo." })}</li>
+          <li><strong>Vercel</strong> — {tr(lang, { no: "hosting av nettsiden.", en: "website hosting.", sv: "hosting av webbplatsen.", de: "Hosting der Website.", pl: "hosting strony." })}</li>
+          <li><strong>Turso</strong> — {tr(lang, { no: "database.", en: "database.", sv: "databas.", de: "Datenbank.", pl: "baza danych." })}</li>
+          <li><strong>Cloudflare</strong> — {tr(lang, { no: "DNS og reservekopi av den tidligere databasen (D1).", en: "DNS and a backup copy of the former database (D1).", sv: "DNS och reservkopia av den tidigare databasen (D1).", de: "DNS und Sicherungskopie der früheren Datenbank (D1).", pl: "DNS i kopia zapasowa poprzedniej bazy danych (D1)." })}</li>
           <li><strong>MailerLite</strong> — {tr(lang, { no: "utsendelse av nyhetsbrev.", en: "newsletter delivery.", sv: "utskick av nyhetsbrev.", de: "Newsletter-Versand.", pl: "wysyłka newslettera." })}</li>
         </ul>
         <p>
