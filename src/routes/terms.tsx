@@ -81,9 +81,9 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "4. Immaterielle rettigheter", en: "4. Intellectual property", sv: "4. Immateriella rättigheter", de: "4. Geistiges Eigentum", pl: "4. Własność intelektualna" })}>
         <p>
           {tr(lang, {
-            no: "Redaksjonelt innhold (tekst, layout, kode, valgte bilder) på slow-blues.com tilhører Kjell Mersland eller bidragsytere, og er beskyttet av åndsverkloven. Sitater er tillatt i tråd med god skikk og med tydelig kildehenvisning. Se også",
+            no: "Redaksjonelt innhold (tekst, layout, kode, valgte bilder) på slow-blues.com tilhører Kjell Mersland eller bidragsytere, og er opphavsrettslig beskyttet. Sitater er tillatt i tråd med god skikk og med tydelig kildehenvisning. Se også",
             en: "Editorial content (text, layout, code, selected images) on slow-blues.com belongs to Kjell Mersland or contributors, and is protected by copyright law. Quotations are permitted in line with fair practice and with a clear source reference. See also",
-            sv: "Redaktionellt innehåll (text, layout, kod, utvalda bilder) på slow-blues.com tillhör Kjell Mersland eller medverkande, och skyddas av upphovsrättslagen. Citat är tillåtna i enlighet med god sed och med tydlig källhänvisning. Se även",
+            sv: "Redaktionellt innehåll (text, layout, kod, utvalda bilder) på slow-blues.com tillhör Kjell Mersland eller medverkande, och är upphovsrättsligt skyddat. Citat är tillåtna i enlighet med god sed och med tydlig källhänvisning. Se även",
             de: "Redaktionelle Inhalte (Text, Layout, Code, ausgewählte Bilder) auf slow-blues.com gehören Kjell Mersland oder Mitwirkenden und sind urheberrechtlich geschützt. Zitate sind im Rahmen guter Praxis und mit klarer Quellenangabe zulässig. Siehe auch",
             pl: "Treści redakcyjne (tekst, układ, kod, wybrane obrazy) na slow-blues.com należą do Kjella Merslanda lub współtwórców i są chronione prawem autorskim. Cytaty są dozwolone zgodnie z dobrą praktyką i przy wyraźnym podaniu źródła. Zobacz także",
           })}{" "}
@@ -131,11 +131,11 @@ function TermsPage() {
       <Section heading={tr(lang, { no: "8. Lovvalg og verneting", en: "8. Governing law and venue", sv: "8. Tillämplig lag och forum", de: "8. Anwendbares Recht und Gerichtsstand", pl: "8. Prawo właściwe i jurysdykcja" })}>
         <p>
           {tr(lang, {
-            no: "Disse vilkårene er underlagt norsk rett. Tvister søkes løst i minnelighet via vårt kontaktskjema. Kommer partene ikke til enighet, er Kristiansand tingrett verneting.",
-            en: "These terms are governed by Norwegian law. Disputes will first be sought resolved amicably via our contact form. If the parties cannot agree, Kristiansand District Court has jurisdiction.",
-            sv: "Dessa villkor regleras av norsk rätt. Tvister ska i första hand lösas i godo via vårt kontaktformulär. Om parterna inte kan enas är Kristiansand tingrätt forum.",
-            de: "Diese Bedingungen unterliegen norwegischem Recht. Streitigkeiten sollen zunächst gütlich über unser Kontaktformular beigelegt werden. Können sich die Parteien nicht einigen, ist das Amtsgericht Kristiansand zuständig.",
-            pl: "Niniejsze warunki podlegają prawu norweskiemu. Spory będą w pierwszej kolejności rozstrzygane polubownie za pośrednictwem naszego formularza kontaktowego. Jeśli strony nie dojdą do porozumienia, właściwy jest sąd rejonowy w Kristiansand.",
+            no: "Disse vilkårene er underlagt polsk rett. Tvister søkes løst i minnelighet via vårt kontaktskjema. Kommer partene ikke til enighet, avgjøres saken av den kompetente domstolen der utgiveren bor i Polen. Er du forbruker, beholder du rettighetene du har etter ufravikelig lov i landet der du bor, også retten til å gå til sak der.",
+            en: "These terms are governed by Polish law. Disputes will first be sought resolved amicably via our contact form. If the parties cannot agree, the competent court where the publisher lives in Poland has jurisdiction. If you are a consumer, you keep the rights that mandatory law gives you in the country where you live, including the right to bring a case there.",
+            sv: "Dessa villkor regleras av polsk rätt. Tvister ska i första hand lösas i godo via vårt kontaktformulär. Om parterna inte kan enas avgörs tvisten av behörig domstol där utgivaren bor i Polen. Är du konsument behåller du de rättigheter som tvingande lag ger dig i landet där du bor, även rätten att väcka talan där.",
+            de: "Diese Bedingungen unterliegen polnischem Recht. Streitigkeiten sollen zunächst gütlich über unser Kontaktformular beigelegt werden. Können sich die Parteien nicht einigen, ist das Gericht am Wohnsitz des Herausgebers in Polen zuständig. Sind Sie Verbraucher, behalten Sie die Rechte, die Ihnen zwingendes Recht in dem Land gewährt, in dem Sie leben, einschließlich des Rechts, dort zu klagen.",
+            pl: "Niniejsze warunki podlegają prawu polskiemu. Spory będą w pierwszej kolejności rozstrzygane polubownie za pośrednictwem naszego formularza kontaktowego. Jeśli strony nie dojdą do porozumienia, właściwy jest sąd miejsca zamieszkania wydawcy w Polsce. Jeśli jesteś konsumentem, zachowujesz prawa wynikające z bezwzględnie obowiązujących przepisów kraju, w którym mieszkasz, w tym prawo do wniesienia tam sprawy.",
           })}
         </p>
       </Section>

@@ -52,11 +52,11 @@ function CopyrightPage() {
       <Section heading={tr(lang, { no: "Sitatrett", en: "Right to quote", sv: "Citaträtt", de: "Zitatrecht", pl: "Prawo cytatu" })}>
         <p>
           {tr(lang, {
-            no: "Korte sitater er tillatt i tråd med åndsverklovens sitatregel (§ 29), forutsatt at det er tydelig kildehenvisning og lenke tilbake til den relevante siden på slow-blues.com.",
-            en: "Short quotations are permitted under the Norwegian Copyright Act's quotation rule (§ 29), provided there is a clear source reference and a link back to the relevant page on slow-blues.com.",
-            sv: "Korta citat är tillåtna enligt den norska upphovsrättslagens citaträtt (§ 29), förutsatt att det finns tydlig källhänvisning och en länk tillbaka till den relevanta sidan på slow-blues.com.",
-            de: "Kurze Zitate sind gemäß der norwegischen Zitatregel im Urheberrechtsgesetz (§ 29) zulässig, sofern eine klare Quellenangabe und ein Link zur entsprechenden Seite auf slow-blues.com erfolgen.",
-            pl: "Krótkie cytaty są dozwolone zgodnie z zasadą cytatu norweskiej ustawy o prawie autorskim (§ 29), pod warunkiem podania wyraźnego źródła i linku zwrotnego do odpowiedniej strony na slow-blues.com.",
+            no: "Korte sitater er tillatt i tråd med sitatregelen i den polske opphavsrettsloven (art. 29), forutsatt at det er tydelig kildehenvisning og lenke tilbake til den relevante siden på slow-blues.com.",
+            en: "Short quotations are permitted under the quotation rule in the Polish Copyright Act (art. 29), provided there is a clear source reference and a link back to the relevant page on slow-blues.com.",
+            sv: "Korta citat är tillåtna enligt citaträtten i den polska upphovsrättslagen (art. 29), förutsatt att det finns tydlig källhänvisning och en länk tillbaka till den relevanta sidan på slow-blues.com.",
+            de: "Kurze Zitate sind gemäß der Zitatregel im polnischen Urheberrechtsgesetz (Art. 29) zulässig, sofern eine klare Quellenangabe und ein Link zur entsprechenden Seite auf slow-blues.com erfolgen.",
+            pl: "Krótkie cytaty są dozwolone zgodnie z prawem cytatu określonym w polskiej ustawie o prawie autorskim i prawach pokrewnych (art. 29), pod warunkiem podania wyraźnego źródła i linku zwrotnego do odpowiedniej strony na slow-blues.com.",
           })}
         </p>
       </Section>

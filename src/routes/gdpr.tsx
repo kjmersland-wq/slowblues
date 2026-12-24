@@ -24,11 +24,11 @@ function GdprPage() {
       eyebrow="GDPR"
       title="GDPR & Data Protection"
       lead={tr(lang, {
-        no: "Hvordan vi behandler personopplysninger i tråd med EU-forordning 2016/679 (GDPR) og norsk personopplysningslov.",
-        en: "How we process personal data in accordance with EU Regulation 2016/679 (GDPR) and Norwegian data protection law.",
-        sv: "Hur vi behandlar personuppgifter i enlighet med EU-förordning 2016/679 (GDPR) och norsk personuppgiftslag.",
-        de: "Wie wir personenbezogene Daten gemäß der EU-Verordnung 2016/679 (DSGVO) und dem norwegischen Datenschutzgesetz verarbeiten.",
-        pl: "Jak przetwarzamy dane osobowe zgodnie z rozporządzeniem UE 2016/679 (RODO) i norweską ustawą o ochronie danych osobowych.",
+        no: "Hvordan vi behandler personopplysninger i tråd med EU-forordning 2016/679 (GDPR) og polsk personvernlovgivning.",
+        en: "How we process personal data in accordance with EU Regulation 2016/679 (GDPR) and Polish data protection law.",
+        sv: "Hur vi behandlar personuppgifter i enlighet med EU-förordning 2016/679 (GDPR) och polsk dataskyddslagstiftning.",
+        de: "Wie wir personenbezogene Daten gemäß der EU-Verordnung 2016/679 (DSGVO) und dem polnischen Datenschutzrecht verarbeiten.",
+        pl: "Jak przetwarzamy dane osobowe zgodnie z rozporządzeniem UE 2016/679 (RODO) i polskimi przepisami o ochronie danych osobowych.",
       })}
       updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
     >
@@ -227,12 +227,12 @@ function GdprPage() {
           })}</li>
           <li>
             {tr(lang, {
-              no: "Å klage til Datatilsynet",
-              en: "File a complaint with the Norwegian Data Protection Authority (Datatilsynet)",
-              sv: "Att klaga till Datatilsynet (den norska tillsynsmyndigheten)",
-              de: "Beschwerde bei der norwegischen Datenschutzbehörde (Datatilsynet)",
-              pl: "Złożenia skargi do norweskiego organu ochrony danych (Datatilsynet)",
-            })} (<a href="https://www.datatilsynet.no" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">datatilsynet.no</a>).
+              no: "Å klage til den polske datatilsynsmyndigheten, UODO, eller til tilsynet i landet der du bor",
+              en: "File a complaint with the Polish Personal Data Protection Office, UODO, or with the authority in the country where you live",
+              sv: "Att klaga till den polska dataskyddsmyndigheten, UODO, eller till myndigheten i landet där du bor",
+              de: "Beschwerde bei der polnischen Datenschutzbehörde UODO oder bei der Behörde des Landes, in dem Sie leben",
+              pl: "Złożenia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO) lub do organu nadzorczego w kraju, w którym mieszkasz",
+            })} (<a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer" className="text-gold hover:underline">uodo.gov.pl</a>).
           </li>
         </ul>
         <p>
@@ -274,11 +274,11 @@ function GdprPage() {
       <Section heading={tr(lang, { no: "Sikkerhet", en: "Security", sv: "Säkerhet", de: "Sicherheit", pl: "Bezpieczeństwo" })}>
         <p>
           {tr(lang, {
-            no: "Alle data overføres kryptert via HTTPS/TLS. Tilgang til databasen er rollebasert og logges. Ved et eventuelt sikkerhetsbrudd som påvirker dine rettigheter, varsler vi Datatilsynet og berørte brukere uten ugrunnet opphold (innen 72 timer).",
-            en: "All data is transmitted encrypted via HTTPS/TLS. Access to the database is role-based and logged. In the event of a security breach affecting your rights, we notify the Data Protection Authority and affected users without undue delay (within 72 hours).",
-            sv: "All data överförs krypterad via HTTPS/TLS. Åtkomst till databasen är rollbaserad och loggas. Vid ett eventuellt säkerhetsbrott som påverkar dina rättigheter meddelar vi Datatilsynet och berörda användare utan onödigt dröjsmål (inom 72 timmar).",
-            de: "Alle Daten werden verschlüsselt über HTTPS/TLS übertragen. Der Zugriff auf die Datenbank ist rollenbasiert und wird protokolliert. Im Falle einer Sicherheitsverletzung, die Ihre Rechte beeinträchtigt, informieren wir die Datenschutzbehörde und betroffene Nutzer unverzüglich (innerhalb von 72 Stunden).",
-            pl: "Wszystkie dane są przesyłane w formie zaszyfrowanej przez HTTPS/TLS. Dostęp do bazy danych jest oparty na rolach i rejestrowany. W przypadku naruszenia bezpieczeństwa wpływającego na Twoje prawa powiadomimy Datatilsynet oraz dotkniętych użytkowników bez zbędnej zwłoki (w ciągu 72 godzin).",
+            no: "Alle data overføres kryptert via HTTPS/TLS. Tilgang til databasen er rollebasert og logges. Ved et eventuelt sikkerhetsbrudd som påvirker dine rettigheter, varsler vi UODO og berørte brukere uten ugrunnet opphold (innen 72 timer).",
+            en: "All data is transmitted encrypted via HTTPS/TLS. Access to the database is role-based and logged. In the event of a security breach affecting your rights, we notify UODO and affected users without undue delay (within 72 hours).",
+            sv: "All data överförs krypterad via HTTPS/TLS. Åtkomst till databasen är rollbaserad och loggas. Vid ett eventuellt säkerhetsbrott som påverkar dina rättigheter meddelar vi UODO och berörda användare utan onödigt dröjsmål (inom 72 timmar).",
+            de: "Alle Daten werden verschlüsselt über HTTPS/TLS übertragen. Der Zugriff auf die Datenbank ist rollenbasiert und wird protokolliert. Im Falle einer Sicherheitsverletzung, die Ihre Rechte beeinträchtigt, informieren wir die UODO und betroffene Nutzer unverzüglich (innerhalb von 72 Stunden).",
+            pl: "Wszystkie dane są przesyłane w formie zaszyfrowanej przez HTTPS/TLS. Dostęp do bazy danych jest oparty na rolach i rejestrowany. W przypadku naruszenia bezpieczeństwa wpływającego na Twoje prawa powiadomimy Prezesa UODO oraz dotkniętych użytkowników bez zbędnej zwłoki (w ciągu 72 godzin).",
           })}
         </p>
       </Section>
