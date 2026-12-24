@@ -5,9 +5,10 @@ import { FESTIVALS } from "@/data/blues";
 import { IMG } from "@/data/images";
 import { localizedPath, type ArtistLocale } from "@/lib/locale";
 import { PAGE_SEO, pageHead } from "@/lib/pageSeo";
-import { ExternalLink, MapPin, Calendar } from "lucide-react";
+import { countryIn, festivalPath, festivalWhen, hasUpcomingDates } from "@/lib/festivalText";
+import { ArrowRight, MapPin, Calendar } from "lucide-react";
 
-export const Route = createFileRoute("/festivals")({
+export const Route = createFileRoute("/festivals/")({
   component: FestivalsPage,
   head: () => festivalsHead("en"),
 });
@@ -32,7 +33,8 @@ export function festivalsHead(locale: ArtistLocale) {
             item: {
               "@type": "MusicFestival",
               name: f.name,
-              url: f.url,
+              url: f.slug ? `https://www.slow-blues.com${festivalPath(f.slug, locale)}` : f.url,
+              ...(hasUpcomingDates(f) ? { startDate: f.start, endDate: f.end } : {}),
               location: { "@type": "Place", name: `${f.city}, ${f.country.replace(/^\S+\s/, "")}` },
             },
           })),
@@ -40,27 +42,6 @@ export function festivalsHead(locale: ArtistLocale) {
       },
     ],
   };
-}
-
-/** "🇳🇴 Norway" and "August" in the reader's language. */
-const COUNTRIES: Record<string, Record<ArtistLocale, string>> = {
-  Norway: { no: "Norge", en: "Norway", sv: "Norge", de: "Norwegen", pl: "Norwegia" },
-  USA: { no: "USA", en: "USA", sv: "USA", de: "USA", pl: "USA" },
-  France: { no: "Frankrike", en: "France", sv: "Frankrike", de: "Frankreich", pl: "Francja" },
-  Netherlands: { no: "Nederland", en: "Netherlands", sv: "Nederländerna", de: "Niederlande", pl: "Holandia" },
-  Europe: { no: "Europa", en: "Europe", sv: "Europa", de: "Europa", pl: "Europa" },
-};
-
-function countryIn(country: string, lang: ArtistLocale): string {
-  const [flag, name] = country.split(" ");
-  return `${flag} ${COUNTRIES[name]?.[lang] ?? name}`;
-}
-
-const DATE_LOCALE: Record<ArtistLocale, string> = { no: "nb-NO", en: "en-GB", sv: "sv-SE", de: "de-DE", pl: "pl-PL" };
-
-function monthIn(month: string, lang: ArtistLocale): string {
-  const name = new Intl.DateTimeFormat(DATE_LOCALE[lang], { month: "long", timeZone: "UTC" }).format(new Date(`${month} 15, 2026 12:00 UTC`));
-  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 export function FestivalsPage() {
@@ -83,25 +64,25 @@ export function FestivalsPage() {
         </p>
         <div className="space-y-3">
           {FESTIVALS.map((f) => {
-            const Card = f.url ? "a" : "div";
-            const cardProps = f.url ? { href: f.url, target: "_blank", rel: "noopener" } : {};
-            return (
-              <Card key={f.name} {...cardProps} className={`block bg-card/60 border border-border rounded-lg p-5 transition ${f.url ? "group hover:border-gold/60" : ""}`}>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <div className="font-display text-xl">{f.name}</div>
-                    <div className="text-sm text-muted-foreground mt-1 flex items-center gap-4 flex-wrap">
-                      <span className="inline-flex items-center gap-1"><MapPin className="size-3.5 text-gold" /> {f.city}</span>
-                      <span className="inline-flex items-center gap-1"><Calendar className="size-3.5 text-gold" /> {monthIn(f.month, lang)}</span>
-                      <span>{countryIn(f.country, lang)}</span>
-                    </div>
+            const className = `block bg-card/60 border border-border rounded-lg p-5 transition ${f.slug ? "group hover:border-gold/60" : ""}`;
+            const content = (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-display text-xl">{f.name}</div>
+                  <div className="text-sm text-muted-foreground mt-1 flex items-center gap-4 flex-wrap">
+                    <span className="inline-flex items-center gap-1"><MapPin className="size-3.5 text-gold" /> {f.city}</span>
+                    <span className="inline-flex items-center gap-1"><Calendar className="size-3.5 text-gold" /> {festivalWhen(f, lang)}</span>
+                    <span>{countryIn(f.country, lang)}</span>
                   </div>
-                  {f.url && (
-                    <span className="text-gold text-sm inline-flex items-center gap-1">{tr(lang, { no: "Nettside", en: "Website", sv: "Webbplats", de: "Website", pl: "Strona internetowa" })} <ExternalLink className="size-3.5" /></span>
-                  )}
                 </div>
-              </Card>
+                {f.slug && (
+                  <span className="text-gold text-sm inline-flex items-center gap-1">{tr(lang, { no: "Les mer", en: "Read more", sv: "Läs mer", de: "Mehr lesen", pl: "Czytaj więcej" })} <ArrowRight className="size-3.5" /></span>
+                )}
+              </div>
             );
+            return f.slug
+              ? <Link key={f.name} to={festivalPath(f.slug, lang) as any} className={className}>{content}</Link>
+              : <div key={f.name} className={className}>{content}</div>;
           })}
         </div>
       </section>

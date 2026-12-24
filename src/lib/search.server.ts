@@ -145,7 +145,7 @@ function searchFestivals(q: string): SearchResult[] {
   for (const f of FESTIVALS) {
     const score = best(scoreText(f.name, q), scoreText(f.city, q) - 10) * 0.6;
     if (score <= 0) continue;
-    out.push({ id: `festival-${f.name}`, type: "festival", title: f.name, subtitle: [f.city, f.country].filter(Boolean).join(", "), href: "/festivals", score });
+    out.push({ id: `festival-${f.name}`, type: "festival", title: f.name, subtitle: [f.city, f.country].filter(Boolean).join(", "), href: f.slug ? `/festivals/${f.slug}` : "/festivals", score });
   }
   return out;
 }

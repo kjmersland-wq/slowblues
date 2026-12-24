@@ -1,5 +1,5 @@
 import { IMG } from "@/data/images";
-import { OG_LOCALE, SUPPORTED_LOCALES, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { OG_LOCALE, SUPPORTED_LOCALES, homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
 
 const SITE = "https://www.slow-blues.com";
 
@@ -58,11 +58,30 @@ export const PAGE_SEO = {
       pl: { title: "Przewodniki bluesowe: style, utwory i 12-bar — SlowBlues", description: "Czym jest blues, od czego zacząć i czym różni się delta blues od Chicago bluesa? Krótkie przewodniki z nagraniami do posłuchania." },
     },
   },
+  "/born-this-week": {
+    image: IMG.vinyl,
+    text: {
+      en: { title: "Born This Week: Blues Birthdays — SlowBlues", description: "Which blues artists have a birthday this week? A new list every Monday, plus every month of the year." },
+      no: { title: "Født denne uka: bursdager i bluesen — SlowBlues", description: "Hvilke bluesartister har bursdag denne uka? Ny liste hver mandag, og alle månedene i året." },
+      sv: { title: "Födda den här veckan: födelsedagar i bluesen — SlowBlues", description: "Vilka bluesartister fyller år den här veckan? Ny lista varje måndag, och årets alla månader." },
+      de: { title: "Diese Woche geboren: Geburtstage im Blues — SlowBlues", description: "Welche Bluesmusiker haben diese Woche Geburtstag? Jeden Montag eine neue Liste, dazu alle Monate des Jahres." },
+      pl: { title: "Urodzeni w tym tygodniu: bluesowe urodziny — SlowBlues", description: "Którzy artyści bluesowi mają urodziny w tym tygodniu? Nowa lista w każdy poniedziałek i wszystkie miesiące roku." },
+    },
+  },
 } satisfies Record<string, { image: string; text: Record<ArtistLocale, PageText> }>;
 
 export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
   const { image, text } = PAGE_SEO[path];
-  const { title, description } = text[locale];
+  return localizedHead({ path, locale, image, ...text[locale] });
+}
+
+/** Title, description, canonical and hreflang for a page that exists in all five languages. */
+export function localizedHead({ path, locale, title, description, image, type = "website" }: PageText & {
+  path: string;
+  locale: ArtistLocale;
+  image: string;
+  type?: "website" | "article";
+}) {
   const url = `${SITE}${localizedPath(path, locale)}`;
   return {
     meta: [
@@ -72,7 +91,7 @@ export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
       { property: "og:description", content: description },
       { property: "og:image", content: image },
       { property: "og:url", content: url },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: type },
       { property: "og:locale", content: OG_LOCALE[locale] },
     ],
     links: [
@@ -80,5 +99,14 @@ export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
       ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${localizedPath(path, l)}` })),
       { rel: "alternate", hreflang: "x-default", href: `${SITE}${localizedPath(path, "en")}` },
     ],
+  };
+}
+
+/** BreadcrumbList from the home page down to the last item. */
+export function breadcrumbs(locale: ArtistLocale, ...items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "SlowBlues", path: homePath(locale) }, ...items].map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${SITE}${it.path}` })),
   };
 }
