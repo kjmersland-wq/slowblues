@@ -7,6 +7,7 @@ import { BookOpen, ExternalLink, Building2, MessageSquare, Mail } from "lucide-r
 import logoSB from "@/assets/logo-slowblues-448.webp";
 import { ExploreStrip } from "@/components/ExploreStrip";
 import { PUBLISHER } from "@/lib/publisher";
+import { AddToHomeScreen } from "@/components/AddToHomeScreen";
 
 export function SiteFooter() {
   const { t, lang } = useI18n();
@@ -75,6 +76,7 @@ export function SiteFooter() {
               <a href="mailto:support@slow-blues.com" itemProp="email" className="text-foreground/90 hover:text-gold underline-offset-4 hover:underline">support@slow-blues.com</a>
             </div>
           </div>
+          <AddToHomeScreen className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-md border border-gold/40 text-gold hover:bg-gold hover:text-primary-foreground transition text-xs font-medium tracking-wide" />
         </div>
 
         <nav aria-label={t.footer.explore}>

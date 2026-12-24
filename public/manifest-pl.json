@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "SlowBlues",
+  "short_name": "SlowBlues",
+  "description": "Powolne, pełne duszy korzenie bluesa: profile artystów, historia, instrumenty i nie tylko.",
+  "lang": "pl",
+  "start_url": "/pl",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#140e09",
+  "theme_color": "#140e09",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "music",
+    "education",
+    "entertainment"
+  ]
+}

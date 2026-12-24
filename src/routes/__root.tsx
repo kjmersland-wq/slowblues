@@ -14,6 +14,8 @@ import interLatin from "@/assets/fonts/inter-latin.woff2?url";
 import playfairLatin from "@/assets/fonts/playfair-latin.woff2?url";
 import { I18nProvider, useI18n, tr, routeLangFromPath } from "@/i18n";
 import { PUBLISHER } from "@/lib/publisher";
+import { CAPTURE_INSTALL_PROMPT } from "@/lib/homeScreen";
+import { HomeScreenManifest } from "@/components/HomeScreenManifest";
 
 function NotFoundComponent() {
   const { lang } = useI18n();
@@ -87,12 +89,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
       { rel: "stylesheet", href: appCss },
       { rel: "preload", as: "font", type: "font/woff2", href: interLatin, crossOrigin: "anonymous" },
       { rel: "preload", as: "font", type: "font/woff2", href: playfairLatin, crossOrigin: "anonymous" },
     ],
     scripts: [
+      { children: CAPTURE_INSTALL_PROMPT },
       // Cookie-free page view counter (feeds the Trafikk page).
       { src: "https://www.km-techlabs.com/tracker.js", defer: true, "data-site": "slow-blues.com" },
       {
@@ -169,6 +172,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <head><HeadContent /></head>
       <body>
         <I18nProvider>
+          <HomeScreenManifest />
           {children}
         </I18nProvider>
         <Scripts />
