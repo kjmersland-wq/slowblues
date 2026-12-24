@@ -25,7 +25,7 @@ function LocalizedNotFound() {
 
 function Page() {
   const { slug, locale } = Route.useParams();
-  const { artist, related, nameLinks } = Route.useLoaderData();
+  const { artist, ...links } = Route.useLoaderData();
   const loc = (isLocale(locale) ? locale : "en") as ArtistLocale;
-  return <PageShell><ArtistDetailView slug={slug} locale={loc} initial={artist} related={related} nameLinks={nameLinks} /></PageShell>;
+  return <PageShell><ArtistDetailView slug={slug} locale={loc} initial={artist} {...links} /></PageShell>;
 }

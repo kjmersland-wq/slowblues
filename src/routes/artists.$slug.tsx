@@ -47,8 +47,8 @@ export function ArtistNotFound({ locale }: { locale: ArtistLocale }) {
 
 function Page() {
   const { slug } = Route.useParams();
-  const { artist, related, nameLinks } = Route.useLoaderData();
-  return <PageShell><ArtistDetailView slug={slug} locale={LOCALE} initial={artist} related={related} nameLinks={nameLinks} /></PageShell>;
+  const { artist, ...links } = Route.useLoaderData();
+  return <PageShell><ArtistDetailView slug={slug} locale={LOCALE} initial={artist} {...links} /></PageShell>;
 }
 
 export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {

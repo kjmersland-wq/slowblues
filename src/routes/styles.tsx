@@ -19,7 +19,7 @@ export function StylesPage() {
       <PageHero eyebrow={t.pages.styles.eyebrow} title={t.pages.styles.title} lead={t.pages.styles.lead} img={IMG.guitar} />
       <section className="max-w-7xl mx-auto px-6 py-12 space-y-8">
         {styles.map((s) => (
-          <article key={s.slug} className="grid md:grid-cols-3 gap-6 bg-card/50 border border-border rounded-xl p-6 hover:border-gold/40 transition">
+          <article key={s.slug} id={s.slug} className="scroll-mt-24 grid md:grid-cols-3 gap-6 bg-card/50 border border-border rounded-xl p-6 hover:border-gold/40 transition">
             <div>
               <div className="text-xs tracking-[0.25em] text-gold uppercase mb-1">{s.era}</div>
               <h2 className="font-display text-3xl mb-2">{s.name}</h2>
