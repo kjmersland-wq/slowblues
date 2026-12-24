@@ -18,6 +18,7 @@ import { HomeFilmSection } from "@/components/HomeFilmSection";
 import { IMG } from "@/data/images";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { artistDetailPath, artistsListPath } from "@/lib/locale";
+import { homeHead } from "@/lib/homeSeo";
 import heroJukeImg from "@/assets/hero-juke.webp";
 import heroDeltaImg from "@/assets/hero-delta.webp";
 import heroGuitarImg from "@/assets/hero-guitar.webp";
@@ -30,49 +31,16 @@ const robertJohnson = IMG.robertJohnson;
 const muddyWaters = IMG.muddyWaters;
 const sonHouse = IMG.sonHouse;
 
-const SITE = "https://www.slow-blues.com";
-// English lives unprefixed at "/" (the SSR default language whenever no
-// locale is signalled by the URL -- see routeLangFromPath in src/i18n).
-// The other four now have real documents at /no, /sv, /de, /pl (see
-// $locale.index.tsx), so hreflang can finally point at genuine per-language
-// URLs instead of five identical links to the same English HTML.
-const HOME_HREFLANG: { hreflang: string; href: string }[] = [
-  { hreflang: "en", href: `${SITE}/` },
-  { hreflang: "no", href: `${SITE}/no` },
-  { hreflang: "sv", href: `${SITE}/sv` },
-  { hreflang: "de", href: `${SITE}/de` },
-  { hreflang: "pl", href: `${SITE}/pl` },
-  { hreflang: "x-default", href: `${SITE}/` },
-];
-
 export const Route = createFileRoute("/")({
   component: () => {
     const stats = Route.useLoaderData();
     return <Home stats={stats} />;
   },
   loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), hasQuiz: await hasPublishedQuizCycle() }),
+  // The artist count is live from the database; it is omitted if the loader failed.
   head: ({ loaderData }) => {
-    // Live count from the artists table; if the loader failed (DB unreachable)
-    // the number is simply omitted -- never a hardcoded fallback.
-    const n = loaderData?.artistCount ? `${loaderData.artistCount}+ ` : "";
-    const title = `SlowBlues — The Blues Encyclopedia: ${n}Artists, History & Reviews`;
-    const description = "From the Delta porch to Chicago electric — artist stories, reviews and the living scene. Independent archive, no display ads in the articles. Wear the blues and keep the archive alive.";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:url", content: "https://www.slow-blues.com/" },
-        { property: "og:type", content: "website" },
-        { property: "og:locale", content: "en" },
-      ],
-      links: [
-        { rel: "canonical", href: "https://www.slow-blues.com/" },
-        ...HOME_HREFLANG.map((a) => ({ rel: "alternate", hreflang: a.hreflang, href: a.href })),
-        { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any,
-      ],
-    };
+    const { meta, links } = homeHead("en", loaderData?.artistCount);
+    return { meta, links: [...links, { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any] };
   },
 });
 
@@ -434,9 +402,9 @@ function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, body, showBu
         {body && <p className="mt-6 max-w-2xl mx-auto text-foreground/75 leading-relaxed">{body}</p>}
         {showButtons && (
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <a href="#voices" className="px-7 py-3.5 rounded-md bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition">
+            <Link to={artistsListPath(lang) as any} className="px-7 py-3.5 rounded-md bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition">
               {tr(lang, { no: "Utforsk artister", en: "Explore artists", pl: "Odkryj artystów", sv: "Utforska artister", de: "Künstler entdecken" })}
-            </a>
+            </Link>
             <a href="#support" className="px-7 py-3.5 rounded-md border border-gold/60 text-foreground hover:bg-gold/10 transition flex items-center gap-2">
               <ShoppingBag className="size-4" /> {tr(lang, { no: "Kjøp blues-merch", en: "Shop Blues Merch", pl: "Kup Blues Merch", sv: "Köp blues-merch", de: "Blues-Merch kaufen" })}
             </a>
@@ -812,7 +780,7 @@ function Timeline() {
     <section className="py-24 px-6 max-w-5xl mx-auto">
       <div className="text-center mb-16">
         <div className="text-xs tracking-[0.3em] text-gold uppercase mb-3">
-          {tr(lang, { no: "Tidslinjen", en: "The Timeline", pl: "Oś czasu", sv: "Tidslinjen", de: "Die Zeitlinie" })}
+          {tr(lang, { no: "Bluesens tidslinje 1890–1962", en: "Blues Timeline 1890–1962", pl: "Oś czasu bluesa 1890–1962", sv: "Bluesens tidslinje 1890–1962", de: "Blues-Zeitleiste 1890–1962" })}
         </div>
         <h2 className="font-display text-5xl md:text-6xl">
           {tr(lang, {
@@ -926,7 +894,7 @@ function DeltaVsChicago() {
           })}
         </div>
         <h2 className="font-display text-5xl md:text-6xl">
-          {tr(lang, { no: "Delta vs Chicago", en: "Delta vs Chicago", pl: "Delta vs Chicago", sv: "Delta vs Chicago", de: "Delta vs Chicago" })}
+          {tr(lang, { no: "Delta-blues vs Chicago-blues", en: "Delta Blues vs Chicago Blues", pl: "Delta blues vs Chicago blues", sv: "Delta-blues vs Chicago-blues", de: "Delta-Blues vs Chicago-Blues" })}
         </h2>
         <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
           {tr(lang, {

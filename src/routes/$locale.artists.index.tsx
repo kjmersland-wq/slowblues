@@ -1,8 +1,8 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { IMG } from "@/data/images";
 import { ArtistListView } from "@/components/artists/ArtistListView";
-import { SUPPORTED_LOCALES, artistsListPath, artistDetailPath, isLocale, type ArtistLocale } from "@/lib/locale";
+import { SUPPORTED_LOCALES, OG_LOCALE, artistsListPath, artistDetailPath, isLocale, type ArtistLocale } from "@/lib/locale";
 import { fetchArtistsForList, fetchArtistStats, type ArtistRecord } from "@/lib/artists";
 import { artistListCopy, buildArtistItemList } from "@/lib/artistCopy";
 
@@ -10,7 +10,8 @@ const SITE = "https://www.slow-blues.com";
 
 export const Route = createFileRoute("/$locale/artists/")({
   beforeLoad: ({ params }) => {
-    if (!isLocale(params.locale) || params.locale === "no") throw notFound();
+    if (params.locale === "no") throw redirect({ to: "/artists", statusCode: 301 });
+    if (!isLocale(params.locale)) throw notFound();
   },
   component: Page,
   loader: async () => {
@@ -29,12 +30,12 @@ export const Route = createFileRoute("/$locale/artists/")({
         { property: "og:description", content: h.lead },
         { property: "og:url", content: path },
         { property: "og:type", content: "website" },
-        { property: "og:locale", content: locale },
+        { property: "og:locale", content: OG_LOCALE[locale] },
       ],
       links: [
         { rel: "canonical", href: path },
         ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${artistsListPath(l)}` })),
-        { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistsListPath("no")}` },
+        { rel: "alternate", hreflang: "x-default", href: `${SITE}${artistsListPath("en")}` },
       ],
       scripts: [
         {

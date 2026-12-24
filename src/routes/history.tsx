@@ -20,7 +20,8 @@ export const Route = createFileRoute("/history")({
     { name: "description", content: "From Mississippi cotton fields to Chicago's electric clubs — the real story of the blues, one chapter at a time." },
     { property: "og:title", content: "The Story of the Blues — SlowBlues" },
     { property: "og:image", content: IMG.cottonField },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/history" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/history" }] }),
 });
 
 const CATEGORY_LABELS: Record<string, { no: string; en: string; sv: string; de: string; pl: string }> = {

@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
@@ -32,7 +31,9 @@ type Review = {
 
 export const Route = createFileRoute("/reviews/")({
   component: ReviewsPage,
-  head: () => ({
+  // Server-rendered so crawlers see every review and its link in the first HTML.
+  loader: async () => ({ reviews: (await fetchPublishedReviews()) as Review[] }),
+  head: ({ loaderData }) => ({
     meta: [
       { title: "Album Reviews — SlowBlues" },
       { name: "description", content: "In-depth blues album reviews, written and rated by editor Kjell Mersland." },
@@ -54,22 +55,28 @@ export const Route = createFileRoute("/reviews/")({
           ],
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "Blues album reviews",
+          numberOfItems: loaderData?.reviews.length ?? 0,
+          itemListElement: (loaderData?.reviews ?? []).map((r, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `https://www.slow-blues.com/reviews/${r.slug}`,
+            name: `${r.artist_name} — ${r.album_title}`,
+          })),
+        }),
+      },
     ],
   }),
 });
 
 function ReviewsPage() {
   const { t, lang } = useI18n();
-  const [reviews, setReviews] = useState<Review[] | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      const data = await fetchPublishedReviews();
-      setReviews((data ?? []) as Review[]);
-      setLoading(false);
-    })();
-  }, []);
+  const { reviews } = Route.useLoaderData();
 
   const pickTitle = (r: Review) =>
     (lang === "de" && r.title_de) || (lang === "no" && r.title_no) || r.title_en || r.album_title;
@@ -91,16 +98,14 @@ function ReviewsPage() {
         img={IMG.vinyl}
       />
       <section className="max-w-6xl mx-auto px-6 py-12">
-        {loading && <p className="text-sm text-muted-foreground text-center py-8">{tr(lang, { no: "Laster …", en: "Loading…", sv: "Läser in …", de: "Wird geladen …", pl: "Wczytywanie…" })}</p>}
-        {!loading && reviews?.length === 0 && (
+        {reviews.length === 0 && (
           <div className="text-center py-16 text-muted-foreground">
             <p>{tr(lang, { no: "Ingen anmeldelser publisert ennå.", en: "No reviews published yet.", sv: "Inga recensioner publicerade än.", de: "Noch keine Rezensionen veröffentlicht.", pl: "Nie opublikowano jeszcze żadnych recenzji." })}</p>
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {!loading &&
-            reviews?.map((r) => {
+          {reviews.map((r) => {
               const title = pickTitle(r);
               const verdict = pickVerdict(r);
               return (

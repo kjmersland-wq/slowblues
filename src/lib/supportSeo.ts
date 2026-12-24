@@ -1,4 +1,4 @@
-import type { ArtistLocale } from "@/lib/locale";
+import { OG_LOCALE, type ArtistLocale } from "@/lib/locale";
 
 const SITE = "https://www.slow-blues.com";
 
@@ -46,7 +46,7 @@ export function supportHead(locale: ArtistLocale) {
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:type", content: "website" },
-      { property: "og:locale", content: locale },
+      { property: "og:locale", content: OG_LOCALE[locale] },
     ],
     links: [
       { rel: "canonical", href: url },

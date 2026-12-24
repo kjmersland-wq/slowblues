@@ -11,7 +11,8 @@ export const Route = createFileRoute("/styles")({
     { name: "description", content: "Delta, Chicago, Texas, British, Piedmont, Jump, Soul, Modern — the dialects of the blues, and what makes each one sing." },
     { property: "og:title", content: "The Dialects of the Blues — SlowBlues" },
     { property: "og:image", content: IMG.guitar },
-  ]}),
+    { property: "og:url", content: "https://www.slow-blues.com/styles" },
+  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/styles" }] }),
 });
 
 function StylesPage() {

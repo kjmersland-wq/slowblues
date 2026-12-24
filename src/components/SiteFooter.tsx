@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useI18n, tr } from "@/i18n";
+import { homePath, localizedPath } from "@/lib/locale";
 import { BookOpen, ExternalLink, Heart, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
 
@@ -52,7 +53,7 @@ export function SiteFooter() {
 
       <div className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-4 md:grid-cols-2 gap-10">
         <div>
-          <Link to="/" className="flex items-center gap-3 mb-4">
+          <Link to={homePath(lang) as any} className="flex items-center gap-3 mb-4">
             <img src={logoSB} alt="SlowBlues logo" className="h-14 w-auto" />
             <span className="font-display text-xl">SLOWBLUES</span>
           </Link>
@@ -77,7 +78,7 @@ export function SiteFooter() {
           <h3 className="font-display text-lg mb-4">{t.footer.explore}</h3>
           <ul className="space-y-1.5 text-sm">
             {explore.map((l) => (
-              <li key={l.to}><Link to={l.to as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
+              <li key={l.to}><Link to={(localizedPath(l.to, lang) ?? l.to) as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
             ))}
           </ul>
         </nav>
@@ -86,7 +87,7 @@ export function SiteFooter() {
           <h3 className="font-display text-lg mb-4">{t.footer.legalHeading}</h3>
           <ul className="space-y-1.5 text-sm">
             {legal.map((l) => (
-              <li key={l.to}><Link to={l.to as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
+              <li key={l.to}><Link to={(localizedPath(l.to, lang) ?? l.to) as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
             ))}
           </ul>
           <Link
@@ -126,8 +127,6 @@ export function SiteFooter() {
           <Link to="/terms" className="hover:text-gold">{termsLabel}</Link>
           <span aria-hidden="true">·</span>
           <a href="mailto:support@slow-blues.com" className="hover:text-gold">support@slow-blues.com</a>
-          <span aria-hidden="true">·</span>
-          <Link to="/login" className="hover:text-gold">Admin</Link>
         </div>
       </div>
     </footer>

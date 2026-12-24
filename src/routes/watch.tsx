@@ -17,7 +17,9 @@ export const Route = createFileRoute("/watch")({
       { name: "description", content: "Live performances, interviews and rare footage — the blues on film, curated from YouTube." },
       { property: "og:title", content: "Watch the Blues — SlowBlues" },
       { property: "og:image", content: IMG.microphone },
+      { property: "og:url", content: "https://www.slow-blues.com/watch" },
     ],
+    links: [{ rel: "canonical", href: "https://www.slow-blues.com/watch" }],
   }),
 });
 
