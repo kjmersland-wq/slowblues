@@ -51,6 +51,7 @@ export type BookingInfo = {
   booking_url?: string | null;
   source_url?: string;
   note?: string;
+  note_i18n?: Partial<Record<Lang, string>>;
 };
 
 export type Lang = "en" | "no" | "sv" | "de" | "pl";

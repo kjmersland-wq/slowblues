@@ -26,6 +26,8 @@ type BookingInfo = {
   booking_url?: string | null;
   source_url?: string;
   note?: string;
+  /** The note in each language; shown on the profile instead of `note`. */
+  note_i18n?: Partial<Record<"en" | "no" | "sv" | "de" | "pl", string>>;
 };
 
 type Artist = {
@@ -553,7 +555,7 @@ function YouTubeTab({ a, busy, onSave }: { a: Artist; busy: boolean; onSave: (p:
 }
 
 /* ----------------- Links & Booking ----------------- */
-const BOOKING_FIELDS: { key: keyof BookingInfo; label: string; placeholder: string }[] = [
+const BOOKING_FIELDS: { key: Exclude<keyof BookingInfo, "note_i18n">; label: string; placeholder: string }[] = [
   { key: "booking_agency", label: "Bookingbyrå", placeholder: "Navn på bookingbyrå" },
   { key: "agent_name", label: "Agent/management", placeholder: "Navn på agent/management" },
   { key: "booking_email", label: "Booking-e-post", placeholder: "booking@..." },
@@ -632,7 +634,7 @@ function LinksBookingTab({ a, busy, onSave }: { a: Artist; busy: boolean; onSave
           </div>
           <div>
             <label className={labelCls}>Notat</label>
-            <input value={booking.note ?? ""} onChange={(e) => setBooking((b) => ({ ...b, note: e.target.value }))} className={inputCls} />
+            <input value={booking.note ?? ""} onChange={(e) => setBooking((b) => ({ ...b, note: e.target.value, note_i18n: undefined }))} className={inputCls} />
           </div>
         </div>
       </div>
