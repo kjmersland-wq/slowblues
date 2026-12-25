@@ -45,6 +45,8 @@ const body: LearnGuideBody = {
           ],
         },
         "Bruk tre fingre sammen på gitaren: ringfingeren på strengen, to bak som hjelper til. [Bending-leksjonen](/learn/play/guitar) og [første bend på munnspill](/learn/play/harmonica) tar det helt fra begynnelsen.",
+        { figure: "guitar-bend" },
+        { figure: "harp-bend" },
       ],
     },
     {
@@ -61,6 +63,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Liker du ikke å synge? Nynn. Ingen hører på, og spillet ditt kommer til å puste på de riktige stedene.",
+        { figure: "verse" },
       ],
     },
     {

@@ -107,6 +107,7 @@ const body: LearnGuideBody = {
             "**Record it.** Listen after a week, when the nerves have gone.",
           ],
         },
+        { figure: "stage" },
       ],
     },
     {

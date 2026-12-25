@@ -101,6 +101,40 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "amp-settings",
+      heading: "Jak ustawić wzmacniacz do bluesa",
+      blocks: [
+        "Bluesowe brzmienie mieszka dokładnie tam, gdzie wzmacniacz zaczyna ustępować: czysto, gdy grasz lekko, trochę szorstko, gdy uderzysz mocniej. To punkt wyjścia, nie gotowa recepta. O reszcie decydują pokój, głośnik i twoje dłonie.",
+        { figure: "amp" },
+        {
+          steps: [
+            { title: "Najpierw ustaw wszystko na środku", text: "Bas, środek i góra prosto do góry. Wyłącz efekty i posłuchaj, co naprawdę masz." },
+            { title: "Podkręcaj gain, aż dźwięk lekko pęknie", text: "I tu stop. To mniej, niż myślisz. Przy zbyt dużym gainie każdy dźwięk brzmi tak samo, cokolwiek mówi dłoń." },
+            { title: "Podnieś środek, zanim ruszysz bas i górę", text: "To tam gitara śpiewa. Za mało środka brzmi pięknie w samotności i znika w zespole." },
+            { title: "Głośność ustaw na końcu", text: "Wzmacniacz lampowy budzi się, gdy może trochę popracować. Dlatego w domu mały wzmacniacz to przyjaciel." },
+          ],
+        },
+        {
+          table: {
+            columns: ["", "Single coil", "Humbucker"],
+            rows: [
+              ["Gain", "Trochę więcej", "Trochę mniej, on i tak pcha mocniej"],
+              ["Bas", "Mniej więcej środek", "Trochę w dół, zwłaszcza przy gryfie"],
+              ["Góra", "Trochę w dół, jeśli kłuje", "Trochę w górę, jeśli jest ciemno"],
+            ],
+          },
+        },
+        {
+          list: [
+            "**Przełącznik przetworników.** Przetwornik przy gryfie jest ciepły i okrągły, idealny do slow bluesa. Ten przy mostku jest ostrzejszy i przebija się, gdy chcesz być słyszany.",
+            "**Gałka głośności w gitarze.** To najlepszy efekt, jaki masz. W dół na 6 albo 7, gdy ktoś śpiewa, i na 10, gdy przychodzi twoja kolej.",
+            "**Gałka tonu.** Skręć ją trochę, jeśli dźwięk jest kłujący. Nie jest tam dla ozdoby.",
+          ],
+        },
+        "Brzmi cienko i brzęczy? Pewnie masz za dużo gainu i za mało środka. Każdemu z nas się to zdarza.",
+      ],
+    },
+    {
       heading: "Pierwszy wieczór",
       blocks: [
         "Nastrój gitarę do dźwięków poniżej, usiądź i zagraj powoli jedno niskie E, a stopa niech wybija rytm. Potem przejdź do [pierwszej lekcji kursu gitary](/learn/play/guitar). Nic nie kosztuje i zaczyna się od tego, jak to w ogóle trzymać.",

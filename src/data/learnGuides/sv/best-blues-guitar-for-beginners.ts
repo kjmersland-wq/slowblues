@@ -101,6 +101,40 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "amp-settings",
+      heading: "Så ställer du förstärkaren för blues",
+      blocks: [
+        "Bluestonen bor precis där förstärkaren börjar ge efter: ren när du spelar mjukt, lite rufsig när du tar i. Det här är ett ställe att börja på, inget facit. Rummet, högtalaren och dina händer avgör resten.",
+        { figure: "amp" },
+        {
+          steps: [
+            { title: "Ställ allt i mitten först", text: "Bas, mellanregister och diskant rakt upp. Stäng av effekterna och hör vad du faktiskt har." },
+            { title: "Vrid upp gain tills tonen spricker lite", text: "Stanna där. Det är mindre än du tror. Med för mycket gain låter varje ton likadant, vad handen än säger." },
+            { title: "Höj mellanregistret innan du rör bas och diskant", text: "Det är där gitarren sjunger. För lite mellanregister låter fint ensamt och försvinner i ett band." },
+            { title: "Ställ volymen sist", text: "En rörförstärkare vaknar när den får jobba lite. Därför är en liten förstärkare en vän hemma." },
+          ],
+        },
+        {
+          table: {
+            columns: ["", "Single coil", "Humbucker"],
+            rows: [
+              ["Gain", "Lite mer", "Lite mindre, den trycker på hårdare redan"],
+              ["Bas", "Ungefär mitt på", "Lite ner, mest på halsmikrofonen"],
+              ["Diskant", "Lite ner om det sticker", "Lite upp om det är mörkt"],
+            ],
+          },
+        },
+        {
+          list: [
+            "**Mikrofonväljaren.** Halsmikrofonen är varm och rund, perfekt för slow blues. Stallmikrofonen är vassare och skär igenom när du vill höras.",
+            "**Volymratten på gitarren.** Det är den bästa effektpedal du äger. Ner till 6 eller 7 medan någon sjunger, upp till 10 när det är din tur.",
+            "**Tonratten.** Vrid ner den lite om tonen är spetsig. Den sitter inte där som prydnad.",
+          ],
+        },
+        "Låter det tunt och surrigt har du nog för mycket gain och för lite mellanregister. Det händer oss alla.",
+      ],
+    },
+    {
       heading: "Första kvällen",
       blocks: [
         "Stäm gitarren med tonerna här under, sätt dig och slå en låg E långsamt medan foten stampar. Gå sedan till [första lektionen i gitarrkursen](/learn/play/guitar). Den kostar ingenting och börjar med hur du håller i den.",

@@ -77,6 +77,40 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "amp-settings",
+      heading: "Slik stiller du forsterkeren til blues",
+      blocks: [
+        "Bluestonen bor akkurat der forsterkeren begynner å gi etter: ren når du spiller mykt, litt rufsete når du tar i. Dette er et sted å begynne, ikke en fasit. Rommet, høyttaleren og hendene dine bestemmer resten.",
+        { figure: "amp" },
+        {
+          steps: [
+            { title: "Sett alt på midten først", text: "Bass, mellomtone og diskant rett opp. Skru av effektene, og hør hva du faktisk har." },
+            { title: "Skru opp gain til tonen sprekker litt", text: "Stopp der. Mindre enn du tror. For mye gain gjør at hver tone låter likt, uansett hva hånda sier." },
+            { title: "Løft mellomtonen før du rører bass og diskant", text: "Det er der gitaren synger. For lite mellomtone låter flott alene og blir borte i et band." },
+            { title: "Sett volumet til slutt", text: "En rørforsterker våkner når den får jobbe litt. Hjemme er en liten forsterker derfor en venn." },
+          ],
+        },
+        {
+          table: {
+            columns: ["", "Single coil", "Humbucker"],
+            rows: [
+              ["Gain", "Litt mer", "Litt mindre, den dytter hardere fra før"],
+              ["Bass", "Omtrent midt på", "Litt ned, særlig på halsmikrofonen"],
+              ["Diskant", "Litt ned hvis det stikker", "Litt opp hvis det er mørkt"],
+            ],
+          },
+        },
+        {
+          list: [
+            "**Mikrofonvelgeren.** Halsmikrofonen er varm og rund, perfekt til slow blues. Stallmikrofonen er skarpere og skjærer gjennom når du vil bli hørt.",
+            "**Volumknotten på gitaren.** Den er den beste effektpedalen du eier. Skru ned til 6 eller 7 mens noen synger, og opp til 10 når det er din tur.",
+            "**Toneknotten.** Skru den litt ned hvis tonen er spiss. Den er ikke der til pynt.",
+          ],
+        },
+        "Låter det tynt og surrete, har du trolig for mye gain og for lite mellomtone. Det gjelder oss alle en gang i blant.",
+      ],
+    },
+    {
       heading: "Den første kvelden",
       blocks: [
         "Stem gitaren med tonene under, sett deg ned, og spill én lav E sakte mens foten tramper. Gå så til [første leksjon i gitarkurset](/learn/play/guitar). Det koster ingenting og begynner med hvordan du holder den.",

@@ -101,6 +101,40 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "amp-settings",
+      heading: "So stellst du den Verstärker für Blues ein",
+      blocks: [
+        "Der Bluston wohnt genau da, wo der Verstärker anfängt nachzugeben: sauber, wenn du leise spielst, ein bisschen rau, wenn du zupackst. Das hier ist ein Anfang, keine Musterlösung. Den Rest entscheiden der Raum, der Lautsprecher und deine Hände.",
+        { figure: "amp" },
+        {
+          steps: [
+            { title: "Stell erst alles auf die Mitte", text: "Bass, Mitten und Höhen senkrecht nach oben. Effekte aus, und dann hör hin, was du wirklich hast." },
+            { title: "Dreh Gain auf, bis der Ton ein wenig bricht", text: "Da hörst du auf. Es ist weniger, als du denkst. Mit zu viel Gain klingt jeder Ton gleich, egal, was die Hand sagt." },
+            { title: "Heb die Mitten an, bevor du Bass und Höhen anfasst", text: "Dort singt die Gitarre. Zu wenig Mitten klingen allein wunderbar und verschwinden in der Band." },
+            { title: "Die Lautstärke kommt zuletzt", text: "Ein Röhrenverstärker wacht auf, wenn er ein wenig arbeiten darf. Darum ist zu Hause ein kleiner Verstärker dein Freund." },
+          ],
+        },
+        {
+          table: {
+            columns: ["", "Single Coil", "Humbucker"],
+            rows: [
+              ["Gain", "Etwas mehr", "Etwas weniger, er schiebt von sich aus stärker"],
+              ["Bass", "Ungefähr Mitte", "Etwas zurück, vor allem am Hals-Pickup"],
+              ["Höhen", "Etwas zurück, wenn es sticht", "Etwas mehr, wenn es dumpf klingt"],
+            ],
+          },
+        },
+        {
+          list: [
+            "**Der Pickup-Schalter.** Der Hals-Pickup ist warm und rund, genau richtig für Slow Blues. Der Steg-Pickup ist schärfer und setzt sich durch, wenn du gehört werden willst.",
+            "**Der Lautstärkeregler an der Gitarre.** Das beste Effektpedal, das du besitzt. Runter auf 6 oder 7, solange jemand singt, und rauf auf 10, wenn du dran bist.",
+            "**Der Tonregler.** Dreh ihn etwas zurück, wenn der Ton spitz ist. Er ist nicht zur Zierde da.",
+          ],
+        },
+        "Klingt es dünn und kratzig, hast du wahrscheinlich zu viel Gain und zu wenig Mitten. Das passiert uns allen.",
+      ],
+    },
+    {
       heading: "Der erste Abend",
       blocks: [
         "Stimm mit den Tönen hier unten, setz dich hin und spiel langsam ein tiefes E, während der Fuß klopft. Dann geht es weiter mit [Lektion eins des Gitarrenkurses](/learn/play/guitar). Sie kostet nichts und fängt damit an, wie man das Ding überhaupt hält.",

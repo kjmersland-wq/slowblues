@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { GearLink } from "@/components/learn/GearLink";
+import { GuideFigure } from "@/components/learn/GuideFigure";
 import { GuideText, plainText } from "@/components/learn/GuideText";
 import { HarmonicaHoleExplorer } from "@/components/learn/HarmonicaHoleExplorer";
 import { TuningTones } from "@/components/learn/TuningTones";
@@ -280,6 +281,7 @@ function GuideBlock({ block, from, locale }: { block: Block; from: string; local
     );
   }
   if ("gear" in block) return <GearCards items={block.gear} from={from} locale={locale} />;
+  if ("figure" in block) return <GuideFigure id={block.figure} locale={locale} />;
   return <Tool tool={block.tool} locale={locale} />;
 }
 

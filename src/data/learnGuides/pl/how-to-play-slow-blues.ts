@@ -57,6 +57,8 @@ const body: LearnGuideBody = {
           ],
         },
         "Na gitarze użyj trzech palców naraz: serdeczny na strunie, dwa za nim do pomocy. [Lekcja bendingu](/learn/play/guitar) i [pierwszy bend na harmonijce](/learn/play/harmonica) zaczynają od samego początku.",
+        { figure: "guitar-bend" },
+        { figure: "harp-bend" },
       ],
     },
     {
@@ -85,6 +87,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Nie lubisz śpiewać? Nuć. Nikt nie słucha, a twoje granie zacznie oddychać we właściwych miejscach.",
+        { figure: "verse" },
       ],
     },
     {
