@@ -160,7 +160,7 @@ function ConcertPage() {
         {c.artist_name && (
           <p className="text-lg text-foreground/80 mb-6">
             {c.artist_slug ? (
-              <Link to={artistDetailPath(lang, c.artist_slug) as any} className="hover:text-gold underline-offset-4 hover:underline">
+              <Link to={artistDetailPath(lang, c.artist_slug) as any} className="text-gold underline underline-offset-4 decoration-gold/50 hover:decoration-gold">
                 {c.artist_name}
               </Link>
             ) : c.artist_name}
