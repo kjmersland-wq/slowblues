@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ExternalLink, ArrowLeft } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
+import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { FOUNDERS } from "@/data/gearFounders";
 
 const SITE = "https://www.slow-blues.com";
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/learn/gear/$id")({
             name: f.name,
             url: canonical,
             ...(f.image ? { image: f.image } : {}),
-            ...(f.birthplace ? { birthPlace: f.birthplace } : {}),
+            ...(f.birthplace ? { birthPlace: typeof f.birthplace === "string" ? f.birthplace : f.birthplace.en } : {}),
             description: f.lede.en,
             jobTitle: f.title.en,
           }),
@@ -88,6 +89,7 @@ function FounderPage() {
   const { founder } = Route.useLoaderData();
   const { lang } = useI18n();
   const f = founder;
+  useReadersTitle(`${f.name} — ${tr(lang, f.title)}`);
 
   return (
     <PageShell>
@@ -122,7 +124,7 @@ function FounderPage() {
             <h1 className="font-display text-4xl sm:text-5xl text-gold leading-tight">{f.name}</h1>
             <p className="text-sm text-muted-foreground mt-2">
               {f.years}
-              {f.birthplace ? ` · ${f.birthplace}` : ""}
+              {f.birthplace ? ` · ${typeof f.birthplace === "string" ? f.birthplace : tr(lang, f.birthplace)}` : ""}
             </p>
             <p className="font-display text-xl sm:text-2xl text-foreground/90 mt-4 italic">{tr(lang, f.title)}</p>
           </div>

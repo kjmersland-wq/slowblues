@@ -33,6 +33,8 @@ const PLACES: Row[] = [
   ["Canada", "Canada", "Kanada", "Kanada", "Kanada"],
   ["Australia", "Australia", "Australien", "Australien", "Australia"],
   ["New Zealand", "New Zealand", "Nya Zeeland", "Neuseeland", "Nowa Zelandia"],
+  ["Island", "Iceland", "Island", "Island", "Islandia"],
+  ["Ukraina", "Ukraine", "Ukraina", "Ukraine", "Ukraina"],
   ["Libanon", "Lebanon", "Libanon", "Libanon", "Liban"],
   ["Sørlandet", "Southern Norway", "Sørlandet", "Südnorwegen", "Południowa Norwegia"],
   ["Skåne", "Scania", "Skåne", "Schonen", "Skania"],
@@ -49,6 +51,23 @@ const PLACES: Row[] = [
   ["Torino", "Turin", "Turin", "Turin", "Turyn"],
   ["Zürich", "Zurich", "Zürich", "Zürich", "Zurych"],
   ["Warszawa", "Warsaw", "Warszawa", "Warschau", "Warszawa"],
+];
+
+const REGIONS: Row[] = [
+  ["Europa", "Europe", "Europa", "Europa", "Europa"],
+  ["Norden", "Nordic countries", "Norden", "Nordeuropa", "Kraje nordyckie", "Nordic"],
+  ["Nord-Amerika", "North America", "Nordamerika", "Nordamerika", "Ameryka Północna"],
+  ["Oseania", "Oceania", "Oceanien", "Ozeanien", "Oceania"],
+  ["Sør-Europa", "Southern Europe", "Sydeuropa", "Südeuropa", "Europa Południowa"],
+  ["Vest-Europa", "Western Europe", "Västeuropa", "Westeuropa", "Europa Zachodnia"],
+];
+
+const ERAS: Row[] = [
+  ["Pionerene", "Pioneers", "Pionjärerna", "Pioniere", "Pionierzy"],
+  ["Den klassiske tida", "Classic Era", "Den klassiska eran", "Klassische Ära", "Epoka klasyczna"],
+  ["Den britiske bluesbølgen", "British Blues Boom", "Den brittiska bluesvågen", "British Blues Boom", "Brytyjski boom bluesowy"],
+  ["Bluesrockens gjenkomst", "Blues Rock Revival", "Bluesrockens återkomst", "Bluesrock-Revival", "Odrodzenie blues rocka"],
+  ["Vår tid", "Modern Era", "Vår tid", "Moderne", "Współczesność", "Modern"],
 ];
 
 const GENRES: Row[] = [
@@ -181,6 +200,8 @@ const index = (rows: Row[]) => {
 };
 
 const placeIndex = index(PLACES);
+const regionIndex = index(REGIONS);
+const eraIndex = index(ERAS);
 const genreIndex = index(GENRES);
 const instrumentIndex = index(INSTRUMENTS);
 
@@ -207,6 +228,12 @@ export function localizePlace(place: string, locale: ArtistLocale): string {
     })
     .join("");
 }
+
+/** "Nordic" or "United Kingdom" in the page language. */
+export const localizeRegion = (region: string, locale: ArtistLocale) =>
+  lookup(regionIndex, region, locale) ?? localizePlace(region, locale);
+
+export const localizeEra = (era: string, locale: ArtistLocale) => lookup(eraIndex, era, locale) ?? era;
 
 export const isCountry = (place: string) => {
   const row = placeIndex.get(key(place));

@@ -7,7 +7,7 @@ const no = {
     learn: "Lær blues",
     experience: "Opplev",
     about: "Om siden",
-    reviews: "Reviews",
+    reviews: "Anmeldelser",
     history: "Historie",
     styles: "Stiler",
     compareStyles: "Sammenlign stiler",
@@ -195,7 +195,7 @@ const no = {
       audience: [
         "236+ artistprofiler fra alle epoker og kontinenter",
         "Lesere i 40+ land",
-        "Fire språk: norsk, engelsk, tysk, svensk",
+        "Fem språk: norsk, engelsk, svensk, tysk, polsk",
         "Kjernepublikum: 35–70 år, høy kjøpekraft",
         "Temaer: konserter, festivaler, vinyl, instrumenter, reise, musikkhistorie",
       ],
@@ -432,7 +432,7 @@ const en: typeof no = {
       audience: [
         "236+ artist profiles across all eras and continents",
         "Readers in 40+ countries",
-        "Four languages: Norwegian, English, German, Swedish",
+        "Five languages: Norwegian, English, Swedish, German, Polish",
         "Core audience: ages 35–70, high purchasing power",
         "Topics: concerts, festivals, vinyl, instruments, travel, music history",
       ],
@@ -483,7 +483,7 @@ const de: typeof no = {
     learn: "Blues lernen",
     experience: "Erleben",
     about: "Über",
-    reviews: "Reviews",
+    reviews: "Rezensionen",
     history: "Geschichte",
     styles: "Stile",
     compareStyles: "Stile vergleichen",
@@ -669,7 +669,7 @@ const de: typeof no = {
       audience: [
         "236+ Künstlerprofile aus allen Epochen und Kontinenten",
         "Leser in über 40 Ländern",
-        "Vier Sprachen: Norwegisch, Englisch, Deutsch, Schwedisch",
+        "Fünf Sprachen: Norwegisch, Englisch, Schwedisch, Deutsch, Polnisch",
         "Kernpublikum: 35–70 Jahre, hohe Kaufkraft",
         "Themen: Konzerte, Festivals, Vinyl, Instrumente, Reisen, Musikgeschichte",
       ],
@@ -906,7 +906,7 @@ const sv: typeof no = {
       audience: [
         "236+ artistprofiler från alla epoker och kontinenter",
         "Läsare i 40+ länder",
-        "Fyra språk: norska, engelska, tyska, svenska",
+        "Fem språk: norska, engelska, svenska, tyska, polska",
         "Kärnpublik: 35–70 år, hög köpkraft",
         "Ämnen: konserter, festivaler, vinyl, instrument, resor, musikhistoria",
       ],

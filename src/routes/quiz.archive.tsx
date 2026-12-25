@@ -79,7 +79,7 @@ function QuizArchivePage() {
                     </span>
                   )}
                 </div>
-                <div className="text-sm text-muted-foreground mb-3">{formatCycleRange(c.cycleNumber)}</div>
+                <div className="text-sm text-muted-foreground mb-3">{formatCycleRange(c.cycleNumber, lang === "no" ? "nb" : lang)}</div>
                 {c.featuredArtistSlug && (
                   <div className="inline-flex items-center gap-1.5 text-xs text-foreground/80">
                     <Star className="size-3.5 text-gold" /> {tr(lang, { no: "Utvalgt", en: "Featured", sv: "Utvald", de: "Vorgestellt", pl: "Wyróżniony" })}: <span className="text-gold">{displayNameFromSlug(c.featuredArtistSlug)}</span>

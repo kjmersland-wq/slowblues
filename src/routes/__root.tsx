@@ -131,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": "https://www.slow-blues.com/#website",
               url: "https://www.slow-blues.com",
               name: "SlowBlues",
-              description: "Redaksjonelt blues-arkiv med artistprofiler, historikk, anmeldelser og festivaler.",
+              description: "An editorial blues archive with artist profiles, history, reviews and festivals.",
               publisher: { "@id": "https://www.slow-blues.com/#publisher" },
               potentialAction: {
                 "@type": "SearchAction",

@@ -3,10 +3,12 @@
 // the bounded candidate set and scoring in JS is the proportionate approach
 // (mirrors newsfeed.server.ts's live-read pattern) rather than adding SQL
 // LIKE-index machinery for what is not a large-N problem.
+import { styleIn } from "@/data/styleText";
 import { STYLES, FESTIVALS } from "@/data/blues";
 import { instrumentsHistory } from "@/data/instruments";
 import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuideText } from "@/data/learnGuides";
-import { artistDetailPath, type ArtistLocale } from "@/lib/locale";
+import { localizePlace } from "@/lib/artistTerms";
+import { artistDetailPath, localizedPath, type ArtistLocale } from "@/lib/locale";
 import { withListings } from "@/lib/concertListings.server";
 import type { Database } from "@/integrations/d1/client";
 
@@ -56,12 +58,12 @@ function best(...scores: number[]): number {
   return Math.max(0, ...scores);
 }
 
-type ArtistRow = { slug: string; name: string; alt_name: string | null; short_en: string | null; short_no: string | null; country: string | null };
+type ArtistRow = { slug: string; name: string; alt_name: string | null; short_en: string | null; short_no: string | null; short_sv: string | null; short_de: string | null; short_pl: string | null; country: string | null };
 type ReviewRow = { slug: string; artist_slug: string | null; artist_name: string; album_title: string };
 type ConcertRow = { slug: string; title: string; artist_name: string | null; venue: string | null; city: string | null };
 
 async function searchArtists(db: Database, q: string, lang: ArtistLocale): Promise<SearchResult[]> {
-  const { results } = await db.prepare(`SELECT slug, name, alt_name, short_en, short_no, country FROM artists`).all<ArtistRow>();
+  const { results } = await db.prepare(`SELECT slug, name, alt_name, short_en, short_no, short_sv, short_de, short_pl, country FROM artists`).all<ArtistRow>();
   const out: SearchResult[] = [];
   for (const a of results ?? []) {
     // Artist is the priority result type — weight 1.0, no discount vs. other kinds.
@@ -71,7 +73,7 @@ async function searchArtists(db: Database, q: string, lang: ArtistLocale): Promi
       id: `artist-${a.slug}`,
       type: "artist",
       title: a.name,
-      subtitle: [a.country, a.short_no ?? a.short_en].filter(Boolean).join(" — "),
+      subtitle: [a.country && localizePlace(a.country, lang), a[`short_${lang}`] ?? a.short_en].filter(Boolean).join(" — "),
       href: artistDetailPath(lang, a.slug),
       score,
     });
@@ -79,7 +81,9 @@ async function searchArtists(db: Database, q: string, lang: ArtistLocale): Promi
   return out;
 }
 
-async function searchReviews(db: Database, q: string): Promise<SearchResult[]> {
+const REVIEW_LABEL: Record<ArtistLocale, string> = { no: "Anmeldelse", en: "Review", sv: "Recension", de: "Rezension", pl: "Recenzja" };
+
+async function searchReviews(db: Database, q: string, lang: ArtistLocale): Promise<SearchResult[]> {
   const { results } = await db
     .prepare(`SELECT slug, artist_slug, artist_name, album_title FROM blues_reviews WHERE status = 'published'`)
     .all<ReviewRow>();
@@ -91,8 +95,8 @@ async function searchReviews(db: Database, q: string): Promise<SearchResult[]> {
       id: `review-${r.slug}`,
       type: "review",
       title: `${r.artist_name} — ${r.album_title}`,
-      subtitle: "Review",
-      href: `/reviews/${r.slug}`,
+      subtitle: REVIEW_LABEL[lang],
+      href: localizedPath(`/reviews/${r.slug}`, lang)!,
       score,
     });
   }
@@ -123,12 +127,12 @@ async function searchConcerts(db: Database, q: string): Promise<SearchResult[]> 
 // Styles, instruments and festivals have no per-item detail route/anchor in
 // the app today — results link to the relevant list page rather than a
 // fabricated slug/anchor that would 404.
-function searchStyles(q: string): SearchResult[] {
+function searchStyles(q: string, lang: ArtistLocale): SearchResult[] {
   const out: SearchResult[] = [];
   for (const s of STYLES) {
     const score = best(scoreText(s.name, q), scoreText(s.desc, q) - 20, scoreText(s.artists.join(" "), q) - 10) * 0.6;
     if (score <= 0) continue;
-    out.push({ id: `style-${s.slug}`, type: "style", title: s.name, subtitle: s.era, href: "/styles", score });
+    out.push({ id: `style-${s.slug}`, type: "style", title: s.name, subtitle: styleIn(s, lang).era, href: localizedPath("/styles", lang)!, score });
   }
   return out;
 }
@@ -143,12 +147,12 @@ function searchInstruments(q: string): SearchResult[] {
   return out;
 }
 
-function searchFestivals(q: string): SearchResult[] {
+function searchFestivals(q: string, lang: ArtistLocale): SearchResult[] {
   const out: SearchResult[] = [];
   for (const f of FESTIVALS) {
     const score = best(scoreText(f.name, q), scoreText(f.city, q) - 10) * 0.6;
     if (score <= 0) continue;
-    out.push({ id: `festival-${f.name}`, type: "festival", title: f.name, subtitle: [f.city, f.country].filter(Boolean).join(", "), href: f.slug ? `/festivals/${f.slug}` : "/festivals", score });
+    out.push({ id: `festival-${f.name}`, type: "festival", title: f.name, subtitle: [f.city, f.country].filter(Boolean).join(", "), href: localizedPath(f.slug ? `/festivals/${f.slug}` : "/festivals", lang)!, score });
   }
   return out;
 }
@@ -170,12 +174,12 @@ export async function runSiteSearch(db: Database, rawQuery: string, lang: Artist
 
   const [artists, reviews, concerts] = await Promise.all([
     searchArtists(db, q, lang).catch((e) => { console.error("search: artists failed", e); return []; }),
-    searchReviews(db, q).catch((e) => { console.error("search: reviews failed", e); return []; }),
+    searchReviews(db, q, lang).catch((e) => { console.error("search: reviews failed", e); return []; }),
     searchConcerts(db, q).catch((e) => { console.error("search: concerts failed", e); return []; }),
   ]);
-  const styles = searchStyles(q);
+  const styles = searchStyles(q, lang);
   const instruments = searchInstruments(q);
-  const festivals = searchFestivals(q);
+  const festivals = searchFestivals(q, lang);
   const guides = searchLearnGuides(q, lang);
 
   const all = [...artists, ...reviews, ...concerts, ...styles, ...instruments, ...festivals, ...guides];

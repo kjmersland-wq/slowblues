@@ -11,10 +11,10 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Kontakt — SlowBlues" },
-      { name: "description", content: "Send melding via vårt sikre, GDPR-kompatible kontaktskjema. Tips, korrigeringer, samarbeid — alt går via skjemaet." },
-      { property: "og:title", content: "Kontakt — SlowBlues" },
-      { property: "og:description", content: "Send melding via vårt sikre kontaktskjema." },
+      { title: "Contact — SlowBlues" },
+      { name: "description", content: "Send a message through our secure, GDPR-compliant contact form. Tips, corrections, partnerships: it all goes through the form." },
+      { property: "og:title", content: "Contact — SlowBlues" },
+      { property: "og:description", content: "Send a message through our secure contact form." },
       { property: "og:url", content: "https://www.slow-blues.com/contact" },
     ],
     links: [{ rel: "canonical", href: "https://www.slow-blues.com/contact" }],
