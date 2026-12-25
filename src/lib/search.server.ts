@@ -5,10 +5,11 @@
 // LIKE-index machinery for what is not a large-N problem.
 import { STYLES, FESTIVALS } from "@/data/blues";
 import { instrumentsHistory } from "@/data/instruments";
+import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuideText } from "@/data/learnGuides";
 import { artistDetailPath, type ArtistLocale } from "@/lib/locale";
 import type { Database } from "@/integrations/d1/client";
 
-export type SearchResultType = "artist" | "review" | "concert" | "style" | "instrument" | "festival";
+export type SearchResultType = "artist" | "review" | "concert" | "style" | "instrument" | "festival" | "guide";
 
 export type SearchResult = {
   id: string;
@@ -151,6 +152,17 @@ function searchFestivals(q: string): SearchResult[] {
   return out;
 }
 
+function searchLearnGuides(q: string, lang: ArtistLocale): SearchResult[] {
+  const out: SearchResult[] = [];
+  for (const id of LEARN_GUIDE_IDS) {
+    const { title, seoTitle, description } = learnGuideText(id, lang);
+    const score = best(scoreText(title, q), scoreText(seoTitle, q), scoreText(description, q) - 20) * 0.6;
+    if (score <= 0) continue;
+    out.push({ id: `guide-${id}`, type: "guide", title, href: LEARN_GUIDES[id].path, score });
+  }
+  return out;
+}
+
 export async function runSiteSearch(db: Database, rawQuery: string, lang: ArtistLocale): Promise<SearchResult[]> {
   const q = fold(rawQuery);
   if (!q) return [];
@@ -163,8 +175,9 @@ export async function runSiteSearch(db: Database, rawQuery: string, lang: Artist
   const styles = searchStyles(q);
   const instruments = searchInstruments(q);
   const festivals = searchFestivals(q);
+  const guides = searchLearnGuides(q, lang);
 
-  const all = [...artists, ...reviews, ...concerts, ...styles, ...instruments, ...festivals];
+  const all = [...artists, ...reviews, ...concerts, ...styles, ...instruments, ...festivals, ...guides];
   all.sort((a, b) => b.score - a.score);
   return all.slice(0, 30);
 }

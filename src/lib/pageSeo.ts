@@ -75,12 +75,13 @@ export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
   return localizedHead({ path, locale, image, ...text[locale] });
 }
 
-/** Title, description, canonical and hreflang for a page that exists in all five languages. */
-export function localizedHead({ path, locale, title, description, image, type = "website" }: PageText & {
+/** Title, description, canonical and hreflang. `locales`: the languages the page is written in, all five unless given. */
+export function localizedHead({ path, locale, title, description, image, type = "website", locales = SUPPORTED_LOCALES }: PageText & {
   path: string;
   locale: ArtistLocale;
   image: string;
   type?: "website" | "article";
+  locales?: readonly ArtistLocale[];
 }) {
   const url = `${SITE}${localizedPath(path, locale)}`;
   return {
@@ -96,7 +97,7 @@ export function localizedHead({ path, locale, title, description, image, type = 
     ],
     links: [
       { rel: "canonical", href: url },
-      ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${localizedPath(path, l)}` })),
+      ...locales.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${localizedPath(path, l)}` })),
       { rel: "alternate", hreflang: "x-default", href: `${SITE}${localizedPath(path, "en")}` },
     ],
   };

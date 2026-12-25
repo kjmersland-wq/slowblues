@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, ExternalLink, CircleCheck } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
+import { learnGuidePath } from "@/data/learnGuides";
 import { artistDetailPath } from "@/lib/locale";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { ChordDiagram } from "@/components/learn/ChordDiagram";
@@ -227,6 +228,18 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
             </button>
           )}
         </div>
+
+        <p className="mt-8 text-sm text-muted-foreground text-center">
+          <Link to={learnGuidePath("first-12-weeks", lang) as any} className="text-gold hover:underline">
+            {tr(lang, { en: "A plan for your first 12 weeks", no: "En plan for dine første 12 uker", sv: "En plan för dina första 12 veckor (engelska)", de: "Ein Plan für deine ersten 12 Wochen (Englisch)", pl: "Plan na pierwsze 12 tygodni (po angielsku)" })}
+          </Link>
+          {" · "}
+          <Link to={learnGuidePath(trackId === "guitar" ? "best-blues-guitar-for-beginners" : "how-to-choose-a-blues-harmonica", lang) as any} className="text-gold hover:underline">
+            {trackId === "guitar"
+              ? tr(lang, { en: "Which guitar should I buy?", no: "Hvilken gitar bør jeg kjøpe?", sv: "Vilken gitarr ska jag köpa? (engelska)", de: "Welche Gitarre soll ich kaufen? (Englisch)", pl: "Jaką gitarę kupić? (po angielsku)" })
+              : tr(lang, { en: "Which harmonica should I buy?", no: "Hvilket munnspill bør jeg kjøpe?", sv: "Vilket munspel ska jag köpa? (engelska)", de: "Welche Mundharmonika soll ich kaufen? (Englisch)", pl: "Jaką harmonijkę kupić? (po angielsku)" })}
+          </Link>
+        </p>
 
         <CourseFeedbackWidget instrument={trackId} lessonId={lesson.id} />
       </section>

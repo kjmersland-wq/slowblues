@@ -4,7 +4,7 @@ import { Search, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
 import { BORN_LABEL } from "@/lib/birthdaySeo";
-import { GUIDES_LABEL } from "@/lib/guidesLabel";
+import { GUIDES_LABEL, INSTRUMENT_GUIDES_LABEL } from "@/lib/guidesLabel";
 import { homePath, localizedPath } from "@/lib/locale";
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
@@ -62,6 +62,7 @@ export function SiteHeader() {
       { to: "/guides", label: GUIDES_LABEL[lang] },
       { to: "/instruments", label: t.nav.instruments },
       { to: "/learn/gear", label: t.nav.gear },
+      { to: "/learn/instruments", label: INSTRUMENT_GUIDES_LABEL[lang] },
       { to: "/learn/play", label: t.nav.learnPlay },
     ]},
     { key: "experience", label: t.nav.experience, items: [

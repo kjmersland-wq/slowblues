@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
-import { SUPPORTED_LOCALES, advertisePath, artistDetailPath, artistsListPath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { LEARN_GUIDE_LOCALES, SUPPORTED_LOCALES, advertisePath, artistDetailPath, artistsListPath, localizedPath, type ArtistLocale } from "@/lib/locale";
 import { PAGE_SEO } from "@/lib/pageSeo";
 import { REVIEW_LANGUAGE_COLUMNS, reviewLocales } from "@/lib/reviewLocales";
 import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
@@ -9,6 +9,7 @@ import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { GUIDES } from "@/data/guides";
+import { LEARN_GUIDES } from "@/data/learnGuides";
 import { FESTIVAL_PAGES } from "@/data/festivalPages";
 import { MONTH_SLUGS } from "@/lib/birthdays";
 import { FOUNDERS } from "@/data/gearFounders";
@@ -82,6 +83,13 @@ export const Route = createFileRoute("/sitemap.xml")({
         // other single-URL static page below.
         for (const p of ["/learn/play", "/learn/play/guitar", "/learn/play/harmonica"]) {
           urls.push(buildUrl({ path: p, changefreq: "monthly", priority: "0.6" }));
+        }
+
+        // Guides under /learn/instruments and /learn/play, in English and Norwegian
+        for (const { path } of Object.values(LEARN_GUIDES)) {
+          for (const loc of LEARN_GUIDE_LOCALES) {
+            urls.push(buildUrl({ path: localizedPath(path, loc)!, changefreq: "monthly", priority: "0.8", alternates: alternatesFor(path, LEARN_GUIDE_LOCALES) }));
+          }
         }
 
         const quizCycles = await listPublishedCycles({ data: { limit: 24 } });

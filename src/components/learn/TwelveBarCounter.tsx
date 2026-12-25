@@ -34,6 +34,7 @@ export function TwelveBarCounter({ chart, labels }: { chart: ChordChart; labels:
   const [bpm, setBpm] = useState(60);
   const [running, setRunning] = useState(false);
   const [muted, setMuted] = useState(false);
+  const mutedRef = useRef(false); // the scheduler keeps running with the values from when it started
   const [position, setPosition] = useState<{ bar: number; beat: number } | null>(null); // bar 0 = count-in
   const reducedMotion = usePrefersReducedMotion();
 
@@ -71,7 +72,7 @@ export function TwelveBarCounter({ chart, labels }: { chart: ChordChart; labels:
     while (nextNoteTimeRef.current < ctx.currentTime + scheduleAheadTime) {
       const isCountIn = barCounterRef.current === 0;
       const accent = beatCounterRef.current === 0;
-      if (!muted) playClick(nextNoteTimeRef.current, accent && !isCountIn);
+      if (!mutedRef.current) playClick(nextNoteTimeRef.current, accent && !isCountIn);
       const barToShow = barCounterRef.current;
       const beatToShow = beatCounterRef.current;
       const t = nextNoteTimeRef.current;
@@ -124,7 +125,10 @@ export function TwelveBarCounter({ chart, labels }: { chart: ChordChart; labels:
         </button>
         <button
           type="button"
-          onClick={() => setMuted((m) => !m)}
+          onClick={() => {
+            mutedRef.current = !muted;
+            setMuted(!muted);
+          }}
           aria-label={labels.mute}
           aria-pressed={muted}
           className="p-1.5 rounded-md border border-border hover:border-gold/50 transition"
