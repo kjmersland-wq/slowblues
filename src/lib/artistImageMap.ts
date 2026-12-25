@@ -8,6 +8,8 @@ const images = import.meta.glob("/src/assets/artists/**/*.webp", {
   import: "default",
 }) as Record<string, string>;
 
+const PUBLIC_WEBP = new Set(["/images/johnny-augland.jpg", "/images/tor-einar-jacobsen.jpg"]);
+
 export type ArtistImageSize = "full" | "card";
 
 export function resolveArtistImage(src: string | null | undefined, size: ArtistImageSize = "full"): string | null {
@@ -21,5 +23,7 @@ export function resolveArtistImage(src: string | null | undefined, size: ArtistI
     }
     return images[`${base}.webp`] ?? null;
   }
+  // Two portraits live in public/images; each has a WebP next to the original.
+  if (PUBLIC_WEBP.has(src)) return src.replace(/\.jpg$/, ".webp");
   return src;
 }
