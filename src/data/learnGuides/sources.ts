@@ -54,6 +54,18 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
       url: "https://www.slow-blues.com/en/artists",
     },
     {
+      name: "How to Play the A Minor Pentatonic Scale, Fender",
+      url: "https://www.fender.com/articles/scales/a-minor-pentatonic-guitar-scale",
+    },
+    {
+      name: "The Blues Scale and the Blue Note, Fender",
+      url: "https://www.fender.com/articles/how-to/blues-guitar-scale",
+    },
+    {
+      name: "Second Position Harmonica, Harmonica.com",
+      url: "https://www.harmonica.com/second-position/",
+    },
+    {
       name: "Style Guide: Acoustic Blues Guitar, Premier Guitar (steady and alternating thumb)",
       url: "https://www.premierguitar.com/articles/Style_Guide_Acoustic_Blues_Guitar",
     },

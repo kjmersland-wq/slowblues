@@ -5,7 +5,7 @@ import type { ArtistLocale } from "@/lib/locale";
  * Explanatory drawings for the learning pages, in the site's own colours. All words are real
  * text, so they follow the reader's language and can be read by a screen reader.
  */
-export type FigureId = "verse" | "stage" | "slide" | "guitar-bend" | "harp-bend" | "amp" | "vibrato" | "hammer" | "shuffle" | "palm-mute" | "fingerpicking" | "turnaround";
+export type FigureId = "verse" | "stage" | "slide" | "guitar-bend" | "harp-bend" | "amp" | "vibrato" | "hammer" | "shuffle" | "palm-mute" | "fingerpicking" | "turnaround" | "pentatonic";
 
 const GOLD = "var(--gold)";
 const INK = "var(--foreground)";
@@ -103,6 +103,13 @@ const TEXT: Record<FigureId, Text> = {
     sv: ["En ton på varje slag i takt 11, och sedan B7 i takt 12. Siffrorna är band, och de två djupaste strängarna är längst ner. Tonerna klättrar, och sedan måste du bara börja om.", "takt 11", "takt 12"],
     de: ["Ein Ton auf jeden Schlag in Takt 11, dann B7 in Takt 12. Die Zahlen sind Bünde, und die zwei tiefsten Saiten liegen unten. Die Töne klettern, und dann musst du einfach von vorn anfangen.", "Takt 11", "Takt 12"],
     pl: ["Jeden dźwięk na każdą miarę taktu 11, a potem B7 w takcie 12. Liczby to progi, a dwie najniższe struny są na dole. Dźwięki się wspinają i po prostu musisz zacząć od nowa.", "takt 11", "takt 12"],
+  },
+  pentatonic: {
+    no: ["Boks 1 i A-moll, slik du ser halsen når gitaren ligger i fanget. Den dypeste strengen er nederst. Tallene er fingrene: 1 pekefinger, 2 langfinger, 3 ringfinger, 4 lillefinger.", "5. bånd", "A, hjemme", "de andre", "blue note", "Ess"],
+    en: ["Box 1 in A minor, the way you see the neck when you look down at your own guitar. The lowest string is at the bottom. The numbers are fingers: 1 index, 2 middle, 3 ring, 4 little finger.", "5th fret", "A, home", "the others", "blue note", "E♭"],
+    sv: ["Box 1 i A-moll, så som du ser halsen när gitarren ligger i knät. Den djupaste strängen är längst ner. Siffrorna är fingrarna: 1 pekfinger, 2 långfinger, 3 ringfinger, 4 lillfinger.", "5:e bandet", "A, hemma", "de andra", "blue note", "Ess"],
+    de: ["Box 1 in a-Moll, so wie du den Hals siehst, wenn die Gitarre auf deinem Schoß liegt. Die tiefste Saite liegt unten. Die Zahlen sind die Finger: 1 Zeigefinger, 2 Mittelfinger, 3 Ringfinger, 4 kleiner Finger.", "5. Bund", "A, zu Hause", "die anderen", "Blue Note", "Es"],
+    pl: ["Pudełko 1 w a-moll, tak jak widzisz gryf, gdy gitara leży ci na kolanach. Najniższa struna jest na dole. Liczby to palce: 1 wskazujący, 2 środkowy, 3 serdeczny, 4 mały.", "5. próg", "A, dom", "pozostałe", "blue note", "Es"],
   },
 };
 
@@ -472,6 +479,53 @@ function TurnaroundDrawing({ words: [first, last] }: DrawingProps) {
   );
 }
 
+const BLUE = "oklch(0.72 0.13 235)";
+
+/** Box 1 from the highest string to the lowest: fret, finger, note. */
+const PENTATONIC_BOX: [fret: number, finger: number, note: string][][] = [
+  [[5, 1, "A"], [8, 4, "C"]],
+  [[5, 1, "E"], [8, 4, "G"]],
+  [[5, 1, "C"], [7, 3, "D"], [8, 4, ""]],
+  [[5, 1, "G"], [7, 3, "A"]],
+  [[5, 1, "D"], [6, 2, ""], [7, 3, "E"]],
+  [[5, 1, "A"], [8, 4, "C"]],
+];
+
+function PentatonicDrawing({ words: [fifth, home, others, blue, blueName] }: DrawingProps) {
+  const color = (note: string) => (note === "A" ? GOLD : note ? INK : BLUE);
+  return (
+    <Canvas height={352}>
+      <rect x="0" y="44" width="640" height="252" fill={WOOD} />
+      {[14, 168, 322, 476, 630].map((x) => <rect key={x} x={x - 3} y="44" width="6" height="252" rx="2" fill={STEEL} />)}
+      {[fifth, "6", "7", "8"].map((label, i) => <text key={label} x={91 + i * 154} y="30" fill={DIM}>{label}</text>)}
+      {PENTATONIC_BOX.map((notes, i) => {
+        const y = 65 + i * 42;
+        return (
+          <g key={i}>
+            <path d={`M0 ${y} H640`} stroke={STEEL} strokeWidth={1.4 + i * 0.55} />
+            {notes.map(([fret, finger, note]) => {
+              const x = 81 + (fret - 5) * 154;
+              return (
+                <g key={fret}>
+                  <circle cx={x} cy={y} r="17" fill={color(note)} />
+                  <text x={x} y={y + 8} fill="var(--background)" fontSize="23" fontWeight="600">{finger}</text>
+                  <text x={x + 24} y={y - 5} textAnchor="start" fill={color(note)} fontSize="20" fontWeight="600">{note || blueName}</text>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+      {[[home, GOLD], [others, INK], [blue, BLUE]].map(([label, fill], i) => (
+        <g key={label}>
+          <circle cx={40 + i * 216} cy="331" r="9" fill={fill} />
+          <text x={58 + i * 216} y="338" textAnchor="start">{label}</text>
+        </g>
+      ))}
+    </Canvas>
+  );
+}
+
 /** Two rows of three, so that the names stay readable on a phone. The scale runs from 0 to 10. */
 const AMP_SETTINGS = [4, 5, 7, 5, 2, 4];
 
@@ -515,4 +569,5 @@ const DRAWINGS: Record<FigureId, (props: DrawingProps) => ReactNode> = {
   "palm-mute": PalmMuteDrawing,
   fingerpicking: FingerpickingDrawing,
   turnaround: TurnaroundDrawing,
+  pentatonic: PentatonicDrawing,
 };

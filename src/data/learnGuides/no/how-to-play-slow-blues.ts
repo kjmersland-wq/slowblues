@@ -33,6 +33,24 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Pentatonskalaen: fem toner og en blå",
+      blocks: [
+        "Er pentatonskalaen viktig å lære? Ja. Skal du lære én skala i livet, er det denne. Fem toner, og nesten alt du har hørt av bluessolo bor der. I A er de A, C, D, E og G. I kurset spiller du [de samme fem trinnene på én streng i E](/learn/play/guitar). Her ligger de samlet under hånda.",
+        { figure: "pentatonic" },
+        "Den blå tonen ligger mellom D og E. Gå gjennom den, ikke flytt inn. Den skal svi litt og så slippe taket.",
+        {
+          steps: [
+            { title: "Takt 1 til 4: vær hjemme", text: "Tre eller fire toner, og land på A." },
+            { title: "Takt 5 og 6: akkorden blir D", text: "Samme boks, men hvil på D. Hør hvordan rommet skifter farge." },
+            { title: "Takt 7 og 8: hjem igjen", text: "Tilbake til A. La det være stille en stund." },
+            { title: "Takt 9 og 10: først E, så D", text: "Land på E når E7 kommer, og på D når D7 kommer." },
+            { title: "Takt 11 og 12: rund av", text: "Finn A en siste gang, og gjør deg klar for neste runde." },
+          ],
+        },
+        "Flytter du hele boksen opp til 12. bånd, spiller du i E. Samme fingre, ny toneart. Munnspillere har også skalaen: på et A-munnspill ligger den i E, og veien opp er 2 sug, 3 sug med en halv tones bend, 4 blås, 4 sug, 5 sug, 6 blås. Den blå tonen er 4 sug, bendet ned.",
+      ],
+    },
+    {
       heading: "Bends: sikt før du skyver",
       blocks: [
         "En bend trenger et mål. Stopper den halvveis ved et uhell, låter det surt. Stopper den der fordi du ville det, er det blues. Forskjellen er at du hørte det inni deg først.",

@@ -33,6 +33,24 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "The pentatonic scale: five notes and a blue one",
+      blocks: [
+        "Does the pentatonic scale matter? Yes. If you learn one scale in your life, make it this one. Five notes, and nearly every blues solo you have heard lives there. In A they are A, C, D, E and G. In the course you play [the same five steps on one string in E](/learn/play/guitar). Here they sit together under your hand.",
+        { figure: "pentatonic" },
+        "The blue note sits between D and E. Walk through it, do not move in. It should sting a little and then let go.",
+        {
+          steps: [
+            { title: "Bars 1 to 4: stay home", text: "Three or four notes, and land on A." },
+            { title: "Bars 5 and 6: the chord turns to D", text: "Same box, but rest on D. Hear how the room changes colour." },
+            { title: "Bars 7 and 8: home again", text: "Back to A. Leave some silence." },
+            { title: "Bars 9 and 10: first E, then D", text: "Land on E when E7 arrives, and on D when D7 arrives." },
+            { title: "Bars 11 and 12: wrap it up", text: "Find A one last time, and get ready for the next round." },
+          ],
+        },
+        "Move the whole box up to the 12th fret and you are playing in E. Same fingers, new key. Harmonica players have the scale too: on an A harmonica it sits in E, and the way up is 2 draw, 3 draw bent a half step, 4 blow, 4 draw, 5 draw, 6 blow. The blue note is 4 draw, bent down.",
+      ],
+    },
+    {
       heading: "Bends: aim before you push",
       blocks: [
         "A bend needs a destination. If it stops halfway by accident, it sounds sour. If it stops there because you wanted it to, it is blues. The difference is that you heard it in your head first.",

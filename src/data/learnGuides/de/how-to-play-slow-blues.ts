@@ -33,6 +33,24 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Die Pentatonik: fünf Töne und ein blauer",
+      blocks: [
+        "Ist die Pentatonik wichtig? Ja. Wenn du im Leben nur eine Tonleiter lernst, dann diese. Fünf Töne, und fast jedes Blues-Solo, das du kennst, wohnt darin. In A sind es A, C, D, E und G. Im Kurs spielst du [dieselben fünf Stufen auf einer Saite in E](/learn/play/guitar). Hier liegen sie alle beieinander unter deiner Hand.",
+        { figure: "pentatonic" },
+        "Der blaue Ton liegt zwischen D und E. Geh hindurch, zieh nicht ein. Er soll kurz brennen und dann loslassen.",
+        {
+          steps: [
+            { title: "Takt 1 bis 4: bleib zu Hause", text: "Drei oder vier Töne, und lande auf A." },
+            { title: "Takt 5 und 6: der Akkord wird D", text: "Dieselbe Box, aber ruh dich auf D aus. Hör, wie der Raum die Farbe wechselt." },
+            { title: "Takt 7 und 8: wieder nach Hause", text: "Zurück zu A. Lass es eine Weile still sein." },
+            { title: "Takt 9 und 10: erst E, dann D", text: "Lande auf E, wenn E7 kommt, und auf D, wenn D7 kommt." },
+            { title: "Takt 11 und 12: mach die Runde zu", text: "Such ein letztes Mal das A und mach dich bereit für die nächste Runde." },
+          ],
+        },
+        "Schieb die ganze Box hoch in den 12. Bund, und du spielst in E. Dieselben Finger, neue Tonart. Auch die Harp hat diese Tonleiter: Auf einer A-Harp liegt sie in E, und der Weg nach oben geht so: 2 gezogen, 3 gezogen mit einem Halbton-Bend, 4 geblasen, 4 gezogen, 5 gezogen, 6 geblasen. Der blaue Ton ist 4 gezogen, nach unten gebendet.",
+      ],
+    },
+    {
       heading: "Bends: erst zielen, dann ziehen",
       blocks: [
         "Ein Bend braucht ein Ziel. Bleibt er aus Versehen auf halbem Weg stehen, klingt es sauer. Bleibt er dort stehen, weil du es so wolltest, ist es Blues. Der Unterschied ist, dass du ihn vorher im Kopf gehört hast.",
