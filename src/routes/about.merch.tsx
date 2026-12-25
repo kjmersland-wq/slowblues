@@ -226,7 +226,7 @@ function MerchPage() {
           >
             <div className="aspect-square sm:aspect-auto bg-neutral-900 overflow-hidden">
               <img
-                src="/images/merch/wear-the-blues-mockup.jpg"
+                src="/images/merch/wear-the-blues-mockup.webp"
                 alt="Wear the Blues Tee — SlowBlues merch, front and back"
                 loading="lazy"
                 className="w-full h-full object-cover transition duration-500 group-hover:scale-[1.02]"

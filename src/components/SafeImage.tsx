@@ -1,4 +1,4 @@
-import { useState, type ImgHTMLAttributes } from "react";
+import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 
 interface Props extends ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -28,6 +28,19 @@ export function SafeImage({ src, alt, fallbackLabel, className, thumb, ...rest }
   const [errored, setErrored] = useState(false);
   const [useOriginal, setUseOriginal] = useState(false);
 
+  const small = thumb && !useOriginal ? wikimediaThumb(src, 500) : null;
+  const large = thumb && !useOriginal ? wikimediaThumb(src, 960) : null;
+  // An original narrower than 500px has no thumbnail: show the original instead.
+  const onFailure = () => (small ? setUseOriginal(true) : setErrored(true));
+  // A thumbnail can fail before the page becomes interactive, and then onError never fires.
+  // Checked once, on mount: later failures reach onError.
+  const imgRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const img = imgRef.current;
+    if (small && img?.complete && img.currentSrc && img.naturalWidth === 0) setUseOriginal(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   if (errored) {
     return (
       <div
@@ -42,9 +55,6 @@ export function SafeImage({ src, alt, fallbackLabel, className, thumb, ...rest }
     );
   }
 
-  const small = thumb && !useOriginal ? wikimediaThumb(src, 500) : null;
-  const large = thumb && !useOriginal ? wikimediaThumb(src, 960) : null;
-
   return (
     <img
       src={small ?? src}
@@ -52,7 +62,8 @@ export function SafeImage({ src, alt, fallbackLabel, className, thumb, ...rest }
       alt={alt}
       loading="lazy"
       decoding="async"
-      onError={() => (small ? setUseOriginal(true) : setErrored(true))}
+      ref={imgRef}
+      onError={onFailure}
       className={className}
       {...rest}
     />

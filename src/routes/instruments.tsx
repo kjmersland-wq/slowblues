@@ -73,7 +73,7 @@ function InstrumentsPage() {
             <article key={i.id} className="bg-card/60 border border-border rounded-xl overflow-hidden hover:border-gold/40 transition flex flex-col">
               {img && (
                 <a href={img.creditUrl ?? img.url} target="_blank" rel="noopener noreferrer" className="block aspect-[4/3] overflow-hidden bg-black/40 border-b border-border">
-                  <SafeImage src={img.url} alt={i.name} loading="lazy" className="size-full object-cover hover:scale-105 transition duration-700" />
+                  <SafeImage src={img.url} alt={i.name} thumb loading="lazy" className="size-full object-cover hover:scale-105 transition duration-700" />
                 </a>
               )}
               <div className="p-6 flex-1 flex flex-col">
