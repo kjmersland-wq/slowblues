@@ -501,8 +501,8 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
                   {gallery.map((src, i) => (
                     <div key={i} className="relative aspect-square rounded-lg overflow-hidden border border-border bg-card/60">
-                      <SafeImage src={src} alt="" className="absolute inset-0 size-full object-cover blur-xl scale-110 opacity-40" loading="lazy" />
-                      <SafeImage src={src} alt={`${a.name} ${i + 1}`} loading="lazy" className="relative size-full object-contain transition duration-500" />
+                      <SafeImage src={src} alt="" thumb className="absolute inset-0 size-full object-cover blur-xl scale-110 opacity-40" loading="lazy" />
+                      <SafeImage src={src} alt={`${a.name} ${i + 1}`} thumb loading="lazy" className="relative size-full object-contain transition duration-500" />
                     </div>
                   ))}
                 </div>
@@ -763,8 +763,8 @@ function RelatedCard({ a, locale }: { a: ArtistRecord; locale: ArtistLocale }) {
     <Link to={artistDetailPath(locale, a.slug)} className="block border border-border rounded-lg overflow-hidden bg-card/40 hover:border-gold/60 transition">
       {img ? (
         <div className="relative aspect-[4/3] overflow-hidden bg-card/60">
-          <SafeImage src={img} alt="" className="absolute inset-0 size-full object-cover blur-xl scale-110 opacity-40" loading="lazy" />
-          <SafeImage src={img} alt={a.name} loading="lazy" className="relative size-full object-contain" />
+          <SafeImage src={img} alt="" thumb className="absolute inset-0 size-full object-cover blur-xl scale-110 opacity-40" loading="lazy" />
+          <SafeImage src={img} alt={a.name} thumb loading="lazy" className="relative size-full object-contain" />
         </div>
       ) : (
         <ArtistInitialsPlaceholder name={a.name} className="aspect-[4/3]" />

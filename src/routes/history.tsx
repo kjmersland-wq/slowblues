@@ -8,7 +8,7 @@ import { ERAS } from "@/data/historyEras";
 import { timelineEvents } from "@/data/timeline";
 
 // Local public-domain timeline images (Library of Congress / Wikimedia Commons)
-const timelineImages = import.meta.glob("@/assets/timeline/*.jpg", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const timelineImages = import.meta.glob("@/assets/timeline/*.webp", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const timelineImageByYear: Record<number, string> = {};
 for (const [path, url] of Object.entries(timelineImages)) {
   const match = path.match(/(\d{4})-/);
@@ -46,7 +46,7 @@ export function HistoryPage() {
                 <p className="text-muted-foreground leading-relaxed">{era.body}</p>
               </div>
               <div className="md:[direction:ltr] aspect-[4/3] rounded-lg overflow-hidden border border-border">
-                <SafeImage src={e.img} alt={era.title} loading="lazy" className="size-full object-cover" />
+                <SafeImage src={e.img} alt={era.title} thumb loading="lazy" className="size-full object-cover" />
               </div>
             </article>
             );
