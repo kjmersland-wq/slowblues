@@ -302,12 +302,12 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   // English-language sources are pulled in (the ticker text rule). Filtering
   // by source in SQL also keeps leftover rows from retired feeds (e.g.
   // Jefferson Blues Magazine, removed 2026-12-25) out of the LIMIT.
-  const ENGLISH_SOURCES = ["Living Blues", "Blues Rock Review", "Blues Matters"];
+  const ENGLISH_SOURCES = ["Living Blues", "Blues Rock Review", "Blues Matters", "European Blues Union"];
   const MAX_EXTERNAL = 4;
   const MAX_PER_SOURCE = 2;
   try {
     const { results } = await env.db.prepare(
-      `SELECT id, text, href, source FROM ticker_items WHERE source IN (${ENGLISH_SOURCES.map(() => "?").join(", ")}) AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY pinned DESC, COALESCE(published_at, created_at) DESC LIMIT 24`
+      `SELECT id, text, href, source FROM ticker_items WHERE source IN (${ENGLISH_SOURCES.map(() => "?").join(", ")}) AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY pinned DESC, COALESCE(published_at, created_at) DESC LIMIT 40`
     ).bind(...ENGLISH_SOURCES).all<{ id: string; text: string; href: string | null; source: string }>();
     // Round-robin: the newest item from each source first, then a second
     // one each, so one busy feed can't take every slot.
