@@ -15,7 +15,7 @@ export function useReadersTitle(heading: string) {
   useEffect(() => {
     if (!translate) return;
     const original = document.title;
-    const translated = `${heading} — SlowBlues`;
+    const translated = heading.includes("SlowBlues") ? heading : `${heading} — SlowBlues`;
     document.title = translated;
     return () => {
       // Unless the next page has set its own title by now.
