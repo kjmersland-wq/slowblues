@@ -33,6 +33,24 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Pentatonika: pięć dźwięków i jeden niebieski",
+      blocks: [
+        "Czy warto uczyć się pentatoniki? Tak. Jeśli masz w życiu poznać jedną skalę, to właśnie tę. Pięć dźwięków, a mieszka w nich prawie każde bluesowe solo, jakie znasz. W A są to A, C, D, E i G. W kursie grasz [te same pięć stopni na jednej strunie w E](/learn/play/guitar). Tutaj leżą razem pod ręką.",
+        { figure: "pentatonic" },
+        "Niebieski dźwięk leży między D i E. Przejdź przez niego, nie wprowadzaj się. Ma trochę zapiec i zaraz puścić. Tak przejdziesz przez 12-bar w A:",
+        {
+          steps: [
+            { title: "Takty 1–4: bądź w domu", text: "Trzy, cztery dźwięki i wyląduj na A." },
+            { title: "Takty 5 i 6: akord zmienia się na D", text: "To samo pudełko, ale odpocznij na D. Posłuchaj, jak pokój zmienia kolor." },
+            { title: "Takty 7 i 8: znowu w domu", text: "Wróć do A. Zostaw trochę ciszy." },
+            { title: "Takty 9 i 10: najpierw E, potem D", text: "Wyląduj na E, gdy wchodzi E7, i na D, gdy wchodzi D7." },
+            { title: "Takty 11 i 12: domknij", text: "Znajdź A ostatni raz i szykuj się na następne okrążenie." },
+          ],
+        },
+        "Przesuń całe pudełko na 12. próg i grasz w E. Te same palce, nowa tonacja. Harmonijka też ma tę skalę: na harmonijce w A leży ona w E, a droga w górę to 2 wdech, 3 wdech z bendem o pół tonu, 4 wydech, 4 wdech, 5 wdech, 6 wydech. Niebieski dźwięk to 4 wdech, zbendowany w dół.",
+      ],
+    },
+    {
       heading: "Bendy: najpierw celuj, potem pchaj",
       blocks: [
         "Bend musi mieć dokąd iść. Jeśli przypadkiem stanie w pół drogi, brzmi kwaśno. Jeśli stanie tam, bo tak chcesz, to jest blues. Różnica polega na tym, że najpierw słyszysz go w głowie.",
