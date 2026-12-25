@@ -188,7 +188,7 @@ export function PosterTicker({ items }: { items: TickerItem[] }) {
                 }
               >
                 <a
-                  className="poster"
+                  className={`poster poster-worn-${(i % 4) + 1}${i % 8 > 3 ? " is-mirrored" : ""}`}
                   href={item.href}
                   title={item.text}
                   draggable={false}
@@ -199,6 +199,7 @@ export function PosterTicker({ items }: { items: TickerItem[] }) {
                   <span className={`poster-title${item.text.length > LONG_TEXT ? " is-long" : ""}`}>
                     {item.text}
                   </span>
+                  <span className="poster-bar" />
                 </a>
               </div>
             );
