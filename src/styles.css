@@ -344,6 +344,8 @@
   -webkit-user-select: auto;
   user-select: auto;
 }
+/* The folds go under the print here: this poster has small text to read. */
+.gig-sheet .poster::after { z-index: -1; }
 .gig-heading {
   padding: 0 26px 9px;
   border-bottom: 4px double var(--accent);
