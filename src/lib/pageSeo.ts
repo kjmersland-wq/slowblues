@@ -61,11 +61,11 @@ export const PAGE_SEO = {
   "/born-this-week": {
     image: IMG.vinyl,
     text: {
-      en: { title: "Born This Week: Blues Birthdays — SlowBlues", description: "Which blues artists have a birthday this week? A new list every Monday, plus every month of the year." },
-      no: { title: "Født denne uka: bursdager i bluesen — SlowBlues", description: "Hvilke bluesartister har bursdag denne uka? Ny liste hver mandag, og alle månedene i året." },
-      sv: { title: "Födda den här veckan: födelsedagar i bluesen — SlowBlues", description: "Vilka bluesartister fyller år den här veckan? Ny lista varje måndag, och årets alla månader." },
-      de: { title: "Diese Woche geboren: Geburtstage im Blues — SlowBlues", description: "Welche Bluesmusiker haben diese Woche Geburtstag? Jeden Montag eine neue Liste, dazu alle Monate des Jahres." },
-      pl: { title: "Urodzeni w tym tygodniu: bluesowe urodziny — SlowBlues", description: "Którzy artyści bluesowi mają urodziny w tym tygodniu? Nowa lista w każdy poniedziałek i wszystkie miesiące roku." },
+      en: { title: "Blues Birthdays This Week — SlowBlues", description: "Which blues artists have a birthday this week? A new list every Monday, plus every month of the year." },
+      no: { title: "Bursdager i bluesen denne uka — SlowBlues", description: "Hvilke bluesartister har bursdag denne uka? Ny liste hver mandag, og alle månedene i året." },
+      sv: { title: "Födelsedagar i bluesen den här veckan — SlowBlues", description: "Vilka bluesartister fyller år den här veckan? Ny lista varje måndag, och årets alla månader." },
+      de: { title: "Geburtstage im Blues diese Woche — SlowBlues", description: "Welche Bluesmusiker haben diese Woche Geburtstag? Jeden Montag eine neue Liste, dazu alle Monate des Jahres." },
+      pl: { title: "Bluesowe urodziny w tym tygodniu — SlowBlues", description: "Którzy artyści bluesowi mają urodziny w tym tygodniu? Nowa lista w każdy poniedziałek i wszystkie miesiące roku." },
     },
   },
 } satisfies Record<string, { image: string; text: Record<ArtistLocale, PageText> }>;
