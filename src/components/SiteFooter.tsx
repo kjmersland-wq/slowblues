@@ -54,7 +54,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-24 border-t border-border bg-gradient-to-b from-background to-card/40" aria-labelledby="site-footer-heading">
-      <h2 id="site-footer-heading" className="sr-only">Footer</h2>
+      <h2 id="site-footer-heading" className="sr-only">{tr(lang, { no: "Bunntekst", en: "Footer", sv: "Sidfot", de: "Fußzeile", pl: "Stopka" })}</h2>
 
       <div className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-4 md:grid-cols-2 gap-10">
         <div>
