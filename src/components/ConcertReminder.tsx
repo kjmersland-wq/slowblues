@@ -6,8 +6,8 @@ import { useI18n, tr, type Lang } from "@/i18n";
 import { concertPath, localNow, placeLine } from "@/lib/concerts";
 import { concertsToRemember, type ReminderItem } from "@/lib/concerts.functions";
 
-// A concert poster that swings out from the side of the front page on days
-// with a concert or the day before, hangs there for a while and slides back behind a small tab.
+// A concert poster on a wrought-iron sign bracket that swings out from the side of the front
+// page on days with a concert or the day before, hangs there for a while and slides back behind a small tab.
 // Styles: .gig-* in styles.css.
 
 const APPEAR_AFTER_MS = 1500;
@@ -173,8 +173,9 @@ export function ConcertReminder() {
         }}
         onBlur={() => setHeld(false)}
       >
-        <div className="gig-rope" />
+        <div className="gig-hanger" />
         <div className="gig-sheet">
+          <div className="gig-lines" />
           <button
             ref={closeButton}
             type="button"
@@ -191,7 +192,7 @@ export function ConcertReminder() {
               setState("closed");
             }}
           >
-            <X className="size-5" aria-hidden="true" />
+            <X className="size-4" strokeWidth={3} aria-hidden="true" />
           </button>
           <div className="poster poster-worn-1">
             <p className="gig-heading">{heading}</p>
