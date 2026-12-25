@@ -142,7 +142,7 @@ export const instrumentsHistory: InstrumentHistory[] = [
     description: "The Special 20 introduced a plastic comb to the blues harmonica, making it more comfortable to play for extended periods and more resistant to moisture. It maintains the classic Hohner tone while being easier on the lips.",
     bluesSignificance: "The Special 20 made blues harmonica more accessible to new players while maintaining professional quality. Many modern blues harpists prefer it for its consistent playability across all keys.",
     famousUsers: [
-      { name: "Charlie Musselwhite", notes: "White blues harp master" },
+      { name: "Charlie Musselwhite", notes: "Harp master since the 1960s" },
       { name: "Kim Wilson", notes: "Fabulous Thunderbirds" },
       { name: "Rod Piazza", notes: "West Coast blues harp" }
     ]
@@ -199,7 +199,7 @@ export const instrumentsHistory: InstrumentHistory[] = [
     category: "other",
     manufacturer: "Astatic",
     yearsProduced: "1949–present",
-    description: "The Astatic JT-30 is a crystal microphone originally designed for CB radio and PA systems. Its high-impedance output and natural compression when overdriven made it perfect for amplified blues harmonica. The 'bullet' shape fits perfectly in cupped hands.",
+    description: "The Astatic JT-30 is a crystal microphone originally designed for two-way radio and PA systems. Its high-impedance output and natural compression when overdriven made it perfect for amplified blues harmonica. The 'bullet' shape fits perfectly in cupped hands.",
     bluesSignificance: "The JT-30 (and similar 'bullet' mics) created the amplified blues harmonica sound. When cupped with a Marine Band and played through an overdriven guitar amp, it produces the distorted, vocal-like tone that defines Chicago blues harp.",
     famousUsers: [
       { name: "Little Walter", slug: "little-walter", notes: "Pioneer of the amplified harp sound" },
