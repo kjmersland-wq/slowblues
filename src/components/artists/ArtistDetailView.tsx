@@ -63,6 +63,8 @@ function readProfile(a: ArtistRecord, locale: ArtistLocale) {
 
   const englishNotes = new Set(locale === "en" ? [] : stripSourcesDeep(pickLangJsonb<CollaboratorEntry>(a, "en", "collaborators"), cite)
     .map((c) => c?.note).filter((note) => note && note.split(" ").length > 2));
+  // The booking note is stored per language in note_i18n; older rows only have the single `note`.
+  const translatedBookingNote = a.booking_info.note_i18n?.[locale];
   const bookingNote = a.booking_info.note ? stripSources(a.booking_info.note, cite) : "";
 
   // Some rows store these as { note, source } objects instead of plain strings.
@@ -71,8 +73,8 @@ function readProfile(a: ArtistRecord, locale: ArtistLocale) {
     .filter(Boolean);
 
   return {
-    // Kept in every language when it holds contact details, otherwise where it can be read.
-    bookingNote: noteFitsLocale(bookingNote, locale) || /@|\d{3} ?\d{3}/.test(bookingNote) ? bookingNote : "",
+    // An untranslated note is kept in every language when it holds contact details, otherwise where it can be read.
+    bookingNote: translatedBookingNote ?? (noteFitsLocale(bookingNote, locale) || /@|\d{3} ?\d{3}/.test(bookingNote) ? bookingNote : ""),
     biography: biographyBlocks(biography ?? ""),
     influence: biographyBlocks(influence ?? ""),
     intro: buildIntro(a.name, short, influence, biography),
