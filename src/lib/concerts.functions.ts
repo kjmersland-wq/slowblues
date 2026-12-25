@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { FESTIVALS, type Festival } from "@/data/blues";
 import { getDB } from "@/integrations/d1/client";
+import { withListings } from "@/lib/concertListings.server";
 import { addDays, isPast, localNow, type ConcertRow } from "@/lib/concerts";
 import { SUPPORTED_LOCALES, type ArtistLocale } from "@/lib/locale";
 
@@ -52,13 +53,24 @@ export const listUpcomingConcerts = createServerFn({ method: "GET" }).handler(as
        FROM concerts c LEFT JOIN artists a ON a.slug = c.artist_slug
        WHERE c.status = 'published'
          AND (c.event_date IS NULL OR COALESCE(c.end_date, c.event_date) >= ?)
-       ORDER BY c.event_date IS NULL, c.event_date ASC, c.title ASC LIMIT 600`,
+       ORDER BY c.event_date IS NULL, c.event_date ASC, c.title ASC LIMIT 1500`,
     )
     // One day of slack for the time zones; isPast() decides per country.
     .bind(addDays(localNow().date, -1))
     .all<ConcertListItem>();
+  const listed: ConcertListItem[] = withListings(results ?? []).filter((c) => !isPast(c));
+  const noPhoto = listed.filter((c) => c.artist_slug && c.artist_img === undefined);
+  if (noPhoto.length > 0) {
+    const slugs = [...new Set(noPhoto.map((c) => c.artist_slug!))];
+    const { results: artists } = await getDB()
+      .prepare(`SELECT slug, img FROM artists WHERE slug IN (${slugs.map(() => "?").join(", ")})`)
+      .bind(...slugs)
+      .all<{ slug: string; img: string | null }>();
+    const photos = new Map((artists ?? []).map((a) => [a.slug, a.img]));
+    for (const c of noPhoto) c.artist_img = photos.get(c.artist_slug!) ?? null;
+  }
   const concerts: ConcertListItem[] = [
-    ...(results ?? []).filter((c) => !isPast(c)),
+    ...listed,
     ...festivalRows(),
   ];
   // Undated concerts go last.
@@ -106,7 +118,11 @@ export const concertsToRemember = createServerFn({ method: "GET" })
       (f) => f.country === country && f.event_date! <= tomorrow,
     );
 
-    const concerts = [...(results ?? []), ...festivals]
+    const listed = withListings(results ?? []).filter(
+      (c) => c.country === country && !!c.event_date && c.event_date <= tomorrow && !isPast(c),
+    );
+
+    const concerts = [...listed, ...festivals]
       .map((c): ReminderItem => ({ ...c, day: c.event_date! <= now.date ? "today" : "tomorrow" }))
       .filter(
         (c) =>

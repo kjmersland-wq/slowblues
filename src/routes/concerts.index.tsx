@@ -91,11 +91,11 @@ function ConcertsList() {
         </h1>
         <p className="text-foreground/70 mb-10">
           {tr(lang, {
-            no: "Live blues fra klubber og festivaler, med billetter rett fra arrangøren.",
-            en: "Live blues from clubs and festivals, with tickets straight from the organiser.",
-            sv: "Levande blues från klubbar och festivaler, med biljetter direkt från arrangören.",
-            de: "Live-Blues aus Clubs und von Festivals, mit Tickets direkt vom Veranstalter.",
-            pl: "Blues na żywo z klubów i festiwali, z biletami prosto od organizatora.",
+            no: "Live blues og bluesjammer på klubber, puber, konserthus og festivaler.",
+            en: "Live blues and blues jams at clubs, pubs, concert halls and festivals.",
+            sv: "Levande blues och bluesjam på klubbar, pubar, konserthus och festivaler.",
+            de: "Live-Blues und Bluesjams in Clubs, Kneipen, Konzerthäusern und auf Festivals.",
+            pl: "Blues na żywo i jam session w klubach, pubach, salach koncertowych i na festiwalach.",
           })}
         </p>
 
@@ -110,7 +110,15 @@ function ConcertsList() {
             })}
           </p>
         ) : (
-          <ConcertListings concerts={concerts} />
+          <>
+            <ConcertListings concerts={concerts} />
+            <p className="text-xs text-foreground/50">
+              {tr(lang, { no: "Adresser", en: "Addresses", sv: "Adresser", de: "Adressen", pl: "Adresy" })}:{" "}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                © OpenStreetMap
+              </a>
+            </p>
+          </>
         )}
       </main>
       <MerchCta />

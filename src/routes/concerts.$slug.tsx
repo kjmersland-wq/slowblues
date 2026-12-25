@@ -7,16 +7,18 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MerchCta } from "@/components/MerchCta";
 import { ConcertTickets } from "@/components/ConcertListings";
-import { ArrowLeft, Calendar, Clock, MapPin, Play } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Play } from "lucide-react";
 import { useI18n, tr } from "@/i18n";
-import { formatConcertDate, formatConcertDays, isPast, placeLine, type ConcertRow } from "@/lib/concerts";
+import { ConcertPlace } from "@/components/ConcertPlace";
+import { formatConcertDate, formatConcertDays, isPast, jamLabel, venueAddress, type ConcertRow } from "@/lib/concerts";
+import { withListing } from "@/lib/concertListings.server";
 import { artistDetailPath } from "@/lib/locale";
 
 type Concert = ConcertRow & {
-  youtube_video_id: string | null;
-  description_en: string | null;
-  seo_title_en: string | null;
-  seo_description_en: string | null;
+  youtube_video_id?: string | null;
+  description_en?: string | null;
+  seo_title_en?: string | null;
+  seo_description_en?: string | null;
 };
 
 const getConcert = createServerFn({ method: "GET" })
@@ -27,7 +29,7 @@ const getConcert = createServerFn({ method: "GET" })
       .prepare("SELECT * FROM concerts WHERE slug = ? AND status = 'published'")
       .bind(data.slug)
       .first<Concert>();
-    return row ?? null;
+    return withListing(data.slug, row ?? null) as Concert | null;
   });
 
 export const Route = createFileRoute("/concerts/$slug")({
@@ -70,6 +72,7 @@ export const Route = createFileRoute("/concerts/$slug")({
               name: c.venue ?? c.city ?? undefined,
               address: {
                 "@type": "PostalAddress",
+                ...(venueAddress(c) ? { streetAddress: venueAddress(c) } : {}),
                 ...(c.city ? { addressLocality: c.city } : {}),
                 ...(c.country ? { addressCountry: c.country } : {}),
               },
@@ -145,6 +148,8 @@ function ConcertPage() {
         <div className="mb-3 text-xs font-mono uppercase tracking-widest text-gold">
           {c.event_type === "festival"
             ? tr(lang, { no: "Festival", en: "Festival", sv: "Festival", de: "Festival", pl: "Festiwal" })
+            : c.event_type === "jam"
+              ? jamLabel(lang)
             : c.event_type === "tour"
               ? tr(lang, { no: "Turné", en: "Tour", sv: "Turné", de: "Tournee", pl: "Trasa koncertowa" })
               : tr(lang, { no: "Konsert", en: "Concert", sv: "Konsert", de: "Konzert", pl: "Koncert" })}
@@ -172,9 +177,8 @@ function ConcertPage() {
             </div>
           )}
           {(c.venue || c.city) && (
-            <div className="flex items-center gap-2 text-foreground/80">
-              <MapPin className="size-4 text-gold" />
-              <span>{placeLine(c, lang, true)}</span>
+            <div className="text-foreground/80">
+              <ConcertPlace c={c} lang={lang} />
             </div>
           )}
           {c.start_time && (

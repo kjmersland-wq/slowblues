@@ -1,4 +1,5 @@
 import { tr, type Lang } from "@/i18n";
+import { VENUE_ADDRESSES } from "@/data/venueAddresses";
 import { localizedPath } from "@/lib/locale";
 
 /** Column values are optional because the listing columns came with migration 0013. */
@@ -165,4 +166,26 @@ export function placeLine(c: ConcertRow, lang: Lang, withCountry = false): strin
     withCountry && c.country ? countryLabel(c.country, lang) : null,
   ];
   return [...new Set(parts.filter(Boolean))].join(", ");
+}
+
+/** The venue's street address, when we have it. */
+export function venueAddress(c: Pick<ConcertRow, "venue" | "city">): string | null {
+  return VENUE_ADDRESSES[`${c.venue}, ${c.city}`] ?? null;
+}
+
+/** Google Maps search for the place, or null when all we know is the town. */
+export function mapUrl(c: Pick<ConcertRow, "venue" | "city" | "country">): string | null {
+  if (!c.venue) return null;
+  const query = [c.venue, venueAddress(c) ?? c.city, c.country].filter(Boolean).join(", ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+export function jamLabel(lang: Lang): string {
+  return tr(lang, {
+    no: "Bluesjam",
+    en: "Blues jam",
+    sv: "Bluesjam",
+    de: "Bluesjam",
+    pl: "Jam bluesowy",
+  });
 }
