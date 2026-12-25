@@ -10,12 +10,13 @@ import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { AddToHomeScreen } from "@/components/AddToHomeScreen";
 
-const LANGS: { code: Lang; label: string; flag: string }[] = [
-  { code: "no", label: "NO", flag: "🇳🇴" },
-  { code: "en", label: "EN", flag: "🇬🇧" },
-  { code: "sv", label: "SV", flag: "🇸🇪" },
-  { code: "de", label: "DE", flag: "🇩🇪" },
-  { code: "pl", label: "PL", flag: "🇵🇱" },
+// Names, not flag emojis: Windows draws the flags as letters ("NO NO", "GB EN").
+const LANGS: { code: Lang; label: string }[] = [
+  { code: "no", label: "Norsk" },
+  { code: "en", label: "English" },
+  { code: "sv", label: "Svenska" },
+  { code: "de", label: "Deutsch" },
+  { code: "pl", label: "Polski" },
 ];
 
 export function SiteHeader() {
@@ -133,7 +134,6 @@ export function SiteHeader() {
               onClick={() => setLangOpen((o) => !o)}
               className="inline-flex items-center gap-1 px-2 py-1 rounded border border-border/60 hover:border-gold/60 text-xs sm:text-sm transition"
             >
-              <span className="text-base leading-none">{activeLang.flag}</span>
               <span className="font-semibold">{activeLang.label}</span>
               <ChevronDown className="size-3" />
             </button>
@@ -148,8 +148,7 @@ export function SiteHeader() {
                        onClick={() => switchLanguage(l.code)}
                       className={`w-full flex items-center gap-2 px-3 py-1.5 text-sm hover:bg-gold/10 hover:text-gold transition ${lang === l.code ? "text-gold font-semibold" : ""}`}
                     >
-                      <span className="text-base leading-none">{l.flag}</span>
-                      <span>{l.label}</span>
+                      <span lang={l.code}>{l.label}</span>
                     </button>
                   </li>
                 ))}
