@@ -108,6 +108,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Låter det tynt og surrete, har du trolig for mye gain og for lite mellomtone. Det gjelder oss alle en gang i blant.",
+        "Mangler du forsterkeren? Se [guiden til bluesforsterkere](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

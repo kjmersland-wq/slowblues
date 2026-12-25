@@ -19,6 +19,32 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
       url: "https://gazette.gibson.com/gear/how-to-dial-in-your-amp-settings-for-humbucking-pickups",
     },
   ],
+  "blues-amp-buying-guide": [
+    {
+      name: "Fender Blues Junior IV, Thomann",
+      url: "https://www.thomann.de/intl/fender_blues_junior_iv.htm",
+    },
+    {
+      name: "Fender Blues Junior, Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Fender_Blues_Junior",
+    },
+    {
+      name: "Tubes vs. digital, Fender",
+      url: "https://www.fender.com/articles/parts-and-accessories/tubes-vs-digital-whats-the-best-amp-for-you",
+    },
+    {
+      name: "How many watts do you need in a guitar amp?, American Musical Supply",
+      url: "https://www.americanmusical.com/blog/how-many-watts-do-you-need-in-a-guitar-amp",
+    },
+    {
+      name: "The ultimate guide to guitar amps, Guitar World",
+      url: "https://www.guitarworld.com/gear/amps/the-ultimate-guide-to-guitar-amps",
+    },
+    {
+      name: "The Legacy of B.B. King & Lucille, Chicago Music Exchange (the solid state amp)",
+      url: "https://www.chicagomusicexchange.com/blogs/news/the-legacy-of-bb-king-lucille",
+    },
+  ],
   "how-to-choose-a-blues-harmonica": [
     {
       name: "Blues tools: the Hohner Marine Band, American Blues Scene",

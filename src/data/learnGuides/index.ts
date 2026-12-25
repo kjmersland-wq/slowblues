@@ -88,6 +88,43 @@ export const LEARN_GUIDES = {
       },
     },
   },
+  "blues-amp-buying-guide": {
+    path: "/learn/instruments/blues-amp-buying-guide",
+    group: "instruments",
+    image: IMG.amp,
+    text: {
+      en: {
+        title: "Best amp for blues",
+        seoTitle: "Best Blues Amp: A Buying Guide, €110 to €830",
+        description:
+          "Tube or modeling, five watts or fifty? An honest buying guide to blues amps, from the Fender Blues Junior down to small, affordable ones that fit at home.",
+      },
+      no: {
+        title: "Beste forsterker til blues",
+        seoTitle: "Bluesforsterker: kjøpeguide fra 110 til 830 euro",
+        description:
+          "Rør eller modellering, fem eller femti watt? En ærlig kjøpeguide til bluesforsterkere, fra Fender Blues Junior til små og rimelige som passer hjemme.",
+      },
+      sv: {
+        title: "Bästa förstärkaren för blues",
+        seoTitle: "Bluesförstärkare: köpguide från 110 till 830 euro",
+        description:
+          "Rör eller modellering, fem eller femtio watt? En ärlig köpguide till bluesförstärkare, från Fender Blues Junior till små och prisvärda som passar hemma.",
+      },
+      de: {
+        title: "Der beste Verstärker für Blues",
+        seoTitle: "Blues-Verstärker kaufen: von 110 bis 830 Euro",
+        description:
+          "Röhre oder Modeling, fünf oder fünfzig Watt? Ein ehrlicher Rat zum Blues-Verstärker, vom Fender Blues Junior bis zu kleinen, günstigen für zu Hause.",
+      },
+      pl: {
+        title: "Najlepszy wzmacniacz do bluesa",
+        seoTitle: "Wzmacniacz do bluesa: co kupić, 110–830 euro",
+        description:
+          "Lampa czy modelowanie, pięć czy pięćdziesiąt watów? Uczciwy poradnik zakupu wzmacniacza do bluesa, od Fender Blues Junior po małe i niedrogie do domu.",
+      },
+    },
+  },
   "how-to-choose-a-blues-harmonica": {
     path: "/learn/instruments/how-to-choose-a-blues-harmonica",
     group: "instruments",

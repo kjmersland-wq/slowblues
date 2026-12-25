@@ -34,6 +34,7 @@ function GuideLink({ target, from, children }: { target: string; from: string; c
   if (target.startsWith("gear:")) return <GearLink id={target.slice(5) as GearId} from={from} className={LINK}>{children}</GearLink>;
   if (target.startsWith("#")) return <a href={target} className={LINK}>{children}</a>;
   if (target.startsWith("https:")) return <a href={target} target="_blank" rel="noopener noreferrer" className={LINK}>{children}</a>;
-  const to = target.startsWith("artist:") ? artistDetailPath(lang, target.slice(7)) : (localizedPath(target, lang) ?? target);
-  return <Link to={to as any} className={LINK}>{children}</Link>;
+  const [path, hash] = target.split("#");
+  const to = path.startsWith("artist:") ? artistDetailPath(lang, path.slice(7)) : (localizedPath(path, lang) ?? path);
+  return <Link to={to as any} hash={hash} className={LINK}>{children}</Link>;
 }

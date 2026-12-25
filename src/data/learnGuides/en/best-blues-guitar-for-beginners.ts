@@ -108,6 +108,7 @@ const body: LearnGuideBody = {
           ],
         },
         "If it sounds thin and buzzy, you probably have too much gain and too little middle. It happens to all of us.",
+        "No amp yet? See the [guide to blues amps](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

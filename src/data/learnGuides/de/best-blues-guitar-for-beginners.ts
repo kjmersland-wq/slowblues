@@ -132,6 +132,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Klingt es dünn und kratzig, hast du wahrscheinlich zu viel Gain und zu wenig Mitten. Das passiert uns allen.",
+        "Noch kein Verstärker? Hier ist der [Ratgeber für Blues-Verstärker](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {
