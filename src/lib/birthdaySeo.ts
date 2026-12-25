@@ -2,11 +2,11 @@ import { MONTH_SLUGS, monthName, type Birthday } from "@/lib/birthdays";
 import { artistDetailPath, localizedPath, type ArtistLocale } from "@/lib/locale";
 
 export const BORN_LABEL: Record<ArtistLocale, string> = {
-  en: "Born This Week",
-  no: "Født denne uka",
-  sv: "Födda den här veckan",
-  de: "Diese Woche geboren",
-  pl: "Urodzeni w tym tygodniu",
+  en: "Birthdays This Week",
+  no: "Bursdager denne uka",
+  sv: "Veckans födelsedagar",
+  de: "Geburtstage der Woche",
+  pl: "Urodziny w tym tygodniu",
 };
 
 export const monthPath = (month: number, locale: ArtistLocale) => localizedPath(`/born-this-week/${MONTH_SLUGS[month - 1]}`, locale)!;
