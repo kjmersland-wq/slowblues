@@ -18,15 +18,12 @@ type Item = {
   text: LangText;
 };
 
-// ===== Batch rhythm: twice a week, Europe/Oslo wall-clock time =====
-// Batch A = Mon-Wed, Batch B = Thu-Sun. Computed from the ISO week number
-// of the Oslo-local date, not from a fixed UTC cron time -- Cloudflare
-// Workers cron triggers have no timezone support and can't track DST, so
-// instead this runs inside the EXISTING daily 05:00 UTC job (idempotent: it
-// checks whether the current batch already exists and no-ops if so) and
-// works out "which batch should be live right now" from actual Oslo
-// wall-clock weekday every time. That's correct across the DST transition
-// for free, with no separate cron entries to maintain.
+// ===== Batch rhythm: one new list every day, Europe/Oslo wall-clock date =====
+// Runs inside the daily cron (05:00 UTC = 06:00 Oslo in winter, 07:00 in
+// summer, since Vercel cron is UTC-only). Idempotent: the batch key is the
+// Oslo date, so a second run the same day is a no-op. Birthdays, memorial
+// anniversaries and "on this day" still look at the whole ISO week (Mon-Sun)
+// so "BORN THIS WEEK" stays true.
 function getOsloParts(date: Date): { year: number; month: number; day: number; weekday: number } {
   const fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short" });
   const parts = fmt.formatToParts(date);
@@ -61,17 +58,16 @@ type BatchWindow = { batchKey: string; periodStart: string; periodEnd: string; d
 
 function getCurrentBatchWindow(now: Date = new Date()): BatchWindow {
   const oslo = getOsloParts(now);
-  const localNoon = new Date(Date.UTC(oslo.year, oslo.month - 1, oslo.day, 12));
-  const { isoYear, isoWeek } = isoWeekInfo(localNoon);
+  const today = new Date(Date.UTC(oslo.year, oslo.month - 1, oslo.day, 12));
+  const { isoYear, isoWeek } = isoWeekInfo(today);
   const monday = mondayOfIsoWeek(isoYear, isoWeek);
-  const half: "A" | "B" = oslo.weekday >= 1 && oslo.weekday <= 3 ? "A" : "B";
-  const start = half === "A" ? monday : addDays(monday, 3);
-  const end = half === "A" ? addDays(monday, 2) : addDays(monday, 6);
   const days: { month: number; day: number }[] = [];
-  for (let d = start; d.getTime() <= end.getTime(); d = addDays(d, 1)) {
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(monday, i);
     days.push({ month: d.getUTCMonth() + 1, day: d.getUTCDate() });
   }
-  return { batchKey: `T-${isoYear}-W${String(isoWeek).padStart(2, "0")}-${half}`, periodStart: fmtDate(start), periodEnd: fmtDate(end), days, osloYear: oslo.year };
+  const date = fmtDate(today);
+  return { batchKey: `T-${date}`, periodStart: date, periodEnd: date, days, osloYear: oslo.year };
 }
 
 // ===== Free-text born/died parsing =====
@@ -160,10 +156,8 @@ async function log(env: Env, batchKey: string, checkType: string, result: "pass"
 }
 
 /**
- * Builds and locks ONE ticker batch (Mon-Wed or Thu-Sun, Europe/Oslo) if it
- * doesn't already exist. Idempotent: safe to call every day via the
- * existing daily cron -- only does real work on the first run after a new
- * half-week starts. Once written, a batch's content never changes even if
+ * Builds and locks ONE ticker batch for today's Oslo date if it doesn't
+ * already exist. Idempotent: safe to call more than once a day. Once written, a batch's content never changes even if
  * RSS/reviews/concerts change underneath it; the next batch picks those up.
  */
 export async function runTickerBatch(env: Env): Promise<RunSummary> {
@@ -297,21 +291,30 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
     notes.push(`concerts query failed: ${e instanceof Error ? e.message : String(e)}`);
   }
 
-  // ---- 6) External RSS (capped at 4, spread across sources, English only) ----
+  // ---- 6) External RSS (up to 2 per source, English sources only) ----
   // This is a deterministic, non-AI engine with no translation step, so only
   // English-language sources are pulled in (the ticker text rule). Filtering
   // by source in SQL also keeps leftover rows from retired feeds (e.g.
   // Jefferson Blues Magazine, removed 2026-12-25) out of the LIMIT.
+  // Stories older than 14 days are left out (30 for European Blues Union,
+  // which posts rarely) -- fewer posters beat stale ones.
   const ENGLISH_SOURCES = ["Living Blues", "Blues Rock Review", "Blues Matters", "European Blues Union"];
-  const MAX_EXTERNAL = 4;
+  const MAX_AGE_DAYS: Record<string, number> = { "European Blues Union": 30 };
+  const DEFAULT_MAX_AGE_DAYS = 14;
+  const MAX_EXTERNAL = 8;
   const MAX_PER_SOURCE = 2;
   try {
     const { results } = await env.db.prepare(
-      `SELECT id, text, href, source FROM ticker_items WHERE source IN (${ENGLISH_SOURCES.map(() => "?").join(", ")}) AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY pinned DESC, COALESCE(published_at, created_at) DESC LIMIT 40`
-    ).bind(...ENGLISH_SOURCES).all<{ id: string; text: string; href: string | null; source: string }>();
+      `SELECT id, text, href, source, COALESCE(published_at, created_at) AS ts FROM ticker_items WHERE source IN (${ENGLISH_SOURCES.map(() => "?").join(", ")}) AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY pinned DESC, COALESCE(published_at, created_at) DESC LIMIT 40`
+    ).bind(...ENGLISH_SOURCES).all<{ id: string; text: string; href: string | null; source: string; ts: string | null }>();
     // Round-robin: the newest item from each source first, then a second
     // one each, so one busy feed can't take every slot.
-    const rows = (results ?? []).filter((t) => t.href);
+    const rows = (results ?? []).filter((t) => {
+      if (!t.href) return false;
+      const ms = t.ts ? Date.parse(t.ts.includes("T") || t.ts.endsWith("Z") ? t.ts : `${t.ts.replace(" ", "T")}Z`) : NaN;
+      if (Number.isNaN(ms)) return false; // no usable date: can't prove it's fresh
+      return nowMs - ms <= (MAX_AGE_DAYS[t.source] ?? DEFAULT_MAX_AGE_DAYS) * 86_400_000;
+    });
     const picked: typeof rows = [];
     for (let round = 0; round < MAX_PER_SOURCE && picked.length < MAX_EXTERNAL; round++) {
       const seen = new Map<string, number>();
@@ -352,30 +355,47 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
   if (quizPublished) {
     housePool.push({ id: "house-quiz", kind: "house", href: "/quiz", label: { ...LABELS.house, en: "QUIZ", no: "QUIZ", sv: "QUIZ", de: "QUIZ", pl: "QUIZ" }, text: { en: "Think you know your blues? Prove it.", no: "Tror du at du kan bluesen din? Bevis det.", sv: "Tror du att du kan din blues? Bevisa det.", de: "Glaubst du, du kennst deinen Blues? Beweise es.", pl: "Myślisz, że znasz się na bluesie? Udowodnij." } });
   }
+  // ---- Compose the day's list: 8-10 posters in total ----
+  // News-type posters (external stories, concerts, reviews, birthdays,
+  // memorials, "on this day") are mixed round-robin so no kind dominates;
+  // each non-external kind gives at most 2 per day, external stories up to 2
+  // per source. Then 2 fixed house posters (quiz first when one is live) are
+  // spread between them -- 3 when the news side is thin.
+  const MAX_TOTAL = 10;
+  const MAX_PER_KIND = 2;
+  const NEWS_ORDER: Kind[] = ["external", "memoriam", "concert", "birthday", "release", "onthisday", "youtube"];
+  const byKind = new Map<Kind, Item[]>(NEWS_ORDER.map((k) => [k, items.filter((i) => i.kind === k).slice(0, k === "external" ? MAX_EXTERNAL : MAX_PER_KIND)]));
+  const newsAvailable = NEWS_ORDER.reduce((n, k) => n + (byKind.get(k)?.length ?? 0), 0);
+
   // Deterministic rotation seeded by batch key, so the pick changes each
-  // batch but is stable for everyone reading the same batch.
+  // day but is stable for everyone reading the same batch.
   let seed = 0;
   for (const c of window.batchKey) seed = (seed * 31 + c.charCodeAt(0)) & 0x7fffffff;
-  const houseCount = Math.min(3, housePool.length);
-  const houseStart = housePool.length ? seed % housePool.length : 0;
-  for (let i = 0; i < houseCount; i++) items.push(housePool[(houseStart + i) % housePool.length]);
+  const quiz = housePool.find((h) => h.id === "house-quiz");
+  const rotating = housePool.filter((h) => h.id !== "house-quiz");
+  const houseCount = Math.min(newsAvailable < 6 ? 3 : 2, housePool.length);
+  const house: Item[] = quiz ? [quiz] : [];
+  for (let i = 0; house.length < houseCount && i < rotating.length; i++) house.push(rotating[(seed + i) % rotating.length]);
 
-  // ---- Round-robin merge so it never reads as "12 obits in a row" ----
-  const KIND_ORDER: Kind[] = ["birthday", "onthisday", "memoriam", "release", "concert", "external", "house", "youtube"];
-  const byKind = new Map<Kind, Item[]>(KIND_ORDER.map((k) => [k, items.filter((i) => i.kind === k)]));
-  const merged: Item[] = [];
-  let round = 0;
-  const MAX_ITEMS = 28;
-  while (merged.length < MAX_ITEMS && KIND_ORDER.some((k) => (byKind.get(k)?.length ?? 0) > round)) {
-    for (const k of KIND_ORDER) {
-      if (merged.length >= MAX_ITEMS) break;
-      const it = byKind.get(k)?.[round];
-      if (it) merged.push(it);
+  const news: Item[] = [];
+  const newsCap = MAX_TOTAL - house.length;
+  for (let round = 0; news.length < newsCap && NEWS_ORDER.some((k) => (byKind.get(k)?.length ?? 0) > round); round++) {
+    for (const k of NEWS_ORDER) {
+      if (news.length >= newsCap) break;
+      // External stories get two slots per round (they are the main news).
+      const take = k === "external" ? byKind.get(k)?.slice(round * 2, round * 2 + 2) ?? [] : [byKind.get(k)?.[round]].filter((x): x is Item => !!x);
+      for (const it of take) if (news.length < newsCap) news.push(it);
     }
-    round++;
   }
 
-  const MIN_ITEMS = 16;
+  // Spread house posters evenly between the news ones.
+  const merged: Item[] = [...news];
+  house.forEach((h, i) => {
+    const pos = Math.min(merged.length, Math.round(((i + 1) * (news.length + house.length)) / (house.length + 1)) - 1);
+    merged.splice(Math.max(0, pos), 0, h);
+  });
+
+  const MIN_ITEMS = 8;
   if (merged.length < MIN_ITEMS) {
     notes.push(`Only ${merged.length}/${MIN_ITEMS} items available for ${window.batchKey} — publishing anyway (never padded with duplicates or invented content).`);
   }
