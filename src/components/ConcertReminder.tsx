@@ -3,37 +3,34 @@ import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useI18n, tr, type Lang } from "@/i18n";
-import { concertPath, localNow, placeLine } from "@/lib/concerts";
+import { concertPath, placeLine } from "@/lib/concerts";
 import { concertsToRemember, type ReminderItem } from "@/lib/concerts.functions";
 
 // A concert poster on a wrought-iron sign bracket that swings out from the side of the front
-// page on days with a concert or the day before, hangs there for a while and slides back behind a small tab.
+// page on days with a concert or the day before, hangs there for a while and slides back behind a tab.
+// The tab stays for as long as there are concerts to show, so the sign can always be opened again.
 // Styles: .gig-* in styles.css.
 
 const APPEAR_AFTER_MS = 1500;
 const HANG_MS = 30_000;
 const MAX_SHOWN = 3;
 const EVENING_FROM = "17:00";
-const STORAGE_KEY = "slowblues-concert-reminder";
+const STORAGE_KEY = "slowblues-concert-sign-shown";
 
-type Stored = { date: string; closed: boolean };
-
-function readStored(): Stored | null {
+// Kept for the visit only, so the sign swings out by itself once per visit.
+function shownThisVisit(): boolean {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as Stored | null;
+    return sessionStorage.getItem(STORAGE_KEY) !== null;
   } catch {
-    return null;
+    return false;
   }
 }
 
-function store(closed: boolean) {
+function rememberShown() {
   try {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({ date: localNow().date, closed } satisfies Stored),
-    );
+    sessionStorage.setItem(STORAGE_KEY, "1");
   } catch {
-    // Without storage the poster simply comes back on the next visit.
+    // Without storage the sign simply swings out again.
   }
 }
 
@@ -114,22 +111,23 @@ export function ConcertReminder() {
   const concerts = data?.concerts ?? [];
   const hasConcerts = concerts.length > 0;
 
-  // "waiting" until we know whether this visitor has seen it today.
-  const [state, setState] = useState<"waiting" | "out" | "tab" | "closed">("waiting");
+  // "waiting" until we know whether this visitor has seen it on this visit.
+  const [state, setState] = useState<"waiting" | "out" | "tab">("waiting");
   const [held, setHeld] = useState(false);
   const remaining = useRef(HANG_MS);
   const closeButton = useRef<HTMLButtonElement>(null);
+  const tabButton = useRef<HTMLButtonElement>(null);
   const openedByHand = useRef(false);
+  const closedByHand = useRef(false);
 
   useEffect(() => {
     if (!hasConcerts || state !== "waiting") return;
-    const stored = readStored();
-    if (stored?.date === localNow().date) {
-      setState(stored.closed ? "closed" : "tab");
+    if (shownThisVisit()) {
+      setState("tab");
       return;
     }
     const timer = setTimeout(() => {
-      store(false);
+      rememberShown();
       setState("out");
     }, APPEAR_AFTER_MS);
     return () => clearTimeout(timer);
@@ -137,7 +135,8 @@ export function ConcertReminder() {
 
   // The clock stands still while someone is pointing at, touching or tabbing through the poster.
   useEffect(() => {
-    if (state !== "out" || held) return;
+    // Opened by hand, it stays until it is closed.
+    if (state !== "out" || held || openedByHand.current) return;
     const started = performance.now();
     const timer = setTimeout(() => setState("tab"), remaining.current);
     return () => {
@@ -148,9 +147,11 @@ export function ConcertReminder() {
 
   useEffect(() => {
     if (state === "out" && openedByHand.current) closeButton.current?.focus();
+    if (state === "tab" && closedByHand.current) tabButton.current?.focus({ preventScroll: true });
+    closedByHand.current = false;
   }, [state]);
 
-  if (!hasConcerts || state === "closed") return null;
+  if (!hasConcerts) return null;
 
   const days = new Set(concerts.map((c) => c.day));
   const heading = reminderHeading(concerts, lang);
@@ -188,8 +189,10 @@ export function ConcertReminder() {
               pl: "Zamknij",
             })}
             onClick={() => {
-              store(true);
-              setState("closed");
+              openedByHand.current = false;
+              closedByHand.current = true;
+              setHeld(false);
+              setState("tab");
             }}
           >
             <X className="size-4" strokeWidth={3} aria-hidden="true" />
@@ -253,11 +256,11 @@ export function ConcertReminder() {
       </aside>
       {state === "tab" && (
         <button
+          ref={tabButton}
           type="button"
           className="gig-tab"
           onClick={() => {
             openedByHand.current = true;
-            remaining.current = HANG_MS;
             setHeld(false);
             setState("out");
           }}
