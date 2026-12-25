@@ -1,0 +1,1357 @@
+{
+  "slug": "two-timer",
+  "name": "Two Timer",
+  "tag": "Modern",
+  "era": "Modern Era",
+  "region": "Europe",
+  "country": "Poland",
+  "base_path": "/artists",
+  "img": null,
+  "image_credit": null,
+  "styles": [
+    "Electric Blues",
+    "Blues Rock",
+    "Hill Country Blues"
+  ],
+  "labels": [
+    "Vision Records"
+  ],
+  "instruments_simple": [
+    "Vocals",
+    "Guitar",
+    "Harmonica",
+    "Bass",
+    "Drums"
+  ],
+  "active_years": "2008–present",
+  "origin": "Poznań, Poland",
+  "website_url": "https://twotimer.pl/",
+  "facebook_url": "https://www.facebook.com/twotimerband",
+  "short": "Dirty blues from Poznań with the harp through a tube amp. Three times to Memphis for Poland.",
+  "short_no": "Skitten blues fra Poznań med munnspill gjennom rørforsterker. Tre ganger til Memphis for Polen.",
+  "biography_no": "Det begynte med en annonse. Rundt 2008 la munnspilleren Wojciech Rudziński ut en lapp på et musikkforum på nettet: Noen som vil spille? Gitaristen Ernest Kałaczyński svarte først, så kom bassisten Łukasz Rudnicki og sangeren Piotr Gorzkowski. De fire har holdt sammen siden, mens trommeslagerne har kommet og gått.\n\nDet første året spilte de standardlåter. Så begynte de å skrive selv, og EP-en «Here It Comes» kom i 2010. Selv kaller de det grunge-blues på steroider, og det er ikke langt unna. Her er boogie og hill country blues med garasjestøv på, et munnspill som biter, og Gorzkis stemme som høres ut som den har sovet i baren.\n\nI 2015 reiste de til Memphis for å spille for Polen i International Blues Challenge. I 2017 var de tilbake og gikk til semifinalen, og samme år sto de på jazzfestivalen i Montréal foran flere tusen mennesker. Turen gikk også til New Orleans, og derfra tok de med seg stemningen hjem til «The Big Easy». I 2020 ble det Memphis for tredje gang.\n\nIngen av dem lever av musikken. De har jobber og familier, og de ordner alt selv, fra låtene til bookingen. Kanskje er det derfor det låter så fritt. På «The Gumbo Sessions» fra 2022 slapp de blåserne løs, og det koker godt. Begynn med «Chinaski», helst litt for høyt.",
+  "influence_no": "De har vist at polsk blues kan være både skitten og moderne, og at et band kan nå Memphis uten plateselskap i ryggen.",
+  "seo_description_no": "Two Timer: Skitten blues fra Poznań med munnspill gjennom rørforsterker. Tre ganger til Memphis for Polen. Les historien, se videoene og gå gjennom platene.",
+  "short_en": "Dirty blues from Poznań with the harp through a tube amp. Three times to Memphis for Poland.",
+  "biography_en": "It started with an ad. Around 2008 harmonica player Wojciech Rudziński put a note on a music forum online: anyone want to play? Guitarist Ernest Kałaczyński answered first, then came bassist Łukasz Rudnicki and singer Piotr Gorzkowski. The four have stuck together ever since, while the drummers have come and gone.\n\nThe first year they played standards. Then they started writing, and the EP \"Here It Comes\" arrived in 2010. They call it grunge blues on steroids themselves, and that's not far off. It's boogie and hill country blues with garage dust on it, a harp that bites, and Gorzki's voice sounding like it slept in the bar.\n\nIn 2015 they went to Memphis to play for Poland at the International Blues Challenge. In 2017 they were back and reached the semifinals, and the same year they stood on stage at the Montréal jazz festival in front of several thousand people. The road also led to New Orleans, and they carried the feeling home to \"The Big Easy\". In 2020 it was Memphis for the third time.\n\nNone of them makes a living from music. They have jobs and families, and they do everything themselves, from the songs to the booking. Maybe that's why it sounds so free. On \"The Gumbo Sessions\" from 2022 they let the horns loose, and the pot boils nicely. Start with \"Chinaski\", preferably a little too loud.",
+  "influence_en": "They've shown that Polish blues can be both dirty and modern, and that a band can reach Memphis without a record company behind it.",
+  "seo_description_en": "Two Timer: Dirty blues from Poznań with the harp through a tube amp. Three times to Memphis for Poland. Read the story, watch the videos and dig through the records.",
+  "short_sv": "Smutsig blues från Poznań med munspel genom rörförstärkare. Tre gånger till Memphis för Polen.",
+  "biography_sv": "Det började med en annons. Kring 2008 satte munspelaren Wojciech Rudziński upp en lapp på ett musikforum på nätet: någon som vill spela? Gitarristen Ernest Kałaczyński svarade först, sedan kom basisten Łukasz Rudnicki och sångaren Piotr Gorzkowski. De fyra har hållit ihop sedan dess, medan trummisarna har kommit och gått.\n\nFörsta året spelade de standardlåtar. Sedan började de skriva eget, och EP:n \"Here It Comes\" kom 2010. Själva kallar de det grungeblues på steroider, och det är inte långt ifrån. Här finns boogie och hill country blues med garagedamm på, ett munspel som biter, och Gorzkis röst som låter som om den sovit i baren.\n\n2015 åkte de till Memphis för att spela för Polen i International Blues Challenge. 2017 var de tillbaka och gick till semifinal, och samma år stod de på jazzfestivalen i Montréal inför flera tusen människor. Resan gick också till New Orleans, och därifrån tog de med sig känslan hem till \"The Big Easy\". 2020 blev det Memphis för tredje gången.\n\nIngen av dem lever på musiken. De har jobb och familj, och de sköter allt själva, från låtarna till bokningarna. Kanske är det därför det låter så fritt. På \"The Gumbo Sessions\" från 2022 släppte de lös blåset, och det kokar fint. Börja med \"Chinaski\", gärna lite för högt.",
+  "influence_sv": "De har visat att polsk blues kan vara både smutsig och modern, och att ett band kan nå Memphis utan skivbolag i ryggen.",
+  "seo_description_sv": "Two Timer: Smutsig blues från Poznań med munspel genom rörförstärkare. Tre gånger till Memphis för Polen. Läs historien, se videorna och gå igenom skivorna.",
+  "short_de": "Dreckiger Blues aus Poznań, die Harp durch den Röhrenverstärker. Dreimal für Polen in Memphis.",
+  "biography_de": "Es begann mit einer Anzeige. Um 2008 hängte der Mundharmonikaspieler Wojciech Rudziński einen Zettel in ein Musikforum im Netz: Will jemand spielen? Als Erster meldete sich der Gitarrist Ernest Kałaczyński, dann kamen der Bassist Łukasz Rudnicki und der Sänger Piotr Gorzkowski. Die vier sind seitdem zusammengeblieben, nur die Schlagzeuger kamen und gingen.\n\nIm ersten Jahr spielten sie Standards. Dann schrieben sie selbst, und 2010 erschien die EP „Here It Comes“. Sie nennen es Grunge-Blues auf Steroiden, und das trifft es ganz gut. Boogie und Hill Country Blues mit Garagenstaub, eine Harp, die beißt, und Gorzkis Stimme, die klingt, als hätte sie in der Bar übernachtet.\n\n2015 fuhren sie nach Memphis und spielten bei der International Blues Challenge für Polen. 2017 waren sie wieder da und kamen ins Halbfinale, und im selben Jahr standen sie beim Jazzfestival in Montréal vor mehreren Tausend Menschen. Der Weg führte auch nach New Orleans, und das Gefühl von dort nahmen sie mit nach Hause, für „The Big Easy“. 2020 ging es zum dritten Mal nach Memphis.\n\nKeiner von ihnen lebt von der Musik. Sie haben Berufe und Familien und machen alles selbst, von den Songs bis zum Booking. Vielleicht klingt es deshalb so frei. Auf „The Gumbo Sessions“ von 2022 ließen sie die Bläser los, und der Topf kocht ordentlich. Fang mit „Chinaski“ an, am besten etwas zu laut.",
+  "influence_de": "Sie haben gezeigt, dass polnischer Blues dreckig und modern zugleich sein kann und dass eine Band auch ohne Plattenfirma im Rücken nach Memphis kommt.",
+  "seo_description_de": "Two Timer: Dreckiger Blues aus Poznań, die Harp durch den Röhrenverstärker. Dreimal für Polen in Memphis. Die Geschichte, die Videos und die Platten.",
+  "short_pl": "Brudny blues z Poznania, harmonijka przez lampowy wzmacniacz. Trzy razy w Memphis w barwach Polski.",
+  "biography_pl": "Zaczęło się od ogłoszenia. Około 2008 roku harmonijkarz Wojciech Rudziński napisał na internetowym forum muzycznym, że szuka ludzi do grania. Pierwszy odezwał się gitarzysta Ernest Kałaczyński, potem basista Łukasz Rudnicki i wokalista Piotr Gorzkowski. Ta czwórka trzyma się razem do dziś, tylko perkusiści przychodzili i odchodzili.\n\nPrzez pierwszy rok grali standardy. Potem zaczęli pisać swoje i w 2010 roku wyszła EP-ka „Here It Comes”. Sami mówią o tym grunge blues na sterydach i niewiele w tym przesady. Jest boogie i hill country blues z garażowym kurzem, harmonijka, która gryzie, i głos Gorzkiego, który brzmi, jakby przespał noc w barze.\n\nW 2015 roku pojechali do Memphis grać dla Polski na International Blues Challenge. W 2017 wrócili i doszli do półfinału, a jeszcze tego samego roku stanęli na festiwalu jazzowym w Montrealu przed kilkoma tysiącami ludzi. Po drodze był też Nowy Orlean i to stamtąd przywieźli nastrój na „The Big Easy”. W 2020 roku było Memphis po raz trzeci.\n\nŻaden z nich nie żyje z muzyki. Mają pracę i rodziny, a wszystko robią sami, od piosenek po organizację koncertów. Może dlatego brzmi to tak swobodnie. Na „The Gumbo Sessions” z 2022 roku spuścili ze smyczy dęciaki i w garnku porządnie się gotuje. Zacznij od „Chinaski”, najlepiej trochę za głośno.",
+  "influence_pl": "Pokazali, że polski blues może być brudny i nowoczesny zarazem, a do Memphis da się dojechać bez wytwórni za plecami.",
+  "seo_description_pl": "Two Timer: Brudny blues z Poznania, harmonijka przez lampowy wzmacniacz. Trzy razy w Memphis w barwach Polski. Historia, wideo i przegląd płyt.",
+  "signature_songs": [
+    "Ginger Chicks",
+    "Some New Boogie, Right?",
+    "Chinaski",
+    "The Jack",
+    "NOLA po'boy",
+    "Crisis Of Faith"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "Ginger Chicks",
+      "Some New Boogie, Right?",
+      "Chinaski",
+      "The Jack",
+      "NOLA po'boy",
+      "Crisis Of Faith"
+    ],
+    "en": [
+      "Ginger Chicks",
+      "Some New Boogie, Right?",
+      "Chinaski",
+      "The Jack",
+      "NOLA po'boy",
+      "Crisis Of Faith"
+    ],
+    "sv": [
+      "Ginger Chicks",
+      "Some New Boogie, Right?",
+      "Chinaski",
+      "The Jack",
+      "NOLA po'boy",
+      "Crisis Of Faith"
+    ],
+    "de": [
+      "Ginger Chicks",
+      "Some New Boogie, Right?",
+      "Chinaski",
+      "The Jack",
+      "NOLA po'boy",
+      "Crisis Of Faith"
+    ],
+    "pl": [
+      "Ginger Chicks",
+      "Some New Boogie, Right?",
+      "Chinaski",
+      "The Jack",
+      "NOLA po'boy",
+      "Crisis Of Faith"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Mississippi-blues",
+      "Hill country blues",
+      "The Black Keys",
+      "Jack White",
+      "60- og 70-tallets bluesrock"
+    ],
+    "en": [
+      "Mississippi blues",
+      "Hill country blues",
+      "The Black Keys",
+      "Jack White",
+      "1960s and 70s blues rock"
+    ],
+    "sv": [
+      "Mississippiblues",
+      "Hill country blues",
+      "The Black Keys",
+      "Jack White",
+      "60- och 70-talets bluesrock"
+    ],
+    "de": [
+      "Mississippi-Blues",
+      "Hill country blues",
+      "The Black Keys",
+      "Jack White",
+      "Bluesrock der 60er und 70er"
+    ],
+    "pl": [
+      "Blues z Missisipi",
+      "Hill country blues",
+      "The Black Keys",
+      "Jack White",
+      "Blues-rock lat 60. i 70."
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "2008: Fire fremmede finner hverandre gjennom en nettannonse.",
+      "2010: EP-en «Here It Comes».",
+      "2015: Spiller for Polen i Memphis for første gang.",
+      "2017: Semifinale i Memphis, Rawa Blues og jazzfestivalen i Montréal.",
+      "2018: «The Big Easy» og scenen på Pol'and'Rock.",
+      "2022: «The Gumbo Sessions» med blås og kor."
+    ],
+    "en": [
+      "2008: Four strangers find each other through an online ad.",
+      "2010: The EP \"Here It Comes\".",
+      "2015: Play for Poland in Memphis for the first time.",
+      "2017: Semifinal in Memphis, Rawa Blues and the Montréal jazz festival.",
+      "2018: \"The Big Easy\" and the Pol'and'Rock stage.",
+      "2022: \"The Gumbo Sessions\" with horns and backing singers."
+    ],
+    "sv": [
+      "2008: Fyra främlingar hittar varandra genom en nätannons.",
+      "2010: EP:n \"Here It Comes\".",
+      "2015: Spelar för Polen i Memphis för första gången.",
+      "2017: Semifinal i Memphis, Rawa Blues och jazzfestivalen i Montréal.",
+      "2018: \"The Big Easy\" och scenen på Pol'and'Rock.",
+      "2022: \"The Gumbo Sessions\" med blås och kör."
+    ],
+    "de": [
+      "2008: Vier Fremde finden sich über eine Anzeige im Netz.",
+      "2010: Die EP „Here It Comes“.",
+      "2015: Zum ersten Mal für Polen in Memphis.",
+      "2017: Halbfinale in Memphis, Rawa Blues und das Jazzfestival in Montréal.",
+      "2018: „The Big Easy“ und die Bühne von Pol'and'Rock.",
+      "2022: „The Gumbo Sessions“ mit Bläsern und Chor."
+    ],
+    "pl": [
+      "2008: Czterech nieznajomych poznaje się przez ogłoszenie w sieci.",
+      "2010: EP-ka „Here It Comes”.",
+      "2015: Po raz pierwszy grają dla Polski w Memphis.",
+      "2017: Półfinał w Memphis, Rawa Blues i festiwal jazzowy w Montrealu.",
+      "2018: „The Big Easy” i scena Pol'and'Rock.",
+      "2022: „The Gumbo Sessions” z dęciakami i chórkami."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "Første møte med gatemusikantene i New Orleans satte en støkk i dem. Kałaczyński har fortalt at de nesten hadde lyst til å selge instrumentene og reise hjem. Heldigvis lagde de «The Big Easy» i stedet.",
+      "«The Jack» finnes i en akustisk versjon fra Shack Up Inn i Clarksdale i Mississippi. Nærmere kilden kommer du knapt.",
+      "Folk som hører dem første gang, spør ofte om dette egentlig er blues. Det er bandet vant til."
+    ],
+    "en": [
+      "Their first meeting with the street musicians of New Orleans shook them. Kałaczyński has said they nearly felt like selling their instruments and going home. Luckily they made \"The Big Easy\" instead.",
+      "\"The Jack\" exists in an acoustic version from the Shack Up Inn in Clarksdale, Mississippi. You can hardly get closer to the source.",
+      "People hearing them for the first time often ask if this is really blues. The band is used to it."
+    ],
+    "sv": [
+      "Första mötet med gatumusikanterna i New Orleans skakade om dem. Kałaczyński har berättat att de nästan ville sälja instrumenten och åka hem. Som tur var gjorde de \"The Big Easy\" i stället.",
+      "\"The Jack\" finns i en akustisk version från Shack Up Inn i Clarksdale i Mississippi. Närmare källan kommer man knappast.",
+      "Folk som hör dem för första gången frågar ofta om det här verkligen är blues. Det är bandet vant vid."
+    ],
+    "de": [
+      "Die erste Begegnung mit den Straßenmusikern von New Orleans saß. Kałaczyński erzählte, sie hätten am liebsten die Instrumente verkauft und wären heimgefahren. Zum Glück machten sie stattdessen „The Big Easy“.",
+      "„The Jack“ gibt es auch akustisch, aufgenommen im Shack Up Inn in Clarksdale, Mississippi. Näher kommt man der Quelle kaum.",
+      "Wer sie zum ersten Mal hört, fragt oft, ob das wirklich Blues ist. Die Band kennt das schon."
+    ],
+    "pl": [
+      "Pierwsze spotkanie z ulicznymi muzykami Nowego Orleanu dało im do myślenia. Kałaczyński opowiadał, że mieli prawie ochotę sprzedać instrumenty i wracać do domu. Na szczęście zamiast tego nagrali „The Big Easy”.",
+      "„The Jack” istnieje też w wersji akustycznej z Shack Up Inn w Clarksdale w stanie Missisipi. Bliżej źródła już się prawie nie da.",
+      "Kto słyszy ich pierwszy raz, często pyta, czy to na pewno blues. Zespół zdążył przywyknąć."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Max Psuja",
+        "note": "Trommene på «The Big Easy» og på veien i årene rundt."
+      },
+      {
+        "name": "Łukasz Sobolak",
+        "note": "Trommeslager og utøvende produsent på «The Gumbo Sessions»."
+      },
+      {
+        "name": "Marek Szwarc",
+        "note": "Produserte «The Big Easy» sammen med bandet, mikset og mastret."
+      }
+    ],
+    "en": [
+      {
+        "name": "Max Psuja",
+        "note": "Drums on \"The Big Easy\" and on the road around that time."
+      },
+      {
+        "name": "Łukasz Sobolak",
+        "note": "Drummer and executive producer on \"The Gumbo Sessions\"."
+      },
+      {
+        "name": "Marek Szwarc",
+        "note": "Produced \"The Big Easy\" with the band, mixed and mastered it."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Max Psuja",
+        "note": "Trummorna på \"The Big Easy\" och på vägarna åren omkring."
+      },
+      {
+        "name": "Łukasz Sobolak",
+        "note": "Trummis och exekutiv producent på \"The Gumbo Sessions\"."
+      },
+      {
+        "name": "Marek Szwarc",
+        "note": "Producerade \"The Big Easy\" med bandet, mixade och mastrade."
+      }
+    ],
+    "de": [
+      {
+        "name": "Max Psuja",
+        "note": "Schlagzeug auf „The Big Easy“ und in jenen Jahren auf Tour."
+      },
+      {
+        "name": "Łukasz Sobolak",
+        "note": "Schlagzeuger und ausführender Produzent bei „The Gumbo Sessions“."
+      },
+      {
+        "name": "Marek Szwarc",
+        "note": "Produzierte „The Big Easy“ mit der Band, mischte und masterte."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Max Psuja",
+        "note": "Perkusja na „The Big Easy” i na trasach w tamtych latach."
+      },
+      {
+        "name": "Łukasz Sobolak",
+        "note": "Perkusista i producent wykonawczy „The Gumbo Sessions”."
+      },
+      {
+        "name": "Marek Szwarc",
+        "note": "Wyprodukował „The Big Easy” razem z zespołem, zmiksował i zrobił mastering."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [
+      {
+        "year": "2017",
+        "title": "Semifinalist",
+        "category": "International Blues Challenge, Memphis"
+      }
+    ],
+    "en": [
+      {
+        "year": "2017",
+        "title": "Semi-finalist",
+        "category": "International Blues Challenge, Memphis"
+      }
+    ],
+    "sv": [
+      {
+        "year": "2017",
+        "title": "Semifinalist",
+        "category": "International Blues Challenge, Memphis"
+      }
+    ],
+    "de": [
+      {
+        "year": "2017",
+        "title": "Halbfinalist",
+        "category": "International Blues Challenge, Memphis"
+      }
+    ],
+    "pl": [
+      {
+        "year": "2017",
+        "title": "Półfinalista",
+        "category": "International Blues Challenge, Memphis"
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 2010,
+        "title": "Here It Comes (EP)",
+        "label": "",
+        "notes": "Fem egne låter, og starten på det hele.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Two Timer",
+        "label": "",
+        "notes": "Debutalbumet med elleve låter, blant dem «Ginger Chicks».",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "LFrSO0cLpC4"
+      },
+      {
+        "year": 2016,
+        "title": "The Big Ass Beer To Go",
+        "label": "",
+        "notes": "Tolv låter, født av den første turen til Amerika.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "IKKRerjV4Fw",
+        "studio": "Perlazza Studio"
+      },
+      {
+        "year": 2018,
+        "title": "The Big Easy",
+        "label": "Vision Records",
+        "notes": "Tretten låter, spilt inn live i studio i januar 2018.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Max Psuja",
+            "instrument": "Trommer"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saksofon"
+          }
+        ],
+        "youtube_id": "SR5cSePXPw8",
+        "producer": "Two Timer, Marek Szwarc",
+        "studio": "Rolling Tapes Studio, Srebrna Góra"
+      },
+      {
+        "year": 2020,
+        "title": "Live in the City",
+        "label": "Vision Records",
+        "notes": "Åtte låter fra stamstedet i 2019, og to bonusspor fra studio.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "jVrc0_kDmHo",
+        "studio": "Miasto Bar, Poznań"
+      },
+      {
+        "year": 2022,
+        "title": "The Gumbo Sessions",
+        "label": "Vision Records",
+        "notes": "Tretten låter med blåserekke og kor.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Łukasz Sobolak",
+            "instrument": "Trommer"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saksofon"
+          },
+          {
+            "name": "Kacper Grzanka",
+            "instrument": "Trompet"
+          },
+          {
+            "name": "Maciej Lakomy",
+            "instrument": "Trombone"
+          },
+          {
+            "name": "Ania Brachaczek, Marta Staniewska, Paulina Leśna",
+            "instrument": "Kor"
+          }
+        ],
+        "youtube_id": "GylIt35sIUk"
+      }
+    ],
+    "en": [
+      {
+        "year": 2010,
+        "title": "Here It Comes (EP)",
+        "label": "",
+        "notes": "Five originals, and the start of it all.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Two Timer",
+        "label": "",
+        "notes": "The debut album, eleven songs, \"Ginger Chicks\" among them.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "LFrSO0cLpC4"
+      },
+      {
+        "year": 2016,
+        "title": "The Big Ass Beer To Go",
+        "label": "",
+        "notes": "Twelve songs, born of the first trip to America.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "IKKRerjV4Fw",
+        "studio": "Perlazza Studio"
+      },
+      {
+        "year": 2018,
+        "title": "The Big Easy",
+        "label": "Vision Records",
+        "notes": "Thirteen songs, recorded live in the studio in January 2018.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Max Psuja",
+            "instrument": "Drums"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saxophone"
+          }
+        ],
+        "youtube_id": "SR5cSePXPw8",
+        "producer": "Two Timer, Marek Szwarc",
+        "studio": "Rolling Tapes Studio, Srebrna Góra"
+      },
+      {
+        "year": 2020,
+        "title": "Live in the City",
+        "label": "Vision Records",
+        "notes": "Eight songs from their home bar in 2019, plus two studio bonus tracks.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "jVrc0_kDmHo",
+        "studio": "Miasto Bar, Poznań"
+      },
+      {
+        "year": 2022,
+        "title": "The Gumbo Sessions",
+        "label": "Vision Records",
+        "notes": "Thirteen songs with a horn section and backing singers.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Łukasz Sobolak",
+            "instrument": "Drums"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saxophone"
+          },
+          {
+            "name": "Kacper Grzanka",
+            "instrument": "Trumpet"
+          },
+          {
+            "name": "Maciej Lakomy",
+            "instrument": "Trombone"
+          },
+          {
+            "name": "Ania Brachaczek, Marta Staniewska, Paulina Leśna",
+            "instrument": "Backing vocals"
+          }
+        ],
+        "youtube_id": "GylIt35sIUk"
+      }
+    ],
+    "sv": [
+      {
+        "year": 2010,
+        "title": "Here It Comes (EP)",
+        "label": "",
+        "notes": "Fem egna låtar, och början på alltihop.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Two Timer",
+        "label": "",
+        "notes": "Debutalbumet med elva låtar, bland dem \"Ginger Chicks\".",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "LFrSO0cLpC4"
+      },
+      {
+        "year": 2016,
+        "title": "The Big Ass Beer To Go",
+        "label": "",
+        "notes": "Tolv låtar, födda ur den första resan till Amerika.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "IKKRerjV4Fw",
+        "studio": "Perlazza Studio"
+      },
+      {
+        "year": 2018,
+        "title": "The Big Easy",
+        "label": "Vision Records",
+        "notes": "Tretton låtar, inspelade live i studion i januari 2018.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Max Psuja",
+            "instrument": "Trummor"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saxofon"
+          }
+        ],
+        "youtube_id": "SR5cSePXPw8",
+        "producer": "Two Timer, Marek Szwarc",
+        "studio": "Rolling Tapes Studio, Srebrna Góra"
+      },
+      {
+        "year": 2020,
+        "title": "Live in the City",
+        "label": "Vision Records",
+        "notes": "Åtta låtar från stamstället 2019, och två bonusspår från studion.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "jVrc0_kDmHo",
+        "studio": "Miasto Bar, Poznań"
+      },
+      {
+        "year": 2022,
+        "title": "The Gumbo Sessions",
+        "label": "Vision Records",
+        "notes": "Tretton låtar med blåssektion och kör.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Łukasz Sobolak",
+            "instrument": "Trummor"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saxofon"
+          },
+          {
+            "name": "Kacper Grzanka",
+            "instrument": "Trumpet"
+          },
+          {
+            "name": "Maciej Lakomy",
+            "instrument": "Trombon"
+          },
+          {
+            "name": "Ania Brachaczek, Marta Staniewska, Paulina Leśna",
+            "instrument": "Kör"
+          }
+        ],
+        "youtube_id": "GylIt35sIUk"
+      }
+    ],
+    "de": [
+      {
+        "year": 2010,
+        "title": "Here It Comes (EP)",
+        "label": "",
+        "notes": "Fünf eigene Songs und der Anfang von allem.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Two Timer",
+        "label": "",
+        "notes": "Das Debütalbum mit elf Songs, darunter „Ginger Chicks“.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "LFrSO0cLpC4"
+      },
+      {
+        "year": 2016,
+        "title": "The Big Ass Beer To Go",
+        "label": "",
+        "notes": "Zwölf Songs, entstanden aus der ersten Amerikareise.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "IKKRerjV4Fw",
+        "studio": "Perlazza Studio"
+      },
+      {
+        "year": 2018,
+        "title": "The Big Easy",
+        "label": "Vision Records",
+        "notes": "Dreizehn Songs, im Januar 2018 live im Studio eingespielt.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Max Psuja",
+            "instrument": "Schlagzeug"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saxofon"
+          }
+        ],
+        "youtube_id": "SR5cSePXPw8",
+        "producer": "Two Timer, Marek Szwarc",
+        "studio": "Rolling Tapes Studio, Srebrna Góra"
+      },
+      {
+        "year": 2020,
+        "title": "Live in the City",
+        "label": "Vision Records",
+        "notes": "Acht Songs aus der Stammkneipe von 2019 und zwei Bonustracks aus dem Studio.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          }
+        ],
+        "youtube_id": "jVrc0_kDmHo",
+        "studio": "Miasto Bar, Poznań"
+      },
+      {
+        "year": 2022,
+        "title": "The Gumbo Sessions",
+        "label": "Vision Records",
+        "notes": "Dreizehn Songs mit Bläsersatz und Chor.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Łukasz Sobolak",
+            "instrument": "Schlagzeug"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saxofon"
+          },
+          {
+            "name": "Kacper Grzanka",
+            "instrument": "Trompete"
+          },
+          {
+            "name": "Maciej Lakomy",
+            "instrument": "Posaune"
+          },
+          {
+            "name": "Ania Brachaczek, Marta Staniewska, Paulina Leśna",
+            "instrument": "Backgroundgesang"
+          }
+        ],
+        "youtube_id": "GylIt35sIUk"
+      }
+    ],
+    "pl": [
+      {
+        "year": 2010,
+        "title": "Here It Comes (EP)",
+        "label": "",
+        "notes": "Pięć własnych utworów i początek wszystkiego.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": ""
+      },
+      {
+        "year": 2014,
+        "title": "Two Timer",
+        "label": "",
+        "notes": "Debiutancki album, jedenaście utworów, wśród nich „Ginger Chicks”.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "LFrSO0cLpC4"
+      },
+      {
+        "year": 2016,
+        "title": "The Big Ass Beer To Go",
+        "label": "",
+        "notes": "Dwanaście utworów zrodzonych z pierwszej wyprawy do Ameryki.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "IKKRerjV4Fw",
+        "studio": "Perlazza Studio"
+      },
+      {
+        "year": 2018,
+        "title": "The Big Easy",
+        "label": "Vision Records",
+        "notes": "Trzynaście utworów nagranych na żywo w studiu w styczniu 2018.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Max Psuja",
+            "instrument": "Perkusja"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saksofon"
+          }
+        ],
+        "youtube_id": "SR5cSePXPw8",
+        "producer": "Two Timer, Marek Szwarc",
+        "studio": "Rolling Tapes Studio, Srebrna Góra"
+      },
+      {
+        "year": 2020,
+        "title": "Live in the City",
+        "label": "Vision Records",
+        "notes": "Osiem utworów z zaprzyjaźnionego baru z 2019 roku i dwa bonusy ze studia.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          }
+        ],
+        "youtube_id": "jVrc0_kDmHo",
+        "studio": "Miasto Bar, Poznań"
+      },
+      {
+        "year": 2022,
+        "title": "The Gumbo Sessions",
+        "label": "Vision Records",
+        "notes": "Trzynaście utworów z sekcją dętą i chórkami.",
+        "musicians": [
+          {
+            "name": "Piotr Gorzkowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Ernest Kałaczyński",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Wojciech Rudziński",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Łukasz Rudnicki",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Łukasz Sobolak",
+            "instrument": "Perkusja"
+          },
+          {
+            "name": "Maciej Sokołowski",
+            "instrument": "Saksofon"
+          },
+          {
+            "name": "Kacper Grzanka",
+            "instrument": "Trąbka"
+          },
+          {
+            "name": "Maciej Lakomy",
+            "instrument": "Puzon"
+          },
+          {
+            "name": "Ania Brachaczek, Marta Staniewska, Paulina Leśna",
+            "instrument": "Chórki"
+          }
+        ],
+        "youtube_id": "GylIt35sIUk"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Ginger Chicks",
+      "youtube_id": "8Dg6DRfGclg",
+      "channel": "Two Timer"
+    },
+    {
+      "kind": "more",
+      "title": "Chinaski (Miasto Live Session)",
+      "youtube_id": "ZE6JcEVHcD0",
+      "channel": "Two Timer"
+    },
+    {
+      "kind": "more",
+      "title": "Tie One On (Miasto Live Session)",
+      "youtube_id": "4ujFs6dC5Eo",
+      "channel": "Two Timer"
+    },
+    {
+      "kind": "more",
+      "title": "MLS (Miasto Live Session)",
+      "youtube_id": "Rlr2g_onczs",
+      "channel": "Two Timer"
+    },
+    {
+      "kind": "more",
+      "title": "The Jack (acoustic, Shack Up Inn, Clarksdale)",
+      "youtube_id": "NSZo0qCIpWc",
+      "channel": "Two Timer"
+    },
+    {
+      "kind": "more",
+      "title": "Some New Boogie, Right?",
+      "youtube_id": "FTauG0DZkPw",
+      "channel": "Two Timer"
+    },
+    {
+      "kind": "more",
+      "title": "NOLA po'boy",
+      "youtube_id": "SR5cSePXPw8",
+      "channel": "Two Timer"
+    },
+    {
+      "kind": "more",
+      "title": "Two Timer (full album)",
+      "youtube_id": "LFrSO0cLpC4",
+      "channel": "Two Timer"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Hank (live)",
+      "youtube_id": "jVrc0_kDmHo",
+      "channel": "Two Timer"
+    },
+    {
+      "title": "Crisis Of Faith",
+      "youtube_id": "GylIt35sIUk",
+      "channel": "Two Timer"
+    },
+    {
+      "title": "New Cocaine",
+      "youtube_id": "U4077efphMw",
+      "channel": "Two Timer"
+    },
+    {
+      "title": "Here It Comes",
+      "youtube_id": "pXYFULf4jjE",
+      "channel": "Two Timer"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Two Timer — official site",
+      "url": "https://twotimer.pl/en/"
+    },
+    {
+      "title": "Poznań czuje bluesa — Sukces po poznańsku",
+      "url": "https://sukcespopoznansku.pl/pl/aktualnosci/poznan-czuje-bluesa/"
+    },
+    {
+      "title": "Two Timer, wywiad 2018 — Rock Area",
+      "url": "https://www.rockarea.pl/wywiady/two-timer-22-08-2018/"
+    },
+    {
+      "title": "The Big Easy — Nasze Miasto Poznań",
+      "url": "https://poznan.naszemiasto.pl/premiery-plytowe-two-timer-po-raz-trzeci-czyli-wesprzyj/ar/c13-4622959"
+    },
+    {
+      "title": "Live In The City — Axun Arts",
+      "url": "https://axunarts.pl/2020/07/01/recenzja-two-timer-live-in-the-city/"
+    },
+    {
+      "title": "The Gumbo Sessions — Discogs",
+      "url": "https://www.discogs.com/release/24188777-Two-Timer-The-Gumbo-Sessions"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Two+Timer"
+    }
+  ],
+  "related_slugs": [
+    "blues-fighters",
+    "hot-water",
+    "boogie-boys",
+    "michal-kielak-the-mystery-train"
+  ],
+  "booking_info": {
+    "booking_agency": null,
+    "agent_name": null,
+    "booking_email": "band@twotimer.pl",
+    "booking_phone": "+48 793 331 022",
+    "booking_url": "https://twotimer.pl/en/",
+    "source_url": "https://twotimer.pl/en/",
+    "note": "Direkte til bandet, oppgitt på bandets egen nettside."
+  }
+}

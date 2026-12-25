@@ -1,0 +1,158 @@
+[
+ {
+  "id": "mc-ny-blues-fighters",
+  "slug": "blues-fighters",
+  "difficulty": "medium",
+  "q": [
+   "Hvem hyllet musikerne på konserten som ble starten på Blues Fighters?",
+   "Who were the musicians paying tribute to at the concert that started Blues Fighters?",
+   "Vem hyllade musikerna på konserten som blev starten för Blues Fighters?",
+   "Wem war das Tributkonzert gewidmet, aus dem Blues Fighters entstanden?",
+   "Komu poświęcony był koncert, od którego zaczęli się Blues Fighters?"
+  ],
+  "o": [
+   [
+    "Stevie Ray Vaughan",
+    "Jimi Hendrix",
+    "Rory Gallagher",
+    "B.B. King"
+   ],
+   [
+    "Stevie Ray Vaughan",
+    "Jimi Hendrix",
+    "Rory Gallagher",
+    "B.B. King"
+   ],
+   [
+    "Stevie Ray Vaughan",
+    "Jimi Hendrix",
+    "Rory Gallagher",
+    "B.B. King"
+   ],
+   [
+    "Stevie Ray Vaughan",
+    "Jimi Hendrix",
+    "Rory Gallagher",
+    "B.B. King"
+   ],
+   [
+    "Stevie Ray Vaughan",
+    "Jimi Hendrix",
+    "Rory Gallagher",
+    "B.B. King"
+   ]
+  ],
+  "ci": 1,
+  "e": [
+   "De øvde bare tre timer dagen før, og så ble det band av det.",
+   "They rehearsed for only three hours the day before, and it turned into a band.",
+   "De repeterade bara tre timmar dagen innan, och så blev det ett band.",
+   "Geprobt wurde am Vortag nur drei Stunden, und daraus wurde eine Band.",
+   "Dzień wcześniej próbowali tylko trzy godziny i zrobił się z tego zespół."
+  ]
+ },
+ {
+  "id": "mc-ny-two-timer",
+  "slug": "two-timer",
+  "difficulty": "medium",
+  "q": [
+   "Hvordan fant de fire i Two Timer hverandre?",
+   "How did the four in Two Timer find each other?",
+   "Hur hittade de fyra i Two Timer varandra?",
+   "Wie fanden die vier von Two Timer zueinander?",
+   "Jak poznała się czwórka z Two Timer?"
+  ],
+  "o": [
+   [
+    "På militærtjeneste",
+    "I et kirkekor",
+    "Gjennom en annonse på et nettforum",
+    "På en flyplass i Memphis"
+   ],
+   [
+    "During military service",
+    "In a church choir",
+    "Through an ad on an online forum",
+    "At an airport in Memphis"
+   ],
+   [
+    "I lumpen",
+    "I en kyrkokör",
+    "Genom en annons på ett nätforum",
+    "På en flygplats i Memphis"
+   ],
+   [
+    "Beim Militär",
+    "In einem Kirchenchor",
+    "Über eine Anzeige in einem Internetforum",
+    "Auf einem Flughafen in Memphis"
+   ],
+   [
+    "W wojsku",
+    "W chórze kościelnym",
+    "Przez ogłoszenie na forum internetowym",
+    "Na lotnisku w Memphis"
+   ]
+  ],
+  "ci": 2,
+  "e": [
+   "Munnspilleren la ut annonsen, og gitaristen svarte først.",
+   "The harmonica player posted the ad, and the guitarist answered first.",
+   "Munspelaren lade ut annonsen, och gitarristen svarade först.",
+   "Der Mundharmonikaspieler gab die Anzeige auf, der Gitarrist meldete sich zuerst.",
+   "Ogłoszenie dał harmonijkarz, a pierwszy odezwał się gitarzysta."
+  ]
+ },
+ {
+  "id": "mc-ny-hot-water",
+  "slug": "hot-water",
+  "difficulty": "hard",
+  "q": [
+   "Hvem sang «One Silver Dollar» på film lenge før Hot Water spilte den inn?",
+   "Who sang \"One Silver Dollar\" on film long before Hot Water recorded it?",
+   "Vem sjöng \"One Silver Dollar\" på film långt innan Hot Water spelade in den?",
+   "Wer sang „One Silver Dollar“ im Film, lange bevor Hot Water den Song aufnahmen?",
+   "Kto śpiewał „One Silver Dollar” w filmie na długo przed nagraniem Hot Water?"
+  ],
+  "o": [
+   [
+    "Doris Day",
+    "Rita Hayworth",
+    "Peggy Lee",
+    "Marilyn Monroe"
+   ],
+   [
+    "Doris Day",
+    "Rita Hayworth",
+    "Peggy Lee",
+    "Marilyn Monroe"
+   ],
+   [
+    "Doris Day",
+    "Rita Hayworth",
+    "Peggy Lee",
+    "Marilyn Monroe"
+   ],
+   [
+    "Doris Day",
+    "Rita Hayworth",
+    "Peggy Lee",
+    "Marilyn Monroe"
+   ],
+   [
+    "Doris Day",
+    "Rita Hayworth",
+    "Peggy Lee",
+    "Marilyn Monroe"
+   ]
+  ],
+  "ci": 3,
+  "e": [
+   "Filmen var «River of No Return» fra 1954. Hot Water tok sangen med på «Elektryczny kot».",
+   "The film was \"River of No Return\" from 1954. Hot Water put the song on \"Elektryczny kot\".",
+   "Filmen var \"River of No Return\" från 1954. Hot Water tog med låten på \"Elektryczny kot\".",
+   "Der Film war „River of No Return“ von 1954. Hot Water nahmen den Song für „Elektryczny kot“ auf.",
+   "To film „Rzeka bez powrotu” z 1954 roku. Hot Water umieścili piosenkę na płycie „Elektryczny kot”."
+  ]
+ }
+]
