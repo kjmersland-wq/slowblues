@@ -14,6 +14,7 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MerchCta } from "@/components/MerchCta";
+import { ConcertReminder } from "@/components/ConcertReminder";
 import { PosterTicker } from "@/components/PosterTicker";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
 import { LegalChangeNotice } from "@/components/LegalChangeNotice";
@@ -342,6 +343,7 @@ export function Home({ stats }: { stats: HomeStats }) {
       <DeltaVsChicago />
       <MerchCta />
       <SiteFooter />
+      <ConcertReminder />
     </div>
   );
 }

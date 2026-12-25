@@ -6,24 +6,14 @@ import { getDB } from "@/integrations/d1/client";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MerchCta } from "@/components/MerchCta";
-import { Calendar, MapPin, Ticket, Play } from "lucide-react";
+import { ConcertTickets } from "@/components/ConcertListings";
+import { ArrowLeft, Calendar, Clock, MapPin, Play } from "lucide-react";
 import { useI18n, tr } from "@/i18n";
+import { formatConcertDate, formatConcertDays, isPast, placeLine, type ConcertRow } from "@/lib/concerts";
 import { artistDetailPath } from "@/lib/locale";
 
-type Concert = {
-  slug: string;
-  title: string;
-  artist_name: string | null;
-  artist_slug: string | null;
-  event_type: string | null;
-  venue: string | null;
-  city: string | null;
-  country: string | null;
-  event_date: string | null;
-  end_date: string | null;
-  ticket_url: string | null;
+type Concert = ConcertRow & {
   youtube_video_id: string | null;
-  cover_image: string | null;
   description_en: string | null;
   seo_title_en: string | null;
   seo_description_en: string | null;
@@ -51,10 +41,10 @@ export const Route = createFileRoute("/concerts/$slug")({
     const canonical = `https://www.slow-blues.com/concerts/${params.slug}`;
     if (!c) return { meta: [{ title: "Concert — SlowBlues" }], links: [{ rel: "canonical", href: canonical }] };
     const dateLabel = c.event_date
-      ? new Date(c.event_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+      ? formatConcertDate(c.event_date, "en", { day: "numeric", month: "short", year: "numeric" })
       : null;
     const fallbackTitleBase =
-      c.artist_name && c.city && dateLabel ? `${c.artist_name} in ${c.city} (${dateLabel})` : c.title;
+      c.city && dateLabel ? `${c.artist_name ?? c.title} in ${c.city} (${dateLabel})` : c.title;
     const title = c.seo_title_en ?? `${fallbackTitleBase} | SlowBlues`;
     const desc =
       c.seo_description_en ??
@@ -68,7 +58,7 @@ export const Route = createFileRoute("/concerts/$slug")({
             "@context": "https://schema.org",
             "@type": "Event",
             name: c.title,
-            startDate: c.event_date,
+            startDate: c.start_time ? `${c.event_date}T${c.start_time}` : c.event_date,
             ...(c.end_date ? { endDate: c.end_date } : {}),
             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
             eventStatus: "https://schema.org/EventScheduled",
@@ -87,9 +77,16 @@ export const Route = createFileRoute("/concerts/$slug")({
             ...(c.artist_name
               ? { performer: { "@type": "MusicGroup", name: c.artist_name } }
               : {}),
+            ...(c.organiser ? { organizer: { "@type": "Organization", name: c.organiser } } : {}),
             // Tickets are only on sale until the show is over.
-            ...(c.ticket_url && new Date(c.end_date ?? c.event_date).getTime() > Date.now() - 86_400_000
-              ? { offers: { "@type": "Offer", url: c.ticket_url, availability: "https://schema.org/InStock" } }
+            ...(c.ticket_url && !isPast(c)
+              ? {
+                  offers: {
+                    "@type": "Offer",
+                    url: c.ticket_url,
+                    availability: `https://schema.org/${c.ticket_status === "sold_out" ? "SoldOut" : "InStock"}`,
+                  },
+                }
               : {}),
           }
         : null;
@@ -135,15 +132,11 @@ export const Route = createFileRoute("/concerts/$slug")({
   component: ConcertPage,
 });
 
-const CONCERT_LOCALE_MAP: Record<string, string> = { no: "nb-NO", en: "en-GB", sv: "sv-SE", de: "de-DE", pl: "pl-PL" };
-
 function ConcertPage() {
   const { concert: c } = Route.useLoaderData();
   const { lang } = useI18n();
-  const locale = CONCERT_LOCALE_MAP[lang] ?? "en-GB";
-  const dateStr = c.event_date
-    ? new Date(c.event_date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })
-    : null;
+  const dateStr = formatConcertDays(c, lang);
+  const past = isPast(c);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -175,13 +168,19 @@ function ConcertPage() {
           {dateStr && (
             <div className="flex items-center gap-2 text-foreground/80">
               <Calendar className="size-4 text-gold" />
-              <span>{dateStr}{c.end_date ? ` – ${new Date(c.end_date).toLocaleDateString(locale)}` : ""}</span>
+              <span>{dateStr}</span>
             </div>
           )}
           {(c.venue || c.city) && (
             <div className="flex items-center gap-2 text-foreground/80">
               <MapPin className="size-4 text-gold" />
-              <span>{[c.venue, c.city, c.country].filter(Boolean).join(", ")}</span>
+              <span>{placeLine(c, lang, true)}</span>
+            </div>
+          )}
+          {c.start_time && (
+            <div className="flex items-center gap-2 text-foreground/80">
+              <Clock className="size-4 text-gold" />
+              <span>{c.start_time}</span>
             </div>
           )}
         </div>
@@ -193,10 +192,18 @@ function ConcertPage() {
         )}
 
         <div className="mt-10 flex flex-wrap gap-3">
-          {c.ticket_url && (
-            <a href={c.ticket_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-gold text-background font-medium hover:opacity-90">
-              <Ticket className="size-4" /> {tr(lang, { no: "Billetter", en: "Tickets", sv: "Biljetter", de: "Tickets", pl: "Bilety" })}
-            </a>
+          {past ? (
+            <p className="text-foreground/70">
+              {tr(lang, {
+                no: "Denne konserten er spilt.",
+                en: "This concert has been played.",
+                sv: "Den här konserten är spelad.",
+                de: "Dieses Konzert ist vorbei.",
+                pl: "Ten koncert już się odbył.",
+              })}
+            </p>
+          ) : (
+            <ConcertTickets c={c} lang={lang} />
           )}
           {c.youtube_video_id && (
             <a href={`https://www.youtube.com/watch?v=${c.youtube_video_id}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-border hover:border-gold/60">
@@ -210,6 +217,10 @@ function ConcertPage() {
             <YouTubeEmbed videoId={c.youtube_video_id} title={c.title} className="!rounded-none !border-0" />
           </div>
         )}
+        <Link to="/concerts" className="mt-12 inline-flex items-center gap-2 text-gold hover:underline underline-offset-4">
+          <ArrowLeft className="size-4" aria-hidden="true" />
+          {tr(lang, { no: "Alle konserter", en: "All concerts", sv: "Alla konserter", de: "Alle Konzerte", pl: "Wszystkie koncerty" })}
+        </Link>
       </article>
       <MerchCta />
       <SiteFooter />

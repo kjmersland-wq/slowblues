@@ -69,6 +69,7 @@ export function SiteHeader() {
       { to: "/watch", label: t.nav.watch },
       { to: "/radio", label: t.nav.radio },
       { to: "/gallery", label: t.nav.gallery },
+      { to: "/concerts", label: t.nav.concerts },
       { to: "/festivals", label: t.nav.festivals },
       { to: "/worldmap", label: t.nav.worldmap },
       { to: "/quiz", label: t.nav.quiz },
