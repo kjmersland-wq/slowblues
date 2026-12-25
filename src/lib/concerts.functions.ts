@@ -20,6 +20,9 @@ const COVERED = [
   "Germany",
   "Poland",
   "United Kingdom",
+  "Ireland",
+  "Austria",
+  "Switzerland",
 ];
 
 function fromFestival(f: Festival): ConcertRow | null {
@@ -69,10 +72,7 @@ export const listUpcomingConcerts = createServerFn({ method: "GET" }).handler(as
     const photos = new Map((artists ?? []).map((a) => [a.slug, a.img]));
     for (const c of noPhoto) c.artist_img = photos.get(c.artist_slug!) ?? null;
   }
-  const concerts: ConcertListItem[] = [
-    ...listed,
-    ...festivalRows(),
-  ];
+  const concerts: ConcertListItem[] = [...listed, ...festivalRows()];
   // Undated concerts go last.
   return {
     concerts: concerts.sort(
@@ -83,13 +83,14 @@ export const listUpcomingConcerts = createServerFn({ method: "GET" }).handler(as
   };
 });
 
-// The front-page reminder shows concerts from the country of the reader's language.
-const REMINDER_COUNTRY: Record<ArtistLocale, string> = {
-  no: "Norway",
-  en: "United Kingdom",
-  sv: "Sweden",
-  de: "Germany",
-  pl: "Poland",
+// The front-page reminder shows concerts from the countries where the reader's
+// language is spoken, the first one before the others.
+const REMINDER_COUNTRIES: Record<ArtistLocale, string[]> = {
+  no: ["Norway"],
+  en: ["United Kingdom", "Ireland"],
+  sv: ["Sweden"],
+  de: ["Germany", "Austria", "Switzerland"],
+  pl: ["Poland"],
 };
 
 const REMIND_UNTIL_AFTER_START_MINUTES = 60;
@@ -104,22 +105,27 @@ export type ReminderItem = ConcertRow & { day: "today" | "tomorrow" };
 export const concertsToRemember = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ lang: z.enum(SUPPORTED_LOCALES) }).parse(d))
   .handler(async ({ data }): Promise<{ concerts: ReminderItem[] }> => {
-    const country = REMINDER_COUNTRY[data.lang];
-    const now = localNow(country);
+    const countries = REMINDER_COUNTRIES[data.lang];
+    // The countries that share a sign also share the time.
+    const now = localNow(countries[0]);
     const tomorrow = addDays(now.date, 1);
     const { results } = await getDB()
       .prepare(
         `SELECT * FROM concerts
-         WHERE status = 'published' AND country = ? AND event_date <= ? AND COALESCE(end_date, event_date) >= ?`,
+         WHERE status = 'published' AND country IN (${countries.map(() => "?").join(", ")}) AND event_date <= ? AND COALESCE(end_date, event_date) >= ?`,
       )
-      .bind(country, tomorrow, now.date)
+      .bind(...countries, tomorrow, now.date)
       .all<ConcertRow>();
     const festivals = festivalRows().filter(
-      (f) => f.country === country && f.event_date! <= tomorrow,
+      (f) => countries.includes(f.country ?? "") && f.event_date! <= tomorrow,
     );
 
     const listed = withListings(results ?? []).filter(
-      (c) => c.country === country && !!c.event_date && c.event_date <= tomorrow && !isPast(c),
+      (c) =>
+        countries.includes(c.country ?? "") &&
+        !!c.event_date &&
+        c.event_date <= tomorrow &&
+        !isPast(c),
     );
 
     const concerts = [...listed, ...festivals]
@@ -136,6 +142,7 @@ export const concertsToRemember = createServerFn({ method: "GET" })
         (a, b) =>
           a.day.localeCompare(b.day) ||
           Number(!a.artist_slug) - Number(!b.artist_slug) ||
+          countries.indexOf(a.country!) - countries.indexOf(b.country!) ||
           (a.start_time ?? "99").localeCompare(b.start_time ?? "99"),
       );
     return { concerts };
