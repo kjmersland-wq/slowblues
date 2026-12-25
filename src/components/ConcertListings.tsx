@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Clock, MapPin, Ticket } from "lucide-react";
+import { ArrowUpRight, Clock, Ticket } from "lucide-react";
+import { ConcertPlace } from "@/components/ConcertPlace";
 import { SafeImage } from "@/components/SafeImage";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { resolveArtistImage } from "@/lib/artistImageMap";
@@ -9,8 +10,8 @@ import {
   countryLabel,
   formatConcertDate,
   formatConcertDays,
+  jamLabel,
   localNow,
-  placeLine,
 } from "@/lib/concerts";
 import type { ConcertListItem } from "@/lib/concerts.functions";
 import { artistDetailPath } from "@/lib/locale";
@@ -145,6 +146,11 @@ function ConcertRowItem({ c, lang }: { c: ConcertListItem; lang: Lang }) {
           </Link>
         )}
         <div className="min-w-0">
+          {c.event_type === "jam" && (
+            <p className="text-[10px] font-mono uppercase tracking-widest text-gold mb-0.5">
+              {jamLabel(lang)}
+            </p>
+          )}
           {c.event_type === "festival" && (
             <p className="text-[10px] font-mono uppercase tracking-widest text-gold mb-0.5">
               {tr(lang, {
@@ -168,13 +174,10 @@ function ConcertRowItem({ c, lang }: { c: ConcertListItem; lang: Lang }) {
             </Link>
           </h3>
           <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground/70">
-            <span className="inline-flex items-start gap-1.5">
-              <MapPin className="size-3.5 mt-0.5 text-gold shrink-0" aria-hidden="true" />
-              {placeLine(c, lang, true)}
-            </span>
+            <ConcertPlace c={c} lang={lang} />
             {c.start_time && (
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-3.5 text-gold shrink-0" aria-hidden="true" />
+              <span className="inline-flex items-start gap-1.5">
+                <Clock className="size-3.5 mt-0.5 text-gold shrink-0" aria-hidden="true" />
                 {c.start_time}
               </span>
             )}
@@ -277,11 +280,11 @@ export function ConcertTickets({
                   pl: "Strona festiwalu",
                 })
               : tr(lang, {
-                  no: "Info hos klubben",
-                  en: "Club's page",
-                  sv: "Info hos klubben",
-                  de: "Info beim Club",
-                  pl: "Strona klubu",
+                  no: "Mer info",
+                  en: "More info",
+                  sv: "Mer info",
+                  de: "Mehr Infos",
+                  pl: "Więcej informacji",
                 })}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>

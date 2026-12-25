@@ -1,3 +1,4 @@
+import { withListings } from "@/lib/concertListings.server";
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
@@ -235,9 +236,9 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
 
         // Concerts
-        for (const c of concerts ?? []) {
+        for (const c of withListings<SlugRow>(concerts ?? [])) {
           if (!c.slug) continue;
-          const lastmod = c.updated_at ? new Date(c.updated_at).toISOString().slice(0, 10) : undefined;
+          const lastmod = "updated_at" in c && c.updated_at ? new Date(c.updated_at).toISOString().slice(0, 10) : undefined;
           urls.push(
             buildUrl({
               path: `/concerts/${c.slug}`,

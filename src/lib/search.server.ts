@@ -7,6 +7,7 @@ import { STYLES, FESTIVALS } from "@/data/blues";
 import { instrumentsHistory } from "@/data/instruments";
 import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuideText } from "@/data/learnGuides";
 import { artistDetailPath, type ArtistLocale } from "@/lib/locale";
+import { withListings } from "@/lib/concertListings.server";
 import type { Database } from "@/integrations/d1/client";
 
 export type SearchResultType = "artist" | "review" | "concert" | "style" | "instrument" | "festival" | "guide";
@@ -104,7 +105,7 @@ async function searchConcerts(db: Database, q: string): Promise<SearchResult[]> 
        WHERE status = 'published' AND (event_date IS NULL OR COALESCE(end_date, event_date) >= date('now'))`)
     .all<ConcertRow>();
   const out: SearchResult[] = [];
-  for (const c of results ?? []) {
+  for (const c of withListings(results ?? [])) {
     const score = best(scoreText(c.title, q), scoreText(c.artist_name, q), scoreText(c.venue, q) - 10, scoreText(c.city, q) - 10) * 0.85;
     if (score <= 0) continue;
     out.push({
