@@ -1,0 +1,100 @@
+import type { LearnGuideId } from "./index";
+
+export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: string }[]> = {
+  instruments: [
+    { name: "Resonator guitar, Wikipedia", url: "https://en.wikipedia.org/wiki/Resonator_guitar" },
+    {
+      name: "Blues tools: the Hohner Marine Band, American Blues Scene",
+      url: "https://www.americanbluesscene.com/2012/02/blues-tools-the-hohner-marine-band-unintended-consequences/",
+    },
+  ],
+  "best-blues-guitar-for-beginners": [
+    {
+      name: "How to choose your first electric guitar, Thomann",
+      url: "https://www.thomannmusic.com/blog/learn/how-to-choose-your-first-electric-guitar/",
+    },
+  ],
+  "how-to-choose-a-blues-harmonica": [
+    {
+      name: "Blues tools: the Hohner Marine Band, American Blues Scene",
+      url: "https://www.americanbluesscene.com/2012/02/blues-tools-the-hohner-marine-band-unintended-consequences/",
+    },
+    {
+      name: "Harmonica positions, Thomann",
+      url: "https://www.thomann.co.uk/onlineexpert_page_harmonicas_positions.html",
+    },
+  ],
+  "resonator-vs-electric-guitar-for-delta-blues": [
+    { name: "Resonator guitar, Wikipedia", url: "https://en.wikipedia.org/wiki/Resonator_guitar" },
+    {
+      name: "Resonator Guitars 101, Premier Guitar",
+      url: "https://www.premierguitar.com/gear/resonator-guitars-101",
+    },
+  ],
+  "affordable-blues-instruments": [
+    {
+      name: "Hound Dog Taylor on SlowBlues, with sources",
+      url: "https://www.slow-blues.com/en/artists/hound-dog-taylor",
+    },
+  ],
+  "first-12-weeks": [
+    {
+      name: "The free SlowBlues courses in guitar and harmonica",
+      url: "https://www.slow-blues.com/learn/play",
+    },
+  ],
+  "how-to-play-slow-blues": [
+    {
+      name: "Recordings and artist profiles in the SlowBlues archive",
+      url: "https://www.slow-blues.com/en/artists",
+    },
+  ],
+  "start-blues-at-any-age": [
+    {
+      name: "A debut album at 81 years old, NPR (Leo Welch)",
+      url: "https://www.npr.org/2014/01/05/259432600/a-debut-album-at-81-years-old",
+    },
+    {
+      name: "RIP bluesman T-Model Ford, Exclaim!",
+      url: "https://exclaim.ca/music/article/rip_bluesman_t-model_ford",
+    },
+    {
+      name: "Elizabeth Cotten, National Endowment for the Arts",
+      url: "https://www.arts.gov/honors/heritage/elizabeth-cotten",
+    },
+    { name: "Elizabeth Cotten, Wikipedia", url: "https://en.wikipedia.org/wiki/Elizabeth_Cotten" },
+    {
+      name: "Mississippi John Hurt, Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Mississippi_John_Hurt",
+    },
+    {
+      name: 'Christone "Kingfish" Ingram, Wikipedia',
+      url: "https://en.wikipedia.org/wiki/Christone_%22Kingfish%22_Ingram",
+    },
+    { name: "Toby Lee, Wikipedia", url: "https://en.wikipedia.org/wiki/Toby_Lee_(guitarist)" },
+    {
+      name: "Little Steven's Blues School, European Blues Union",
+      url: "https://europeanbluesunion.com/?p=1387",
+    },
+    {
+      name: "Piano training and older adults, 2013 study",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3814522/",
+    },
+  ],
+  "playing-blues-together": [
+    {
+      name: "The free SlowBlues courses in guitar and harmonica",
+      url: "https://www.slow-blues.com/learn/play",
+    },
+  ],
+  "start-a-blues-band": [
+    {
+      name: "Little Steven's Blues School, European Blues Union",
+      url: "https://europeanbluesunion.com/?p=1387",
+    },
+    {
+      name: "Recordings and artist profiles in the SlowBlues archive",
+      url: "https://www.slow-blues.com/en/artists",
+    },
+  ],
+};

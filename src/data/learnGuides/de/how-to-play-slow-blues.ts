@@ -1,0 +1,122 @@
+import type { LearnGuideBody } from "../types";
+
+const body: LearnGuideBody = {
+  lead: "Slow Blues hat wenige Töne und kein Versteck. Darum ist er schwer, und darum kann man als Anfänger schon am ersten Abend etwas Wahres damit sagen. Fünf Dinge zählen: Zeit, Anschlag, Bends, Antworten und Stille.",
+  sections: [
+    {
+      heading: "Richtig zählen: die langsame Triole",
+      blocks: [
+        "Ein schneller Shuffle hüpft. Ein Slow Blues wiegt sich. In jedem Schlag stecken drei kleine Schritte, Musiker schreiben das als 12/8. Sag das langsam und klopf mit dem Fuß auf die Zahlen:",
+        "**EINS**-und-a, **ZWEI**-und-a, **DREI**-und-a, **VIER**-und-a.",
+        "Das ist ein Takt. Bei 60 Schlägen pro Minute dauert er vier Sekunden, und du wirst staunen, wie lang vier Sekunden sind. Der häufigste Fehler im Slow Blues: Man wird nervös und eilt. Üb erst nur mit Fuß und Stimme, bevor du das Instrument in die Hand nimmst.",
+        { tool: "counter" },
+        "Der [Guide zum 12-Bar](/guides/12-bar-blues) erklärt, woher die Akkorde kommen, falls du nicht nur die Straße, sondern auch die Karte willst.",
+      ],
+    },
+    {
+      heading: "Spät spielen, aber nicht langsam",
+      blocks: [
+        "Hör, wie [Jimmy Reed](artist:jimmy-reed) oder [Muddy Waters](artist:muddy-waters) ganz knapp hinter dem Schlag sitzen, als würden sie sich im Stuhl zurücklehnen. Der Takt läuft weiter. Sie haben es nur nicht eilig, ihn zu treffen.",
+        "Probier das: Lass den Track laufen und setz acht Takte lang einen Ton genau auf die EINS. Dann acht Takte lang denselben Ton eine Haaresbreite nach der EINS. Das Zweite ist Feeling. Keine Zauberei, nur ein paar Hundertstel und eine lockere Schulter.",
+      ],
+    },
+    {
+      heading: "Anschlag: ein Ton, fünf Arten",
+      blocks: [
+        "Nimm einen Ton und bleib eine Minute bei ihm. Spiel ihn weich, spiel ihn hart, lass ihn klingen, schneid ihn ab, bring ihn zum Zittern. [B.B. King](artist:bb-king) konnte auf eine Bühne gehen und genau damit den Saal gewinnen.",
+        {
+          list: [
+            "**Gitarre:** Nah am Hals klingt es warm, nah am Steg hat es Biss. Nimm mal den Daumen statt des Plektrums. Das Vibrato kommt aus dem Handgelenk, nicht aus der Fingerkuppe.",
+            "**Mundharmonika:** Fang den Ton mit einem weichen „ha“ an, dann mit einem harten „ka“. Hände auf, Hände zu. Der Ton entsteht in Kehle und Brust, nicht in der Harp.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Bends: erst zielen, dann ziehen",
+      blocks: [
+        "Ein Bend braucht ein Ziel. Bleibt er aus Versehen auf halbem Weg stehen, klingt es sauer. Bleibt er dort stehen, weil du es so wolltest, ist es Blues. Der Unterschied ist, dass du ihn vorher im Kopf gehört hast.",
+        {
+          steps: [
+            {
+              title: "Spiel den Ton, zu dem du willst",
+              text: "Auf der Gitarre zwei Bünde höher. Auf der Harp singst du ihn.",
+            },
+            {
+              title: "Geh zurück und zieh hoch oder runter zu ihm",
+              text: "Gitarrensaiten gehen beim Ziehen nach oben, Stimmzungen meistens nach unten.",
+            },
+            {
+              title: "Vergleich",
+              text: "Spiel noch mal das Ziel. Warst du da? Fast reicht diese Woche.",
+            },
+            {
+              title: "Halt ihn zwei Schläge lang",
+              text: "Ein Bend, den du halten kannst, gehört dir.",
+            },
+          ],
+        },
+        "Nimm auf der Gitarre drei Finger zusammen: den Ringfinger auf die Saite, zwei dahinter helfen. Die [Bending-Lektion](/learn/play/guitar) und der [erste Bend auf der Harp](/learn/play/harmonica) fangen ganz von vorn an.",
+      ],
+    },
+    {
+      heading: "Ruf und Antwort",
+      blocks: [
+        "Der Blues ist ein Gespräch. Der Sänger sagt eine Zeile, die Gitarre antwortet. Das kommt von den Worksongs und aus der Kirche, wo eine Stimme rief und alle antworteten.",
+        {
+          steps: [
+            {
+              title: "Sing oder summ eine Zeile über zwei Takte",
+              text: "Irgendwas. „I woke up this morning“ hat schon öfter funktioniert.",
+            },
+            {
+              title: "Antworte zwei Takte lang auf dem Instrument",
+              text: "Nimm den Rhythmus von dem, was du gerade gesungen hast. Drei oder vier Töne.",
+            },
+            {
+              title: "Sing die Zeile noch mal",
+              text: "Dieselben Worte. So ist die Strophe gebaut.",
+            },
+            { title: "Antworte anders", text: "Änder nur den letzten Ton." },
+            {
+              title: "Sing die Pointe und antworte ein letztes Mal",
+              text: "Ende auf dem Grundton und lass ihn ausklingen.",
+            },
+          ],
+        },
+        "Du singst nicht gern? Dann summ. Es hört keiner zu, und dein Spiel atmet an den richtigen Stellen.",
+      ],
+    },
+    {
+      heading: "Die Stille",
+      blocks: [
+        "Hier ist eine Übung, die ein bisschen wehtut: Spiel einen Takt, dann schweig einen Takt, die ganze Form hindurch. Nicht auffüllen. Hör auf die Band, den Raum oder deinen eigenen Fuß. Nach ein paar Runden merkst du, dass die Leute auf deinen nächsten Ton warten. Das hast du geschafft, indem du nicht gespielt hast.",
+        "[Peter Green](artist:peter-green) war ein Meister darin. [Otis Rush](artist:otis-rush) auch. Leg einen von beiden auf und zähl, wie lange sie warten.",
+      ],
+    },
+    {
+      heading: "Jetzt spielen",
+      blocks: [
+        "Slow Blues in E, 60 Schläge pro Minute. Gitarre: Nimm die fünf Töne aus [Deine ersten Blues-Töne](/learn/play/guitar). Harp: eine A-Harp, und bleib in der Nähe von Loch 2 gezogen.",
+        { tool: "backing" },
+        "Erste Runde: nur zählen. Zweite Runde: ein Ton pro Takt. Dritte Runde: fragen und antworten. Dann mach Pause, und morgen noch mal.",
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: "Welches Tempo hat ein Slow Blues?",
+      a: "Meist irgendwo zwischen 40 und 70 Schlägen pro Minute, gezählt in vier langsamen Schlägen mit je drei kleinen Schritten. Kannst du auf jeden Schlag in Ruhe „eins-und-a“ sagen, liegst du ungefähr richtig.",
+    },
+    {
+      q: "Welche Tonleiter nimmt man für Slow Blues?",
+      a: "Fang mit der Moll-Pentatonik an, fünf Töne. Dann kommt die verminderte Quinte dazu, die Blue Note heißt, und später die große Terz, die alles süßer macht. B.B. King mischte ständig süß und sauer.",
+    },
+    {
+      q: "Welchen Slow Blues soll ich zuerst lernen?",
+      a: "Nimm einen, den du liebst, mit klarer 12-Bar-Form. „Five Long Years“, „Sweet Little Angel“ und „Stormy Monday“ werden auf Jams in der ganzen Welt gespielt. Die Zusatzakkorde in „Stormy Monday“ dürfen noch warten.",
+    },
+  ],
+};
+
+export default body;

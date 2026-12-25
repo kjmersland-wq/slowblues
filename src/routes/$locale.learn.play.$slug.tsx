@@ -1,19 +1,10 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { LearnGuidePage } from "@/components/learn/LearnGuidePage";
-import { findLearnGuide } from "@/data/learnGuides";
-import { requireLearnLocale } from "@/lib/learnGuideRoute";
-import { learnGuideHead } from "@/lib/learnGuideSeo";
+import { learnGuideRouteHead, loadLocalizedLearnGuide, requireLearnGuide } from "@/lib/learnGuideRoute";
 
-// English lives unprefixed at /learn/play/<slug>; this serves /no.
+// English lives unprefixed at /learn/play/<slug>; this serves /no, /sv, /de and /pl.
 export const Route = createFileRoute("/$locale/learn/play/$slug")({
-  beforeLoad: ({ params }) => {
-    const id = findLearnGuide("play", params.slug);
-    if (!id) throw notFound();
-    requireLearnLocale(params.locale, id);
-  },
-  component: () => <LearnGuidePage id={findLearnGuide("play", Route.useParams().slug)!} />,
-  head: ({ params }) => {
-    const id = findLearnGuide("play", params.slug);
-    return id ? learnGuideHead(id, "no") : { meta: [{ title: "SlowBlues" }] };
-  },
+  loader: ({ params }) => loadLocalizedLearnGuide(params.locale, requireLearnGuide("play", params.slug)),
+  component: () => <LearnGuidePage guide={Route.useLoaderData()} />,
+  head: ({ loaderData }) => learnGuideRouteHead(loaderData),
 });

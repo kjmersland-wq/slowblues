@@ -1,5 +1,4 @@
 import type { GearId } from "@/data/gearLinks";
-import type { LearnLocale } from "./index";
 
 /**
  * Text may contain links written as [label](target). The target is a path on
@@ -21,9 +20,4 @@ export type LearnGuideBody = {
   lead: string;
   sections: Section[];
   faq: { q: string; a: string }[];
-};
-
-export type LearnGuideContent = {
-  text: Record<LearnLocale, LearnGuideBody>;
-  sources: { name: string; url: string }[];
 };
