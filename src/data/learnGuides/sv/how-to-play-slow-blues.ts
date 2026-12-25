@@ -37,7 +37,7 @@ const body: LearnGuideBody = {
       blocks: [
         "Är pentatonskalan viktig att lära sig? Ja. Ska du lära dig en enda skala i livet är det den här. Fem toner, och nästan alla bluessolon du har hört bor där. I A är de A, C, D, E och G. I kursen spelar du [samma fem steg på en sträng i E](/learn/play/guitar). Här ligger de samlade under handen.",
         { figure: "pentatonic" },
-        "Den blå tonen ligger mellan D och E. Gå igenom den, flytta inte in. Den ska svida lite och sedan släppa taget.",
+        "Den blå tonen ligger mellan D och E. Gå igenom den, flytta inte in. Den ska svida lite och sedan släppa taget. Så här går du igenom en 12-bar i A:",
         {
           steps: [
             { title: "Takt 1 till 4: var hemma", text: "Tre eller fyra toner, och landa på A." },
@@ -47,7 +47,7 @@ const body: LearnGuideBody = {
             { title: "Takt 11 och 12: runda av", text: "Hitta A en sista gång, och gör dig redo för nästa varv." },
           ],
         },
-        "Flyttar du hela boxen upp till 12:e bandet spelar du i E. Samma fingrar, ny tonart. Munspelare har också skalan: på ett A-munspel ligger den i E, och vägen upp är 2 sug, 3 sug med en halv tons bend, 4 blås, 4 sug, 5 sug, 6 blås. Den blå tonen är 4 sug, bendad neråt.",
+        "Flyttar du hela boxen upp till 12:e bandet spelar du i E. Samma fingrar, ny tonart. Munspelare har också skalan: på ett A-munspel ligger den i E, och vägen upp är 2 sug, 3 sug bendad en halv ton, 4 blås, 4 sug, 5 sug, 6 blås. Den blå tonen är 4 sug, bendad neråt.",
       ],
     },
     {

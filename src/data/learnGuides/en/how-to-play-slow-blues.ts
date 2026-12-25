@@ -37,7 +37,7 @@ const body: LearnGuideBody = {
       blocks: [
         "Does the pentatonic scale matter? Yes. If you learn one scale in your life, make it this one. Five notes, and nearly every blues solo you have heard lives there. In A they are A, C, D, E and G. In the course you play [the same five steps on one string in E](/learn/play/guitar). Here they sit together under your hand.",
         { figure: "pentatonic" },
-        "The blue note sits between D and E. Walk through it, do not move in. It should sting a little and then let go.",
+        "The blue note sits between D and E. Walk through it, do not move in. It should sting a little and then let go. Here is the road through a 12-bar in A:",
         {
           steps: [
             { title: "Bars 1 to 4: stay home", text: "Three or four notes, and land on A." },

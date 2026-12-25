@@ -37,7 +37,7 @@ const body: LearnGuideBody = {
       blocks: [
         "Czy warto uczyć się pentatoniki? Tak. Jeśli masz w życiu poznać jedną skalę, to właśnie tę. Pięć dźwięków, a mieszka w nich prawie każde bluesowe solo, jakie znasz. W A są to A, C, D, E i G. W kursie grasz [te same pięć stopni na jednej strunie w E](/learn/play/guitar). Tutaj leżą razem pod ręką.",
         { figure: "pentatonic" },
-        "Niebieski dźwięk leży między D i E. Przejdź przez niego, nie wprowadzaj się. Ma trochę zapiec i zaraz puścić.",
+        "Niebieski dźwięk leży między D i E. Przejdź przez niego, nie wprowadzaj się. Ma trochę zapiec i zaraz puścić. Tak przejdziesz przez 12-bar w A:",
         {
           steps: [
             { title: "Takty 1–4: bądź w domu", text: "Trzy, cztery dźwięki i wyląduj na A." },

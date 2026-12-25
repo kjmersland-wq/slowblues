@@ -37,7 +37,7 @@ const body: LearnGuideBody = {
       blocks: [
         "Ist die Pentatonik wichtig? Ja. Wenn du im Leben nur eine Tonleiter lernst, dann diese. Fünf Töne, und fast jedes Blues-Solo, das du kennst, wohnt darin. In A sind es A, C, D, E und G. Im Kurs spielst du [dieselben fünf Stufen auf einer Saite in E](/learn/play/guitar). Hier liegen sie alle beieinander unter deiner Hand.",
         { figure: "pentatonic" },
-        "Der blaue Ton liegt zwischen D und E. Geh hindurch, zieh nicht ein. Er soll kurz brennen und dann loslassen.",
+        "Der blaue Ton liegt zwischen D und E. Geh hindurch, zieh nicht ein. Er soll kurz brennen und dann loslassen. So kommst du durch eine 12-bar in A:",
         {
           steps: [
             { title: "Takt 1 bis 4: bleib zu Hause", text: "Drei oder vier Töne, und lande auf A." },
