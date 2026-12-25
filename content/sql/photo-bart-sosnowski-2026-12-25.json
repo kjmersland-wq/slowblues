@@ -1,3 +1,0 @@
-[
- "UPDATE artists SET img='/src/assets/artists/bart-sosnowski.jpg', image_credit='Photo: Polskie Radio Rzeszów, 2019 (Wikimedia Commons, CC BY 3.0, cropped)' WHERE slug='bart-sosnowski' AND img IS NULL AND image_credit IS NULL"
-]
