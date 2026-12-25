@@ -52,7 +52,7 @@ export const listUpcomingConcerts = createServerFn({ method: "GET" }).handler(as
        FROM concerts c LEFT JOIN artists a ON a.slug = c.artist_slug
        WHERE c.status = 'published'
          AND (c.event_date IS NULL OR COALESCE(c.end_date, c.event_date) >= ?)
-       ORDER BY c.event_date IS NULL, c.event_date ASC, c.start_time ASC, c.title ASC LIMIT 600`,
+       ORDER BY c.event_date IS NULL, c.event_date ASC, c.title ASC LIMIT 600`,
     )
     // One day of slack for the time zones; isPast() decides per country.
     .bind(addDays(localNow().date, -1))
@@ -63,8 +63,10 @@ export const listUpcomingConcerts = createServerFn({ method: "GET" }).handler(as
   ];
   // Undated concerts go last.
   return {
-    concerts: concerts.sort((a, b) =>
-      (a.event_date ?? "9999").localeCompare(b.event_date ?? "9999"),
+    concerts: concerts.sort(
+      (a, b) =>
+        (a.event_date ?? "9999").localeCompare(b.event_date ?? "9999") ||
+        (a.start_time ?? "99").localeCompare(b.start_time ?? "99"),
     ),
   };
 });
