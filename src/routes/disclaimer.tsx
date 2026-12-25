@@ -6,9 +6,9 @@ export const Route = createFileRoute("/disclaimer")({
   component: DisclaimerPage,
   head: () => ({ meta: [
     { title: "Disclaimer — SlowBlues" },
-    { name: "description", content: "Ansvarsfraskrivelse for innhold, eksterne lenker, bilder og kommersielle anbefalinger på slow-blues.com." },
+    { name: "description", content: "Disclaimer for content, external links, images and commercial recommendations on slow-blues.com." },
     { property: "og:title", content: "Disclaimer — SlowBlues" },
-    { property: "og:description", content: "Ansvarsfraskrivelse for slow-blues.com." },
+    { property: "og:description", content: "Disclaimer for slow-blues.com." },
     { property: "og:url", content: "https://www.slow-blues.com/disclaimer" },
   ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/disclaimer" }] }),
 });
@@ -18,7 +18,7 @@ function DisclaimerPage() {
   return (
     <LegalPage
       eyebrow={tr(lang, { no: "Ansvar", en: "Liability", sv: "Ansvar", de: "Haftung", pl: "Odpowiedzialność" })}
-      title="Disclaimer"
+      title={tr(lang, { no: "Ansvarsfraskrivelse", en: "Disclaimer", sv: "Ansvarsfriskrivning", de: "Haftungsausschluss", pl: "Zastrzeżenia prawne" })}
       lead={tr(lang, {
         no: "Hva vi står inne for — og hva vi ikke kan garantere.",
         en: "What we stand behind — and what we can't guarantee.",

@@ -1,0 +1,89 @@
+import type { LearnGuideBody } from "../types";
+
+const body: LearnGuideBody = {
+  lead: "Slow blues har få toner og ingen steder å gjemme seg. Derfor er det vanskelig, og derfor kan en nybegynner si noe sant med det den første kvelden. Fem ting teller: tid, anslag, bends, svar og stillhet.",
+  sections: [
+    {
+      heading: "Tell riktig: den langsomme triolen",
+      blocks: [
+        "En rask shuffle hopper. En slow blues gynger. Hvert slag har tre små steg inni seg, og musikere skriver det som 12/8. Si dette sakte, og tramp på tallene:",
+        "**EN**-og-a, **TO**-og-a, **TRE**-og-a, **FIRE**-og-a.",
+        "Det er én takt. Ved 60 slag i minuttet varer den i fire sekunder, og du blir overrasket over hvor lenge fire sekunder er. Den vanligste feilen i slow blues er å bli nervøs og skynde seg. Øv med bare foten og stemmen før du tar opp instrumentet.",
+        { tool: "counter" },
+        "[Guiden om 12-bar](/guides/12-bar-blues) forklarer hvor akkordene kommer fra, hvis du vil ha kartet i tillegg til veien.",
+      ],
+    },
+    {
+      heading: "Spill sent, men ikke sakte",
+      blocks: [
+        "Hør hvordan [Jimmy Reed](artist:jimmy-reed) eller [Muddy Waters](artist:muddy-waters) ligger rett bak slaget, som om de lener seg tilbake i en stol. Takten går videre. De har bare ikke noe hastverk med å møte den.",
+        "Prøv dette: la låta gå, og legg én tone nøyaktig på ENEREN i åtte takter. Legg så den samme tonen et hårstrå etter ENEREN i åtte takter. Den andre er feeling. Det er ikke magi, det er noen hundredels sekunder og en avslappet skulder.",
+      ],
+    },
+    {
+      heading: "Anslag: én tone, fem måter",
+      blocks: [
+        "Ta én tone og bli på den i et minutt. Spill den mykt, spill den hardt, la den stå, kutt den, få den til å skjelve. [B.B. King](artist:bb-king) kunne gå på scenen og vinne rommet med akkurat det.",
+        {
+          list: [
+            "**Gitar:** slå nær halsen for varme og nær stolen for bitt. Prøv tommelen i stedet for plekter. Vibratoen kommer fra håndleddet, ikke fra fingertuppen.",
+            "**Munnspill:** start tonen med et mykt «ha», så med et hardt «ka». Åpne og lukk hendene. Klangen lages i halsen og brystet, ikke i munnspillet.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Bends: sikt før du skyver",
+      blocks: [
+        "En bend trenger et mål. Stopper den halvveis ved et uhell, låter det surt. Stopper den der fordi du ville det, er det blues. Forskjellen er at du hørte det inni deg først.",
+        {
+          steps: [
+            { title: "Spill tonen du skal til", text: "På gitar: to bånd opp. På munnspill: syng den." },
+            { title: "Gå tilbake og bend opp til den, eller ned til den", text: "Gitarstrenger går opp i tone, munnspilltunger går som regel ned." },
+            { title: "Sammenlign", text: "Spill måltonen igjen. Var du der? Nesten er fint denne uka." },
+            { title: "Hold den i to slag", text: "En bend du kan holde, er en bend du eier." },
+          ],
+        },
+        "Bruk tre fingre sammen på gitaren: ringfingeren på strengen, to bak som hjelper til. [Bending-leksjonen](/learn/play/guitar) og [første bend på munnspill](/learn/play/harmonica) tar det helt fra begynnelsen.",
+      ],
+    },
+    {
+      heading: "Rop og svar",
+      blocks: [
+        "Bluesen er en samtale. Sangeren sier en linje, gitaren svarer. Det kommer fra arbeidssangene og fra kirken, der én stemme ropte og alle svarte.",
+        {
+          steps: [
+            { title: "Syng eller nynn en linje over to takter", text: "Hva som helst. «I woke up this morning» har fungert før." },
+            { title: "Svar på instrumentet i to takter", text: "Bruk rytmen i det du nettopp sang. Tre eller fire toner." },
+            { title: "Syng linja en gang til", text: "Samme ord. Det er slik verset er bygd." },
+            { title: "Svar på en annen måte", text: "Endre bare den siste tonen." },
+            { title: "Syng poenget, og svar for siste gang", text: "Slutt på hjemmetonen, og la den stå." },
+          ],
+        },
+        "Liker du ikke å synge? Nynn. Ingen hører på, og spillet ditt kommer til å puste på de riktige stedene.",
+      ],
+    },
+    {
+      heading: "Stillheten",
+      blocks: [
+        "Her er en øvelse som gjør litt vondt: spill i én takt, vær stille i én takt, hele veien gjennom. Ikke fyll den. Lytt til bandet, rommet eller din egen fot. Etter noen runder merker du at folk venter på den neste tonen din. Det fikk du til ved å ikke spille.",
+        "[Peter Green](artist:peter-green) var en mester i det. Det var [Otis Rush](artist:otis-rush) også. Sett på en av dem, og tell hvor lenge de venter.",
+      ],
+    },
+    {
+      heading: "Spill det nå",
+      blocks: [
+        "Slow blues i E, 60 slag i minuttet. Gitar: bruk de fem tonene fra [Dine første bluestoner](/learn/play/guitar). Munnspill: A-munnspill, og hold deg nær hull 2 på sug.",
+        { tool: "backing" },
+        "Første runde: bare tell. Andre runde: én tone i hver takt. Tredje runde: spør og svar. Ta så en pause, og gjør det igjen i morgen.",
+      ],
+    },
+  ],
+  faq: [
+    { q: "Hvilket tempo har slow blues?", a: "Vanligvis et sted mellom 40 og 70 slag i minuttet, telt i fire langsomme slag med tre små steg i hvert. Klarer du å si «en-og-a» rolig på hvert slag, er du omtrent riktig." },
+    { q: "Hvilken skala brukes i slow blues?", a: "Begynn med mollpentaton, fem toner. Legg så til den senkede kvinten, som kalles blue note, og senere durtersen, som gjør det søtere. B.B. King blandet søtt og surt hele tida." },
+    { q: "Hvilken slow blues bør jeg lære først?", a: "Velg en du er glad i, med tydelig 12-bar-form. «Five Long Years», «Sweet Little Angel» og «Stormy Monday» spilles på jammer over hele verden. La de ekstra akkordene i «Stormy Monday» vente." },
+  ],
+};
+
+export default body;

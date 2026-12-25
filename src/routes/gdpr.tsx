@@ -8,9 +8,9 @@ export const Route = createFileRoute("/gdpr")({
   head: () => ({
     meta: [
       { title: "GDPR & Data Protection — SlowBlues" },
-      { name: "description", content: "Hvordan Slow-Blues.com oppfyller GDPR: behandlingsgrunnlag, lagring, dine rettigheter og databehandlere." },
+      { name: "description", content: "How Slow-Blues.com meets the GDPR: legal bases, storage, your rights and data processors." },
       { property: "og:title", content: "GDPR & Data Protection — SlowBlues" },
-      { property: "og:description", content: "GDPR-erklæring for Slow-Blues.com." },
+      { property: "og:description", content: "How Slow-Blues.com meets the GDPR." },
       { property: "og:url", content: "https://www.slow-blues.com/gdpr" },
     ],
     links: [{ rel: "canonical", href: "https://www.slow-blues.com/gdpr" }],
@@ -22,7 +22,7 @@ function GdprPage() {
   return (
     <LegalPage
       eyebrow="GDPR"
-      title="GDPR & Data Protection"
+      title={tr(lang, { no: "GDPR og personvern", en: "GDPR & Data Protection", sv: "GDPR och dataskydd", de: "DSGVO und Datenschutz", pl: "RODO i ochrona danych" })}
       lead={tr(lang, {
         no: "Hvordan vi behandler personopplysninger i tråd med EU-forordning 2016/679 (GDPR) og polsk personvernlovgivning.",
         en: "How we process personal data in accordance with EU Regulation 2016/679 (GDPR) and Polish data protection law.",

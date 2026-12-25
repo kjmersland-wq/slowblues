@@ -1,13 +1,13 @@
-import { LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId, type LearnLocale } from "@/data/learnGuides";
+import { LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId } from "@/data/learnGuides";
 import { INSTRUMENT_GUIDES_LABEL, PLAY_LABEL } from "@/lib/guidesLabel";
-import { LEARN_GUIDE_LOCALES } from "@/lib/locale";
+import type { ArtistLocale } from "@/lib/locale";
 import { breadcrumbs, localizedHead } from "@/lib/pageSeo";
 
 const SITE = "https://www.slow-blues.com";
 const ORGANIZATION = { "@id": `${SITE}/#organization` };
 
 /** Head for the guides under /learn. FAQ and HowTo data need the whole text and are written by LearnGuidePage. */
-export function learnGuideHead(id: LearnGuideId, locale: LearnLocale) {
+export function learnGuideHead(id: LearnGuideId, locale: ArtistLocale) {
   const { path, image, group } = LEARN_GUIDES[id];
   const { title, seoTitle, description } = learnGuideText(id, locale);
   const own = { name: title, path: learnGuidePath(id, locale) };
@@ -16,7 +16,7 @@ export function learnGuideHead(id: LearnGuideId, locale: LearnLocale) {
       ? { name: PLAY_LABEL[locale], path: "/learn/play" }
       : { name: INSTRUMENT_GUIDES_LABEL[locale], path: learnGuidePath("instruments", locale) };
   return {
-    ...localizedHead({ path, locale, title: `${seoTitle} | SlowBlues`, description, image, type: "article", locales: LEARN_GUIDE_LOCALES }),
+    ...localizedHead({ path, locale, title: `${seoTitle} | SlowBlues`, description, image, type: "article" }),
     scripts: [
       {
         type: "application/ld+json",

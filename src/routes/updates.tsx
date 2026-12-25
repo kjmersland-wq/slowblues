@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
-import { useI18n } from "@/i18n";
+import { useI18n, tr, type Lang } from "@/i18n";
 import { IMG } from "@/data/images";
 import { getArtistUpdates, type UpdateItem, type UpdateType } from "@/lib/updates.functions";
 import { ExternalLink } from "lucide-react";
@@ -53,7 +53,17 @@ const TYPE_COLOR: Record<UpdateType, string> = {
 
 const DATE_LOCALE: Record<string, string> = { no: "nb-NO", en: "en-GB", sv: "sv-SE", de: "de-DE", pl: "pl-PL" };
 
-function UpdateCard({ item, lang, u }: { item: UpdateItem; lang: string; u: ReturnType<typeof useI18n>["t"]["pages"]["updates"] }) {
+function newProfiles(names: string[], lang: Lang) {
+  const list = names.join(", ");
+  if (names.length === 1) {
+    return tr(lang, { no: `Ny artistprofil: ${list}`, en: `New artist profile: ${list}`, sv: `Ny artistprofil: ${list}`, de: `Neues Künstlerprofil: ${list}`, pl: `Nowy profil artysty: ${list}` });
+  }
+  const n = names.length;
+  return tr(lang, { no: `${n} nye artistprofiler: ${list}`, en: `${n} new artist profiles: ${list}`, sv: `${n} nya artistprofiler: ${list}`, de: `${n} neue Künstlerprofile: ${list}`, pl: `Nowe profile artystów (${n}): ${list}` });
+}
+
+function UpdateCard({ item, lang, u }: { item: UpdateItem; lang: Lang; u: ReturnType<typeof useI18n>["t"]["pages"]["updates"] }) {
+  const title = item.newArtists ? newProfiles(item.newArtists, lang) : item.title;
   return (
     <article className="bg-card/60 border border-border rounded-lg p-5 hover:border-gold/40 transition">
       <div className="flex flex-wrap items-center gap-3 mb-2">
@@ -72,11 +82,11 @@ function UpdateCard({ item, lang, u }: { item: UpdateItem; lang: string; u: Retu
       <p className="text-foreground/85">
         {item.external ? (
           <a href={item.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
-            {item.title}
+            {title}
           </a>
         ) : (
           <Link to={item.href} className="hover:underline">
-            {item.title}
+            {title}
           </Link>
         )}
       </p>

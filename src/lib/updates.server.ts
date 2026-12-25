@@ -15,6 +15,7 @@ export type UpdateItem = {
   type: UpdateType;
   date: string; // ISO — always a real timestamp from the source, never invented
   title: string; // plain fact, straight from the source field(s) — no generated prose
+  newArtists?: string[]; // names of profiles added that day; the page writes the line in the reader's language
   artistName?: string;
   artistHref?: string; // internal /artists/{slug} link, only set when the artist exists in our DB
   href: string; // primary click target for the card
@@ -285,6 +286,7 @@ async function fromNewArtists(db: Database): Promise<UpdateItem[]> {
       title: single
         ? `New artist profile: ${single.name}`
         : `${artists.length} new artist profiles: ${artists.map((a) => a.name).join(", ")}`,
+      newArtists: artists.map((a) => a.name),
       artistName: single?.name,
       artistHref: single ? `/artists/${single.slug}` : undefined,
       href: single ? `/artists/${single.slug}` : "/artists",

@@ -30,10 +30,10 @@ export const Route = createFileRoute("/about/")({
     const n = loaderData?.artistCount ? `${loaderData.artistCount}+ ` : "";
     return {
     meta: [
-      { title: "Om SlowBlues — Norges blues-arkiv" },
-      { name: "description", content: `Slow-Blues.com er et redaksjonelt arkiv for blues — ${n}artistprofiler, anmeldelser og historikk. Utgitt og redigert av Kjell Mersland.` },
-      { property: "og:title", content: "Om SlowBlues" },
-      { property: "og:description", content: `Redaksjonelt blues-arkiv utgitt av Kjell Mersland — ${n}artistprofiler, anmeldelser og historikk.` },
+      { title: "About SlowBlues — A Blues Archive from Norway" },
+      { name: "description", content: `Slow-Blues.com is an editorial archive of the blues: ${n}artist profiles, reviews and history. Published and edited by Kjell Mersland.` },
+      { property: "og:title", content: "About SlowBlues" },
+      { property: "og:description", content: `An editorial blues archive published by Kjell Mersland: ${n}artist profiles, reviews and history.` },
       { property: "og:url", content: "https://www.slow-blues.com/about" },
       { property: "og:type", content: "website" },
     ],
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/about/")({
 });
 
 function AboutPage() {
-  const { lang } = useI18n();
+  const { t, lang } = useI18n();
   const { artistCount } = Route.useLoaderData();
   // Live count from the artists table (unique artists; locales are columns, not rows).
   const n = artistCount > 0 ? String(artistCount) : "";
@@ -51,7 +51,7 @@ function AboutPage() {
     <PageShell>
       <PageHero
         eyebrow={tr(lang, { no: "Om oss", en: "About us", sv: "Om oss", de: "Über uns", pl: "O nas" })}
-        title="About SlowBlues"
+        title={t.footer.aboutLink}
         lead={tr(lang, {
           no: "Et redaksjonelt arkiv som feirer bluesens langsomme, sjelfulle røtter — fra Mississippi-deltaet til dagens nordiske scene.",
           en: "An editorial archive celebrating the slow, soulful roots of the blues — from the Mississippi Delta to today's Nordic scene.",
@@ -70,7 +70,7 @@ function AboutPage() {
               en: `Slow-Blues.com is my collection of everything I love about the blues: over ${n} artists, festivals, a world map, radio, reviews and stories — with sources, so you can keep digging yourself.${fundedBy.en}`,
               sv: `Slow-Blues.com är min samling av allt jag älskar med bluesen: över ${n} artister, festivaler, en världskarta, radio, recensioner och berättelser — med källor, så att du kan gräva vidare själv.${fundedBy.sv}`,
               de: `Slow-Blues.com ist meine Sammlung von allem, was ich am Blues liebe: über ${n} Künstler, Festivals, eine Weltkarte, Radio, Rezensionen und Geschichten — mit Quellen, damit du selbst weitergraben kannst.${fundedBy.de}`,
-              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ponad ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, żebyś mógł/mogła kopać dalej na własną rękę.${fundedBy.pl}`,
+              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ponad ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, możesz więc kopać dalej na własną rękę.${fundedBy.pl}`,
             })}
           </p>
         </div>

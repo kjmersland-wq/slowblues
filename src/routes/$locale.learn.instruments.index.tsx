@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LearnGuidePage } from "@/components/learn/LearnGuidePage";
-import { requireLearnLocale } from "@/lib/learnGuideRoute";
-import { learnGuideHead } from "@/lib/learnGuideSeo";
+import { learnGuideRouteHead, loadLocalizedLearnGuide } from "@/lib/learnGuideRoute";
 
-// English lives unprefixed at /learn/instruments; this serves /no.
+// English lives unprefixed at /learn/instruments; this serves /no, /sv, /de and /pl.
 export const Route = createFileRoute("/$locale/learn/instruments/")({
-  beforeLoad: ({ params }) => requireLearnLocale(params.locale, "instruments"),
-  component: () => <LearnGuidePage id="instruments" />,
-  head: () => learnGuideHead("instruments", "no"),
+  loader: ({ params }) => loadLocalizedLearnGuide(params.locale, "instruments"),
+  component: () => <LearnGuidePage guide={Route.useLoaderData()} />,
+  head: ({ loaderData }) => learnGuideRouteHead(loaderData),
 });

@@ -5,6 +5,7 @@ import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
 import { galleryImages } from "@/data/galleryImages";
 import { GALLERY_EXTRAS, type GalleryPhoto } from "@/data/galleryExtras";
+import { FIELD_PHOTO_TEXT, GALLERY_SECTION_TEXT, galleryCaption } from "@/data/galleryText";
 import { Lightbox, useLightbox, type LightboxPhoto } from "@/components/Lightbox";
 
 export const Route = createFileRoute("/gallery")({
@@ -23,23 +24,24 @@ export const Route = createFileRoute("/gallery")({
 });
 
 const EXTRA_PHOTOS = [
-  { src: IMG.delta, caption: "The Mississippi Delta — where it all began", source: "Wikimedia Commons · CC" },
-  { src: IMG.chessRecords, caption: "Chess Records building, 2120 South Michigan Avenue, Chicago", source: "Wikimedia Commons · CC BY-SA" },
-  { src: IMG.beale, caption: "Beale Street at night, Memphis, Tennessee", source: "Wikimedia Commons · CC" },
-  { src: IMG.clarksdale, caption: "The Crossroads in Clarksdale, MS — Highway 49 / Highway 61", source: "Wikimedia Commons · CC" },
-  { src: IMG.robertJohnson, caption: "Robert Johnson — only known studio portrait, c. 1936", source: "Hooks Bros. Studio · Public Domain (US)" },
-  { src: IMG.muddyWaters, caption: "Muddy Waters at the Hamburg Jazz Festival, 1971 — Heinrich Klaffs", source: "Wikimedia Commons · CC BY-SA" },
-  { src: IMG.sonHouse, caption: "Son House", source: "Wikimedia Commons · Public Domain" },
-  { src: IMG.bessieSmith, caption: "Bessie Smith, photographed by Carl Van Vechten, 1936", source: "Library of Congress · Public Domain" },
-  { src: IMG.leadbelly, caption: "Lead Belly with his Stella 12-string", source: "Library of Congress · Public Domain" },
-  { src: IMG.maRainey, caption: "Ma Rainey, c. 1923 — \"Mother of the Blues\"", source: "Wikimedia Commons · Public Domain" },
+  { src: IMG.delta, caption: { no: "Mississippi-deltaet, der alt begynte", en: "The Mississippi Delta — where it all began", sv: "Mississippideltat, där allt började", de: "Das Mississippi-Delta, wo alles anfing", pl: "Delta Missisipi, gdzie wszystko się zaczęło" }, source: "Wikimedia Commons · CC" },
+  { src: IMG.chessRecords, caption: { no: "Chess Records, 2120 South Michigan Avenue, Chicago", en: "Chess Records building, 2120 South Michigan Avenue, Chicago", sv: "Chess Records, 2120 South Michigan Avenue, Chicago", de: "Das Haus von Chess Records, 2120 South Michigan Avenue, Chicago", pl: "Budynek Chess Records, 2120 South Michigan Avenue, Chicago" }, source: "Wikimedia Commons · CC BY-SA" },
+  { src: IMG.beale, caption: { no: "Beale Street om natta, Memphis, Tennessee", en: "Beale Street at night, Memphis, Tennessee", sv: "Beale Street om natten, Memphis, Tennessee", de: "Beale Street bei Nacht, Memphis, Tennessee", pl: "Beale Street nocą, Memphis, Tennessee" }, source: "Wikimedia Commons · CC" },
+  { src: IMG.clarksdale, caption: { no: "Veikrysset i Clarksdale, MS: Highway 49 og Highway 61", en: "The Crossroads in Clarksdale, MS — Highway 49 / Highway 61", sv: "Vägkorsningen i Clarksdale, MS: Highway 49 och Highway 61", de: "Die Kreuzung in Clarksdale, MS: Highway 49 und Highway 61", pl: "Rozstaje w Clarksdale, MS: Highway 49 i Highway 61" }, source: "Wikimedia Commons · CC" },
+  { src: IMG.robertJohnson, caption: { no: "Robert Johnson, studioportrett fra rundt 1936", en: "Robert Johnson — only known studio portrait, c. 1936", sv: "Robert Johnson, studioporträtt från omkring 1936", de: "Robert Johnson, Studioporträt, um 1936", pl: "Robert Johnson, portret studyjny, ok. 1936" }, source: "Hooks Bros. Studio · Public Domain (US)" },
+  { src: IMG.muddyWaters, caption: { no: "Muddy Waters på jazzfestivalen i Hamburg, 1971. Foto: Heinrich Klaffs", en: "Muddy Waters at the Hamburg Jazz Festival, 1971 — Heinrich Klaffs", sv: "Muddy Waters på jazzfestivalen i Hamburg, 1971. Foto: Heinrich Klaffs", de: "Muddy Waters beim Jazzfestival in Hamburg, 1971. Foto: Heinrich Klaffs", pl: "Muddy Waters na festiwalu jazzowym w Hamburgu, 1971. Fot. Heinrich Klaffs" }, source: "Wikimedia Commons · CC BY-SA" },
+  { src: IMG.sonHouse, caption: { no: "Son House", en: "Son House", sv: "Son House", de: "Son House", pl: "Son House" }, source: "Wikimedia Commons · Public Domain" },
+  { src: IMG.bessieSmith, caption: { no: "Bessie Smith, fotografert av Carl Van Vechten, 1936", en: "Bessie Smith, photographed by Carl Van Vechten, 1936", sv: "Bessie Smith, fotograferad av Carl Van Vechten, 1936", de: "Bessie Smith, fotografiert von Carl Van Vechten, 1936", pl: "Bessie Smith na zdjęciu Carla Van Vechtena, 1936" }, source: "Library of Congress · Public Domain" },
+  { src: IMG.leadbelly, caption: { no: "Lead Belly med sin tolvstrengs Stella", en: "Lead Belly with his Stella 12-string", sv: "Lead Belly med sin tolvsträngade Stella", de: "Lead Belly mit seiner zwölfsaitigen Stella", pl: "Lead Belly ze swoją dwunastostrunową Stellą" }, source: "Library of Congress · Public Domain" },
+  { src: IMG.maRainey, caption: { no: "Ma Rainey, rundt 1923. «Bluesens mor»", en: "Ma Rainey, c. 1923 — \"Mother of the Blues\"", sv: "Ma Rainey, omkring 1923. ”Bluesens moder”", de: "Ma Rainey, um 1923. „Mutter des Blues“", pl: "Ma Rainey, ok. 1923. „Matka bluesa”" }, source: "Wikimedia Commons · Public Domain" },
 ];
 
 function GalleryPage() {
   const { t, lang } = useI18n();
   const lb = useLightbox();
 
-  const toLb = (photos: GalleryPhoto[]): LightboxPhoto[] => photos;
+  const toLb = (photos: GalleryPhoto[]): LightboxPhoto[] =>
+    photos.map((p) => ({ ...p, alt: galleryCaption(p, lang), caption: galleryCaption(p, lang) }));
 
   return (
     <PageShell>
@@ -72,12 +74,12 @@ function GalleryPage() {
           {galleryImages.map((p) => (
             <figure key={p.id} className="bg-card/60 border border-border rounded-lg overflow-hidden">
               <div className="aspect-[4/3] overflow-hidden bg-card">
-                <SafeImage src={p.src} alt={p.title} thumb loading="lazy" className="size-full object-cover hover:scale-105 transition duration-700" />
+                <SafeImage src={p.src} alt={FIELD_PHOTO_TEXT[p.id].title[lang]} thumb loading="lazy" className="size-full object-cover hover:scale-105 transition duration-700" />
               </div>
               <figcaption className="p-5">
-                <div className="font-display text-lg">{p.title}</div>
-                <div className="text-sm text-muted-foreground mt-1">{p.location} · {p.year}</div>
-                <div className="text-sm mt-2">{tr(lang, { no: "Fotograf", en: "Photographer", sv: "Fotograf", de: "Fotograf", pl: "Fotograf" })}: {p.photographer}</div>
+                <div className="font-display text-lg">{FIELD_PHOTO_TEXT[p.id].title[lang]}</div>
+                <div className="text-sm text-muted-foreground mt-1">{p.location} · {FIELD_PHOTO_TEXT[p.id].year[lang]}</div>
+                <div className="text-sm mt-2">{tr(lang, { no: "Fotograf", en: "Photographer", sv: "Fotograf", de: "Fotograf", pl: "Fotograf" })}: {p.photographer === "Unknown" ? tr(lang, { no: "Ukjent", en: "Unknown", sv: "Okänd", de: "Unbekannt", pl: "Nieznany" }) : p.photographer}</div>
                 <div className="text-[11px] text-muted-foreground mt-3">
                   {p.source} · <span className="text-gold">{p.license}</span>
                   {p.commonsUrl && (<> · <a href={p.commonsUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">{tr(lang, { no: "Kilde", en: "Source", sv: "Källa", de: "Quelle", pl: "Źródło" })}</a></>)}
@@ -105,10 +107,10 @@ function GalleryPage() {
           {EXTRA_PHOTOS.map((p, i) => (
             <figure key={i} className="bg-card/60 border border-border rounded-lg overflow-hidden">
               <div className="aspect-[4/3] overflow-hidden bg-card">
-                <SafeImage src={p.src} alt={p.caption} thumb loading="lazy" className="size-full object-cover hover:scale-105 transition duration-700" />
+                <SafeImage src={p.src} alt={p.caption[lang]} thumb loading="lazy" className="size-full object-cover hover:scale-105 transition duration-700" />
               </div>
               <figcaption className="p-4">
-                <div className="text-sm">{p.caption}</div>
+                <div className="text-sm">{p.caption[lang]}</div>
                 <div className="text-[11px] text-muted-foreground mt-1">{p.source}</div>
               </figcaption>
             </figure>
@@ -120,13 +122,13 @@ function GalleryPage() {
           return (
             <div key={section.id}>
               <header className="mt-16 mb-8">
-                <div className="text-xs tracking-[0.25em] text-gold uppercase mb-2">{section.id.replace(/-/g, " ")}</div>
-                <h2 className="font-display text-3xl">{section.titleEn}</h2>
-                <p className="text-muted-foreground mt-2 max-w-2xl">{section.leadEn}</p>
+                <div className="text-xs tracking-[0.25em] text-gold uppercase mb-2">Pexels</div>
+                <h2 className="font-display text-3xl">{GALLERY_SECTION_TEXT[section.id].title[lang]}</h2>
+                <p className="text-muted-foreground mt-2 max-w-2xl">{GALLERY_SECTION_TEXT[section.id].lead[lang]}</p>
               </header>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {section.photos.map((p, i) => (
+                {photos.map((p, i) => (
                   <figure key={p.src} className="bg-card/60 border border-border rounded-lg overflow-hidden">
                     <button
                       type="button"

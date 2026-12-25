@@ -7,9 +7,9 @@ export const Route = createFileRoute("/copyright")({
   component: CopyrightPage,
   head: () => ({ meta: [
     { title: "Copyright Notice — SlowBlues" },
-    { name: "description", content: "Opphavsrettsinformasjon for slow-blues.com — redaksjonelt innhold, bilder, sitatrett og rapportering av brudd." },
+    { name: "description", content: "Copyright information for slow-blues.com: editorial content, images, quotation and how to report an infringement." },
     { property: "og:title", content: "Copyright Notice — SlowBlues" },
-    { property: "og:description", content: "Opphavsrett og bruksvilkår for slow-blues.com." },
+    { property: "og:description", content: "Copyright and terms of use for slow-blues.com." },
     { property: "og:url", content: "https://www.slow-blues.com/copyright" },
   ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/copyright" }] }),
 });
@@ -20,7 +20,7 @@ function CopyrightPage() {
   return (
     <LegalPage
       eyebrow={tr(lang, { no: "Opphavsrett", en: "Copyright", sv: "Upphovsrätt", de: "Urheberrecht", pl: "Prawa autorskie" })}
-      title="Copyright Notice"
+      title={tr(lang, { no: "Opphavsrett", en: "Copyright Notice", sv: "Upphovsrätt", de: "Urheberrechtshinweis", pl: "Prawa autorskie" })}
       lead={tr(lang, {
         no: "Hva som er beskyttet, hva som kan gjenbrukes — og hvordan rapportere brudd.",
         en: "What's protected, what can be reused — and how to report infringement.",

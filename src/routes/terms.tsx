@@ -6,9 +6,9 @@ export const Route = createFileRoute("/terms")({
   component: TermsPage,
   head: () => ({ meta: [
     { title: "Terms of Service — SlowBlues" },
-    { name: "description", content: "Brukervilkår for slow-blues.com — bruk av innhold, ansvar, immaterielle rettigheter og lovvalg." },
+    { name: "description", content: "Terms of service for slow-blues.com: use of content, liability, intellectual property and governing law." },
     { property: "og:title", content: "Terms of Service — SlowBlues" },
-    { property: "og:description", content: "Brukervilkår for Slow-Blues.com." },
+    { property: "og:description", content: "Terms of service for Slow-Blues.com." },
     { property: "og:url", content: "https://www.slow-blues.com/terms" },
   ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/terms" }] }),
 });
@@ -18,7 +18,7 @@ function TermsPage() {
   return (
     <LegalPage
       eyebrow={tr(lang, { no: "Brukervilkår", en: "Terms of Service", sv: "Användarvillkor", de: "Nutzungsbedingungen", pl: "Warunki korzystania" })}
-      title="Terms of Service"
+      title={tr(lang, { no: "Vilkår for bruk", en: "Terms of Service", sv: "Användarvillkor", de: "Nutzungsbedingungen", pl: "Regulamin serwisu" })}
       lead={tr(lang, {
         no: "Vilkår som regulerer din bruk av slow-blues.com, levert av Kjell Mersland.",
         en: "Terms governing your use of slow-blues.com, provided by Kjell Mersland.",
@@ -87,7 +87,7 @@ function TermsPage() {
             de: "Redaktionelle Inhalte (Text, Layout, Code, ausgewählte Bilder) auf slow-blues.com gehören Kjell Mersland oder Mitwirkenden und sind urheberrechtlich geschützt. Zitate sind im Rahmen guter Praxis und mit klarer Quellenangabe zulässig. Siehe auch",
             pl: "Treści redakcyjne (tekst, układ, kod, wybrane obrazy) na slow-blues.com należą do Kjella Merslanda lub współtwórców i są chronione prawem autorskim. Cytaty są dozwolone zgodnie z dobrą praktyką i przy wyraźnym podaniu źródła. Zobacz także",
           })}{" "}
-          <a href="/copyright" className="text-gold hover:underline">Copyright Notice</a>.
+          <a href="/copyright" className="text-gold hover:underline">{tr(lang, { no: "Opphavsrett", en: "Copyright Notice", sv: "Upphovsrätt", de: "Urheberrechtshinweis", pl: "Prawa autorskie" })}</a>.
         </p>
       </Section>
 

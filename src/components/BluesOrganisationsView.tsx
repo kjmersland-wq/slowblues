@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { PageHero } from "@/components/PageShell";
 import { SafeImage } from "@/components/SafeImage";
 import { useI18n } from "@/i18n";
+import { localizeCredit, localizeRegion } from "@/lib/artistTerms";
 import { IMG } from "@/data/images";
 import { bluesOrganisations } from "@/data/bluesOrganisations";
 import { ExternalLink, Landmark } from "lucide-react";
@@ -63,7 +64,7 @@ export function BluesOrganisationsView() {
             <article key={org.id} id={org.id} className="scroll-mt-24">
               <header className="flex items-start justify-between gap-4 mb-5 flex-wrap">
                 <div>
-                  <div className="text-[11px] tracking-[0.2em] uppercase text-gold mb-1">{org.country}</div>
+                  <div className="text-[11px] tracking-[0.2em] uppercase text-gold mb-1">{localizeRegion(org.country, lang)}</div>
                   <h2 className="font-display text-3xl">{org.name}</h2>
                 </div>
                 <a
@@ -89,7 +90,7 @@ export function BluesOrganisationsView() {
                   </div>
                 </div>
               )}
-              {org.imgCredit && <p className="text-[11px] text-muted-foreground -mt-4 mb-6">{org.imgCredit}</p>}
+              {org.imgCredit && <p className="text-[11px] text-muted-foreground -mt-4 mb-6">{localizeCredit(org.imgCredit, lang)}</p>}
 
               <div className="space-y-4 text-foreground/85 leading-relaxed">
                 {org[key].map((para, i) => (

@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LearnGuidePage } from "@/components/learn/LearnGuidePage";
-import { learnGuideHead } from "@/lib/learnGuideSeo";
+import { loadLearnGuide } from "@/data/learnGuides/load";
+import { learnGuideRouteHead } from "@/lib/learnGuideRoute";
 
 export const Route = createFileRoute("/learn/instruments/")({
-  component: () => <LearnGuidePage id="instruments" />,
-  head: () => learnGuideHead("instruments", "en"),
+  loader: () => loadLearnGuide("instruments", "en"),
+  component: () => <LearnGuidePage guide={Route.useLoaderData()} />,
+  head: ({ loaderData }) => learnGuideRouteHead(loaderData),
 });

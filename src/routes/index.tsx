@@ -313,12 +313,12 @@ export function Home({ stats }: { stats: HomeStats }) {
         <button
           onClick={() => setSlide((s) => (s - 1 + heroSlides.length) % heroSlides.length)}
           className="absolute left-4 top-1/2 -translate-y-1/2 z-20 size-10 rounded-full bg-background/40 backdrop-blur border border-border hover:border-gold transition flex items-center justify-center"
-          aria-label="Previous slide"
+          aria-label={tr(lang, { no: "Forrige bilde", en: "Previous slide", sv: "Föregående bild", de: "Vorheriges Bild", pl: "Poprzedni slajd" })}
         ><ChevronLeft className="size-5" /></button>
         <button
           onClick={() => setSlide((s) => (s + 1) % heroSlides.length)}
           className="absolute right-4 top-1/2 -translate-y-1/2 z-20 size-10 rounded-full bg-background/40 backdrop-blur border border-border hover:border-gold transition flex items-center justify-center"
-          aria-label="Next slide"
+          aria-label={tr(lang, { no: "Neste bilde", en: "Next slide", sv: "Nästa bild", de: "Nächstes Bild", pl: "Następny slajd" })}
         ><ChevronRight className="size-5" /></button>
         <div className="absolute bottom-6 right-8 z-20 flex gap-2">
           {heroSlides.map((_, i) => (
@@ -326,7 +326,7 @@ export function Home({ stats }: { stats: HomeStats }) {
               key={i}
               onClick={() => setSlide(i)}
               className={`h-1.5 rounded-full transition-all ${i === slide ? "w-8 bg-gold" : "w-4 bg-foreground/30"}`}
-              aria-label={`Slide ${i + 1}`}
+              aria-label={`${tr(lang, { no: "Bilde", en: "Slide", sv: "Bild", de: "Bild", pl: "Slajd" })} ${i + 1}`}
             />
           ))}
         </div>

@@ -6,9 +6,9 @@ export const Route = createFileRoute("/accessibility")({
   component: AccessibilityPage,
   head: () => ({ meta: [
     { title: "Accessibility Statement — SlowBlues" },
-    { name: "description", content: "Tilgjengelighetserklæring for slow-blues.com — WCAG 2.1 AA, kjente begrensninger og hvordan du melder fra om problemer." },
+    { name: "description", content: "Accessibility statement for slow-blues.com: WCAG 2.1 AA, known limitations and how to report a problem." },
     { property: "og:title", content: "Accessibility Statement — SlowBlues" },
-    { property: "og:description", content: "WCAG-tilgjengelighet på Slow-Blues.com." },
+    { property: "og:description", content: "Accessibility on Slow-Blues.com." },
     { property: "og:url", content: "https://www.slow-blues.com/accessibility" },
   ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/accessibility" }] }),
 });
@@ -19,7 +19,7 @@ function AccessibilityPage() {
     <LegalPage
       hideMerchCta={false}
       eyebrow={tr(lang, { no: "Tilgjengelighet", en: "Accessibility", sv: "Tillgänglighet", de: "Barrierefreiheit", pl: "Dostępność" })}
-      title="Accessibility Statement"
+      title={tr(lang, { no: "Tilgjengelighetserklæring", en: "Accessibility Statement", sv: "Tillgänglighetsredogörelse", de: "Erklärung zur Barrierefreiheit", pl: "Deklaracja dostępności" })}
       lead={tr(lang, {
         no: "Slow-Blues.com skal være lett å bruke for alle — uansett hjelpemidler eller funksjonsevne.",
         en: "SlowBlues.com should be easy to use for everyone — regardless of assistive technology or ability.",

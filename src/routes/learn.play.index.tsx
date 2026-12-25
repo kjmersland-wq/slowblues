@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Guitar, Wind } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr, type Lang } from "@/i18n";
-import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText, learnLocale } from "@/data/learnGuides";
+import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText } from "@/data/learnGuides";
 import { artistDetailPath } from "@/lib/locale";
 import { CourseFeedbackWidget } from "@/components/learn/CourseFeedbackWidget";
 
@@ -157,12 +157,12 @@ function LearnPlayIndex() {
             {tr(lang, {
               en: "The guides that go with the courses, whether you are 12 or 80.",
               no: "Guidene som hører til kursene, enten du er 12 eller 80.",
-              sv: "Guiderna som hör till kurserna, vare sig du är 12 eller 80. De finns på engelska.",
-              de: "Die Ratgeber zu den Kursen, ob du 12 bist oder 80. Sie sind auf Englisch.",
-              pl: "Przewodniki do kursów, czy masz 12 lat, czy 80. Są po angielsku.",
+              sv: "Guiderna som hör till kurserna, vare sig du är 12 eller 80.",
+              de: "Die Ratgeber zu den Kursen, ob du 12 bist oder 80.",
+              pl: "Przewodniki do kursów, czy masz 12 lat, czy 80.",
             })}
           </p>
-          <div lang={learnLocale(lang)} className="grid sm:grid-cols-2 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             {LEARN_GUIDE_IDS.filter((id) => LEARN_GUIDES[id].group === "play" || id === "instruments").map((id) => (
               <Link key={id} to={learnGuidePath(id, lang) as any} className="block bg-card/60 border border-border rounded-xl p-5 hover:border-gold/60 transition">
                 <h3 className="font-display text-xl mb-1.5">{learnGuideText(id, lang).title}</h3>

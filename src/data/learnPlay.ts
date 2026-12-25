@@ -911,7 +911,7 @@ export const TRACKS: Track[] = [
       {
         id: "harmonica-4",
         phase: PHASE_RHYTHM,
-        title: { en: "One 12-Bar Riff", no: "Én 12-takters riff", sv: "En 12-takters riff", de: "Ein 12-Takt-Riff", pl: "Jeden riff na 12 taktów" },
+        title: { en: "One 12-Bar Riff", no: "Ett riff på 12 takter", sv: "Ett 12-takters riff", de: "Ein 12-Takt-Riff", pl: "Jeden riff na 12 taktów" },
         badge: { en: "Riff", no: "Riff", sv: "Riff", de: "Riff", pl: "Riff" },
         goal: {
           en: "Play one small, repeatable riff you can carry across a full 12-bar.",
@@ -1113,7 +1113,7 @@ export const TRACKS: Track[] = [
       {
         id: "harmonica-tone",
         phase: PHASE_TECHNIQUE,
-        title: { en: "Tone, Attack & Hand Effects", no: "Klang, angrep og håndeffekter", sv: "Klang, anslag och handeffekter", de: "Klang, Attack & Handeffekte", pl: "Barwa, atak i efekty ręką" },
+        title: { en: "Tone, Attack & Hand Effects", no: "Klang, anslag og håndeffekter", sv: "Klang, anslag och handeffekter", de: "Klang, Attack & Handeffekte", pl: "Barwa, atak i efekty ręką" },
         badge: { en: "Tone", no: "Klang", sv: "Klang", de: "Klang", pl: "Barwa" },
         goal: {
           en: "Shape the sound after you've already played the note — with your hands and how hard you start each note.",
@@ -1131,7 +1131,7 @@ export const TRACKS: Track[] = [
         },
         steps: {
           en: "Cup both hands loosely around the back of the harmonica, leaving a small gap, then open and close that gap while you play a held note on hole 4 draw — that opening and closing is the classic harmonica \"wah-wah,\" entirely in your hands, no pedal involved. Separately, try starting a note two ways: soft and gradual, then short and percussive, almost like a cough into the harp. That second attack is how blues harp punches through a band without ever getting louder in volume — it's sharper, not louder.",
-          no: "Kupp begge hendene løst rundt baksiden av munnspillet, la det være et lite gap, åpne og lukk så det gapet mens du spiller en holdt tone på drag hull 4 — den åpningen og lukkingen er den klassiske munnspill-«wah-wah»-en, helt i hendene dine, ingen pedal involvert. Prøv separat å starte en tone på to måter: mykt og gradvis, så kort og perkussivt, nesten som en hoste inn i spillet. Det andre angrepet er hvordan bluesmunnspill punkterer gjennom et band uten noen gang å bli høyere i volum — det er skarpere, ikke høyere.",
+          no: "Kupp begge hendene løst rundt baksiden av munnspillet, la det være et lite gap, åpne og lukk så det gapet mens du spiller en holdt tone på drag hull 4 — den åpningen og lukkingen er den klassiske munnspill-«wah-wah»-en, helt i hendene dine, ingen pedal involvert. Prøv separat å starte en tone på to måter: mykt og gradvis, så kort og perkussivt, nesten som en hoste inn i spillet. Det andre anslaget er slik bluesmunnspill skjærer gjennom et band uten noen gang å bli høyere i volum — det er skarpere, ikke høyere.",
           sv: "Kupa båda händerna löst runt baksidan av munspelet, lämna ett litet gap, öppna och stäng sedan det gapet medan du spelar en hållen ton på drag hål 4 — den öppningen och stängningen är den klassiska munspels-\"wah-wah\":n, helt i dina händer, ingen pedal inblandad. Testa separat att starta en ton på två sätt: mjukt och gradvis, sedan kort och perkussivt, nästan som en hosta in i spelet. Det andra anslaget är hur bluesmunspel punkterar genom ett band utan att någonsin bli högre i volym — det är skarpare, inte högre.",
           de: "Wölbe beide Hände locker um die Rückseite der Mundharmonika, lass eine kleine Lücke, öffne und schließe diese Lücke, während du einen gehaltenen Ton auf Loch 4 ziehen spielst — dieses Öffnen und Schließen ist das klassische Mundharmonika-„Wah-wah“, komplett in deinen Händen, kein Pedal nötig. Probier separat, einen Ton auf zwei Arten zu starten: sanft und allmählich, dann kurz und perkussiv, fast wie ein Husten in die Harp. Dieser zweite Angriff ist, wie Blues-Harp sich durch eine Band durchsetzt, ohne je lauter zu werden — schärfer, nicht lauter.",
           pl: "Ułóż obie dłonie luźno wokół tyłu harmonijki, zostawiając mały prześwit, a potem otwieraj i zamykaj ten prześwit, grając trzymany dźwięk na otworze 4 (wdech) — to otwieranie i zamykanie to klasyczne harmonijkowe „wah-wah”, całe w twoich dłoniach, bez żadnego efektu. Osobno spróbuj zaczynać dźwięk na dwa sposoby: miękko i stopniowo, a potem krótko i perkusyjnie, niemal jak kaszlnięcie w harmonijkę. Ten drugi atak to sposób, w jaki bluesowa harmonijka przebija się przez zespół, wcale nie grając głośniej — jest ostrzejsza, nie głośniejsza.",

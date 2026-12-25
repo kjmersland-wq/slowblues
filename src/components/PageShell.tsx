@@ -3,6 +3,7 @@ import { SafeImage } from "@/components/SafeImage";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { MerchCta } from "./MerchCta";
+import { useReadersTitle } from "@/i18n/useReadersTitle";
 
 export function PageShell({
   children,
@@ -25,6 +26,7 @@ export function PageShell({
 }
 
 export function PageHero({ eyebrow, title, lead, img }: { eyebrow: string; title: string; lead: string; img?: string }) {
+  useReadersTitle(title);
   return (
     <section className="relative overflow-hidden border-b border-border">
       {img && (

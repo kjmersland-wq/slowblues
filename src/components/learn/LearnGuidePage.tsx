@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
@@ -8,11 +9,13 @@ import { HarmonicaHoleExplorer } from "@/components/learn/HarmonicaHoleExplorer"
 import { TuningTones } from "@/components/learn/TuningTones";
 import { TwelveBarCounter, buildChart } from "@/components/learn/TwelveBarCounter";
 import { findGear, GEAR, PRICES_CHECKED, shopInfo, type GearId } from "@/data/gearLinks";
-import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText, learnLocale, type LearnGuideId, type LearnLocale } from "@/data/learnGuides";
-import { LEARN_GUIDE_CONTENT } from "@/data/learnGuides/bodies";
+import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId } from "@/data/learnGuides";
+import { loadLearnGuide, type LoadedLearnGuide } from "@/data/learnGuides/load";
+import { LEARN_GUIDE_SOURCES } from "@/data/learnGuides/sources";
 import type { Block, LearnGuideBody, Section } from "@/data/learnGuides/types";
 import { useI18n } from "@/i18n";
 import { INSTRUMENT_GUIDES_LABEL, PLAY_LABEL } from "@/lib/guidesLabel";
+import { OG_LOCALE, type ArtistLocale } from "@/lib/locale";
 
 const UI = {
   en: {
@@ -51,7 +54,61 @@ const UI = {
     counter: { bar: "Takt", beat: "Gjør deg klar", standalone: "12-bar i E", start: "Start", stop: "Stopp", mute: "Slå av klikkelyden", bpm: "Tempo" },
     harp: { blow: "Blås", draw: "Sug", tap: "Hull" },
   },
-} satisfies Record<LearnLocale, unknown>;
+  sv: {
+    onThisPage: "På den här sidan",
+    tiers: ["Till att börja med", "Ett steg upp", "För de långa åren"],
+    about: "ca",
+    seeAt: "Se den hos",
+    affiliate: "Annonslänk. Den hjälper oss att hålla arkivet oberoende.",
+    affiliateNote: "Butikslänkarna på den här sidan är annonslänkar. Köper du något får vi en liten del från butiken, du betalar samma pris, och det hjälper oss att hålla arkivet oberoende. Instrumenten väljer vi själva.",
+    plainNote: "Butikslänkarna är vanliga länkar som vi inte tjänar något på. Köp var du vill, nytt eller begagnat.",
+    prices: "Priserna är avrundade, i euro med moms, och kontrollerades i",
+    faq: "Frågor folk ställer",
+    readOn: "Läs vidare",
+    courses: { guitar: "Gratis gitarrkurs", harmonica: "Gratis munspelskurs" },
+    sources: "Källor",
+    tuner: "Tryck på en sträng för att höra tonen",
+    backing: "Långsam 12-bar i E, ca 60 BPM",
+    counter: { bar: "Takt", beat: "Gör dig redo", standalone: "12-bar i E", start: "Start", stop: "Stopp", mute: "Stäng av klicket", bpm: "Tempo" },
+    harp: { blow: "Blås", draw: "Sug", tap: "Hål" },
+  },
+  de: {
+    onThisPage: "Auf dieser Seite",
+    tiers: ["Für den Anfang", "Eine Stufe höher", "Für viele Jahre"],
+    about: "ca.",
+    seeAt: "Ansehen bei",
+    affiliate: "Werbelink. Er hilft uns, das Archiv unabhängig zu halten.",
+    affiliateNote: "Die Shop-Links auf dieser Seite sind Werbelinks. Kaufst du etwas, bekommen wir einen kleinen Anteil vom Shop, du zahlst denselben Preis, und es hilft uns, das Archiv unabhängig zu halten. Die Instrumente suchen wir selbst aus.",
+    plainNote: "Die Shop-Links sind normale Links, an denen wir nichts verdienen. Kauf, wo du willst, neu oder gebraucht.",
+    prices: "Die Preise sind gerundet, in Euro inklusive Mehrwertsteuer. Stand:",
+    faq: "Was oft gefragt wird",
+    readOn: "Weiterlesen",
+    courses: { guitar: "Kostenloser Gitarrenkurs", harmonica: "Kostenloser Harpkurs" },
+    sources: "Quellen",
+    tuner: "Tipp auf eine Saite, um den Ton zu hören",
+    backing: "Langsamer 12-Bar in E, ca. 60 BPM",
+    counter: { bar: "Takt", beat: "Mach dich bereit", standalone: "12-Bar in E", start: "Start", stop: "Stopp", mute: "Klick ausschalten", bpm: "Tempo" },
+    harp: { blow: "Blasen", draw: "Ziehen", tap: "Loch" },
+  },
+  pl: {
+    onThisPage: "Na tej stronie",
+    tiers: ["Na początek", "Krok wyżej", "Na długie lata"],
+    about: "ok.",
+    seeAt: "Zobacz w",
+    affiliate: "Link reklamowy. Pomaga nam zachować niezależność archiwum.",
+    affiliateNote: "Linki do sklepu na tej stronie to linki reklamowe. Jeśli coś kupisz, dostaniemy od sklepu niewielki udział, ty płacisz tyle samo, a archiwum pozostaje niezależne. Instrumenty wybieramy sami.",
+    plainNote: "Linki do sklepu to zwykłe linki, na których nic nie zarabiamy. Kupuj, gdzie chcesz, nowe albo używane.",
+    prices: "Ceny są zaokrąglone, w euro z VAT. Stan na:",
+    faq: "O co ludzie pytają",
+    readOn: "Czytaj dalej",
+    courses: { guitar: "Darmowy kurs gitary", harmonica: "Darmowy kurs harmonijki" },
+    sources: "Źródła",
+    tuner: "Dotknij struny, żeby usłyszeć dźwięk",
+    backing: "Wolny 12-bar w E, ok. 60 BPM",
+    counter: { bar: "Takt", beat: "Przygotuj się", standalone: "12-bar w E", start: "Start", stop: "Stop", mute: "Wycisz klik", bpm: "Tempo" },
+    harp: { blow: "Wydech", draw: "Wdech", tap: "Kanał" },
+  },
+} satisfies Record<ArtistLocale, unknown>;
 
 const LABEL = "text-[10px] tracking-[0.25em] text-gold uppercase";
 const CHART_IN_E = buildChart("E", "A", "B7");
@@ -60,19 +117,39 @@ const anchor = (s: Section) =>
   s.id ??
   s.heading
     .toLowerCase()
-    .replace(/å/g, "a")
     .replace(/ø/g, "o")
     .replace(/æ/g, "ae")
+    .replace(/ß/g, "ss")
+    .replace(/ł/g, "l")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-export function LearnGuidePage({ id }: { id: LearnGuideId }) {
+/**
+ * The guide in the reader's language. The route loads the language of the URL;
+ * the unprefixed English URL is also shown to readers who have picked another
+ * language, and theirs is fetched here.
+ */
+function useReadersGuide(loaded: LoadedLearnGuide): LoadedLearnGuide {
   const { lang } = useI18n();
-  const locale = learnLocale(lang);
+  const [other, setOther] = useState<LoadedLearnGuide>();
+  useEffect(() => {
+    if (lang === loaded.locale) return;
+    let current = true;
+    void loadLearnGuide(loaded.id, lang).then((g) => current && setOther(g));
+    return () => {
+      current = false;
+    };
+  }, [lang, loaded.id, loaded.locale]);
+  return lang !== loaded.locale && other?.id === loaded.id && other.locale === lang ? other : loaded;
+}
+
+export function LearnGuidePage({ guide: loaded }: { guide: LoadedLearnGuide }) {
+  const { id, locale, body } = useReadersGuide(loaded);
   const ui = UI[locale];
   const guide = LEARN_GUIDES[id];
-  const { sources, text } = LEARN_GUIDE_CONTENT[id];
-  const body = text[locale];
+  const sources = LEARN_GUIDE_SOURCES[id];
   const gear = gearIn(body);
 
   return (
@@ -80,7 +157,7 @@ export function LearnGuidePage({ id }: { id: LearnGuideId }) {
       <div lang={locale}>
         <PageHero
           eyebrow={(guide.group === "play" ? PLAY_LABEL : INSTRUMENT_GUIDES_LABEL)[locale]}
-          title={learnGuideText(id, lang).title}
+          title={learnGuideText(id, locale).title}
           lead={body.lead}
           img={guide.image}
         />
@@ -129,7 +206,7 @@ export function LearnGuidePage({ id }: { id: LearnGuideId }) {
               <li><Link to="/learn/play/guitar" className="text-gold hover:underline">{ui.courses.guitar}</Link></li>
               <li><Link to="/learn/play/harmonica" className="text-gold hover:underline">{ui.courses.harmonica}</Link></li>
               {LEARN_GUIDE_IDS.filter((g) => g !== id).map((g) => (
-                <li key={g}><Link to={learnGuidePath(g, lang) as any} className="text-gold hover:underline">{learnGuideText(g, lang).title}</Link></li>
+                <li key={g}><Link to={learnGuidePath(g, locale) as any} className="text-gold hover:underline">{learnGuideText(g, locale).title}</Link></li>
               ))}
             </ul>
           </nav>
@@ -152,7 +229,7 @@ export function LearnGuidePage({ id }: { id: LearnGuideId }) {
   );
 }
 
-function GuideBlock({ block, from, locale }: { block: Block; from: string; locale: LearnLocale }) {
+function GuideBlock({ block, from, locale }: { block: Block; from: string; locale: ArtistLocale }) {
   if (typeof block === "string") return <p><GuideText text={block} from={from} /></p>;
   if ("list" in block) {
     return (
@@ -206,7 +283,7 @@ function GuideBlock({ block, from, locale }: { block: Block; from: string; local
   return <Tool tool={block.tool} locale={locale} />;
 }
 
-function GearCards({ items, from, locale }: { items: { id: GearId; text: string }[]; from: string; locale: LearnLocale }) {
+function GearCards({ items, from, locale }: { items: { id: GearId; text: string }[]; from: string; locale: ArtistLocale }) {
   const ui = UI[locale];
   return (
     <ul className="grid md:grid-cols-3 gap-4">
@@ -232,7 +309,7 @@ function GearCards({ items, from, locale }: { items: { id: GearId; text: string 
   );
 }
 
-function Tool({ tool, locale }: { tool: "tuner" | "counter" | "harp" | "backing"; locale: LearnLocale }) {
+function Tool({ tool, locale }: { tool: "tuner" | "counter" | "harp" | "backing"; locale: ArtistLocale }) {
   const ui = UI[locale];
   switch (tool) {
     case "tuner":
@@ -259,11 +336,11 @@ function gearIn(body: LearnGuideBody): GearId[] {
   return (Object.keys(GEAR) as GearId[]).filter((id) => all.includes(`"id":"${id}"`) || all.includes(`(gear:${id})`));
 }
 
-function monthName(yearMonth: string, locale: LearnLocale): string {
-  return new Intl.DateTimeFormat(locale === "no" ? "nb-NO" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${yearMonth}-01T00:00:00Z`));
+function monthName(yearMonth: string, locale: ArtistLocale): string {
+  return new Intl.DateTimeFormat(locale === "en" ? "en-GB" : OG_LOCALE[locale].replace("_", "-"), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${yearMonth}-01T00:00:00Z`));
 }
 
-function structuredData(body: LearnGuideBody, locale: LearnLocale) {
+function structuredData(body: LearnGuideBody, locale: ArtistLocale) {
   const howTos = body.sections.flatMap((s) =>
     s.blocks.flatMap((b) =>
       typeof b === "object" && "steps" in b

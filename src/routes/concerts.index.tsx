@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MerchCta } from "@/components/MerchCta";
 import { useI18n, tr } from "@/i18n";
+import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { concertPath } from "@/lib/concerts";
 import { listUpcomingConcerts } from "@/lib/concerts.functions";
 
@@ -82,12 +83,14 @@ export const Route = createFileRoute("/concerts/")({
 function ConcertsList() {
   const { concerts } = Route.useLoaderData();
   const { lang } = useI18n();
+  const heading = tr(lang, { no: "Konserter & festivaler", en: "Concerts & Festivals", sv: "Konserter & festivaler", de: "Konzerte & Festivals", pl: "Koncerty i festiwale" });
+  useReadersTitle(heading);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main className="max-w-6xl mx-auto px-6 py-16">
         <h1 className="font-display text-4xl md:text-5xl mb-3 gold-gradient-text">
-          {tr(lang, { no: "Konserter & festivaler", en: "Concerts & Festivals", sv: "Konserter & festivaler", de: "Konzerte & Festivals", pl: "Koncerty i festiwale" })}
+          {heading}
         </h1>
         <p className="text-foreground/70 mb-10">
           {tr(lang, {

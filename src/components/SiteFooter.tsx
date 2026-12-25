@@ -36,11 +36,11 @@ export function SiteFooter() {
     { to: "/contact", label: t.nav.contact },
     { to: "/privacy", label: privacyLabel },
     { to: "/terms", label: termsLabel },
-    { to: "/gdpr", label: "GDPR & Data Protection" },
-    { to: "/cookies", label: "Cookie Policy" },
-    { to: "/disclaimer", label: "Disclaimer" },
-    { to: "/accessibility", label: "Accessibility Statement" },
-    { to: "/copyright", label: "Copyright Notice" },
+    { to: "/gdpr", label: tr(lang, { no: "GDPR og personvern", en: "GDPR & Data Protection", sv: "GDPR och dataskydd", de: "DSGVO und Datenschutz", pl: "RODO i ochrona danych" }) },
+    { to: "/cookies", label: tr(lang, { no: "Informasjonskapsler", en: "Cookie Policy", sv: "Kakor (cookies)", de: "Cookie-Richtlinie", pl: "Polityka cookies" }) },
+    { to: "/disclaimer", label: tr(lang, { no: "Ansvarsfraskrivelse", en: "Disclaimer", sv: "Ansvarsfriskrivning", de: "Haftungsausschluss", pl: "Zastrzeżenia prawne" }) },
+    { to: "/accessibility", label: tr(lang, { no: "Tilgjengelighetserklæring", en: "Accessibility Statement", sv: "Tillgänglighetsredogörelse", de: "Erklärung zur Barrierefreiheit", pl: "Deklaracja dostępności" }) },
+    { to: "/copyright", label: tr(lang, { no: "Opphavsrett", en: "Copyright Notice", sv: "Upphovsrätt", de: "Urheberrechtshinweis", pl: "Prawa autorskie" }) },
   ];
 
   const archives = [
@@ -54,7 +54,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-24 border-t border-border bg-gradient-to-b from-background to-card/40" aria-labelledby="site-footer-heading">
-      <h2 id="site-footer-heading" className="sr-only">Footer</h2>
+      <h2 id="site-footer-heading" className="sr-only">{tr(lang, { no: "Bunntekst", en: "Footer", sv: "Sidfot", de: "Fußzeile", pl: "Stopka" })}</h2>
 
       <div className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-4 md:grid-cols-2 gap-10">
         <div>
