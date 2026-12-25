@@ -59,6 +59,14 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Fingerspel: tummen är bandet",
+      blocks: [
+        "Lägg undan plektrumet en kväll. [Lightnin' Hopkins](artist:lightnin-hopkins) och [Big Bill Broonzy](artist:big-bill-broonzy) lät tummen dunka på en enda djup ton medan fingrarna berättade historien. Det låter som två personer. Det är en, med en envis tumme.",
+        { figure: "fingerpicking" },
+        "Börja med bara tummen i två minuter, tills foten hänger med av sig själv. Lägg sedan till ett finger. Stannar tummen när fingret kommer spelar du för fort. Senare kan du låta tummen växla mellan två bassträngar, så som [Mississippi John Hurt](artist:mississippi-john-hurt) gjorde. Munspelare kan göra samma sak med foten: den håller takten, munnen svarar.",
+      ],
+    },
+    {
       heading: "Rop och svar",
       blocks: [
         "Bluesen är ett samtal. Sångaren säger en rad, gitarren svarar. Det kommer från arbetssångerna och från kyrkan, där en röst ropade och alla svarade.",
@@ -89,6 +97,14 @@ const body: LearnGuideBody = {
       blocks: [
         "Här är en övning som svider lite: spela i en takt, var tyst i en takt, hela vägen igenom. Fyll inte. Lyssna på bandet, rummet eller din egen fot. Efter några varv märker du att folk väntar på din nästa ton. Det fick du till genom att inte spela.",
         "[Peter Green](artist:peter-green) var en mästare på det. Det var [Otis Rush](artist:otis-rush) också. Sätt på en av dem och räkna hur länge de väntar.",
+      ],
+    },
+    {
+      heading: "Turnaround: vägen tillbaka till början",
+      blocks: [
+        "De två sista takterna i en 12-bar kallas turnaround. De säger: vi är inte klara, sitt kvar. [Robert Johnson](artist:robert-johnson) gjorde små mästerverk av dem.",
+        { figure: "turnaround" },
+        "Spela den så långsamt att du kan räkna högt, och se till att B7 landar precis på ettan. Munspel: stanna på hål 2 på sug i takt 11, och gå till hål 1 på sug i takt 12. Ska låten sluta hoppar du över B7 och stannar hemma på E.",
       ],
     },
     {

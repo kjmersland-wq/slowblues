@@ -7,6 +7,7 @@ import { learnGuidePath } from "@/data/learnGuides";
 import { artistDetailPath } from "@/lib/locale";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { ChordDiagram } from "@/components/learn/ChordDiagram";
+import { GuideFigure } from "@/components/learn/GuideFigure";
 import { HarpMap } from "@/components/learn/HarpMap";
 import { getTrack, type Media, type Illustration, type LearnLang } from "@/data/learnPlay";
 import { CourseFeedbackWidget } from "@/components/learn/CourseFeedbackWidget";
@@ -161,6 +162,11 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
               {tr(lang, { en: "Do this", no: "Gjør dette", sv: "Gör detta", de: "Mach das", pl: "Zrób to" })}
             </div>
             <p className="text-muted-foreground leading-relaxed">{lesson.steps[lang] ?? lesson.steps.en}</p>
+            {lesson.figures?.map((id) => (
+              <div key={id} className="mt-4">
+                <GuideFigure id={id} locale={lang} />
+              </div>
+            ))}
             {lesson.successTest && (
               <div className="mt-3 pt-3 border-t border-border/60">
                 <div className="text-[11px] uppercase tracking-widest text-muted-foreground/70 mb-1">

@@ -21,6 +21,8 @@
 // a slot simply omits that field, and the page renders no section for it
 // at all — never an empty box.
 
+import type { FigureId } from "@/components/learn/GuideFigure";
+
 export type LearnLang = "en" | "no" | "sv" | "de" | "pl";
 export type LangText = Record<LearnLang, string>;
 
@@ -59,6 +61,8 @@ export type Lesson = {
   nextTip: LangText;
   artistSlug: string;
   illustration: Illustration;
+  /** Drawings of the technique itself, shown under the steps. */
+  figures?: FigureId[];
 };
 
 const GUITAR_BACKING = (): Media => ({
@@ -427,6 +431,7 @@ export const TRACKS: Track[] = [
           pl: "Cały katalog Stevie'ego Raya Vaughana żyje tym samym kołysaniem — jego profil to następny krok.",
         },
         artistSlug: "stevie-ray-vaughan",
+        figures: ["shuffle"],
         illustration: {
           kind: "chord",
           chords: [{ chord: "E", label: { en: "E chord", no: "E-akkord", sv: "E-ackord", de: "E-Akkord", pl: "Akord E" } }],
@@ -476,6 +481,7 @@ export const TRACKS: Track[] = [
           pl: "To przeciąganie i puszczanie jest obecne wszędzie w chicagowskim brzmieniu Muddy'ego Watersa — warto ponownie zajrzeć na jego profil.",
         },
         artistSlug: "muddy-waters",
+        figures: ["palm-mute"],
         illustration: { kind: "none" },
       },
       {
@@ -529,6 +535,7 @@ export const TRACKS: Track[] = [
           pl: "Elmore James zbudował na tym brzmieniu całą swoją karierę — jego profil zawiera tę historię.",
         },
         artistSlug: "elmore-james",
+        figures: ["slide"],
         illustration: { kind: "none" },
       },
       {
@@ -575,6 +582,7 @@ export const TRACKS: Track[] = [
           pl: "Ta mała sztuczka hammer-and-pull to podstawy Delta blues — profil Roberta Johnsona to miejsce, gdzie ta historia się zaczyna.",
         },
         artistSlug: "robert-johnson",
+        figures: ["hammer"],
         illustration: { kind: "none" },
       },
       {
@@ -628,6 +636,7 @@ export const TRACKS: Track[] = [
           pl: "B.B. King to jedna droga do tego brzmienia. Albert King to inna — cały jego styl mocno opiera się właśnie na tym ruchu.",
         },
         artistSlug: "bb-king",
+        figures: ["guitar-bend", "vibrato"],
         illustration: { kind: "none" },
       },
       {
