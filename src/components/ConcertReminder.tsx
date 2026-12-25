@@ -10,6 +10,7 @@ import { concertsToRemember, type ReminderItem } from "@/lib/concerts.functions"
 // with a concert or the day before, hangs there for a while and slides back behind a small tab.
 // Styles: .gig-* in styles.css.
 
+const HANGER = import.meta.env.VITE_HANGER ?? "gig-neck";
 const APPEAR_AFTER_MS = 1500;
 const HANG_MS = 30_000;
 const MAX_SHOWN = 3;
@@ -159,7 +160,7 @@ export function ConcertReminder() {
   return (
     <>
       <aside
-        className={`gig${state === "out" ? "" : " is-away"}`}
+        className={`gig ${HANGER}${state === "out" ? "" : " is-away"}`}
         aria-label={heading}
         aria-hidden={state !== "out"}
         onPointerEnter={() => setHeld(true)}
@@ -173,8 +174,9 @@ export function ConcertReminder() {
         }}
         onBlur={() => setHeld(false)}
       >
-        <div className="gig-rope" />
+        <div className="gig-hanger" />
         <div className="gig-sheet">
+          <div className="gig-lines" />
           <button
             ref={closeButton}
             type="button"
@@ -191,7 +193,7 @@ export function ConcertReminder() {
               setState("closed");
             }}
           >
-            <X className="size-5" aria-hidden="true" />
+            <X className="size-4" strokeWidth={3} aria-hidden="true" />
           </button>
           <div className="poster poster-worn-1">
             <p className="gig-heading">{heading}</p>
