@@ -1,0 +1,11 @@
+[
+"UPDATE artists SET img='/src/assets/artists/albert-collins.jpg', image_credit='Photo: Masahiro Sumori, 1990 (Wikimedia Commons, CC BY-SA 3.0)' WHERE slug='albert-collins' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/blues-pills.jpg', image_credit='Photo: Frank Schwichtenberg, 2024 (Wikimedia Commons, CC BY-SA 4.0)' WHERE slug='blues-pills' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/bror-gunnar-jansson.jpg', image_credit='Photo: Sofie Sigrinn, 2017 (Wikimedia Commons, CC BY-SA 4.0)' WHERE slug='bror-gunnar-jansson' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/daniel-norgren.jpg', image_credit='Photo: Tore Sætre, 2016 (Wikimedia Commons, CC BY-SA 4.0)' WHERE slug='daniel-norgren' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/graveyard.jpg', image_credit='Photo: DirkVE, 2013 (Wikimedia Commons, CC BY-SA 3.0)' WHERE slug='graveyard' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/ina-forsman.jpg', image_credit='Photo: CHR!S, 2026 (Wikimedia Commons, CC BY-SA 4.0)' WHERE slug='ina-forsman' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/mississippi-fred-mcdowell.jpg', image_credit='Photo: Fred Seibert, 1972 (Wikimedia Commons, CC BY-SA 2.0)' WHERE slug='mississippi-fred-mcdowell' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/the-vintage-caravan.jpg', image_credit='Photo: Berserkur, 2026 (Wikimedia Commons, CC0)' WHERE slug='the-vintage-caravan' AND img IS NULL AND image_credit IS NULL",
+"UPDATE artists SET img='/src/assets/artists/bart-sosnowski.jpg', image_credit='Photo: Polskie Radio Rzeszów, 2019 (Wikimedia Commons, CC BY 3.0, cropped)' WHERE slug='bart-sosnowski' AND img IS NULL AND image_credit IS NULL"
+]

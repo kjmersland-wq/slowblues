@@ -1,0 +1,927 @@
+{
+  "slug": "blues-fighters",
+  "name": "Blues Fighters",
+  "tag": "Modern",
+  "era": "Modern Era",
+  "region": "Europe",
+  "country": "Poland",
+  "base_path": "/artists",
+  "img": null,
+  "image_credit": null,
+  "styles": [
+    "Blues Rock",
+    "Electric Blues",
+    "Hard Rock"
+  ],
+  "labels": [
+    "Fighters Records",
+    "Flower Records"
+  ],
+  "instruments_simple": [
+    "Vocals",
+    "Guitar",
+    "Bass",
+    "Drums",
+    "Hammond organ"
+  ],
+  "active_years": "2021–present",
+  "origin": "Poznań, Poland",
+  "facebook_url": "https://www.facebook.com/BluesFighters",
+  "short": "Three hours of rehearsal, a night of Hendrix and a few glasses afterwards. That's how Poznań got one more blues band.",
+  "short_no": "Tre timers øving, en kveld med Hendrix og et par glass etterpå. Slik ble Poznań et bluesband rikere.",
+  "biography_no": "Noen band blir planlagt i årevis. Blues Fighters ble til fordi telefonen ringte. Sommeren 2021 ville gitaristen Wojciech Kubiak ha folk med på en hyllestkonsert til Jimi Hendrix i Poznań. De øvde tre timer dagen før, gikk på scenen, og etterpå satt trommeslageren Dariusz Nowicki og bassisten Robert Fraska over et glass og ble enige: Dette må vi fortsette med.\n\nDe to visste hva de snakket om. De hadde holdt takten sammen i rundt tretti år, blant annet i Hot Water. Foran sto Chuc Frazier, en texaner fra Houston som fikk gitar som trettenåring og spilte på klubber da han var femten. Fraska skrev musikken, Frazier skrev ordene, og i april 2022 spilte de inn «Pretty Baby» i MM Studio. Tretten egne låter, med hammondorgel i veggene.\n\nSå gikk det slag i slag. Grand Prix i Suwałki i juli 2022, Beale Street i Memphis vinteren etter, og femteplass i European Blues Challenge i Chorzów i 2023. Ikke dårlig for noe som begynte med én telefon.\n\nHøsten 2024 kom Grzegorz Kupczyk inn ved mikrofonen, stemmen fra Turbo og CETI, og med ham Łukasz Jakubowicz på hammond. «Firebird» fra 2025 er tyngre og har mer rock i støvlene, men hør på «Body Down Blues», og du skjønner at hjertet sitter der det alltid har sittet. Skru opp og la orgelet varme rommet.",
+  "influence_no": "De viste at gamle kjenninger fra Poznańs scene fortsatt kan starte på nytt og ende på Beale Street.",
+  "seo_description_no": "Blues Fighters: Tre timers øving, en kveld med Hendrix og et par glass etterpå. Slik ble Poznań et bluesband rikere.",
+  "short_en": "Three hours of rehearsal, a night of Hendrix and a few glasses afterwards. That's how Poznań got one more blues band.",
+  "biography_en": "Some bands are planned for years. Blues Fighters happened because the phone rang. In the summer of 2021 guitarist Wojciech Kubiak wanted people for a Jimi Hendrix tribute concert in Poznań. They rehearsed for three hours the day before, walked on stage, and afterwards drummer Dariusz Nowicki and bassist Robert Fraska sat over a drink and agreed: we have to keep this going.\n\nThose two knew what they were talking about. They'd kept time together for some thirty years, in Hot Water among others. Out front stood Chuc Frazier, a Texan from Houston who picked up the guitar at thirteen and was playing clubs at fifteen. Fraska wrote the music, Frazier wrote the words, and in April 2022 they cut \"Pretty Baby\" at MM Studio. Thirteen songs of their own, with Hammond organ in the walls.\n\nThen things moved. Grand Prix in Suwałki in July 2022, Beale Street in Memphis the winter after, and fifth place at the European Blues Challenge in Chorzów in 2023. Not bad for something that started with one phone call.\n\nIn the autumn of 2024 Grzegorz Kupczyk stepped up to the microphone, the voice of Turbo and CETI, and with him came Łukasz Jakubowicz on Hammond. \"Firebird\" from 2025 is heavier and has more rock in its boots, but listen to \"Body Down Blues\" and you'll know the heart is where it always was. Turn it up and let the organ warm the room.",
+  "influence_en": "They showed that old hands from the Poznań scene can still start over and end up on Beale Street.",
+  "seo_description_en": "Blues Fighters: Three hours of rehearsal, a night of Hendrix and a few glasses afterwards. That's how Poznań got one more blues band.",
+  "short_sv": "Tre timmars repetition, en kväll med Hendrix och några glas efteråt. Så blev Poznań ett bluesband rikare.",
+  "biography_sv": "En del band planeras i åratal. Blues Fighters blev till för att telefonen ringde. Sommaren 2021 ville gitarristen Wojciech Kubiak ha med sig folk på en hyllningskonsert till Jimi Hendrix i Poznań. De repeterade tre timmar dagen innan, gick upp på scenen, och efteråt satt trummisen Dariusz Nowicki och basisten Robert Fraska över ett glas och kom överens: det här måste vi fortsätta med.\n\nDe två visste vad de talade om. De hade hållit takten ihop i ungefär trettio år, bland annat i Hot Water. Längst fram stod Chuc Frazier, en texasbo från Houston som började spela gitarr som trettonåring och spelade på klubbar när han var femton. Fraska skrev musiken, Frazier skrev orden, och i april 2022 spelade de in \"Pretty Baby\" i MM Studio. Tretton egna låtar, med hammondorgel i väggarna.\n\nSedan gick det undan. Grand Prix i Suwałki i juli 2022, Beale Street i Memphis vintern därpå, och en femteplats i European Blues Challenge i Chorzów 2023. Inte illa för något som började med ett enda samtal.\n\nHösten 2024 klev Grzegorz Kupczyk fram till mikrofonen, rösten från Turbo och CETI, och med honom kom Łukasz Jakubowicz på hammond. \"Firebird\" från 2025 är tyngre och har mer rock i stövlarna, men lyssna på \"Body Down Blues\" så hör du att hjärtat sitter där det alltid suttit. Vrid upp och låt orgeln värma rummet.",
+  "influence_sv": "De visade att gamla rävar från Poznańs scen fortfarande kan börja om och hamna på Beale Street.",
+  "seo_description_sv": "Blues Fighters: Tre timmars repetition, en kväll med Hendrix och några glas efteråt. Så blev Poznań ett bluesband rikare.",
+  "short_de": "Drei Stunden Probe, ein Abend mit Hendrix und danach ein paar Gläser. So bekam Poznań eine Bluesband mehr.",
+  "biography_de": "Manche Bands werden jahrelang geplant. Blues Fighters gibt es, weil das Telefon klingelte. Im Sommer 2021 suchte der Gitarrist Wojciech Kubiak Leute für ein Tributkonzert an Jimi Hendrix in Poznań. Sie probten am Vortag drei Stunden, gingen auf die Bühne, und danach saßen Schlagzeuger Dariusz Nowicki und Bassist Robert Fraska bei einem Glas zusammen und waren sich einig: Damit müssen wir weitermachen.\n\nDie beiden wussten, wovon sie redeten. Seit rund dreißig Jahren hielten sie gemeinsam den Takt, unter anderem bei Hot Water. Vorne stand Chuc Frazier, ein Texaner aus Houston, der mit dreizehn zur Gitarre griff und mit fünfzehn in Clubs spielte. Fraska schrieb die Musik, Frazier die Worte, und im April 2022 nahmen sie im MM Studio „Pretty Baby“ auf. Dreizehn eigene Songs, mit Hammondorgel in den Wänden.\n\nDann ging es Schlag auf Schlag. Grand Prix in Suwałki im Juli 2022, im Winter darauf die Beale Street in Memphis und 2023 Platz fünf bei der European Blues Challenge in Chorzów. Nicht schlecht für etwas, das mit einem Anruf begann.\n\nIm Herbst 2024 trat Grzegorz Kupczyk ans Mikrofon, die Stimme von Turbo und CETI, und mit ihm kam Łukasz Jakubowicz an der Hammond. „Firebird“ von 2025 ist schwerer und hat mehr Rock in den Stiefeln, aber hör dir „Body Down Blues“ an, und du merkst: Das Herz sitzt, wo es immer saß. Dreh auf und lass die Orgel den Raum wärmen.",
+  "influence_de": "Sie haben gezeigt, dass alte Hasen der Poznańer Szene noch einmal neu anfangen und auf der Beale Street landen können.",
+  "seo_description_de": "Blues Fighters: Drei Stunden Probe, ein Abend mit Hendrix und danach ein paar Gläser. So bekam Poznań eine Bluesband mehr.",
+  "short_pl": "Trzy godziny próby, wieczór z Hendrixem i parę kieliszków potem. Tak Poznań wzbogacił się o jeszcze jeden zespół bluesowy.",
+  "biography_pl": "Niektóre zespoły planuje się latami. Blues Fighters powstali, bo zadzwonił telefon. Latem 2021 roku gitarzysta Wojciech Kubiak szukał ludzi na koncert w hołdzie Jimiemu Hendrixowi w Poznaniu. Dzień wcześniej próbowali trzy godziny, wyszli na scenę, a potem perkusista Dariusz Nowicki i basista Robert Fraska usiedli przy kieliszku i uznali zgodnie: trzeba to ciągnąć dalej.\n\nWiedzieli, co mówią. Od jakichś trzydziestu lat trzymali razem rytm, między innymi w Hot Water. Z przodu stał Chuc Frazier, Teksańczyk z Houston, który wziął gitarę do ręki w wieku trzynastu lat, a jako piętnastolatek grał już w klubach. Fraska pisał muzykę, Frazier słowa i w kwietniu 2022 roku nagrali w MM Studio „Pretty Baby”. Trzynaście własnych numerów, z hammondem w ścianach.\n\nPotem poszło jedno za drugim. Grand Prix w Suwałkach w lipcu 2022, zimą Beale Street w Memphis, a w 2023 roku piąte miejsce na European Blues Challenge w Chorzowie. Nieźle jak na coś, co zaczęło się od jednego telefonu.\n\nJesienią 2024 roku do mikrofonu podszedł Grzegorz Kupczyk, głos Turbo i CETI, a z nim Łukasz Jakubowicz na hammondzie. „Firebird” z 2025 roku jest cięższy i ma więcej rocka w butach, ale posłuchaj „Body Down Blues”, a zrozumiesz, że serce bije tam, gdzie zawsze. Podkręć głośność i niech organy ogrzeją pokój.",
+  "influence_pl": "Pokazali, że stare wygi z poznańskiej sceny mogą zacząć od nowa i trafić na Beale Street.",
+  "seo_description_pl": "Blues Fighters: Trzy godziny próby, wieczór z Hendrixem i parę kieliszków potem. Tak Poznań wzbogacił się o jeszcze jeden zespół bluesowy.",
+  "signature_songs": [
+    "Sweet Little Justine",
+    "Make Love In Town",
+    "First Kiss",
+    "Firebird",
+    "What Is Love"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "Sweet Little Justine",
+      "Make Love In Town",
+      "First Kiss",
+      "Firebird",
+      "What Is Love"
+    ],
+    "en": [
+      "Sweet Little Justine",
+      "Make Love In Town",
+      "First Kiss",
+      "Firebird",
+      "What Is Love"
+    ],
+    "sv": [
+      "Sweet Little Justine",
+      "Make Love In Town",
+      "First Kiss",
+      "Firebird",
+      "What Is Love"
+    ],
+    "de": [
+      "Sweet Little Justine",
+      "Make Love In Town",
+      "First Kiss",
+      "Firebird",
+      "What Is Love"
+    ],
+    "pl": [
+      "Sweet Little Justine",
+      "Make Love In Town",
+      "First Kiss",
+      "Firebird",
+      "What Is Love"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Jimi Hendrix",
+      "Stevie Ray Vaughan",
+      "John Lee Hooker",
+      "Willie Dixon",
+      "ZZ Top",
+      "Free"
+    ],
+    "en": [
+      "Jimi Hendrix",
+      "Stevie Ray Vaughan",
+      "John Lee Hooker",
+      "Willie Dixon",
+      "ZZ Top",
+      "Free"
+    ],
+    "sv": [
+      "Jimi Hendrix",
+      "Stevie Ray Vaughan",
+      "John Lee Hooker",
+      "Willie Dixon",
+      "ZZ Top",
+      "Free"
+    ],
+    "de": [
+      "Jimi Hendrix",
+      "Stevie Ray Vaughan",
+      "John Lee Hooker",
+      "Willie Dixon",
+      "ZZ Top",
+      "Free"
+    ],
+    "pl": [
+      "Jimi Hendrix",
+      "Stevie Ray Vaughan",
+      "John Lee Hooker",
+      "Willie Dixon",
+      "ZZ Top",
+      "Free"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "2021: Hendrix-konserten i Poznań blir til et band.",
+      "2022: Debuten «Pretty Baby» og Grand Prix i Suwałki.",
+      "2023: Memphis i januar, femteplass i European Blues Challenge i juni.",
+      "2024: Grzegorz Kupczyk og Łukasz Jakubowicz blir med.",
+      "2025: «Firebird» blir årets album i Blues Top Wielkopolski."
+    ],
+    "en": [
+      "2021: The Hendrix concert in Poznań turns into a band.",
+      "2022: The debut \"Pretty Baby\" and Grand Prix in Suwałki.",
+      "2023: Memphis in January, fifth at the European Blues Challenge in June.",
+      "2024: Grzegorz Kupczyk and Łukasz Jakubowicz join.",
+      "2025: \"Firebird\" is album of the year in Blues Top Wielkopolski."
+    ],
+    "sv": [
+      "2021: Hendrixkonserten i Poznań blir ett band.",
+      "2022: Debuten \"Pretty Baby\" och Grand Prix i Suwałki.",
+      "2023: Memphis i januari, femma i European Blues Challenge i juni.",
+      "2024: Grzegorz Kupczyk och Łukasz Jakubowicz går med.",
+      "2025: \"Firebird\" blir årets album i Blues Top Wielkopolski."
+    ],
+    "de": [
+      "2021: Aus dem Hendrix-Konzert in Poznań wird eine Band.",
+      "2022: Das Debüt „Pretty Baby“ und der Grand Prix in Suwałki.",
+      "2023: Memphis im Januar, Platz fünf bei der European Blues Challenge im Juni.",
+      "2024: Grzegorz Kupczyk und Łukasz Jakubowicz steigen ein.",
+      "2025: „Firebird“ wird Album des Jahres bei Blues Top Wielkopolski."
+    ],
+    "pl": [
+      "2021: Z koncertu hendriksowskiego w Poznaniu rodzi się zespół.",
+      "2022: Debiut „Pretty Baby” i Grand Prix w Suwałkach.",
+      "2023: Memphis w styczniu, piąte miejsce na European Blues Challenge w czerwcu.",
+      "2024: Dołączają Grzegorz Kupczyk i Łukasz Jakubowicz.",
+      "2025: „Firebird” zostaje płytą roku w Blues Top Wielkopolski."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "Chuc Frazier spilte en gang i en klubb der bare tre hadde møtt opp. Bandet satte bord ut på dansegulvet, spanderte drinker på alle tre og spilte som om det var fullt. Han regner det som en av de beste kveldene.",
+      "Mye av «Firebird» var ferdig før Kupczyk kom. Kubiak spilte likevel inn gitarene på nytt, så de passet den nye stemmen.",
+      "Videoen til «Sweet Little Justine» er filmet på Alfred's på Beale Street i Memphis og i Las Vegas."
+    ],
+    "en": [
+      "Chuc Frazier once played a club where only three people had turned up. The band put tables out on the dance floor, bought all three of them drinks and played as if the place were packed. He counts it among the best nights.",
+      "Much of \"Firebird\" was done before Kupczyk arrived. Kubiak still re-recorded his guitars so they'd fit the new voice.",
+      "The \"Sweet Little Justine\" video was shot at Alfred's on Beale Street in Memphis and in Las Vegas."
+    ],
+    "sv": [
+      "Chuc Frazier spelade en gång på en klubb där bara tre hade dykt upp. Bandet ställde ut bord på dansgolvet, bjöd alla tre på drinkar och spelade som om det var fullt. Han räknar det till de bästa kvällarna.",
+      "Mycket av \"Firebird\" var klart innan Kupczyk kom. Kubiak spelade ändå in gitarrerna på nytt så att de passade den nya rösten.",
+      "Videon till \"Sweet Little Justine\" är filmad på Alfred's på Beale Street i Memphis och i Las Vegas."
+    ],
+    "de": [
+      "Chuc Frazier spielte einmal in einem Club, in den nur drei Leute gekommen waren. Die Band stellte Tische auf die Tanzfläche, gab allen dreien Drinks aus und spielte, als wäre der Laden voll. Für ihn einer der besten Abende.",
+      "Vieles von „Firebird“ war fertig, bevor Kupczyk kam. Kubiak spielte die Gitarren trotzdem neu ein, damit sie zur neuen Stimme passten.",
+      "Das Video zu „Sweet Little Justine“ wurde im Alfred's auf der Beale Street in Memphis und in Las Vegas gedreht."
+    ],
+    "pl": [
+      "Chuc Frazier grał kiedyś w klubie, do którego przyszły trzy osoby. Zespół ustawił stoliki na parkiecie, postawił całej trójce drinki i zagrał jak przy pełnej sali. Uważa ten wieczór za jeden z najlepszych.",
+      "Spora część „Firebird” była gotowa, zanim przyszedł Kupczyk. Kubiak i tak nagrał gitary od nowa, żeby pasowały do nowego głosu.",
+      "Teledysk do „Sweet Little Justine” nakręcono w Alfred's przy Beale Street w Memphis i w Las Vegas."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Chuc Frazier",
+        "note": "Stemmen og gitaren på «Pretty Baby», og mannen bak de engelske tekstene."
+      },
+      {
+        "name": "Grzegorz Kupczyk",
+        "note": "Rockstemmen fra Turbo og CETI, foran bandet siden høsten 2024."
+      },
+      {
+        "name": "Bartłomiej Szopiński",
+        "note": "Hammondorgel og piano som gjest på debuten."
+      },
+      {
+        "name": "Maciej Sobczak",
+        "note": "Hot Water-sjefen legger slidegitar på «Kick Your Ass»."
+      }
+    ],
+    "en": [
+      {
+        "name": "Chuc Frazier",
+        "note": "The voice and guitar on \"Pretty Baby\", and the man behind the English lyrics."
+      },
+      {
+        "name": "Grzegorz Kupczyk",
+        "note": "The rock voice of Turbo and CETI, fronting the band since autumn 2024."
+      },
+      {
+        "name": "Bartłomiej Szopiński",
+        "note": "Guest Hammond organ and piano on the debut."
+      },
+      {
+        "name": "Maciej Sobczak",
+        "note": "The Hot Water man plays slide guitar on \"Kick Your Ass\"."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Chuc Frazier",
+        "note": "Rösten och gitarren på \"Pretty Baby\", och mannen bakom de engelska texterna."
+      },
+      {
+        "name": "Grzegorz Kupczyk",
+        "note": "Rockrösten från Turbo och CETI, längst fram i bandet sedan hösten 2024."
+      },
+      {
+        "name": "Bartłomiej Szopiński",
+        "note": "Hammondorgel och piano som gäst på debuten."
+      },
+      {
+        "name": "Maciej Sobczak",
+        "note": "Hot Waters frontman lägger slidegitarr på \"Kick Your Ass\"."
+      }
+    ],
+    "de": [
+      {
+        "name": "Chuc Frazier",
+        "note": "Stimme und Gitarre auf „Pretty Baby“ und der Mann hinter den englischen Texten."
+      },
+      {
+        "name": "Grzegorz Kupczyk",
+        "note": "Die Rockstimme von Turbo und CETI, seit Herbst 2024 am Mikrofon der Band."
+      },
+      {
+        "name": "Bartłomiej Szopiński",
+        "note": "Als Gast an Hammondorgel und Klavier auf dem Debüt."
+      },
+      {
+        "name": "Maciej Sobczak",
+        "note": "Der Kopf von Hot Water spielt Slide-Gitarre auf „Kick Your Ass“."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Chuc Frazier",
+        "note": "Głos i gitara na „Pretty Baby” oraz autor angielskich tekstów."
+      },
+      {
+        "name": "Grzegorz Kupczyk",
+        "note": "Rockowy głos Turbo i CETI, od jesieni 2024 na czele zespołu."
+      },
+      {
+        "name": "Bartłomiej Szopiński",
+        "note": "Gościnnie hammond i fortepian na debiucie."
+      },
+      {
+        "name": "Maciej Sobczak",
+        "note": "Lider Hot Water gra na gitarze slide w „Kick Your Ass”."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "Suwałki Blues Festival"
+      },
+      {
+        "year": "2022",
+        "title": "Årets band og årets debut",
+        "category": "Blues Top Wielkopolski"
+      },
+      {
+        "year": "2023",
+        "title": "Årets band",
+        "category": "Blues Top (Twój Blues)"
+      },
+      {
+        "year": "2025",
+        "title": "Årets album: Firebird",
+        "category": "Blues Top Wielkopolski"
+      }
+    ],
+    "en": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "Suwałki Blues Festival"
+      },
+      {
+        "year": "2022",
+        "title": "Band and Debut of the Year",
+        "category": "Blues Top Wielkopolski"
+      },
+      {
+        "year": "2023",
+        "title": "Band of the Year",
+        "category": "Blues Top (Twój Blues)"
+      },
+      {
+        "year": "2025",
+        "title": "Album of the Year: Firebird",
+        "category": "Blues Top Wielkopolski"
+      }
+    ],
+    "sv": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "Suwałki Blues Festival"
+      },
+      {
+        "year": "2022",
+        "title": "Årets band och årets debut",
+        "category": "Blues Top Wielkopolski"
+      },
+      {
+        "year": "2023",
+        "title": "Årets band",
+        "category": "Blues Top (Twój Blues)"
+      },
+      {
+        "year": "2025",
+        "title": "Årets album: Firebird",
+        "category": "Blues Top Wielkopolski"
+      }
+    ],
+    "de": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "Suwałki Blues Festival"
+      },
+      {
+        "year": "2022",
+        "title": "Band und Debüt des Jahres",
+        "category": "Blues Top Wielkopolski"
+      },
+      {
+        "year": "2023",
+        "title": "Band des Jahres",
+        "category": "Blues Top (Twój Blues)"
+      },
+      {
+        "year": "2025",
+        "title": "Album des Jahres: Firebird",
+        "category": "Blues Top Wielkopolski"
+      }
+    ],
+    "pl": [
+      {
+        "year": "2022",
+        "title": "Grand Prix",
+        "category": "Suwałki Blues Festival"
+      },
+      {
+        "year": "2022",
+        "title": "Zespół i debiut roku",
+        "category": "Blues Top Wielkopolski"
+      },
+      {
+        "year": "2023",
+        "title": "Zespół roku",
+        "category": "Blues Top (Twój Blues)"
+      },
+      {
+        "year": "2025",
+        "title": "Płyta roku: Firebird",
+        "category": "Blues Top Wielkopolski"
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 2022,
+        "title": "Pretty Baby",
+        "label": "Fighters Records",
+        "notes": "Tretten egne låter, spilt inn i april 2022.",
+        "musicians": [
+          {
+            "name": "Chuc Frazier",
+            "instrument": "Vokal, gitar"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Trommer"
+          },
+          {
+            "name": "Bartłomiej Szopiński",
+            "instrument": "Orgel"
+          },
+          {
+            "name": "Maciej Sobczak",
+            "instrument": "Gitar"
+          }
+        ],
+        "youtube_id": "KnfgO0DbWQY",
+        "producer": "Dariusz Nowicki, Robert Fraska",
+        "studio": "MM Studio, Poznań",
+        "chart": "Nr. 1 på Roots Music Reports Blues Rock-liste, februar 2023"
+      },
+      {
+        "year": 2025,
+        "title": "Firebird",
+        "label": "Flower Records",
+        "notes": "Ti låter og en radioversjon. Kupczyks første plate med bandet, og årets album i Blues Top Wielkopolski.",
+        "musicians": [
+          {
+            "name": "Grzegorz Kupczyk",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Łukasz Jakubowicz",
+            "instrument": "Tangenter"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Tomás Díaz",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Trommer"
+          },
+          {
+            "name": "Maciej Zdanowicz",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Urszula Kądziela",
+            "instrument": "Kor"
+          }
+        ],
+        "youtube_id": "9MPTWhO07jU",
+        "producer": "Dariusz Nowicki",
+        "studio": "MM Studio, Poznań"
+      }
+    ],
+    "en": [
+      {
+        "year": 2022,
+        "title": "Pretty Baby",
+        "label": "Fighters Records",
+        "notes": "Thirteen originals, recorded in April 2022.",
+        "musicians": [
+          {
+            "name": "Chuc Frazier",
+            "instrument": "Vocals, guitar"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Drums"
+          },
+          {
+            "name": "Bartłomiej Szopiński",
+            "instrument": "Organ"
+          },
+          {
+            "name": "Maciej Sobczak",
+            "instrument": "Guitar"
+          }
+        ],
+        "youtube_id": "KnfgO0DbWQY",
+        "producer": "Dariusz Nowicki, Robert Fraska",
+        "studio": "MM Studio, Poznań",
+        "chart": "No. 1 on the Roots Music Report Blues Rock chart, February 2023"
+      },
+      {
+        "year": 2025,
+        "title": "Firebird",
+        "label": "Flower Records",
+        "notes": "Ten songs and a radio edit. Kupczyk's first album with the band, and album of the year in Blues Top Wielkopolski.",
+        "musicians": [
+          {
+            "name": "Grzegorz Kupczyk",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Łukasz Jakubowicz",
+            "instrument": "Keyboards"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Tomás Díaz",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Drums"
+          },
+          {
+            "name": "Maciej Zdanowicz",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Urszula Kądziela",
+            "instrument": "Backing vocals"
+          }
+        ],
+        "youtube_id": "9MPTWhO07jU",
+        "producer": "Dariusz Nowicki",
+        "studio": "MM Studio, Poznań"
+      }
+    ],
+    "sv": [
+      {
+        "year": 2022,
+        "title": "Pretty Baby",
+        "label": "Fighters Records",
+        "notes": "Tretton egna låtar, inspelade i april 2022.",
+        "musicians": [
+          {
+            "name": "Chuc Frazier",
+            "instrument": "Sång, gitarr"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Trummor"
+          },
+          {
+            "name": "Bartłomiej Szopiński",
+            "instrument": "Orgel"
+          },
+          {
+            "name": "Maciej Sobczak",
+            "instrument": "Gitarr"
+          }
+        ],
+        "youtube_id": "KnfgO0DbWQY",
+        "producer": "Dariusz Nowicki, Robert Fraska",
+        "studio": "MM Studio, Poznań",
+        "chart": "Etta på Roots Music Reports Blues Rock-lista, februari 2023"
+      },
+      {
+        "year": 2025,
+        "title": "Firebird",
+        "label": "Flower Records",
+        "notes": "Tio låtar och en radioversion. Kupczyks första skiva med bandet, och årets album i Blues Top Wielkopolski.",
+        "musicians": [
+          {
+            "name": "Grzegorz Kupczyk",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Łukasz Jakubowicz",
+            "instrument": "Klaviatur"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Tomás Díaz",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Trummor"
+          },
+          {
+            "name": "Maciej Zdanowicz",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Urszula Kądziela",
+            "instrument": "Kör"
+          }
+        ],
+        "youtube_id": "9MPTWhO07jU",
+        "producer": "Dariusz Nowicki",
+        "studio": "MM Studio, Poznań"
+      }
+    ],
+    "de": [
+      {
+        "year": 2022,
+        "title": "Pretty Baby",
+        "label": "Fighters Records",
+        "notes": "Dreizehn eigene Songs, aufgenommen im April 2022.",
+        "musicians": [
+          {
+            "name": "Chuc Frazier",
+            "instrument": "Gesang, Gitarre"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Schlagzeug"
+          },
+          {
+            "name": "Bartłomiej Szopiński",
+            "instrument": "Orgel"
+          },
+          {
+            "name": "Maciej Sobczak",
+            "instrument": "Gitarre"
+          }
+        ],
+        "youtube_id": "KnfgO0DbWQY",
+        "producer": "Dariusz Nowicki, Robert Fraska",
+        "studio": "MM Studio, Poznań",
+        "chart": "Nr. 1 der Blues-Rock-Charts des Roots Music Report, Februar 2023"
+      },
+      {
+        "year": 2025,
+        "title": "Firebird",
+        "label": "Flower Records",
+        "notes": "Zehn Songs und ein Radio Edit. Kupczyks erstes Album mit der Band und Album des Jahres bei Blues Top Wielkopolski.",
+        "musicians": [
+          {
+            "name": "Grzegorz Kupczyk",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Łukasz Jakubowicz",
+            "instrument": "Keyboards"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Tomás Díaz",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Schlagzeug"
+          },
+          {
+            "name": "Maciej Zdanowicz",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Urszula Kądziela",
+            "instrument": "Backgroundgesang"
+          }
+        ],
+        "youtube_id": "9MPTWhO07jU",
+        "producer": "Dariusz Nowicki",
+        "studio": "MM Studio, Poznań"
+      }
+    ],
+    "pl": [
+      {
+        "year": 2022,
+        "title": "Pretty Baby",
+        "label": "Fighters Records",
+        "notes": "Trzynaście własnych utworów, nagranych w kwietniu 2022.",
+        "musicians": [
+          {
+            "name": "Chuc Frazier",
+            "instrument": "Śpiew, gitara"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Perkusja"
+          },
+          {
+            "name": "Bartłomiej Szopiński",
+            "instrument": "Organy"
+          },
+          {
+            "name": "Maciej Sobczak",
+            "instrument": "Gitara"
+          }
+        ],
+        "youtube_id": "KnfgO0DbWQY",
+        "producer": "Dariusz Nowicki, Robert Fraska",
+        "studio": "MM Studio, Poznań",
+        "chart": "Nr 1 na liście Blues Rock Roots Music Report, luty 2023"
+      },
+      {
+        "year": 2025,
+        "title": "Firebird",
+        "label": "Flower Records",
+        "notes": "Dziesięć utworów i wersja radiowa. Pierwsza płyta z Kupczykiem i płyta roku w Blues Top Wielkopolski.",
+        "musicians": [
+          {
+            "name": "Grzegorz Kupczyk",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Wojciech Kubiak",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Łukasz Jakubowicz",
+            "instrument": "Instrumenty klawiszowe"
+          },
+          {
+            "name": "Robert Fraska",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Tomás Díaz",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Dariusz Nowicki",
+            "instrument": "Perkusja"
+          },
+          {
+            "name": "Maciej Zdanowicz",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Urszula Kądziela",
+            "instrument": "Chórki"
+          }
+        ],
+        "youtube_id": "9MPTWhO07jU",
+        "producer": "Dariusz Nowicki",
+        "studio": "MM Studio, Poznań"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Dancing In The Night",
+      "youtube_id": "Fxw9XGXYijk",
+      "channel": "Blues Fighters"
+    },
+    {
+      "kind": "more",
+      "title": "First Kiss (live, European Blues Challenge 2023)",
+      "youtube_id": "58vW-dvPnpE",
+      "channel": "Blues Fighters"
+    },
+    {
+      "kind": "more",
+      "title": "I Wanna Marry You (live, Jimiway Blues Festival 2022)",
+      "youtube_id": "9p8F-m-j9XE",
+      "channel": "Blues Fighters"
+    },
+    {
+      "kind": "more",
+      "title": "Blues Fighters (live, Jesień z Bluesem 2022)",
+      "youtube_id": "lpoXpNJTP3w",
+      "channel": "bluesonlinePL"
+    },
+    {
+      "kind": "more",
+      "title": "All Along the Watchtower & Hear My Train A Comin' (live)",
+      "youtube_id": "USnaf0PFOSc",
+      "channel": "Blues Fighters"
+    },
+    {
+      "kind": "more",
+      "title": "What Is Love",
+      "youtube_id": "-D1Azx4jz-0",
+      "channel": "Blues Fighters"
+    },
+    {
+      "kind": "more",
+      "title": "Sweet Little Justine",
+      "youtube_id": "KnfgO0DbWQY",
+      "channel": "Blues Fighters"
+    },
+    {
+      "kind": "more",
+      "title": "Trouble (feat. Anna Chwałczyńska)",
+      "youtube_id": "VS55VOj5aZo",
+      "channel": "Blues Fighters"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Firebird",
+      "youtube_id": "9MPTWhO07jU",
+      "channel": "Blues Fighters"
+    },
+    {
+      "title": "Make Love In Town",
+      "youtube_id": "oNYhr7YNdaU",
+      "channel": "Blues Fighters"
+    },
+    {
+      "title": "Stay With Me",
+      "youtube_id": "emEgbDsNI4U",
+      "channel": "Blues Fighters"
+    },
+    {
+      "title": "I'm Drowning Baby",
+      "youtube_id": "PlDfZkMeLMM",
+      "channel": "Blues Fighters"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Q&A with Blues Fighters — Blues.Gr",
+      "url": "https://blues.gr/profiles/blogs/q-a-with-polish-band-of-blues-fighters-musicians-with-considerabl"
+    },
+    {
+      "title": "Pretty Baby — Discogs",
+      "url": "https://www.discogs.com/release/23843168-Blues-Fighters-Pretty-Baby"
+    },
+    {
+      "title": "Blues Fighters — Interia Muzyka",
+      "url": "https://muzyka.interia.pl/rock/news-blues-fighters-powracaja-z-nowym-albumem-do-skladu-dolaczyl,nId,21827284"
+    },
+    {
+      "title": "Blues Fighters & Grzegorz Kupczyk — Cantara Music",
+      "url": "https://cantaramusic.pl/wywiad/blues-fighters-grzegorz-kupczyk"
+    },
+    {
+      "title": "Firebird Tour — Stage24",
+      "url": "https://stage24.pl/wydarzenia/blues-fighters-yogi-klub-i-restauracja-7093"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Blues+Fighters"
+    }
+  ],
+  "related_slugs": [
+    "hot-water",
+    "two-timer",
+    "vibe-brothers-band",
+    "jimi-hendrix"
+  ],
+  "booking_info": {
+    "booking_agency": null,
+    "agent_name": null,
+    "booking_email": "darekpoznan@tlen.pl",
+    "booking_phone": "+48 792 399 441",
+    "booking_url": "https://www.facebook.com/BluesFighters",
+    "source_url": "https://www.youtube.com/watch?v=KnfgO0DbWQY",
+    "note": "Management og booking, oppgitt på bandets egen YouTube-kanal."
+  }
+}

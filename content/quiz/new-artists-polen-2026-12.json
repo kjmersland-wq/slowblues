@@ -1,0 +1,366 @@
+[
+ {
+  "id": "mc-ny-krakow-street-band",
+  "slug": "krakow-street-band",
+  "difficulty": "medium",
+  "q": [
+   "Hvor begynte Kraków Street Band å spille i 2014?",
+   "Where did Kraków Street Band start playing in 2014?",
+   "Var började Kraków Street Band spela 2014?",
+   "Wo begann Kraków Street Band 2014 zu spielen?",
+   "Gdzie w 2014 roku zaczynał grać Kraków Street Band?"
+  ],
+  "o": [
+   [
+    "I en kirke i Warszawa",
+    "På torget i Kraków",
+    "På en elvebåt",
+    "I en saltgruve"
+   ],
+   [
+    "In a church in Warsaw",
+    "On Kraków's market square",
+    "On a river boat",
+    "In a salt mine"
+   ],
+   [
+    "I en kyrka i Warszawa",
+    "På torget i Kraków",
+    "På en flodbåt",
+    "I en saltgruva"
+   ],
+   [
+    "In einer Warschauer Kirche",
+    "Auf dem Krakauer Marktplatz",
+    "Auf einem Flussschiff",
+    "In einem Salzbergwerk"
+   ],
+   [
+    "W warszawskim kościele",
+    "Na krakowskim Rynku",
+    "Na statku rzecznym",
+    "W kopalni soli"
+   ]
+  ],
+  "ci": 1,
+  "e": [
+   "Gatefolket likte det så godt at de betalte for den første plata.",
+   "The street crowd liked it so much that they paid for the first record.",
+   "Gatufolket gillade det så mycket att de betalade den första skivan.",
+   "Dem Straßenpublikum gefiel es so gut, dass es die erste Platte bezahlte.",
+   "Ulicznej publiczności spodobało się tak, że zapłaciła za pierwszą płytę."
+  ]
+ },
+ {
+  "id": "mc-ny-bart-sosnowski",
+  "slug": "bart-sosnowski",
+  "difficulty": "medium",
+  "q": [
+   "Hva het Bart Sosnowskis album fra 2018, spilt inn med utstyr som fikk plass i reisebagasjen?",
+   "What was Bart Sosnowski's 2018 album, recorded on gear that fitted in his travel bag?",
+   "Vad hette Bart Sosnowskis album från 2018, inspelat med utrustning som fick plats i resväskan?",
+   "Wie hieß Bart Sosnowskis Album von 2018, aufgenommen mit Technik, die ins Reisegepäck passte?",
+   "Jaki tytuł nosi album Barta Sosnowskiego z 2018 roku, nagrany na sprzęcie, który zmieścił się w torbie?"
+  ],
+  "o": [
+   [
+    "The Suitcase Sessions",
+    "Backpack Blues",
+    "The Hand Luggage Studio",
+    "Carry-On Songs"
+   ],
+   [
+    "The Suitcase Sessions",
+    "Backpack Blues",
+    "The Hand Luggage Studio",
+    "Carry-On Songs"
+   ],
+   [
+    "The Suitcase Sessions",
+    "Backpack Blues",
+    "The Hand Luggage Studio",
+    "Carry-On Songs"
+   ],
+   [
+    "The Suitcase Sessions",
+    "Backpack Blues",
+    "The Hand Luggage Studio",
+    "Carry-On Songs"
+   ],
+   [
+    "The Suitcase Sessions",
+    "Backpack Blues",
+    "The Hand Luggage Studio",
+    "Carry-On Songs"
+   ]
+  ],
+  "ci": 2,
+  "e": [
+   "En billig laptop og en lånt mikrofon var nok. Resten gjorde stemmen.",
+   "A cheap laptop and a borrowed microphone were enough. The voice did the rest.",
+   "En billig laptop och en lånad mikrofon räckte. Resten skötte rösten.",
+   "Ein billiger Laptop und ein geliehenes Mikrofon genügten. Den Rest erledigte die Stimme.",
+   "Wystarczyły tani laptop i pożyczony mikrofon. Resztę zrobił głos."
+  ]
+ },
+ {
+  "id": "mc-ny-vibe-brothers-band",
+  "slug": "vibe-brothers-band",
+  "difficulty": "hard",
+  "q": [
+   "Hva vant Vibe Brothers Band på sin aller første konsert i 2022?",
+   "What did Vibe Brothers Band win at their very first concert in 2022?",
+   "Vad vann Vibe Brothers Band på sin allra första konsert 2022?",
+   "Was gewann die Vibe Brothers Band bei ihrem allerersten Konzert 2022?",
+   "Co Vibe Brothers Band wygrał na swoim pierwszym koncercie w 2022 roku?"
+  ],
+  "o": [
+   [
+    "Konkurransen på BLusowo",
+    "Rawa Blues",
+    "European Blues Challenge",
+    "Must Be The Music"
+   ],
+   [
+    "The BLusowo competition",
+    "Rawa Blues",
+    "European Blues Challenge",
+    "Must Be The Music"
+   ],
+   [
+    "Tävlingen på BLusowo",
+    "Rawa Blues",
+    "European Blues Challenge",
+    "Must Be The Music"
+   ],
+   [
+    "Den Wettbewerb bei BLusowo",
+    "Rawa Blues",
+    "European Blues Challenge",
+    "Must Be The Music"
+   ],
+   [
+    "Konkurs na BLusowie",
+    "Rawa Blues",
+    "European Blues Challenge",
+    "Must Be The Music"
+   ]
+  ],
+  "ci": 0,
+  "e": [
+   "Det pøsregnet, men prisen ble delt ut likevel.",
+   "It was pouring down, but the prize was handed out anyway.",
+   "Det ösregnade, men priset delades ut ändå.",
+   "Es goss in Strömen, aber der Preis wurde trotzdem überreicht.",
+   "Lało jak z cebra, ale nagrodę i tak wręczono."
+  ]
+ },
+ {
+  "id": "mc-ny-onus-blues",
+  "slug": "onus-blues",
+  "difficulty": "medium",
+  "q": [
+   "Hvilket instrument spiller Jacek Szuła, stifteren av Onus Blues?",
+   "Which instrument does Jacek Szuła, founder of Onus Blues, play?",
+   "Vilket instrument spelar Jacek Szuła, grundaren av Onus Blues?",
+   "Welches Instrument spielt Jacek Szuła, der Gründer von Onus Blues?",
+   "Na jakim instrumencie gra Jacek Szuła, założyciel Onus Blues?"
+  ],
+  "o": [
+   [
+    "Trommer",
+    "Bass",
+    "Orgel",
+    "Munnspill"
+   ],
+   [
+    "Drums",
+    "Bass",
+    "Organ",
+    "Harmonica"
+   ],
+   [
+    "Trummor",
+    "Bas",
+    "Orgel",
+    "Munspel"
+   ],
+   [
+    "Schlagzeug",
+    "Bass",
+    "Orgel",
+    "Mundharmonika"
+   ],
+   [
+    "Perkusja",
+    "Bas",
+    "Organy",
+    "Harmonijka"
+   ]
+  ],
+  "ci": 3,
+  "e": [
+   "Han ble årets munnspiller i Polen i 2025, og bandet ble årets band.",
+   "He was Poland's harmonica player of the year in 2025, and the band was band of the year.",
+   "Han blev årets munspelare i Polen 2025, och bandet blev årets band.",
+   "Er war 2025 Polens Mundharmonikaspieler des Jahres, und die Band war Band des Jahres.",
+   "Został harmonijkarzem roku 2025, a zespół zespołem roku."
+  ]
+ },
+ {
+  "id": "mc-ny-lady-bird",
+  "slug": "lady-bird",
+  "difficulty": "medium",
+  "q": [
+   "Hva betyr tittelen «Leć wysoko», EP-en Lady Bird ga ut i 2025?",
+   "What does \"Leć wysoko\", the title of Lady Bird's 2025 EP, mean?",
+   "Vad betyder \"Leć wysoko\", titeln på Lady Birds ep från 2025?",
+   "Was bedeutet „Leć wysoko“, der Titel der EP von Lady Bird aus dem Jahr 2025?",
+   "Jak przetłumaczyć na angielski tytuł EP-ki Lady Bird „Leć wysoko”?"
+  ],
+  "o": [
+   [
+    "Fly høyt",
+    "Syng lavt",
+    "Kom hjem",
+    "Dans sakte"
+   ],
+   [
+    "Fly high",
+    "Sing low",
+    "Come home",
+    "Dance slowly"
+   ],
+   [
+    "Flyg högt",
+    "Sjung lågt",
+    "Kom hem",
+    "Dansa sakta"
+   ],
+   [
+    "Flieg hoch",
+    "Sing leise",
+    "Komm heim",
+    "Tanz langsam"
+   ],
+   [
+    "Fly high",
+    "Sing low",
+    "Come home",
+    "Dance slowly"
+   ]
+  ],
+  "ci": 0,
+  "e": [
+   "Med det navnet skulle det bare mangle.",
+   "With a name like that, what else would you expect?",
+   "Med det namnet vore annat konstigt.",
+   "Bei dem Namen kein Wunder.",
+   "Z taką nazwą zespołu nie mogło być inaczej."
+  ]
+ },
+ {
+  "id": "mc-ny-red-chirowski-pan-wydro",
+  "slug": "red-chirowski-pan-wydro",
+  "difficulty": "hard",
+  "q": [
+   "Hvilken renessansedikter gjorde Red. Chirowski & Pan Wydro om til bluesmannen John Blackwood Lovenowsky?",
+   "Which Renaissance poet did Red. Chirowski & Pan Wydro turn into the bluesman John Blackwood Lovenowsky?",
+   "Vilken renässansdiktare gjorde Red. Chirowski & Pan Wydro om till bluesmannen John Blackwood Lovenowsky?",
+   "Welchen Renaissancedichter machten Red. Chirowski & Pan Wydro zum Bluesmann John Blackwood Lovenowsky?",
+   "Którego poetę Red. Chirowski & Pan Wydro zamienili w bluesmana Johna Blackwooda Lovenowsky'ego?"
+  ],
+  "o": [
+   [
+    "Mikołaj Rej",
+    "Jan Kochanowski",
+    "Juliusz Słowacki",
+    "Cyprian Norwid"
+   ],
+   [
+    "Mikołaj Rej",
+    "Jan Kochanowski",
+    "Juliusz Słowacki",
+    "Cyprian Norwid"
+   ],
+   [
+    "Mikołaj Rej",
+    "Jan Kochanowski",
+    "Juliusz Słowacki",
+    "Cyprian Norwid"
+   ],
+   [
+    "Mikołaj Rej",
+    "Jan Kochanowski",
+    "Juliusz Słowacki",
+    "Cyprian Norwid"
+   ],
+   [
+    "Mikołaj Rej",
+    "Jan Kochanowski",
+    "Juliusz Słowacki",
+    "Cyprian Norwid"
+   ]
+  ],
+  "ci": 1,
+  "e": [
+   "Kochanowski bodde i Czarnolas, som kan leses som svart skog. Blackwood, altså.",
+   "Kochanowski lived at Czarnolas, which can be read as black wood. Blackwood, in other words.",
+   "Kochanowski bodde i Czarnolas, som kan läsas som svart skog. Blackwood, alltså.",
+   "Kochanowski lebte in Czarnolas, was man als schwarzer Wald lesen kann. Also Blackwood.",
+   "Jan z Czarnolasu, czyli Blackwood. Proste."
+  ]
+ },
+ {
+  "id": "mc-ny-paulina-golebiowska",
+  "slug": "paulina-golebiowska",
+  "difficulty": "medium",
+  "q": [
+   "Hvilken Willie Dixon-låt sang Paulina Gołębiowska på blindaudition i The Voice of Poland i 2021?",
+   "Which Willie Dixon song did Paulina Gołębiowska sing at her blind audition for The Voice of Poland in 2021?",
+   "Vilken Willie Dixon-låt sjöng Paulina Gołębiowska på sin blinda audition i The Voice of Poland 2021?",
+   "Welchen Willie-Dixon-Song sang Paulina Gołębiowska 2021 bei ihrer Blind Audition in The Voice of Poland?",
+   "Którą piosenkę Willie'ego Dixona Paulina Gołębiowska zaśpiewała na przesłuchaniach w ciemno w The Voice of Poland w 2021 roku?"
+  ],
+  "o": [
+   [
+    "Spoonful",
+    "Little Red Rooster",
+    "I Just Want to Make Love to You",
+    "Hoochie Coochie Man"
+   ],
+   [
+    "Spoonful",
+    "Little Red Rooster",
+    "I Just Want to Make Love to You",
+    "Hoochie Coochie Man"
+   ],
+   [
+    "Spoonful",
+    "Little Red Rooster",
+    "I Just Want to Make Love to You",
+    "Hoochie Coochie Man"
+   ],
+   [
+    "Spoonful",
+    "Little Red Rooster",
+    "I Just Want to Make Love to You",
+    "Hoochie Coochie Man"
+   ],
+   [
+    "Spoonful",
+    "Little Red Rooster",
+    "I Just Want to Make Love to You",
+    "Hoochie Coochie Man"
+   ]
+  ],
+  "ci": 2,
+  "e": [
+   "Klippet er sett over 200 000 ganger, og det er lett å forstå.",
+   "The clip has been seen more than 200,000 times, and it's easy to see why.",
+   "Klippet har setts över 200 000 gånger, och det är lätt att förstå.",
+   "Der Clip wurde über 200.000 Mal angesehen, und das versteht man sofort.",
+   "Nagranie obejrzano ponad 200 tysięcy razy i trudno się dziwić."
+  ]
+ }
+]

@@ -1,0 +1,838 @@
+{
+  "slug": "onus-blues",
+  "name": "Onus Blues",
+  "tag": "Modern",
+  "era": "Modern Era",
+  "region": "Europe",
+  "country": "Poland",
+  "base_path": "/artists",
+  "img": null,
+  "image_credit": null,
+  "styles": [
+    "Blues Rock",
+    "Electric Blues"
+  ],
+  "labels": [
+    "Self-released"
+  ],
+  "instruments_simple": [
+    "Harmonica",
+    "Vocals",
+    "Guitar",
+    "Bass",
+    "Drums"
+  ],
+  "active_years": "2022–present",
+  "origin": "Radlin, Poland",
+  "website_url": "https://onusblues.bandcamp.com/",
+  "facebook_url": "https://www.facebook.com/onusbluesband/",
+  "short": "Silesian blues rock with the harp up front and coal dust in the amp. Poland's band of the year 2025.",
+  "short_no": "Schlesisk bluesrock med munnspillet foran og kullstøv i forsterkeren. Årets band i Polen 2025.",
+  "biography_no": "Radlin ligger i Schlesien, der folk har gravd kull i generasjoner. Der vet de hva tungt arbeid er, og kanskje er det derfor bluesen trives så godt. I 2022 samlet munnspilleren Jacek Szuła fire karer rundt seg, og Onus Blues var født.\n\nDet gikk fort. I april 2023 satt de i studio hos Polskie Radio Lublin, og i oktober sto de på scenen i Spodek i Katowice, den store hallen som ser ut som en flygende tallerken, under Rawa Blues Festival. De var ett år gamle. Noen band bruker ett år på å bli enige om navnet.\n\nDebuten «My Lonely Blues» kom i april 2024, og tittellåta er sju minutter med langsom hjertesorg. Krzysztof Wyrzykowski synger, Sylwiusz Krakowczyk legger gitaren tett på, og Roman Szonowski og Nikodem Piekut holder huset stående. «Evenly» fulgte høsten 2025, og da leserne av Twój Blues stemte for året, ble Onus Blues årets band og Szuła årets munnspiller.\n\nDe glemmer heller ikke hvem som gikk foran. «Graj, nie żałuj strun» av Tadeusz Nalepa spiller de med hatten i hånda og foten på gasspedalen. Sett på «My Lonely Blues» når huset er stille, og la munnspillet ta seg av resten.",
+  "influence_no": "De har gitt munnspillet plassen foran i polsk bluesrock igjen, og de viser unge band at Schlesien fortsatt er blueslandet.",
+  "seo_description_no": "Onus Blues: Schlesisk bluesrock med munnspillet foran og kullstøv i forsterkeren. Årets band i Polen 2025. Les historien, se videoene og gå gjennom platene.",
+  "short_en": "Silesian blues rock with the harp up front and coal dust in the amp. Poland's band of the year 2025.",
+  "biography_en": "Radlin lies in Silesia, where people have dug coal for generations. They know what hard work is down there, and maybe that's why the blues feels so at home. In 2022 harmonica player Jacek Szuła gathered four fellows around him, and Onus Blues was born.\n\nThings moved fast. In April 2023 they were in the studio at Polskie Radio Lublin, and in October they stood on stage at Spodek in Katowice, the big arena that looks like a flying saucer, during the Rawa Blues Festival. They were a year old. Some bands spend a year agreeing on the name.\n\nThe debut \"My Lonely Blues\" came in April 2024, and the title track is seven minutes of slow heartache. Krzysztof Wyrzykowski sings, Sylwiusz Krakowczyk keeps the guitar close, and Roman Szonowski and Nikodem Piekut keep the house standing. \"Evenly\" followed in the autumn of 2025, and when the readers of Twój Blues voted on the year, Onus Blues became band of the year and Szuła harmonica player of the year.\n\nThey don't forget who walked ahead of them either. They play Tadeusz Nalepa's \"Graj, nie żałuj strun\" with hat in hand and a foot on the gas. Put on \"My Lonely Blues\" when the house is quiet, and let the harp take care of the rest.",
+  "influence_en": "They've put the harmonica back up front in Polish blues rock, and they show young bands that Silesia is still blues country.",
+  "seo_description_en": "Onus Blues: Silesian blues rock with the harp up front and coal dust in the amp. Poland's band of the year 2025.",
+  "short_sv": "Schlesisk bluesrock med munspelet längst fram och koldamm i förstärkaren. Årets band i Polen 2025.",
+  "biography_sv": "Radlin ligger i Schlesien, där folk har brutit kol i generationer. Där vet man vad tungt arbete är, och kanske är det därför bluesen trivs så bra. 2022 samlade munspelaren Jacek Szuła fyra killar omkring sig, och Onus Blues var fött.\n\nDet gick fort. I april 2023 satt de i studion hos Polskie Radio Lublin, och i oktober stod de på scenen i Spodek i Katowice, den stora arenan som ser ut som ett flygande tefat, under Rawa Blues Festival. De var ett år gamla. En del band behöver ett år för att enas om namnet.\n\nDebuten \"My Lonely Blues\" kom i april 2024, och titellåten är sju minuter långsam hjärtesorg. Krzysztof Wyrzykowski sjunger, Sylwiusz Krakowczyk lägger gitarren tätt intill, och Roman Szonowski och Nikodem Piekut håller huset stående. \"Evenly\" följde hösten 2025, och när läsarna av Twój Blues röstade om året blev Onus Blues årets band och Szuła årets munspelare.\n\nDe glömmer inte heller vilka som gick före. Tadeusz Nalepas \"Graj, nie żałuj strun\" spelar de med hatten i hand och foten på gasen. Sätt på \"My Lonely Blues\" när huset är tyst, och låt munspelet sköta resten.",
+  "influence_sv": "De har gett munspelet platsen längst fram i polsk bluesrock igen, och de visar unga band att Schlesien fortfarande är bluesland.",
+  "seo_description_sv": "Onus Blues: Schlesisk bluesrock med munspelet längst fram och koldamm i förstärkaren. Årets band i Polen 2025. Läs historien, se videorna och gå igenom skivorna.",
+  "short_de": "Schlesischer Bluesrock mit der Harp vorneweg und Kohlenstaub im Verstärker. Polens Band des Jahres 2025.",
+  "biography_de": "Radlin liegt in Schlesien, wo die Leute seit Generationen Kohle fördern. Dort weiß man, was harte Arbeit ist, und vielleicht fühlt sich der Blues deshalb so wohl. 2022 scharte der Mundharmonikaspieler Jacek Szuła vier Mann um sich, und Onus Blues war geboren.\n\nEs ging schnell. Im April 2023 saßen sie im Studio von Polskie Radio Lublin, im Oktober standen sie beim Rawa Blues Festival auf der Bühne des Spodek in Kattowitz, jener großen Halle, die wie eine fliegende Untertasse aussieht. Da waren sie ein Jahr alt. Manche Bands brauchen ein Jahr, um sich auf den Namen zu einigen.\n\nDas Debüt „My Lonely Blues“ kam im April 2024, und das Titelstück ist sieben Minuten langsamer Herzschmerz. Krzysztof Wyrzykowski singt, Sylwiusz Krakowczyk bleibt mit der Gitarre dicht dran, und Roman Szonowski und Nikodem Piekut halten das Haus aufrecht. Im Herbst 2025 folgte „Evenly“, und als die Leser von Twój Blues über das Jahr abstimmten, wurde Onus Blues Band des Jahres und Szuła Mundharmonikaspieler des Jahres.\n\nSie vergessen auch nicht, wer vor ihnen ging. Tadeusz Nalepas „Graj, nie żałuj strun“ spielen sie mit dem Hut in der Hand und dem Fuß auf dem Gas. Leg „My Lonely Blues“ auf, wenn es im Haus still ist, und überlass den Rest der Harp.",
+  "influence_de": "Sie haben der Mundharmonika im polnischen Bluesrock wieder den Platz ganz vorn gegeben und zeigen jungen Bands, dass Schlesien noch immer Bluesland ist.",
+  "seo_description_de": "Onus Blues: Schlesischer Bluesrock mit der Harp vorneweg und Kohlenstaub im Verstärker. Polens Band des Jahres 2025. Die Geschichte, die Videos und die Platten.",
+  "short_pl": "Śląski blues-rock z harmonijką na przedzie i węglowym pyłem we wzmacniaczu. Zespół roku 2025 w Polsce.",
+  "biography_pl": "Radlin leży na Śląsku, gdzie od pokoleń fedruje się węgiel. Tam wiedzą, co to ciężka robota, i może dlatego blues czuje się tam jak u siebie. W 2022 roku harmonijkarz Jacek Szuła zebrał wokół siebie czterech chłopaków i tak narodził się Onus Blues.\n\nPoszło szybko. W kwietniu 2023 siedzieli w studiu Polskiego Radia Lublin, a w październiku stali na scenie katowickiego Spodka podczas Rawa Blues Festival. Mieli rok. Niektóre zespoły potrzebują roku, żeby uzgodnić nazwę.\n\nDebiut „My Lonely Blues” wyszedł w kwietniu 2024, a utwór tytułowy to siedem minut powolnego smutku. Krzysztof Wyrzykowski śpiewa, Sylwiusz Krakowczyk trzyma gitarę blisko głosu, a Roman Szonowski i Nikodem Piekut pilnują, żeby dom się nie zawalił. Jesienią 2025 roku przyszła płyta „Evenly”, a gdy czytelnicy „Twojego Bluesa” podsumowali rok, Onus Blues został zespołem roku, a Szuła harmonijkarzem roku.\n\nNie zapominają też, kto szedł przodem. „Graj, nie żałuj strun” Tadeusza Nalepy grają z czapką w ręku i nogą na gazie. Włącz „My Lonely Blues”, kiedy w domu jest cicho, a resztą niech zajmie się harmonijka.",
+  "influence_pl": "Oddali harmonijce miejsce na przedzie polskiego blues-rocka i pokazują młodym zespołom, że Śląsk wciąż jest krainą bluesa.",
+  "seo_description_pl": "Onus Blues: Śląski blues-rock z harmonijką na przedzie i węglowym pyłem we wzmacniaczu. Zespół roku 2025 w Polsce. Historia, wideo i przegląd płyt.",
+  "signature_songs": [
+    "My Lonely Blues",
+    "Candles in Heaven",
+    "Black Umbrellas",
+    "La Fruta Madura",
+    "Graj, nie żałuj strun"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "My Lonely Blues",
+      "Candles in Heaven",
+      "Black Umbrellas",
+      "La Fruta Madura",
+      "Graj, nie żałuj strun"
+    ],
+    "en": [
+      "My Lonely Blues",
+      "Candles in Heaven",
+      "Black Umbrellas",
+      "La Fruta Madura",
+      "Graj, nie żałuj strun"
+    ],
+    "sv": [
+      "My Lonely Blues",
+      "Candles in Heaven",
+      "Black Umbrellas",
+      "La Fruta Madura",
+      "Graj, nie żałuj strun"
+    ],
+    "de": [
+      "My Lonely Blues",
+      "Candles in Heaven",
+      "Black Umbrellas",
+      "La Fruta Madura",
+      "Graj, nie żałuj strun"
+    ],
+    "pl": [
+      "My Lonely Blues",
+      "Candles in Heaven",
+      "Black Umbrellas",
+      "La Fruta Madura",
+      "Graj, nie żałuj strun"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Tadeusz Nalepa",
+      "B.B. King",
+      "Jimi Hendrix",
+      "Schlesisk blues"
+    ],
+    "en": [
+      "Tadeusz Nalepa",
+      "B.B. King",
+      "Jimi Hendrix",
+      "Silesian blues"
+    ],
+    "sv": [
+      "Tadeusz Nalepa",
+      "B.B. King",
+      "Jimi Hendrix",
+      "Schlesisk blues"
+    ],
+    "de": [
+      "Tadeusz Nalepa",
+      "B.B. King",
+      "Jimi Hendrix",
+      "Schlesischer Blues"
+    ],
+    "pl": [
+      "Tadeusz Nalepa",
+      "B.B. King",
+      "Jimi Hendrix",
+      "Śląski blues"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "2022: Jacek Szuła stifter bandet i Radlin.",
+      "2023: Spiller i Spodek under Rawa Blues Festival.",
+      "2024: Debuten «My Lonely Blues».",
+      "2025: «Evenly», og årets band i Blues Top."
+    ],
+    "en": [
+      "2022: Jacek Szuła forms the band in Radlin.",
+      "2023: Play Spodek during the Rawa Blues Festival.",
+      "2024: The debut \"My Lonely Blues\".",
+      "2025: \"Evenly\", and band of the year in Blues Top."
+    ],
+    "sv": [
+      "2022: Jacek Szuła bildar bandet i Radlin.",
+      "2023: Spelar i Spodek under Rawa Blues Festival.",
+      "2024: Debuten \"My Lonely Blues\".",
+      "2025: \"Evenly\", och årets band i Blues Top."
+    ],
+    "de": [
+      "2022: Jacek Szuła gründet die Band in Radlin.",
+      "2023: Auftritt im Spodek beim Rawa Blues Festival.",
+      "2024: Das Debüt „My Lonely Blues“.",
+      "2025: „Evenly“ und Band des Jahres bei Blues Top."
+    ],
+    "pl": [
+      "2022: Jacek Szuła zakłada zespół w Radlinie.",
+      "2023: Grają w Spodku na Rawa Blues Festival.",
+      "2024: Debiut „My Lonely Blues”.",
+      "2025: „Evenly” i tytuł zespołu roku w Blues Top."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "I Blues Top 2025 havnet fire av fem medlemmer på topp seks på hvert sitt instrument, og munnspillet vant. Den femte, vokalisten, ble nummer to.",
+      "De har laget sin egen «Zegarmistrz światła», Tadeusz Woźniaks gamle klassiker, både på polsk og på engelsk som «The Watchmaker»."
+    ],
+    "en": [
+      "In Blues Top 2025, harp, guitar, bass and drums all made the top six in their categories, and the harp won. The singer came second.",
+      "They've made their own \"Zegarmistrz światła\", Tadeusz Woźniak's old classic, both in Polish and in English as \"The Watchmaker\"."
+    ],
+    "sv": [
+      "I Blues Top 2025 hamnade munspel, gitarr, bas och trummor alla på topp sex i sina klasser, och munspelet vann. Sångaren blev tvåa.",
+      "De har gjort sin egen \"Zegarmistrz światła\", Tadeusz Woźniaks gamla klassiker, både på polska och på engelska som \"The Watchmaker\"."
+    ],
+    "de": [
+      "Bei Blues Top 2025 landeten Harp, Gitarre, Bass und Schlagzeug alle unter den ersten sechs ihrer Kategorien, und die Harp gewann. Der Sänger wurde Zweiter.",
+      "Sie haben „Zegarmistrz światła“, den alten Klassiker von Tadeusz Woźniak, neu gespielt, auf Polnisch und als „The Watchmaker“ auf Englisch."
+    ],
+    "pl": [
+      "W Blues Top 2025 harmonijka, gitara, bas i perkusja zmieściły się w pierwszej szóstce swoich kategorii, a harmonijka wygrała. Wokalista był drugi.",
+      "Nagrali po swojemu „Zegarmistrza światła” Tadeusza Woźniaka, po polsku i po angielsku jako „The Watchmaker”."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Jacek Szuła",
+        "note": "Stifteren og munnspillet. Årets munnspiller i Polen 2025."
+      },
+      {
+        "name": "Sławek Piekut",
+        "note": "Ekstra perkusjon når det trengs mer driv."
+      }
+    ],
+    "en": [
+      {
+        "name": "Jacek Szuła",
+        "note": "The founder and the harp. Poland's harmonica player of the year 2025."
+      },
+      {
+        "name": "Sławek Piekut",
+        "note": "Extra percussion when more drive is needed."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Jacek Szuła",
+        "note": "Grundaren och munspelet. Årets munspelare i Polen 2025."
+      },
+      {
+        "name": "Sławek Piekut",
+        "note": "Extra slagverk när det behövs mer driv."
+      }
+    ],
+    "de": [
+      {
+        "name": "Jacek Szuła",
+        "note": "Gründer und Harp. Polens Mundharmonikaspieler des Jahres 2025."
+      },
+      {
+        "name": "Sławek Piekut",
+        "note": "Zusätzliche Percussion, wenn mehr Schub gebraucht wird."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Jacek Szuła",
+        "note": "Założyciel i harmonijka. Harmonijkarz roku 2025."
+      },
+      {
+        "name": "Sławek Piekut",
+        "note": "Dodatkowa perkusja, gdy potrzeba więcej napędu."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [
+      {
+        "year": "2023",
+        "title": "Laureat",
+        "category": "Rawa Blues Festival"
+      },
+      {
+        "year": "2025",
+        "title": "Årets band",
+        "category": "Blues Top (Twój Blues)"
+      }
+    ],
+    "en": [
+      {
+        "year": "2023",
+        "title": "Laureate",
+        "category": "Rawa Blues Festival"
+      },
+      {
+        "year": "2025",
+        "title": "Band of the Year",
+        "category": "Blues Top (Twój Blues)"
+      }
+    ],
+    "sv": [
+      {
+        "year": "2023",
+        "title": "Pristagare",
+        "category": "Rawa Blues Festival"
+      },
+      {
+        "year": "2025",
+        "title": "Årets band",
+        "category": "Blues Top (Twój Blues)"
+      }
+    ],
+    "de": [
+      {
+        "year": "2023",
+        "title": "Preisträger",
+        "category": "Rawa Blues Festival"
+      },
+      {
+        "year": "2025",
+        "title": "Band des Jahres",
+        "category": "Blues Top (Twój Blues)"
+      }
+    ],
+    "pl": [
+      {
+        "year": "2023",
+        "title": "Laureat",
+        "category": "Rawa Blues Festival"
+      },
+      {
+        "year": "2025",
+        "title": "Zespół roku",
+        "category": "Blues Top (Twój Blues)"
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 2024,
+        "title": "My Lonely Blues",
+        "label": "Self-released",
+        "notes": "Elleve låter, og tittellåta er blitt visittkortet.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": "r3vGmqRzcH8"
+      },
+      {
+        "year": 2024,
+        "title": "La Fruta Madura (single)",
+        "label": "Self-released",
+        "notes": "Singelen mellom platene.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": "TwI70-u9_GI"
+      },
+      {
+        "year": 2025,
+        "title": "Evenly",
+        "label": "Self-released",
+        "notes": "Nummer to blant årets plater i Blues Top 2025.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Munnspill"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "en": [
+      {
+        "year": 2024,
+        "title": "My Lonely Blues",
+        "label": "Self-released",
+        "notes": "Eleven songs, and the title track has become their calling card.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": "r3vGmqRzcH8"
+      },
+      {
+        "year": 2024,
+        "title": "La Fruta Madura (single)",
+        "label": "Self-released",
+        "notes": "The single between the albums.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": "TwI70-u9_GI"
+      },
+      {
+        "year": 2025,
+        "title": "Evenly",
+        "label": "Self-released",
+        "notes": "Runner-up for album of the year in Blues Top 2025.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Harmonica"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "sv": [
+      {
+        "year": 2024,
+        "title": "My Lonely Blues",
+        "label": "Self-released",
+        "notes": "Elva låtar, och titellåten har blivit visitkortet.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": "r3vGmqRzcH8"
+      },
+      {
+        "year": 2024,
+        "title": "La Fruta Madura (single)",
+        "label": "Self-released",
+        "notes": "Singeln mellan skivorna.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": "TwI70-u9_GI"
+      },
+      {
+        "year": 2025,
+        "title": "Evenly",
+        "label": "Self-released",
+        "notes": "Tvåa bland årets skivor i Blues Top 2025.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Munspel"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "de": [
+      {
+        "year": 2024,
+        "title": "My Lonely Blues",
+        "label": "Self-released",
+        "notes": "Elf Songs, und das Titelstück ist ihre Visitenkarte geworden.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": "r3vGmqRzcH8"
+      },
+      {
+        "year": 2024,
+        "title": "La Fruta Madura (single)",
+        "label": "Self-released",
+        "notes": "Die Single zwischen den Alben.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": "TwI70-u9_GI"
+      },
+      {
+        "year": 2025,
+        "title": "Evenly",
+        "label": "Self-released",
+        "notes": "Platz zwei bei den Alben des Jahres, Blues Top 2025.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Mundharmonika"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ],
+    "pl": [
+      {
+        "year": 2024,
+        "title": "My Lonely Blues",
+        "label": "Self-released",
+        "notes": "Jedenaście utworów, a tytułowy stał się ich wizytówką.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": "r3vGmqRzcH8"
+      },
+      {
+        "year": 2024,
+        "title": "La Fruta Madura (single)",
+        "label": "Self-released",
+        "notes": "Singiel pomiędzy płytami.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": "TwI70-u9_GI"
+      },
+      {
+        "year": 2025,
+        "title": "Evenly",
+        "label": "Self-released",
+        "notes": "Drugie miejsce wśród płyt roku w Blues Top 2025.",
+        "musicians": [
+          {
+            "name": "Jacek Szuła",
+            "instrument": "Harmonijka"
+          },
+          {
+            "name": "Krzysztof Wyrzykowski",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Sylwiusz Krakowczyk",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Roman Szonowski",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Nikodem Piekut",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": ""
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "My Lonely Blues",
+      "youtube_id": "r3vGmqRzcH8",
+      "channel": "ONUSblues"
+    },
+    {
+      "kind": "more",
+      "title": "My Lonely Blues (live, Katowice, 7 October 2023)",
+      "youtube_id": "ca1MVZg4jyY",
+      "channel": "Luke1916 R'N'R"
+    },
+    {
+      "kind": "more",
+      "title": "Black Umbrellas (live, Katowice, 7 October 2023)",
+      "youtube_id": "eoLpwZOrJLI",
+      "channel": "Luke1916 R'N'R"
+    },
+    {
+      "kind": "more",
+      "title": "Candles in Paradise",
+      "youtube_id": "i-Ncg_VBt78",
+      "channel": "bluesonlinePL"
+    },
+    {
+      "kind": "more",
+      "title": "In a Dark Place (Polskie Radio Lublin)",
+      "youtube_id": "LuhgqbVPyVk",
+      "channel": "ONUSblues"
+    },
+    {
+      "kind": "more",
+      "title": "Graj, nie żałuj strun",
+      "youtube_id": "09yi1qpXCbE",
+      "channel": "ONUSblues"
+    },
+    {
+      "kind": "more",
+      "title": "Voodoo Child",
+      "youtube_id": "L5nXaB4-8fY",
+      "channel": "ONUSblues"
+    },
+    {
+      "kind": "more",
+      "title": "The Thrill Is Gone",
+      "youtube_id": "wkvXobsO8eg",
+      "channel": "ONUSblues"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Candles in Heaven",
+      "youtube_id": "-WL72VTzDiE",
+      "channel": "ONUSblues"
+    },
+    {
+      "title": "Zegarmistrz światła",
+      "youtube_id": "zNpQTLTOZFE",
+      "channel": "ONUSblues"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Onus Blues na czele Blues Top 2025 — Bluesonline.pl",
+      "url": "https://bluesonline.pl/1996-onus-blues-na-czele-blues-top-2025-wyniki-ankiety-kwartalnika-twoj-blues"
+    },
+    {
+      "title": "My Lonely Blues — Bandcamp",
+      "url": "https://onusblues.bandcamp.com/album/my-lonely-blues"
+    },
+    {
+      "title": "Onus Blues — Gwarek",
+      "url": "https://gwarek.com.pl/pl/14_kultura/68384_palac-w-nakle-sl-tlusty-czwartek-z-bluesem.html"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Onus+Blues"
+    }
+  ],
+  "related_slugs": [
+    "vibe-brothers-band",
+    "tadeusz-nalepa",
+    "slaska-grupa-bluesowa",
+    "michal-kielak-the-mystery-train"
+  ],
+  "booking_info": {
+    "booking_agency": null,
+    "agent_name": null,
+    "booking_email": null,
+    "booking_phone": null,
+    "booking_url": "https://www.facebook.com/onusbluesband/",
+    "source_url": "https://www.facebook.com/onusbluesband/",
+    "note": "Direkte til bandet."
+  }
+}

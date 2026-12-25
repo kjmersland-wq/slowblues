@@ -1,0 +1,664 @@
+{
+  "slug": "lady-bird",
+  "name": "Lady Bird",
+  "tag": "Modern",
+  "era": "Modern Era",
+  "region": "Europe",
+  "country": "Poland",
+  "base_path": "/artists",
+  "img": null,
+  "image_credit": null,
+  "styles": [
+    "Soul Blues",
+    "Blues",
+    "Jazz"
+  ],
+  "labels": [],
+  "instruments_simple": [
+    "Vocals",
+    "Piano",
+    "Guitar",
+    "Bass",
+    "Drums",
+    "Saxophone"
+  ],
+  "active_years": "2021–present",
+  "origin": "Warsaw, Poland",
+  "facebook_url": "https://www.facebook.com/ladybirdmusicband",
+  "short": "Soul, blues and jazz with wings, straight from the jam on Warsaw's east side.",
+  "short_no": "Soul, blues og jazz med vinger, rett fra jammen på østsiden av Warszawa.",
+  "biography_no": "De beste bandene blir sjelden planlagt. De bare skjer, gjerne sent på kvelden, når noen spør om det er greit å bli med på neste låt. Slik gikk det på Praga, bydelen på østsiden av elva i Warszawa, der Praski Blues har hatt åpen jam i årevis. Der fant Joanna Wątor og musikerne hverandre, og i januar 2021 begynte de å skrive egne låter.\n\nJoanna synger så lampene i taket svinger. Hun kan sin Aretha Franklin, sin Etta James og sin Beth Hart, men hun er ingen kopi. Første singel, «Nowe życie», betyr «nytt liv», og den kom sommeren 2021. «Ogień i lód», ild og is, fulgte året etter.\n\nI mars 2025 kom EP-en «Leć wysoko», fly høyt. Fem spor, spilt inn sammen i studio slik det skal gjøres, og pyntet med blås etterpå. To er egne, og så hilser de på Willie Dixon, Beth Hart og Breakout, bandet som lærte Polen å synge blues. Samme år nådde de finalen i Polish Blues Challenge i Suwałki.\n\nBandet har vokst til seks stykker med saksofon, og i det siste har de også tatt fram swingen under navnet Lady Bird Swing. Sånt må man like. Begynn med «Słuchaj rytmu» fra festivalen Wielki Ogień i 2024, og se hvor lenge du klarer å sitte stille. Jeg klarte ikke ett vers.",
+  "influence_no": "Lady Bird holder døra åpen mellom soul og blues i Polen, og viser at en god jam fortsatt kan bli til noe som varer.",
+  "seo_description_no": "Lady Bird: Soul, blues og jazz med vinger, rett fra jammen på østsiden av Warszawa. Les historien, se videoene og gå gjennom platene.",
+  "short_en": "Soul, blues and jazz with wings, straight from the jam on Warsaw's east side.",
+  "biography_en": "The best bands are rarely planned. They just happen, usually late at night, when somebody asks if it's all right to sit in on the next one. That's how it went in Praga, the district on the east side of the river in Warsaw, where Praski Blues has held an open jam for years. That's where Joanna Wątor and the musicians found each other, and in January 2021 they started writing songs of their own.\n\nJoanna sings until the ceiling lamps swing. She knows her Aretha Franklin, her Etta James and her Beth Hart, but she is nobody's copy. The first single, \"Nowe życie\", means \"new life\", and it came in the summer of 2021. \"Ogień i lód\", fire and ice, followed the year after.\n\nIn March 2025 came the EP \"Leć wysoko\", fly high. Five tracks, cut together in the studio the way it should be done, and dressed up with horns afterwards. Two are their own, and then they tip their hats to Willie Dixon, Beth Hart and Breakout, the band that taught Poland to sing the blues. The same year they reached the final of the Polish Blues Challenge in Suwałki.\n\nThe band has grown to six, saxophone included, and lately they've brought out the swing as well, under the name Lady Bird Swing. You have to like that. Start with \"Słuchaj rytmu\" from the Wielki Ogień festival in 2024 and see how long you can sit still. I didn't last a verse.",
+  "influence_en": "Lady Bird keep the door open between soul and blues in Poland, and show that a good jam can still turn into something that lasts.",
+  "seo_description_en": "Lady Bird: Soul, blues and jazz with wings, straight from the jam on Warsaw's east side. Read the story, watch the videos and dig through the records.",
+  "short_sv": "Soul, blues och jazz med vingar, direkt från jammet på östra sidan av Warszawa.",
+  "biography_sv": "De bästa banden planeras sällan. De bara händer, gärna sent på kvällen, när någon frågar om det går bra att vara med på nästa låt. Så gick det i Praga, stadsdelen på östra sidan av floden i Warszawa, där Praski Blues har haft öppet jam i åratal. Där hittade Joanna Wątor och musikerna varandra, och i januari 2021 började de skriva egna låtar.\n\nJoanna sjunger så att taklamporna gungar. Hon kan sin Aretha Franklin, sin Etta James och sin Beth Hart, men hon är ingen kopia. Första singeln, \"Nowe życie\", betyder \"nytt liv\", och den kom sommaren 2021. \"Ogień i lód\", eld och is, följde året därpå.\n\nI mars 2025 kom ep:n \"Leć wysoko\", flyg högt. Fem spår, inspelade tillsammans i studion som det ska vara, och pyntade med blås efteråt. Två är egna, och sedan hälsar de på Willie Dixon, Beth Hart och Breakout, bandet som lärde Polen att sjunga blues. Samma år nådde de finalen i Polish Blues Challenge i Suwałki.\n\nBandet har vuxit till sex personer med saxofon, och på sistone har de också plockat fram swingen under namnet Lady Bird Swing. Sådant måste man gilla. Börja med \"Słuchaj rytmu\" från festivalen Wielki Ogień 2024 och se hur länge du kan sitta still. Jag klarade inte en vers.",
+  "influence_sv": "Lady Bird håller dörren öppen mellan soul och blues i Polen, och visar att ett bra jam fortfarande kan bli något som varar.",
+  "seo_description_sv": "Lady Bird: Soul, blues och jazz med vingar, direkt från jammet på östra sidan av Warszawa. Läs historien, se videorna och gå igenom skivorna.",
+  "short_de": "Soul, Blues und Jazz mit Flügeln, direkt von der Jamsession im Warschauer Osten.",
+  "biography_de": "Die besten Bands werden selten geplant. Sie passieren einfach, meist spät am Abend, wenn jemand fragt, ob er beim nächsten Song mitspielen darf. So war es in Praga, dem Warschauer Stadtteil östlich der Weichsel, wo Praski Blues seit Jahren zur offenen Jamsession lädt. Dort fanden sich Joanna Wątor und die Musiker, und im Januar 2021 begannen sie, eigene Songs zu schreiben.\n\nJoanna singt, bis die Deckenlampen schaukeln. Sie kennt ihre Aretha Franklin, ihre Etta James und ihre Beth Hart, aber eine Kopie ist sie nicht. Die erste Single „Nowe życie“ heißt „neues Leben“ und kam im Sommer 2021. „Ogień i lód“, Feuer und Eis, folgte ein Jahr später.\n\nIm März 2025 erschien die EP „Leć wysoko“, flieg hoch. Fünf Stücke, gemeinsam im Studio eingespielt, wie es sich gehört, und danach mit Bläsern geschmückt. Zwei sind von ihnen selbst, dazu grüßen sie Willie Dixon, Beth Hart und Breakout, die Band, die Polen den Blues singen lehrte. Im selben Jahr kamen sie ins Finale der Polish Blues Challenge in Suwałki.\n\nInzwischen sind sie zu sechst, mit Saxofon, und neuerdings holen sie als Lady Bird Swing auch den Swing hervor. So etwas muss man mögen. Fang mit „Słuchaj rytmu“ vom Festival Wielki Ogień 2024 an und schau, wie lange du stillsitzen kannst. Ich habe keine Strophe geschafft.",
+  "influence_de": "Lady Bird halten in Polen die Tür zwischen Soul und Blues offen und zeigen, dass aus einer guten Jamsession noch immer etwas Bleibendes werden kann.",
+  "seo_description_de": "Lady Bird: Soul, Blues und Jazz mit Flügeln, direkt von der Jamsession im Warschauer Osten. Die Geschichte, die Videos und die Platten.",
+  "short_pl": "Soul, blues i jazz ze skrzydłami, prosto z jam session na warszawskiej Pradze.",
+  "biography_pl": "Najlepszych zespołów zwykle nikt nie planuje. Po prostu się zdarzają, najczęściej późnym wieczorem, kiedy ktoś pyta, czy może się dołączyć do następnego numeru. Tak było na warszawskiej Pradze, gdzie od lat przy okazji Praskiego Bluesa odbywają się jam sessions. Tam znaleźli się Joanna Wątor i muzycy, a w styczniu 2021 roku zaczęli pisać własne piosenki.\n\nJoanna śpiewa tak, że kołyszą się lampy pod sufitem. Zna swoją Arethę Franklin, swoją Ettę James i swoją Beth Hart, ale niczyją kopią nie jest. Pierwszy singiel, „Nowe życie”, wyszedł latem 2021 roku. „Ogień i lód” pojawił się rok później.\n\nW marcu 2025 roku przyszła EP-ka „Leć wysoko”. Pięć utworów nagranych razem w studiu, tak jak się powinno, a potem przystrojonych dęciakami. Dwa są własne, a poza tym kłaniają się Williemu Dixonowi, Beth Hart i Breakoutowi, zespołowi, który nauczył Polskę śpiewać bluesa. W tym samym roku doszli do finału Polish Blues Challenge w Suwałkach.\n\nSkład urósł do sześciu osób z saksofonem, a ostatnio sięgnęli też po swing pod nazwą Lady Bird Swing. Jak tu ich nie lubić. Zacznij od „Słuchaj rytmu” z festiwalu Wielki Ogień 2024 i sprawdź, jak długo usiedzisz spokojnie. Ja nie wytrzymałem jednej zwrotki.",
+  "influence_pl": "Lady Bird trzyma w Polsce otwarte drzwi między soulem a bluesem i pokazuje, że z dobrego jamu wciąż może powstać coś trwałego.",
+  "seo_description_pl": "Lady Bird: Soul, blues i jazz ze skrzydłami, prosto z jam session na warszawskiej Pradze. Historia, wideo i przegląd płyt.",
+  "signature_songs": [
+    "Leć wysoko",
+    "Nowe życie",
+    "Ogień i lód",
+    "Blues i jazz",
+    "Słuchaj rytmu"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "Leć wysoko",
+      "Nowe życie",
+      "Ogień i lód",
+      "Blues i jazz",
+      "Słuchaj rytmu"
+    ],
+    "en": [
+      "Leć wysoko",
+      "Nowe życie",
+      "Ogień i lód",
+      "Blues i jazz",
+      "Słuchaj rytmu"
+    ],
+    "sv": [
+      "Leć wysoko",
+      "Nowe życie",
+      "Ogień i lód",
+      "Blues i jazz",
+      "Słuchaj rytmu"
+    ],
+    "de": [
+      "Leć wysoko",
+      "Nowe życie",
+      "Ogień i lód",
+      "Blues i jazz",
+      "Słuchaj rytmu"
+    ],
+    "pl": [
+      "Leć wysoko",
+      "Nowe życie",
+      "Ogień i lód",
+      "Blues i jazz",
+      "Słuchaj rytmu"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Aretha Franklin",
+      "Etta James",
+      "Beth Hart",
+      "Breakout"
+    ],
+    "en": [
+      "Aretha Franklin",
+      "Etta James",
+      "Beth Hart",
+      "Breakout"
+    ],
+    "sv": [
+      "Aretha Franklin",
+      "Etta James",
+      "Beth Hart",
+      "Breakout"
+    ],
+    "de": [
+      "Aretha Franklin",
+      "Etta James",
+      "Beth Hart",
+      "Breakout"
+    ],
+    "pl": [
+      "Aretha Franklin",
+      "Etta James",
+      "Beth Hart",
+      "Breakout"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "2021: Møtes på jam i Praga og gir ut «Nowe życie».",
+      "2024: Finalekonsert på festivalen Wielki Ogień.",
+      "2025: EP-en «Leć wysoko» og finale i Polish Blues Challenge."
+    ],
+    "en": [
+      "2021: Meet at a jam in Praga and release \"Nowe życie\".",
+      "2024: Final concert at the Wielki Ogień festival.",
+      "2025: The EP \"Leć wysoko\" and the Polish Blues Challenge final."
+    ],
+    "sv": [
+      "2021: Möts på jam i Praga och släpper \"Nowe życie\".",
+      "2024: Finalkonsert på festivalen Wielki Ogień.",
+      "2025: Ep:n \"Leć wysoko\" och final i Polish Blues Challenge."
+    ],
+    "de": [
+      "2021: Begegnung bei der Jam in Praga und Single „Nowe życie“.",
+      "2024: Finalkonzert beim Festival Wielki Ogień.",
+      "2025: Die EP „Leć wysoko“ und Finale der Polish Blues Challenge."
+    ],
+    "pl": [
+      "2021: Spotkanie na jamie na Pradze i singiel „Nowe życie”.",
+      "2024: Koncert finałowy festiwalu Wielki Ogień.",
+      "2025: EP-ka „Leć wysoko” i finał Polish Blues Challenge."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "Festivalen Wielki Ogień er oppkalt til ære for Mira Kubasińska, stemmen i Breakout. Selvsagt spilte Lady Bird en Breakout-låt der.",
+      "«Leć wysoko» fikk en tegnet musikkvideo om friheten til å velge selv."
+    ],
+    "en": [
+      "The Wielki Ogień festival honours Mira Kubasińska, the voice of Breakout. Naturally Lady Bird played a Breakout song there.",
+      "\"Leć wysoko\" got an hand-drawn video about the freedom to choose for yourself."
+    ],
+    "sv": [
+      "Festivalen Wielki Ogień hyllar Mira Kubasińska, rösten i Breakout. Så klart spelade Lady Bird en Breakoutlåt där.",
+      "\"Leć wysoko\" fick en tecknad musikvideo om friheten att välja själv."
+    ],
+    "de": [
+      "Das Festival Wielki Ogień ehrt Mira Kubasińska, die Stimme von Breakout. Natürlich spielten Lady Bird dort ein Stück von Breakout.",
+      "„Leć wysoko“ bekam ein gezeichnetes Musikvideo über die Freiheit, selbst zu wählen."
+    ],
+    "pl": [
+      "Festiwal Wielki Ogień nosi imię Miry Kubasińskiej, głosu Breakoutu. Jasne, że Lady Bird zagrała tam numer Breakoutu.",
+      "Do „Leć wysoko” powstał rysowany teledysk o wolności wyboru."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Czesław Kozłowski",
+        "note": "Gitaristen som var med å skrive «Nowe życie»."
+      },
+      {
+        "name": "Christopher Linard Jackson",
+        "note": "Bass, gitar og produksjon på den første singelen."
+      },
+      {
+        "name": "Arek Osenkowski",
+        "note": "Gjestesaksofon på «Leć wysoko»."
+      }
+    ],
+    "en": [
+      {
+        "name": "Czesław Kozłowski",
+        "note": "The guitarist who co-wrote \"Nowe życie\"."
+      },
+      {
+        "name": "Christopher Linard Jackson",
+        "note": "Bass, guitar and production on the first single."
+      },
+      {
+        "name": "Arek Osenkowski",
+        "note": "Guest saxophone on \"Leć wysoko\"."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Czesław Kozłowski",
+        "note": "Gitarristen som var med och skrev \"Nowe życie\"."
+      },
+      {
+        "name": "Christopher Linard Jackson",
+        "note": "Bas, gitarr och produktion på första singeln."
+      },
+      {
+        "name": "Arek Osenkowski",
+        "note": "Gästsaxofon på \"Leć wysoko\"."
+      }
+    ],
+    "de": [
+      {
+        "name": "Czesław Kozłowski",
+        "note": "Der Gitarrist, der „Nowe życie“ mitschrieb."
+      },
+      {
+        "name": "Christopher Linard Jackson",
+        "note": "Bass, Gitarre und Produktion auf der ersten Single."
+      },
+      {
+        "name": "Arek Osenkowski",
+        "note": "Gastsaxofon auf „Leć wysoko“."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Czesław Kozłowski",
+        "note": "Gitarzysta i współautor „Nowego życia”."
+      },
+      {
+        "name": "Christopher Linard Jackson",
+        "note": "Bas, gitara i produkcja pierwszego singla."
+      },
+      {
+        "name": "Arek Osenkowski",
+        "note": "Gościnnie saksofon na „Leć wysoko”."
+      }
+    ]
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 2021,
+        "title": "Nowe życie (single)",
+        "label": "",
+        "notes": "Den første.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Czesław Kozłowski",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Christopher Linard Jackson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Roberto Andrade",
+            "instrument": "Trommer"
+          }
+        ],
+        "youtube_id": "-Y4t1tembq8",
+        "producer": "Christopher Linard Jackson, Joanna Wątor"
+      },
+      {
+        "year": 2022,
+        "title": "Ogień i lód (single)",
+        "label": "",
+        "notes": "Ild og is på fire minutter.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Vokal"
+          }
+        ],
+        "youtube_id": "j3l4CsVF_2I"
+      },
+      {
+        "year": 2025,
+        "title": "Leć wysoko (EP)",
+        "label": "",
+        "notes": "Tittellåta, «Blues i jazz» og tre hilsener til forbildene.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Arek Osenkowski",
+            "instrument": "Saksofon"
+          },
+          {
+            "name": "Maciek Sych",
+            "instrument": "Gitar"
+          }
+        ],
+        "youtube_id": "Np3pE-i06_g",
+        "studio": "Studio Narocz"
+      }
+    ],
+    "en": [
+      {
+        "year": 2021,
+        "title": "Nowe życie (single)",
+        "label": "",
+        "notes": "The first one.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Czesław Kozłowski",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Christopher Linard Jackson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Roberto Andrade",
+            "instrument": "Drums"
+          }
+        ],
+        "youtube_id": "-Y4t1tembq8",
+        "producer": "Christopher Linard Jackson, Joanna Wątor"
+      },
+      {
+        "year": 2022,
+        "title": "Ogień i lód (single)",
+        "label": "",
+        "notes": "Fire and ice in four minutes.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Vocals"
+          }
+        ],
+        "youtube_id": "j3l4CsVF_2I"
+      },
+      {
+        "year": 2025,
+        "title": "Leć wysoko (EP)",
+        "label": "",
+        "notes": "The title track, \"Blues i jazz\" and three nods to their heroes.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Arek Osenkowski",
+            "instrument": "Saxophone"
+          },
+          {
+            "name": "Maciek Sych",
+            "instrument": "Guitar"
+          }
+        ],
+        "youtube_id": "Np3pE-i06_g",
+        "studio": "Studio Narocz"
+      }
+    ],
+    "sv": [
+      {
+        "year": 2021,
+        "title": "Nowe życie (single)",
+        "label": "",
+        "notes": "Den första.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Czesław Kozłowski",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Christopher Linard Jackson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Roberto Andrade",
+            "instrument": "Trummor"
+          }
+        ],
+        "youtube_id": "-Y4t1tembq8",
+        "producer": "Christopher Linard Jackson, Joanna Wątor"
+      },
+      {
+        "year": 2022,
+        "title": "Ogień i lód (single)",
+        "label": "",
+        "notes": "Eld och is på fyra minuter.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Sång"
+          }
+        ],
+        "youtube_id": "j3l4CsVF_2I"
+      },
+      {
+        "year": 2025,
+        "title": "Leć wysoko (EP)",
+        "label": "",
+        "notes": "Titellåten, \"Blues i jazz\" och tre hälsningar till förebilderna.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Arek Osenkowski",
+            "instrument": "Saxofon"
+          },
+          {
+            "name": "Maciek Sych",
+            "instrument": "Gitarr"
+          }
+        ],
+        "youtube_id": "Np3pE-i06_g",
+        "studio": "Studio Narocz"
+      }
+    ],
+    "de": [
+      {
+        "year": 2021,
+        "title": "Nowe życie (single)",
+        "label": "",
+        "notes": "Die erste.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Czesław Kozłowski",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Christopher Linard Jackson",
+            "instrument": "Bass"
+          },
+          {
+            "name": "Roberto Andrade",
+            "instrument": "Schlagzeug"
+          }
+        ],
+        "youtube_id": "-Y4t1tembq8",
+        "producer": "Christopher Linard Jackson, Joanna Wątor"
+      },
+      {
+        "year": 2022,
+        "title": "Ogień i lód (single)",
+        "label": "",
+        "notes": "Feuer und Eis in vier Minuten.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Gesang"
+          }
+        ],
+        "youtube_id": "j3l4CsVF_2I"
+      },
+      {
+        "year": 2025,
+        "title": "Leć wysoko (EP)",
+        "label": "",
+        "notes": "Das Titelstück, „Blues i jazz“ und drei Grüße an die Vorbilder.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Arek Osenkowski",
+            "instrument": "Saxofon"
+          },
+          {
+            "name": "Maciek Sych",
+            "instrument": "Gitarre"
+          }
+        ],
+        "youtube_id": "Np3pE-i06_g",
+        "studio": "Studio Narocz"
+      }
+    ],
+    "pl": [
+      {
+        "year": 2021,
+        "title": "Nowe życie (single)",
+        "label": "",
+        "notes": "Ten pierwszy.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Czesław Kozłowski",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Christopher Linard Jackson",
+            "instrument": "Bas"
+          },
+          {
+            "name": "Roberto Andrade",
+            "instrument": "Perkusja"
+          }
+        ],
+        "youtube_id": "-Y4t1tembq8",
+        "producer": "Christopher Linard Jackson, Joanna Wątor"
+      },
+      {
+        "year": 2022,
+        "title": "Ogień i lód (single)",
+        "label": "",
+        "notes": "Ogień i lód w cztery minuty.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Śpiew"
+          }
+        ],
+        "youtube_id": "j3l4CsVF_2I"
+      },
+      {
+        "year": 2025,
+        "title": "Leć wysoko (EP)",
+        "label": "",
+        "notes": "Utwór tytułowy, „Blues i jazz” i trzy ukłony dla mistrzów.",
+        "musicians": [
+          {
+            "name": "Joanna Wątor",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Arek Osenkowski",
+            "instrument": "Saksofon"
+          },
+          {
+            "name": "Maciek Sych",
+            "instrument": "Gitara"
+          }
+        ],
+        "youtube_id": "Np3pE-i06_g",
+        "studio": "Studio Narocz"
+      }
+    ]
+  },
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Słuchaj rytmu (live, Wielki Ogień 2024)",
+      "youtube_id": "9fO5qKG2-OA",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "kind": "more",
+      "title": "Take Me to the River (live, Lemon Tree 2024)",
+      "youtube_id": "pkoZ8pMYTAU",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "kind": "more",
+      "title": "Tribute to Aretha & Amy (live)",
+      "youtube_id": "y06CyVaLWgI",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "kind": "more",
+      "title": "Nowe życie (Official Video)",
+      "youtube_id": "-Y4t1tembq8",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "kind": "more",
+      "title": "Ogień i lód",
+      "youtube_id": "j3l4CsVF_2I",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "kind": "more",
+      "title": "Bad Woman Blues",
+      "youtube_id": "cLn70oefIr4",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "kind": "more",
+      "title": "I Just Want to Make Love to You",
+      "youtube_id": "ax6Afi1uNUU",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "kind": "more",
+      "title": "Lady Bird Swing (live, Stodoła 2026)",
+      "youtube_id": "Sv74Z-GQV7Y",
+      "channel": "Lady Bird Swing"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Blues i jazz",
+      "youtube_id": "Np3pE-i06_g",
+      "channel": "Lady Bird Swing"
+    },
+    {
+      "title": "Słuchaj rytmu",
+      "youtube_id": "umruF9WPSBw",
+      "channel": "Lady Bird Swing"
+    }
+  ],
+  "article_references": [
+    {
+      "title": "Lady Bird — Suwałki Blues Festival",
+      "url": "https://suwalkiblues.com/lady-bird/"
+    },
+    {
+      "title": "Debiutancka EPka Lady Bird — Polska Płyta",
+      "url": "https://polskaplyta-polskamuzyka.pl/2025/03/26/debiutancka-epka-lady-bird-lec-wysoko-premiera/"
+    },
+    {
+      "title": "Praski Blues: Lady Bird — CPK",
+      "url": "https://cpk.art.pl/imprezy/praski-blues-edycja-grudniowa/"
+    },
+    {
+      "title": "Polish Blues Challenge 2026 — Bluesonline.pl",
+      "url": "https://www.bluesonline.pl/1979-red-chirowski-pan-wydro-wygrali-polish-blues-challenge-2026-wideo"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Lady+Bird"
+    }
+  ],
+  "related_slugs": [
+    "magda-piskorczyk",
+    "tadeusz-nalepa",
+    "cheap-tobacco",
+    "etta-james"
+  ],
+  "booking_info": {
+    "booking_agency": null,
+    "agent_name": null,
+    "booking_email": null,
+    "booking_phone": null,
+    "booking_url": "https://www.facebook.com/ladybirdmusicband",
+    "source_url": "https://www.youtube.com/watch?v=-Y4t1tembq8",
+    "note": "Direkte til bandet."
+  }
+}
