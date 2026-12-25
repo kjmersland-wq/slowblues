@@ -112,6 +112,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Das Herunterstimmen schadet der Gitarre nicht. Im [Gitarrenkurs](/learn/play/guitar) gibt es eine Slide-Lektion für den nächsten Schritt, und [Delta Blues gegen Chicago Blues](/guides/delta-blues-vs-chicago-blues) erzählt, wohin der Sound danach gezogen ist.",
+        { figure: "slide" },
       ],
     },
   ],

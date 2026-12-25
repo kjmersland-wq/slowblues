@@ -13,6 +13,11 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
       name: "How to choose your first electric guitar, Thomann",
       url: "https://www.thomannmusic.com/blog/learn/how-to-choose-your-first-electric-guitar/",
     },
+    { name: "How to dial in any guitar amp, Guitar World", url: "https://www.guitarworld.com/gear/amps/how-to-dial-in-any-guitar-amp" },
+    {
+      name: "Amp settings for humbucking pickups, Gibson Gazette",
+      url: "https://gazette.gibson.com/gear/how-to-dial-in-your-amp-settings-for-humbucking-pickups",
+    },
   ],
   "how-to-choose-a-blues-harmonica": [
     {

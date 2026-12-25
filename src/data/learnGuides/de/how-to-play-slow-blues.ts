@@ -57,6 +57,8 @@ const body: LearnGuideBody = {
           ],
         },
         "Nimm auf der Gitarre drei Finger zusammen: den Ringfinger auf die Saite, zwei dahinter helfen. Die [Bending-Lektion](/learn/play/guitar) und der [erste Bend auf der Harp](/learn/play/harmonica) fangen ganz von vorn an.",
+        { figure: "guitar-bend" },
+        { figure: "harp-bend" },
       ],
     },
     {
@@ -85,6 +87,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Du singst nicht gern? Dann summ. Es hört keiner zu, und dein Spiel atmet an den richtigen Stellen.",
+        { figure: "verse" },
       ],
     },
     {

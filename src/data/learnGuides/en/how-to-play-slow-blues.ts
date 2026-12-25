@@ -45,6 +45,8 @@ const body: LearnGuideBody = {
           ],
         },
         "Use three fingers together on the guitar: the ring finger on the string, two behind it to help. The [bending lesson](/learn/play/guitar) and the [first bend on harmonica](/learn/play/harmonica) take it from the beginning.",
+        { figure: "guitar-bend" },
+        { figure: "harp-bend" },
       ],
     },
     {
@@ -61,6 +63,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Do not like singing? Hum. Nobody is listening, and your playing will breathe in the right places.",
+        { figure: "verse" },
       ],
     },
     {

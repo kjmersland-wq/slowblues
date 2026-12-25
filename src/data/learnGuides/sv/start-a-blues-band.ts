@@ -150,6 +150,7 @@ const body: LearnGuideBody = {
             "**Spela in.** Lyssna efter en vecka, när nerverna har lagt sig.",
           ],
         },
+        { figure: "stage" },
       ],
     },
     {

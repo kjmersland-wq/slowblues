@@ -54,6 +54,8 @@ const body: LearnGuideBody = {
           ],
         },
         "Använd tre fingrar ihop på gitarren: ringfingret på strängen, två bakom som hjälper till. [Bendinglektionen](/learn/play/guitar) och [första benden på munspel](/learn/play/harmonica) tar det från allra första början.",
+        { figure: "guitar-bend" },
+        { figure: "harp-bend" },
       ],
     },
     {
@@ -79,6 +81,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Gillar du inte att sjunga? Nynna. Ingen lyssnar, och ditt spel kommer att andas på rätt ställen.",
+        { figure: "verse" },
       ],
     },
     {

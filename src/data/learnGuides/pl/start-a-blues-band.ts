@@ -165,6 +165,7 @@ const body: LearnGuideBody = {
             "**Nagrajcie to.** Posłuchajcie po tygodniu, kiedy nerwy opadną.",
           ],
         },
+        { figure: "stage" },
       ],
     },
     {

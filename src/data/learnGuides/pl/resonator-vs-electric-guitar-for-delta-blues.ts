@@ -112,6 +112,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Obniżenie stroju nie szkodzi gitarze. W [kursie gitary](/learn/play/guitar) czeka lekcja slide'a na następny krok, a [Delta blues kontra Chicago blues](/guides/delta-blues-vs-chicago-blues) opowiada, dokąd ten dźwięk powędrował potem.",
+        { figure: "slide" },
       ],
     },
   ],

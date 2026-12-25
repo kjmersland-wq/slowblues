@@ -78,6 +78,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Tuning down is safe for the guitar. There is a [slide lesson in the guitar course](/learn/play/guitar) for the next step, and [Delta blues against Chicago blues](/guides/delta-blues-vs-chicago-blues) explains where the sound went afterwards.",
+        { figure: "slide" },
       ],
     },
   ],

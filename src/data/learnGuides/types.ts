@@ -1,3 +1,4 @@
+import type { FigureId } from "@/components/learn/GuideFigure";
 import type { GearId } from "@/data/gearLinks";
 
 /**
@@ -12,7 +13,8 @@ export type Block =
   | { table: { columns: string[]; rows: string[][] } }
   /** Recommended gear, cheapest first: beginner, middle, better. */
   | { gear: { id: GearId; text: string }[] }
-  | { tool: "tuner" | "counter" | "harp" | "backing" };
+  | { tool: "tuner" | "counter" | "harp" | "backing" }
+  | { figure: FigureId };
 
 export type Section = { id?: string; heading: string; blocks: Block[] };
 

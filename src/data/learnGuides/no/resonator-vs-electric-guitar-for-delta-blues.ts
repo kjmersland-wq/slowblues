@@ -78,6 +78,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Det er trygt for gitaren å stemme ned. I [gitarkurset](/learn/play/guitar) er det en slide-leksjon som er neste skritt, og [Delta blues mot Chicago blues](/guides/delta-blues-vs-chicago-blues) forteller hvor lyden tok veien etterpå.",
+        { figure: "slide" },
       ],
     },
   ],

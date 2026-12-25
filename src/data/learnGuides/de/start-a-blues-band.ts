@@ -165,6 +165,7 @@ const body: LearnGuideBody = {
             "**Nehmt es auf.** Hört es nach einer Woche an, wenn die Nerven sich beruhigt haben.",
           ],
         },
+        { figure: "stage" },
       ],
     },
     {

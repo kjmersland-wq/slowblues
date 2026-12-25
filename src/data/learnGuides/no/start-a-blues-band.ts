@@ -107,6 +107,7 @@ const body: LearnGuideBody = {
             "**Ta opptak.** Hør på det etter en uke, når nervene har lagt seg.",
           ],
         },
+        { figure: "stage" },
       ],
     },
     {

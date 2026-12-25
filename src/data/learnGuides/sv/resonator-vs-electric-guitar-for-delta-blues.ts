@@ -112,6 +112,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Gitarren tar ingen skada av att stämmas ner. I [gitarrkursen](/learn/play/guitar) finns en slidelektion som är nästa steg, och [Deltablues mot Chicagoblues](/guides/delta-blues-vs-chicago-blues) berättar vart ljudet tog vägen sedan.",
+        { figure: "slide" },
       ],
     },
   ],

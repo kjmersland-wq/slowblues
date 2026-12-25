@@ -77,6 +77,40 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "amp-settings",
+      heading: "How to set your amp for blues",
+      blocks: [
+        "Blues tone lives right where the amp starts to give way: clean when you play softly, a little rough when you dig in. This is a place to start, not the answer. The room, the speaker and your hands decide the rest.",
+        { figure: "amp" },
+        {
+          steps: [
+            { title: "Put everything in the middle first", text: "Bass, middle and treble straight up. Turn the effects off, and hear what you actually have." },
+            { title: "Turn the gain up until the note cracks a little", text: "Stop there. It is less than you think. Too much gain makes every note sound the same, whatever your hand is saying." },
+            { title: "Raise the middle before you touch bass and treble", text: "That is where the guitar sings. Too little middle sounds lovely alone and disappears in a band." },
+            { title: "Set the volume last", text: "A tube amp wakes up when it gets to work a little. That is why a small amp is a friend at home." },
+          ],
+        },
+        {
+          table: {
+            columns: ["", "Single coil", "Humbucker"],
+            rows: [
+              ["Gain", "A little more", "A little less, it already pushes harder"],
+              ["Bass", "About the middle", "A touch down, most of all on the neck pickup"],
+              ["Treble", "A touch down if it stings", "A touch up if it is dark"],
+            ],
+          },
+        },
+        {
+          list: [
+            "**The pickup switch.** The neck pickup is warm and round, perfect for slow blues. The bridge pickup is sharper and cuts through when you want to be heard.",
+            "**The volume knob on the guitar.** It is the best effects pedal you own. Down to 6 or 7 while somebody sings, up to 10 when it is your turn.",
+            "**The tone knob.** Turn it down a little if the note is spiky. It is not there for decoration.",
+          ],
+        },
+        "If it sounds thin and buzzy, you probably have too much gain and too little middle. It happens to all of us.",
+      ],
+    },
+    {
       heading: "The first evening",
       blocks: [
         "Tune up with the tones below, sit down, and play one low E slowly while your foot taps. Then go to [lesson one of the guitar course](/learn/play/guitar). It costs nothing and starts with how you hold the thing.",
