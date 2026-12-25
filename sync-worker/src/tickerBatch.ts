@@ -297,32 +297,38 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
     notes.push(`concerts query failed: ${e instanceof Error ? e.message : String(e)}`);
   }
 
-  // ---- 6) External RSS (capped at 4, English-source-only) ----
-  // Living Blues publishes in English; Jefferson Blues Magazine in Swedish.
-  // This is a deterministic, non-AI engine with no translation step, so a
-  // guessed machine translation of a Swedish headline would be worse than
-  // just not showing it in other locales -- only genuinely English-language
-  // sources are pulled in here, same rule as before, regardless of which
-  // site locale is requesting the batch (lifting the old "ticker text is
-  // English-only on every locale" rule applies to the HOUSE/generated
-  // items below, which are now hand-translated into all 5 languages, not
-  // to syndicated foreign-language RSS content).
-  const ENGLISH_SOURCES = new Set(["Living Blues"]);
+  // ---- 6) External RSS (capped at 4, spread across sources, English only) ----
+  // This is a deterministic, non-AI engine with no translation step, so only
+  // English-language sources are pulled in (the ticker text rule). Filtering
+  // by source in SQL also keeps leftover rows from retired feeds (e.g.
+  // Jefferson Blues Magazine, removed 2026-12-25) out of the LIMIT.
+  const ENGLISH_SOURCES = ["Living Blues", "Blues Rock Review", "Blues Matters"];
+  const MAX_EXTERNAL = 4;
+  const MAX_PER_SOURCE = 2;
   try {
     const { results } = await env.db.prepare(
-      `SELECT id, text, href, source FROM ticker_items WHERE (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY pinned DESC, COALESCE(published_at, created_at) DESC LIMIT 12`
-    ).all<{ id: string; text: string; href: string | null; source: string }>();
-    let count = 0;
-    for (const t of results ?? []) {
-      if (count >= 4) break;
-      if (!t.href || !ENGLISH_SOURCES.has(t.source)) continue;
-      const href = t.href.replace(/^https?:\/\/(www\.)?slowblues\.no(?=[/?#]|$)/i, "https://www.slow-blues.com");
+      `SELECT id, text, href, source FROM ticker_items WHERE source IN (${ENGLISH_SOURCES.map(() => "?").join(", ")}) AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP) ORDER BY pinned DESC, COALESCE(published_at, created_at) DESC LIMIT 24`
+    ).bind(...ENGLISH_SOURCES).all<{ id: string; text: string; href: string | null; source: string }>();
+    // Round-robin: the newest item from each source first, then a second
+    // one each, so one busy feed can't take every slot.
+    const rows = (results ?? []).filter((t) => t.href);
+    const picked: typeof rows = [];
+    for (let round = 0; round < MAX_PER_SOURCE && picked.length < MAX_EXTERNAL; round++) {
+      const seen = new Map<string, number>();
+      for (const t of rows) {
+        if (picked.length >= MAX_EXTERNAL) break;
+        const n = seen.get(t.source) ?? 0;
+        seen.set(t.source, n + 1);
+        if (n === round) picked.push(t);
+      }
+    }
+    for (const t of picked) {
+      const href = t.href!.replace(/^https?:\/\/(www\.)?slowblues\.no(?=[/?#]|$)/i, "https://www.slow-blues.com");
       items.push({
         id: t.id, kind: "external", href, external: true, sourceName: t.source,
         label: { en: `[${t.source.toUpperCase()}]`, no: `[${t.source.toUpperCase()}]`, sv: `[${t.source.toUpperCase()}]`, de: `[${t.source.toUpperCase()}]`, pl: `[${t.source.toUpperCase()}]` },
         text: { en: t.text, no: t.text, sv: t.text, de: t.text, pl: t.text },
       });
-      count++;
     }
   } catch (e) {
     notes.push(`external RSS query failed: ${e instanceof Error ? e.message : String(e)}`);
