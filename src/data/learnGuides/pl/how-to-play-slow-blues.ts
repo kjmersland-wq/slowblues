@@ -62,6 +62,14 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Fingerpicking: kciuk to cały zespół",
+      blocks: [
+        "Odłóż kostkę na jeden wieczór. [Lightnin' Hopkins](artist:lightnin-hopkins) i [Big Bill Broonzy](artist:big-bill-broonzy) pozwalali kciukowi dudnić na jednym niskim dźwięku, a palce opowiadały historię. Brzmi to jak dwie osoby. A to jedna, z upartym kciukiem.",
+        { figure: "fingerpicking" },
+        "Zacznij od samego kciuka, przez dwie minuty, aż stopa sama zacznie przytupywać. Potem dodaj jeden palec. Jeśli kciuk staje, gdy wchodzi palec, grasz za szybko. Później kciuk może chodzić między dwiema basowymi strunami, tak jak u [Mississippi John Hurt](artist:mississippi-john-hurt). Na harmonijce zrobisz to samo stopą: ona trzyma rytm, usta odpowiadają.",
+      ],
+    },
+    {
       heading: "Wołanie i odpowiedź",
       blocks: [
         "Blues to rozmowa. Wokalista mówi linijkę, gitara odpowiada. To przyszło z pieśni pracy i z kościoła, gdzie jeden głos wołał, a wszyscy odpowiadali.",
@@ -95,6 +103,14 @@ const body: LearnGuideBody = {
       blocks: [
         "Oto ćwiczenie, które trochę boli: graj jeden takt, potem milcz jeden takt, przez całą formę. Nie zapełniaj. Słuchaj zespołu, pokoju albo własnej stopy. Po kilku okrążeniach zauważysz, że ludzie czekają na twój następny dźwięk. I to dlatego, że go nie ma.",
         "[Peter Green](artist:peter-green) był w tym mistrzem. [Otis Rush](artist:otis-rush) też. Puść jednego z nich i policz, jak długo czekają.",
+      ],
+    },
+    {
+      heading: "Turnaround: droga z powrotem na początek",
+      blocks: [
+        "Ostatnie dwa takty 12-bar to turnaround. Mówią: jeszcze nie skończyliśmy, siedźcie. [Robert Johnson](artist:robert-johnson) robił z nich małe arcydzieła.",
+        { figure: "turnaround" },
+        "Graj go tak wolno, żeby dało się liczyć na głos, i pilnuj, żeby B7 trafił dokładnie na raz. W polskich śpiewnikach ten akord to często H7. Harmonijka: w takcie 11 zostań na kanale 2 na wdechu, a w takcie 12 przejdź na kanał 1 na wdechu. Jeśli to koniec utworu, odpuść B7 i zostań w domu, na E.",
       ],
     },
     {

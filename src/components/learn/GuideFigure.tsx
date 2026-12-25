@@ -5,7 +5,7 @@ import type { ArtistLocale } from "@/lib/locale";
  * Explanatory drawings for the learning pages, in the site's own colours. All words are real
  * text, so they follow the reader's language and can be read by a screen reader.
  */
-export type FigureId = "verse" | "stage" | "slide" | "guitar-bend" | "harp-bend" | "amp";
+export type FigureId = "verse" | "stage" | "slide" | "guitar-bend" | "harp-bend" | "amp" | "vibrato" | "hammer" | "shuffle" | "palm-mute" | "fingerpicking" | "turnaround";
 
 const GOLD = "var(--gold)";
 const INK = "var(--foreground)";
@@ -61,6 +61,48 @@ const TEXT: Record<FigureId, Text> = {
     sv: ["Ett bra ställe att börja: lite gain, mycket mellanregister och bara en droppe reverb. Rummet och grannen bestämmer volymen.", "Gain", "Bas", "Mellan", "Diskant", "Reverb", "Volym"],
     de: ["Ein guter Anfang: wenig Gain, viel Mitten und nur ein Tropfen Hall. Über die Lautstärke entscheiden der Raum und die Nachbarn.", "Gain", "Bass", "Mitten", "Höhen", "Hall", "Lautstärke"],
     pl: ["Dobry początek: trochę gainu, dużo środka i tylko kropla pogłosu. O głośności decydują pokój i sąsiad.", "Gain", "Bas", "Środek", "Góra", "Pogłos", "Głośność"],
+  },
+  vibrato: {
+    no: ["Bend bittelitt og slipp, om og om igjen, med samme fart. Vibratoen kommer fra håndleddet. Tenk en skjelving, ikke en berg-og-dal-bane.", "smått og jevnt", "stort og vilt"],
+    en: ["Bend a tiny bit and let go, over and over, at the same speed. Vibrato comes from the wrist. Think of a shiver, not a roller coaster.", "small and even", "big and wild"],
+    sv: ["Benda en aning och släpp, om och om igen, i samma fart. Vibratot kommer från handleden. Tänk en rysning, inte en berg-och-dalbana.", "litet och jämnt", "stort och vilt"],
+    de: ["Ein winziges bisschen ziehen und loslassen, immer wieder, im selben Tempo. Das Vibrato kommt aus dem Handgelenk. Denk an ein Zittern, nicht an eine Achterbahn.", "klein und gleichmäßig", "groß und wild"],
+    pl: ["Podciągnij odrobinę i puść, raz za razem, w tym samym tempie. Vibrato bierze się z nadgarstka. Ma być jak dreszcz, nie jak kolejka górska.", "małe i równe", "duże i dzikie"],
+  },
+  hammer: {
+    no: ["Strengen sett fra siden. Du slår den an bare én gang. Den andre tonen lager fingeren alene, når den smeller ned eller napper seg løs.", "Hammer-on", "Pull-off", "ned, hardt og kjapt", "napp litt sidelengs", "slå an"],
+    en: ["The string from the side. You pick it only once. The finger makes the second note on its own, by snapping down or by plucking itself free.", "Hammer-on", "Pull-off", "down, hard and fast", "pluck a little sideways", "pick"],
+    sv: ["Strängen från sidan. Du slår an den bara en gång. Den andra tonen gör fingret själv, när det smäller ner eller nyper sig loss.", "Hammer-on", "Pull-off", "ner, hårt och snabbt", "nyp lite åt sidan", "slå an"],
+    de: ["Die Saite von der Seite. Du schlägst sie nur einmal an. Den zweiten Ton macht der Finger allein, wenn er aufschlägt oder sich loszupft.", "Hammer-on", "Pull-off", "runter, fest und schnell", "leicht seitlich zupfen", "anschlagen"],
+    pl: ["Struna z boku. Uderzasz ją tylko raz. Drugi dźwięk robi sam palec, gdy spada na strunę albo z niej zrywa.", "Hammer-on", "Pull-off", "w dół, mocno i szybko", "zerwij lekko w bok", "uderz"],
+  },
+  shuffle: {
+    no: ["Hvert slag er delt i tre små. Den første tonen tar to av dem, den andre får én. Lang, kort, lang, kort, som en som halter hjem fornøyd.", "lang", "kort", "slag"],
+    en: ["Every beat is split in three. The first note takes two of them, the second gets one. Long, short, long, short, like someone limping home happy.", "long", "short", "beat"],
+    sv: ["Varje slag är delat i tre. Den första tonen tar två av dem, den andra får en. Lång, kort, lång, kort, som någon som haltar hem nöjd.", "lång", "kort", "slag"],
+    de: ["Jeder Schlag ist in drei Teile geteilt. Der erste Ton nimmt zwei davon, der zweite bekommt einen. Lang, kurz, lang, kurz, wie jemand, der zufrieden nach Hause humpelt.", "lang", "kurz", "Schlag"],
+    pl: ["Każde uderzenie dzieli się na trzy. Pierwszy dźwięk bierze dwie części, drugi jedną. Długo, krótko, długo, krótko, jak ktoś, kto kuśtyka do domu zadowolony.", "długo", "krótko", "miara"],
+  },
+  "palm-mute": {
+    no: ["Du kan dempe med slaghånda også. Legg kanten av hånda lett på strengene, helt inntil stolen. Da blir tonen kort og dunkende. Ligger hånda lenger inn, dør den helt.", "stolen", "kanten av hånda", "mot halsen"],
+    en: ["You can mute with the picking hand too. Rest the edge of the hand lightly on the strings, right up against the bridge. The note turns short and thumping. Any further in and it dies.", "bridge", "edge of the hand", "to the neck"],
+    sv: ["Du kan dämpa med anslagshanden också. Lägg kanten av handen lätt på strängarna, alldeles intill stallet. Då blir tonen kort och dunkande. Ligger handen längre in dör den helt.", "stallet", "kanten av handen", "mot halsen"],
+    de: ["Dämpfen geht auch mit der Schlaghand. Leg die Handkante leicht auf die Saiten, direkt am Steg. Dann wird der Ton kurz und pochend. Liegt die Hand weiter innen, stirbt er ganz.", "Steg", "Handkante", "zum Hals"],
+    pl: ["Tłumić można też prawą ręką. Połóż krawędź dłoni lekko na strunach, tuż przy mostku. Dźwięk robi się krótki i dudniący. Dalej od mostka zamiera zupełnie.", "mostek", "krawędź dłoni", "do gryfu"],
+  },
+  fingerpicking: {
+    no: ["Hold en E-akkord. Tommelen slår den dypeste strengen på hvert slag og stopper aldri. Fingrene svarer imellom. 0 betyr åpen streng, og den dypeste strengen er nederst.", "tommel", "fingre"],
+    en: ["Hold an E chord. The thumb plays the lowest string on every beat and never stops. The fingers answer in between. 0 means an open string, and the lowest string is at the bottom.", "thumb", "fingers"],
+    sv: ["Håll ett E-ackord. Tummen slår den djupaste strängen på varje slag och slutar aldrig. Fingrarna svarar emellan. 0 betyder lös sträng, och den djupaste strängen är längst ner.", "tumme", "fingrar"],
+    de: ["Greif einen E-Akkord. Der Daumen spielt auf jeden Schlag die tiefste Saite und hört nie auf. Die Finger antworten dazwischen. 0 heißt leere Saite, und die tiefste Saite liegt unten.", "Daumen", "Finger"],
+    pl: ["Trzymaj akord E. Kciuk gra najniższą strunę na każdą miarę i nigdy nie przestaje. Palce odpowiadają pomiędzy. 0 to pusta struna, a najniższa struna jest na dole.", "kciuk", "palce"],
+  },
+  turnaround: {
+    no: ["Én tone på hvert slag i takt 11, og så B7 i takt 12. Tallene er bånd, og de to dypeste strengene er nederst. Tonene klatrer, og så må du bare begynne på nytt.", "takt 11", "takt 12"],
+    en: ["One note on each beat of bar 11, then B7 in bar 12. The numbers are frets, and the two lowest strings are at the bottom. The notes climb, and then you simply have to start again.", "bar 11", "bar 12"],
+    sv: ["En ton på varje slag i takt 11, och sedan B7 i takt 12. Siffrorna är band, och de två djupaste strängarna är längst ner. Tonerna klättrar, och sedan måste du bara börja om.", "takt 11", "takt 12"],
+    de: ["Ein Ton auf jeden Schlag in Takt 11, dann B7 in Takt 12. Die Zahlen sind Bünde, und die zwei tiefsten Saiten liegen unten. Die Töne klettern, und dann musst du einfach von vorn anfangen.", "Takt 11", "Takt 12"],
+    pl: ["Jeden dźwięk na każdą miarę taktu 11, a potem B7 w takcie 12. Liczby to progi, a dwie najniższe struny są na dole. Dźwięki się wspinają i po prostu musisz zacząć od nowa.", "takt 11", "takt 12"],
   },
 };
 
@@ -290,6 +332,146 @@ function HarpBendDrawing({ words: [ee, aw, high, low, normal, sinks] }: DrawingP
   );
 }
 
+/** One pitch line: small even shiver or big wobble. */
+function wave(x: number, y: number, step: number, heights: number[]) {
+  return `M${x} ${y} ${heights.map((h) => `q${step / 2} ${-h} ${step} 0`).join(" ")}`;
+}
+
+function VibratoDrawing({ words: [even, wild] }: DrawingProps) {
+  const { y } = STRINGS[3];
+  return (
+    <Canvas height={364}>
+      <Neck frets={[{ x: 60, label: "" }, { x: 230, label: "" }, { x: 390, label: "" }, { x: 540, label: "" }]} bent={3} />
+      {[-9, 0, 9].map((offset) => (
+        <path key={offset} d={`M0 ${y} L262 ${y + offset} L640 ${y}`} fill="none" stroke={GOLD} strokeWidth="3" opacity={offset ? 0.5 : 1} />
+      ))}
+      <Finger x={262} tip={y} />
+      <path d="M320 118 V188 M308 131 L320 117 L332 131 M308 175 L320 189 L332 175" fill="none" stroke={GOLD} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={wave(40, 306, 17, Array.from({ length: 14 }, (_, i) => (i % 2 ? -18 : 18)))} fill="none" stroke={GOLD} strokeWidth="4" strokeLinecap="round" />
+      <path d={wave(362, 300, 30, [26, -34, 18, -40, 44, -20, 36, -28])} fill="none" stroke={DIM} strokeWidth="4" strokeLinecap="round" />
+      <text x="158" y="356" fill={GOLD} fontWeight="600">✓ {even}</text>
+      <text x="482" y="356" fill={DIM}>✗ {wild}</text>
+    </Canvas>
+  );
+}
+
+function HammerDrawing({ words: [on, off, down, sideways, pick] }: DrawingProps) {
+  const side = (title: string, hint: string, frets: [string, string], landing: boolean) => (
+    <>
+      <text x="150" y="30" fill={GOLD} fontFamily="Playfair Display, serif" fontSize="27">{title}</text>
+      <rect x="0" y="212" width="300" height="34" rx="3" fill={WOOD} />
+      {[40, 150, 260].map((x) => <path key={x} d={`M${x - 7} 212 a7 8 0 0 1 14 0 z`} fill={STEEL} />)}
+      <path d={landing ? "M0 190 H300" : "M0 190 L104 206 L150 203 L300 190"} fill="none" stroke={GOLD} strokeWidth="3.5" />
+      <g transform={landing ? "translate(104 96)" : "translate(104 112) rotate(10)"}>
+        <rect x="-21" y="-46" width="42" height={landing ? 104 : 138} rx="21" fill="oklch(0.55 0.06 55)" stroke={INK} strokeWidth="2" opacity={landing ? 1 : 0.95} />
+      </g>
+      {landing ? (
+        <path d="M152 76 V160 M139 146 L152 161 L165 146" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d="M112 186 C150 186 172 160 172 112 M158 126 L172 110 L186 126" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      )}
+      <path d="M262 150 h26 l-13 30 z" fill={GOLD} stroke={GOLD} strokeWidth="4" strokeLinejoin="round" />
+      <text x="300" y="136" textAnchor="end" fontSize="19" fill={DIM}>{pick}</text>
+      <text x="150" y="284">{hint}</text>
+      <text x="150" y="322" fontSize="26" fontWeight="600">{frets[0]} → {frets[1]}</text>
+    </>
+  );
+  return (
+    <Canvas height={334}>
+      <g>{side(on, down, ["0", "2"], true)}</g>
+      <g transform="translate(340 0)">{side(off, sideways, ["2", "0"], false)}</g>
+    </Canvas>
+  );
+}
+
+function ShuffleDrawing({ words: [long, short, beat] }: DrawingProps) {
+  return (
+    <Canvas height={206}>
+      {[0, 1, 2, 3].map((b) => {
+        const x = 2 + b * 160;
+        return (
+          <g key={b}>
+            <text x={x + 14} y="26" fill={GOLD} fontSize="27" fontWeight="600">{b + 1}</text>
+            {b === 0 && <text x={x + 34} y="26" textAnchor="start" fill={DIM} fontSize="19">{beat}</text>}
+            <rect x={x} y="44" width="98" height="64" rx="8" fill={GOLD} />
+            <rect x={x + 104} y="44" width="46" height="64" rx="8" fill={PANEL} stroke={GOLD} strokeWidth="2" />
+            {[0, 1, 2].map((n) => <circle key={n} cx={x + 24 + n * 52} cy="132" r="5" fill={n === 1 ? "none" : INK} stroke={INK} strokeWidth="2" />)}
+            <text x={x + 49} y="172">{long}</text>
+            <text x={x + 127} y="198" fill={DIM}>{short}</text>
+          </g>
+        );
+      })}
+    </Canvas>
+  );
+}
+
+function PalmMuteDrawing({ words: [bridge, edge, neck] }: DrawingProps) {
+  return (
+    <Canvas height={318}>
+      <rect x="0" y="52" width="640" height="190" rx="10" fill={WOOD} />
+      <rect x="64" y="66" width="26" height="162" rx="5" fill={STEEL} />
+      {STRINGS.map(({ y, width }) => <path key={y} d={`M77 ${y + 9} H640`} stroke={STEEL} strokeWidth={width} />)}
+      {/* the side of the hand, resting along the bridge: the arm comes in from above */}
+      <path d="M96 236 C92 258 116 270 146 262 C182 252 196 214 200 172 C204 128 200 60 190 0 H112 C100 70 100 170 96 236 Z" fill="oklch(0.55 0.06 55)" stroke={INK} strokeWidth="2" />
+      <path d="M104 224 C107 178 106 120 112 66" fill="none" stroke={GOLD} strokeWidth="6" strokeLinecap="round" />
+      <path d="M470 34 H596 M582 22 L597 34 L582 46" fill="none" stroke={DIM} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="456" y="41" textAnchor="end" fill={DIM}>{neck}</text>
+      <text x="4" y="34" textAnchor="start" fill={DIM}>{bridge}</text>
+      <path d="M60 42 L74 62" stroke={DIM} strokeWidth="2" />
+      <text x="152" y="300" fill={GOLD} fontWeight="600">{edge}</text>
+    </Canvas>
+  );
+}
+
+const TAB_LINES = [0, 1, 2, 3, 4, 5].map((i) => 44 + i * 32);
+
+function TabNote({ x, line, fret, thumb }: { x: number; line: number; fret: string; thumb?: boolean }) {
+  return (
+    <g>
+      <circle cx={x} cy={TAB_LINES[line]} r="17" fill={thumb ? GOLD : INK} />
+      <text x={x} y={TAB_LINES[line] + 8} fill="var(--background)" fontSize="23" fontWeight="600">{fret}</text>
+    </g>
+  );
+}
+
+function FingerpickingDrawing({ words: [thumb, fingers] }: DrawingProps) {
+  return (
+    <Canvas height={318}>
+      {TAB_LINES.map((y) => <path key={y} d={`M8 ${y} H632`} stroke={STEEL} strokeWidth="1.5" />)}
+      {[0, 1, 2, 3].map((b) => (
+        <g key={b}>
+          <TabNote x={64 + b * 152} line={5} fret="0" thumb />
+          <text x={64 + b * 152} y="254" fill={GOLD} fontWeight="600">{b + 1}</text>
+        </g>
+      ))}
+      {[1, 0, 1, 0].map((line, b) => <TabNote key={b} x={140 + b * 152} line={line} fret="0" />)}
+      <circle cx="178" cy="296" r="9" fill={GOLD} />
+      <text x="196" y="303" textAnchor="start">{thumb}</text>
+      <circle cx="368" cy="296" r="9" fill={INK} />
+      <text x="386" y="303" textAnchor="start">{fingers}</text>
+    </Canvas>
+  );
+}
+
+function TurnaroundDrawing({ words: [first, last] }: DrawingProps) {
+  const notes: [line: number, fret: string][] = [[5, "0"], [5, "4"], [4, "0"], [4, "1"]];
+  return (
+    <Canvas height={300}>
+      {TAB_LINES.map((y) => <path key={y} d={`M8 ${y + 28} H632`} stroke={STEEL} strokeWidth="1.5" />)}
+      {[8, 432, 632].map((x) => <path key={x} d={`M${x} 72 V232`} stroke={STEEL} strokeWidth="3" />)}
+      <text x="220" y="34" fill={GOLD} fontFamily="Playfair Display, serif" fontSize="25">{first}</text>
+      <text x="532" y="34" fill={GOLD} fontFamily="Playfair Display, serif" fontSize="25">{last}</text>
+      <g transform="translate(0 28)">
+        {notes.map(([line, fret], i) => <TabNote key={i} x={62 + i * 104} line={line} fret={fret} thumb />)}
+        <TabNote x={486} line={4} fret="2" thumb />
+      </g>
+      {[1, 2, 3, 4].map((n, i) => <text key={n} x={62 + i * 104} y="282" fill={DIM}>{n}</text>)}
+      <text x="486" y="282" fill={DIM}>1</text>
+      <text x="574" y="164" fontSize="34" fontWeight="600">B7</text>
+    </Canvas>
+  );
+}
+
 /** Two rows of three, so that the names stay readable on a phone. The scale runs from 0 to 10. */
 const AMP_SETTINGS = [4, 5, 7, 5, 2, 4];
 
@@ -327,4 +509,10 @@ const DRAWINGS: Record<FigureId, (props: DrawingProps) => ReactNode> = {
   "guitar-bend": GuitarBendDrawing,
   "harp-bend": HarpBendDrawing,
   amp: AmpDrawing,
+  vibrato: VibratoDrawing,
+  hammer: HammerDrawing,
+  shuffle: ShuffleDrawing,
+  "palm-mute": PalmMuteDrawing,
+  fingerpicking: FingerpickingDrawing,
+  turnaround: TurnaroundDrawing,
 };

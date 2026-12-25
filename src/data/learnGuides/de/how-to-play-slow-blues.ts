@@ -62,6 +62,14 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Fingerpicking: Dein Daumen ist die Band",
+      blocks: [
+        "Leg das Plektrum einen Abend lang weg. [Lightnin' Hopkins](artist:lightnin-hopkins) und [Big Bill Broonzy](artist:big-bill-broonzy) ließen den Daumen auf einem einzigen tiefen Ton pochen, während die Finger die Geschichte erzählten. Das klingt nach zwei Leuten. Es ist einer, mit einem sturen Daumen.",
+        { figure: "fingerpicking" },
+        "Fang zwei Minuten lang nur mit dem Daumen an, bis der Fuß von selbst mitgeht. Dann nimm einen Finger dazu. Bleibt der Daumen stehen, sobald der Finger kommt, bist du zu schnell. Später kann der Daumen zwischen zwei Basssaiten wechseln, so wie bei [Mississippi John Hurt](artist:mississippi-john-hurt). Auf der Harp geht das mit dem Fuß: Er hält den Takt, der Mund antwortet.",
+      ],
+    },
+    {
       heading: "Ruf und Antwort",
       blocks: [
         "Der Blues ist ein Gespräch. Der Sänger sagt eine Zeile, die Gitarre antwortet. Das kommt von den Worksongs und aus der Kirche, wo eine Stimme rief und alle antworteten.",
@@ -95,6 +103,14 @@ const body: LearnGuideBody = {
       blocks: [
         "Hier ist eine Übung, die ein bisschen wehtut: Spiel einen Takt, dann schweig einen Takt, die ganze Form hindurch. Nicht auffüllen. Hör auf die Band, den Raum oder deinen eigenen Fuß. Nach ein paar Runden merkst du, dass die Leute auf deinen nächsten Ton warten. Das hast du geschafft, indem du nicht gespielt hast.",
         "[Peter Green](artist:peter-green) war ein Meister darin. [Otis Rush](artist:otis-rush) auch. Leg einen von beiden auf und zähl, wie lange sie warten.",
+      ],
+    },
+    {
+      heading: "Turnaround: der Weg zurück zum Anfang",
+      blocks: [
+        "Die letzten zwei Takte einer 12-bar heißen Turnaround. Sie sagen: Wir sind noch nicht fertig, bleibt sitzen. [Robert Johnson](artist:robert-johnson) hat kleine Meisterwerke daraus gemacht.",
+        { figure: "turnaround" },
+        "Spiel ihn so langsam, dass du laut mitzählen kannst, und achte darauf, dass das B7 genau auf der Eins landet. In deutschen Notenbüchern heißt der Akkord oft H7. Harp: Bleib in Takt 11 auf Loch 2 gezogen und geh in Takt 12 auf Loch 1 gezogen. Soll der Song enden, lass das B7 weg und bleib zu Hause auf E.",
       ],
     },
     {

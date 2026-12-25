@@ -50,6 +50,14 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Fingerpicking: your thumb is the band",
+      blocks: [
+        "Put the pick away for one evening. [Lightnin' Hopkins](artist:lightnin-hopkins) and [Big Bill Broonzy](artist:big-bill-broonzy) let the thumb thump on one low note while the fingers told the story. It sounds like two people. It is one person and a stubborn thumb.",
+        { figure: "fingerpicking" },
+        "Start with the thumb alone for two minutes, until your foot joins in by itself. Then add one finger. If the thumb stops when the finger arrives, you are going too fast. Later you can let the thumb swing between two bass strings, the way [Mississippi John Hurt](artist:mississippi-john-hurt) did. Harmonica players can do the same with a foot: the foot keeps time, the mouth answers.",
+      ],
+    },
+    {
       heading: "Call and response",
       blocks: [
         "The blues is a conversation. The singer says a line, the guitar answers. This comes from work songs and from church, where one voice called and everybody replied.",
@@ -71,6 +79,14 @@ const body: LearnGuideBody = {
       blocks: [
         "Here is an exercise that hurts a little: play for one bar, then be silent for one bar, all the way through. Do not fill it. Listen to the band, the room or your own foot. After a few rounds you notice that people wait for your next note. You did that by not playing.",
         "[Peter Green](artist:peter-green) was a master of it. So was [Otis Rush](artist:otis-rush). Put on one of them, and count how long they wait.",
+      ],
+    },
+    {
+      heading: "The turnaround: the road back to the top",
+      blocks: [
+        "The last two bars of a 12-bar are called the turnaround. They say: we are not done, stay in your seat. [Robert Johnson](artist:robert-johnson) made small masterpieces of them.",
+        { figure: "turnaround" },
+        "Play it slowly enough to count out loud, and make sure the B7 lands right on the one. Harmonica: stay on hole 2 draw in bar 11, and move to hole 1 draw in bar 12. If the song is over, skip the B7 and stay home on E.",
       ],
     },
     {

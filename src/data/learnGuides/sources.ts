@@ -53,6 +53,14 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
       name: "Recordings and artist profiles in the SlowBlues archive",
       url: "https://www.slow-blues.com/en/artists",
     },
+    {
+      name: "Style Guide: Acoustic Blues Guitar, Premier Guitar (steady and alternating thumb)",
+      url: "https://www.premierguitar.com/articles/Style_Guide_Acoustic_Blues_Guitar",
+    },
+    {
+      name: "Five Classic Blues Turnarounds: Bars 11 and 12, Guitar World",
+      url: "https://www.guitarworld.com/lessons/learn-five-classic-blues-turnarounds-bars-11-and-12-delta-blues-style",
+    },
   ],
   "start-blues-at-any-age": [
     {

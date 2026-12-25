@@ -50,6 +50,14 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      heading: "Fingerspill: tommelen er bandet",
+      blocks: [
+        "Legg bort plekteret en kveld. [Lightnin' Hopkins](artist:lightnin-hopkins) og [Big Bill Broonzy](artist:big-bill-broonzy) lot tommelen dunke på én dyp tone mens fingrene fortalte historien. Det låter som to personer. Det er én, med en sta tommel.",
+        { figure: "fingerpicking" },
+        "Begynn med tommelen alene i to minutter, til foten følger med av seg selv. Legg så til én finger. Stopper tommelen når fingeren kommer, går du for fort. Senere kan du la tommelen veksle mellom to basstrenger, slik [Mississippi John Hurt](artist:mississippi-john-hurt) gjorde. Munnspillere kan gjøre det samme med foten: den holder takten, munnen svarer.",
+      ],
+    },
+    {
       heading: "Rop og svar",
       blocks: [
         "Bluesen er en samtale. Sangeren sier en linje, gitaren svarer. Det kommer fra arbeidssangene og fra kirken, der én stemme ropte og alle svarte.",
@@ -71,6 +79,14 @@ const body: LearnGuideBody = {
       blocks: [
         "Her er en øvelse som gjør litt vondt: spill i én takt, vær stille i én takt, hele veien gjennom. Ikke fyll den. Lytt til bandet, rommet eller din egen fot. Etter noen runder merker du at folk venter på den neste tonen din. Det fikk du til ved å ikke spille.",
         "[Peter Green](artist:peter-green) var en mester i det. Det var [Otis Rush](artist:otis-rush) også. Sett på en av dem, og tell hvor lenge de venter.",
+      ],
+    },
+    {
+      heading: "Turnaround: veien tilbake til start",
+      blocks: [
+        "De to siste taktene i en 12-bar kalles turnaround. De sier: vi er ikke ferdige, bli sittende. [Robert Johnson](artist:robert-johnson) laget små mesterverk av dem.",
+        { figure: "turnaround" },
+        "Spill den så sakte at du kan telle høyt, og sørg for at B7 kommer akkurat på eneren. Munnspill: bli på hull 2 på sug i takt 11, og gå til hull 1 på sug i takt 12. Skal låta slutte, dropper du B7 og blir hjemme på E.",
       ],
     },
     {
