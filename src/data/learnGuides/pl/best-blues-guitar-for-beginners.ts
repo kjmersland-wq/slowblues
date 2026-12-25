@@ -132,6 +132,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Brzmi cienko i brzęczy? Pewnie masz za dużo gainu i za mało środka. Każdemu z nas się to zdarza.",
+        "Nie masz jeszcze wzmacniacza? Zajrzyj do [poradnika o wzmacniaczach do bluesa](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

@@ -52,6 +52,11 @@ export const GEAR = {
   "yamaha-pacifica-112": { name: "Yamaha Pacifica 112", eur: 315, shops: { thomann: { path: "yamaha_pacifica_112vm_ib_rl" } } },
   "epiphone-es335": { name: "Epiphone ES-335", shops: { thomann: { path: "epiphone_es_335_cherry" } } },
   "boss-katana-mini": { name: "Boss Katana Mini", eur: 110, shops: { thomann: { path: "boss_katana_mini" } } },
+  "harley-benton-tube5": { name: "Harley Benton TUBE5 Celestion", eur: 150, shops: { thomann: { path: "harley_benton_tube5_celestion" } } },
+  "boss-katana-25": { name: "Boss Katana 25", eur: 200, shops: { thomann: { path: "boss_katana_25" } } },
+  "harley-benton-tube15": { name: "Harley Benton TUBE15 Celestion", eur: 270, shops: { thomann: { path: "harley_benton_tube15_celestion" } } },
+  "boss-katana-50": { name: "Boss Katana 50 Gen 3", eur: 300, shops: { thomann: { path: "boss_katana_50_gen_3" } } },
+  "fender-blues-junior": { name: "Fender Blues Junior IV", eur: 830, shops: { thomann: { path: "fender_blues_junior_iv" } } },
   // Harmonicas
   "hohner-special-20-a": { name: "Hohner Special 20 in A", eur: 33, shops: { thomann: { path: "hohner_special20classic_adur" } } },
   "hohner-special-20-c": { name: "Hohner Special 20 in C", eur: 33, shops: { thomann: { path: "hohner_special_20_classic_cdur_mundharmonika" } } },

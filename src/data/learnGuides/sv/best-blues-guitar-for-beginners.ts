@@ -132,6 +132,7 @@ const body: LearnGuideBody = {
           ],
         },
         "Låter det tunt och surrigt har du nog för mycket gain och för lite mellanregister. Det händer oss alla.",
+        "Saknar du förstärkare? Se [guiden till bluesförstärkare](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {
