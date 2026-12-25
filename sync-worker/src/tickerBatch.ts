@@ -145,6 +145,13 @@ function memoriamText(name: string, year: number, age: number | null, short: Lan
   };
 }
 
+// Ticker text is English on every locale (Kjell's standing rule, confirmed
+// 2026-12-25: no translation, no AI). The per-language texts above are kept
+// for reference, but what gets stored is the English one for all languages.
+function englishEverywhere(t: LangText): LangText {
+  return { en: t.en, no: t.en, sv: t.en, de: t.en, pl: t.en };
+}
+
 async function log(env: Env, batchKey: string, checkType: string, result: "pass" | "warn", detail: string) {
   try {
     await env.db.prepare(`INSERT INTO quiz_generation_log (id, cycle_number, check_type, result, detail) VALUES (?, ?, ?, ?, ?)`)
@@ -411,7 +418,7 @@ export async function runTickerBatch(env: Env): Promise<RunSummary> {
     await env.db.prepare(
       `INSERT INTO ticker_batch_items (id, batch_key, position, kind, flag, href, external, source_name, label_json, text_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
-      .bind(crypto.randomUUID(), window.batchKey, position++, it.kind, it.flag ?? null, it.href, it.external ? 1 : 0, it.sourceName ?? null, JSON.stringify(it.label), JSON.stringify(it.text))
+      .bind(crypto.randomUUID(), window.batchKey, position++, it.kind, it.flag ?? null, it.href, it.external ? 1 : 0, it.sourceName ?? null, JSON.stringify(englishEverywhere(it.label)), JSON.stringify(englishEverywhere(it.text)))
       .run();
   }
 
