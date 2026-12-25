@@ -77,6 +77,33 @@ function stableId(source: string, item: FeedItem): string {
   return `ext-${source.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${hex}`;
 }
 
+const FEED_HEADERS = { "User-Agent": UA, Accept: "application/rss+xml, application/xml, text/xml" };
+
+/** Fetch a feed, retrying once after a short pause if the connection itself fails. */
+async function fetchFeed(url: string): Promise<Response> {
+  try {
+    return await fetch(url, { headers: FEED_HEADERS, signal: AbortSignal.timeout(15_000) });
+  } catch (first) {
+    await new Promise((r) => setTimeout(r, 2_000));
+    try {
+      return await fetch(url, { headers: FEED_HEADERS, signal: AbortSignal.timeout(15_000) });
+    } catch (second) {
+      throw new Error(`${describeError(second)}; first attempt: ${describeError(first)}`);
+    }
+  }
+}
+
+/** Node's fetch reports network failures as "fetch failed" and keeps the real reason in `cause`. */
+function describeError(e: unknown): string {
+  if (!(e instanceof Error)) return String(e);
+  const cause = (e as Error & { cause?: unknown }).cause;
+  if (cause instanceof Error) {
+    const code = (cause as Error & { code?: string }).code;
+    return `${e.message} (cause: ${code ? `${code} ` : ""}${cause.message})`;
+  }
+  return cause !== undefined ? `${e.message} (cause: ${String(cause)})` : e.message;
+}
+
 /**
  * Fetches Jefferson Blues Magazine and Living Blues RSS feeds and replaces
  * each source's ticker_items rows wholesale with today's fetch — a daily
@@ -95,7 +122,7 @@ export async function runRssTickerSync(env: Env): Promise<RunSummary> {
 
   for (const feed of FEEDS) {
     try {
-      const res = await fetch(feed.url, { headers: { "User-Agent": UA, Accept: "application/rss+xml, application/xml, text/xml" } });
+      const res = await fetchFeed(feed.url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const xml = await res.text();
       const items = parseRssItems(xml).slice(0, ITEMS_PER_FEED);
@@ -120,7 +147,7 @@ export async function runRssTickerSync(env: Env): Promise<RunSummary> {
       artistsChanged += items.length;
       notes.push(`${feed.source}: replaced with today's ${items.length} item(s)`);
     } catch (e) {
-      errors.push(`${feed.source}: ${e instanceof Error ? e.message : String(e)} (existing items left untouched)`);
+      errors.push(`${feed.source}: ${describeError(e)} (existing items left untouched)`);
     }
   }
 
