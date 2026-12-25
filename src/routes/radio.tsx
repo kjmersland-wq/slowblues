@@ -35,7 +35,7 @@ export const Route = createFileRoute("/radio")({
             item: {
               "@type": "BroadcastService",
               name: s.show,
-              description: s.host,
+              description: s.host.en,
               broadcastDisplayName: s.show,
               broadcastTimezone: "Europe/Oslo",
               areaServed: "Worldwide",
@@ -48,15 +48,14 @@ export const Route = createFileRoute("/radio")({
 });
 
 const REGIONS = [
-  { id: "all", labels: { no: "Alle", en: "All", sv: "Alla", de: "Alle" } },
-  { id: "norway", labels: { no: "Norge", en: "Norway", sv: "Norge", de: "Norwegen" } },
-  { id: "nordic", labels: { no: "Norden", en: "Nordic", sv: "Norden", de: "Nordeuropa" } },
-  { id: "world", labels: { no: "Verden", en: "World", sv: "Världen", de: "Welt" } },
+  { id: "all", labels: { no: "Alle", en: "All", sv: "Alla", de: "Alle", pl: "Wszystkie" } },
+  { id: "norway", labels: { no: "Norge", en: "Norway", sv: "Norge", de: "Norwegen", pl: "Norwegia" } },
+  { id: "nordic", labels: { no: "Norden", en: "Nordic", sv: "Norden", de: "Nordeuropa", pl: "Kraje nordyckie" } },
+  { id: "world", labels: { no: "Verden", en: "World", sv: "Världen", de: "Welt", pl: "Świat" } },
 ] as const;
 
 function RadioPage() {
   const { t, lang } = useI18n();
-  const no = lang === "no" || lang === "sv";
   const [region, setRegion] = useState<string>("all");
   const stations = region === "all" ? bluesRadioStations : bluesRadioStations.filter((s) => s.region === region);
 
@@ -84,7 +83,7 @@ function RadioPage() {
             <div key={s.time} className="grid grid-cols-[80px_1fr_1fr] gap-4 items-center bg-card/40 border border-border rounded-md px-4 py-3">
               <div className="font-display text-gold">{s.time}</div>
               <div className="font-display text-lg">{s.show}</div>
-              <div className="text-sm text-muted-foreground">{s.host}</div>
+              <div className="text-sm text-muted-foreground">{s.host[lang]}</div>
             </div>
           ))}
         </div>
@@ -115,10 +114,10 @@ function RadioPage() {
           {stations.map((s) => (
             <article key={s.id} className="bg-card/60 border border-border rounded-xl p-5 hover:border-gold/40 transition">
               <div className="flex items-center gap-2 text-[10px] tracking-[0.25em] text-gold uppercase mb-2">
-                <MapPin className="size-3" /> {no ? s.countryNo : s.country}
+                <MapPin className="size-3" /> {s.country[lang]}
               </div>
               <h3 className="font-display text-lg mb-2 leading-tight">{s.name}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4">{no ? s.descriptionNo : s.descriptionEn}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-4">{s.description[lang]}</p>
               <div className="flex flex-wrap gap-3 text-xs">
                 <a href={s.listenUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-gold hover:underline">
                   <Play className="size-3" /> {tr(lang, { no: "Lytt", en: "Listen", pl: "Słuchaj", sv: "Lyssna", de: "Hören" })} {s.listenNote && <span className="text-muted-foreground">({s.listenNote})</span>}

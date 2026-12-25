@@ -7,7 +7,7 @@ import { YouTubeGrid } from "@/components/YouTubeEmbed";
 import { searchYouTube } from "@/lib/youtube.functions";
 import { IMG } from "@/data/images";
 import { Search, Loader2, ExternalLink } from "lucide-react";
-import { useI18n, tr } from "@/i18n";
+import { useI18n, tr, type Lang } from "@/i18n";
 
 export const Route = createFileRoute("/watch")({
   component: WatchPage,
@@ -24,12 +24,12 @@ export const Route = createFileRoute("/watch")({
 });
 
 type Preset = { q: string; label: string };
-type Category = { key: string; label: { no: string; en: string; sv: string; de: string; pl?: string }; presets: Preset[] };
+type Category = { key: string; label: { no: string; en: string; sv: string; de: string; pl: string }; presets: Preset[] };
 
 const CATEGORIES: Category[] = [
   {
     key: "slow",
-    label: { no: "Slow blues & sjel", en: "Slow blues & soul", sv: "Slow blues & själ", de: "Slow Blues & Seele" },
+    label: { no: "Slow blues & sjel", en: "Slow blues & soul", sv: "Slow blues & själ", de: "Slow Blues & Seele", pl: "Slow blues i dusza" },
     presets: [
       { q: "Slow blues live performance", label: "Slow blues live" },
       { q: "Slow blues jam session", label: "Slow blues jam" },
@@ -41,7 +41,7 @@ const CATEGORIES: Category[] = [
   },
   {
     key: "legends",
-    label: { no: "Legender", en: "Legends", sv: "Legender", de: "Legenden" },
+    label: { no: "Legender", en: "Legends", sv: "Legender", de: "Legenden", pl: "Legendy" },
     presets: [
       { q: "Muddy Waters live performance", label: "Muddy Waters live" },
       { q: "Howlin Wolf live", label: "Howlin' Wolf live" },
@@ -55,7 +55,7 @@ const CATEGORIES: Category[] = [
   },
   {
     key: "modern",
-    label: { no: "Moderne mestre", en: "Modern masters", sv: "Moderna mästare", de: "Moderne Meister" },
+    label: { no: "Moderne mestre", en: "Modern masters", sv: "Moderna mästare", de: "Moderne Meister", pl: "Współcześni mistrzowie" },
     presets: [
       { q: "Tedeschi Trucks Band live", label: "Tedeschi Trucks Band" },
       { q: "Susan Tedeschi Derek Trucks", label: "Susan Tedeschi & Derek Trucks" },
@@ -69,7 +69,7 @@ const CATEGORIES: Category[] = [
   },
   {
     key: "acoustic",
-    label: { no: "Akustisk & Delta", en: "Acoustic & Delta", sv: "Akustiskt & Delta", de: "Akustisch & Delta" },
+    label: { no: "Akustisk & Delta", en: "Acoustic & Delta", sv: "Akustiskt & Delta", de: "Akustisch & Delta", pl: "Akustycznie i Delta" },
     presets: [
       { q: "Robert Johnson Cross Road Blues", label: "Robert Johnson" },
       { q: "Son House Death Letter live", label: "Son House — Death Letter" },
@@ -83,7 +83,7 @@ const CATEGORIES: Category[] = [
   },
   {
     key: "interviews",
-    label: { no: "Intervjuer & dokumentar", en: "Interviews & documentaries", sv: "Intervjuer & dokumentärer", de: "Interviews & Dokus" },
+    label: { no: "Intervjuer & dokumentar", en: "Interviews & documentaries", sv: "Intervjuer & dokumentärer", de: "Interviews & Dokus", pl: "Wywiady i filmy dokumentalne" },
     presets: [
       { q: "B.B. King interview", label: "B.B. King interview" },
       { q: "Buddy Guy interview", label: "Buddy Guy interview" },
@@ -95,7 +95,7 @@ const CATEGORIES: Category[] = [
   },
   {
     key: "festivals",
-    label: { no: "Festivaler & jam", en: "Festivals & jams", sv: "Festivaler & jam", de: "Festivals & Jams" },
+    label: { no: "Festivaler & jam", en: "Festivals & jams", sv: "Festivaler & jam", de: "Festivals & Jams", pl: "Festiwale i jamy" },
     presets: [
       { q: "Crossroads Guitar Festival blues", label: "Crossroads Festival" },
       { q: "Notodden Blues Festival live", label: "Notodden Blues Festival" },
@@ -106,6 +106,13 @@ const CATEGORIES: Category[] = [
     ],
   },
 ];
+
+const INTERVIEW: Record<Lang, string> = { no: "intervju", en: "interview", sv: "intervju", de: "Interview", pl: "wywiad" };
+const DOCUMENTARY: Record<Lang, string> = { no: "dokumentar", en: "documentary", sv: "dokumentär", de: "Doku", pl: "dokument" };
+const ACOUSTIC: Record<Lang, string> = { no: "akustisk", en: "acoustic", sv: "akustiskt", de: "akustisch", pl: "akustycznie" };
+
+const presetLabel = (label: string, lang: Lang) =>
+  label.replace(/ interview$/, ` ${INTERVIEW[lang]}`).replace(/ doc$/, ` ${DOCUMENTARY[lang]}`).replace(/ acoustic$/, ` ${ACOUSTIC[lang]}`);
 
 function WatchPage() {
   const { lang } = useI18n();
@@ -205,7 +212,7 @@ function WatchPage() {
                           active ? "bg-gold text-black" : "bg-card text-muted-foreground hover:text-foreground"
                         }`}
                       >
-                        {p.label}
+                        {presetLabel(p.label, lang)}
                       </button>
                       <a
                         href={ytUrl}
