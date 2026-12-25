@@ -17,11 +17,33 @@ const UA = "SlowBlues-SyncEngine/1.0 (+https://www.slow-blues.com; ticker RSS sy
 // Rock Review and Blues Matters (UK, for European blues news): the ticker
 // only shows English-language sources, and Jefferson's server sends an
 // incomplete certificate chain that kept breaking the fetch on Vercel.
-const FEEDS: Array<{ source: string; url: string }> = [
+//
+// European Blues Union (added 2026-12-25) covers blues across continental
+// Europe, but posts rarely and sometimes re-dates old pages (e.g. "EBC 2015
+// Location"), so its items are limited to the last 30 days and titles that
+// name an earlier year are skipped.
+type Feed = { source: string; url: string; maxAgeDays?: number; skipPastYearTitles?: boolean };
+const FEEDS: Feed[] = [
   { source: "Blues Rock Review", url: "https://bluesrockreview.com/feed" },
   { source: "Blues Matters", url: "https://www.bluesmatters.com/feed/" },
   { source: "Living Blues", url: "https://livingblues.com/feed/" },
+  { source: "European Blues Union", url: "https://europeanbluesunion.com/feed/", maxAgeDays: 30, skipPastYearTitles: true },
 ];
+
+/** Per-feed filters for feeds that recycle old posts. */
+function keepItem(feed: Feed, item: FeedItem, now: Date): boolean {
+  if (feed.maxAgeDays && item.pubDate) {
+    const t = Date.parse(item.pubDate);
+    if (!Number.isNaN(t) && now.getTime() - t > feed.maxAgeDays * 86_400_000) return false;
+  }
+  if (feed.skipPastYearTitles) {
+    const year = now.getUTCFullYear();
+    for (const m of item.title.matchAll(/\b(19|20)\d{2}\b/g)) {
+      if (Number(m[0]) < year) return false;
+    }
+  }
+  return true;
+}
 
 const ITEMS_PER_FEED = 8;
 
@@ -131,7 +153,8 @@ export async function runRssTickerSync(env: Env): Promise<RunSummary> {
       const res = await fetchFeed(feed.url);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const xml = await res.text();
-      const items = parseRssItems(xml).slice(0, ITEMS_PER_FEED);
+      const now = new Date();
+      const items = parseRssItems(xml).filter((it) => keepItem(feed, it, now)).slice(0, ITEMS_PER_FEED);
       artistsSeen += items.length;
 
       // Replace, don't accumulate: clear this source's previous snapshot
