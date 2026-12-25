@@ -1,43 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { getDB } from "@/integrations/d1/client";
+import { createFileRoute } from "@tanstack/react-router";
+import { ConcertListings } from "@/components/ConcertListings";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MerchCta } from "@/components/MerchCta";
-import { Calendar, MapPin } from "lucide-react";
 import { useI18n, tr } from "@/i18n";
-
-type ConcertListItem = {
-  slug: string;
-  title: string;
-  artist_name: string | null;
-  event_type: string | null;
-  venue: string | null;
-  city: string | null;
-  country: string | null;
-  event_date: string | null;
-  cover_image: string | null;
-};
-
-const listConcerts = createServerFn({ method: "GET" }).handler(async () => {
-  const db = getDB();
-  const { results } = await db
-    .prepare(
-      `SELECT slug, title, artist_name, event_type, venue, city, country, event_date, cover_image
-       FROM concerts WHERE status = 'published'
-       ORDER BY event_date IS NULL, event_date ASC LIMIT 60`,
-    )
-    .all<ConcertListItem>();
-  return { concerts: results ?? [] };
-});
+import { concertPath } from "@/lib/concerts";
+import { listUpcomingConcerts } from "@/lib/concerts.functions";
 
 export const Route = createFileRoute("/concerts/")({
-  loader: () => listConcerts(),
+  loader: () => listUpcomingConcerts(),
   head: ({ loaderData }) => {
-    const concerts = (loaderData?.concerts ?? []) as Array<{
-      slug: string; title: string; artist_name?: string | null; venue?: string | null;
-      city?: string | null; country?: string | null; event_date?: string | null;
-    }>;
+    const concerts = loaderData?.concerts ?? [];
     return {
       meta: [
         { title: "Concerts & Festivals — Live Blues | SlowBlues" },
@@ -61,8 +34,9 @@ export const Route = createFileRoute("/concerts/")({
             item: {
               "@type": "Event",
               name: c.title,
-              url: `https://www.slow-blues.com/concerts/${c.slug}`,
-              ...(c.event_date ? { startDate: c.event_date } : {}),
+              url: `https://www.slow-blues.com${concertPath(c, "en")}`,
+              ...(c.event_date ? { startDate: c.start_time ? `${c.event_date}T${c.start_time}` : c.event_date } : {}),
+              ...(c.end_date ? { endDate: c.end_date } : {}),
               ...(c.venue || c.city
                 ? {
                     location: {
@@ -105,8 +79,6 @@ export const Route = createFileRoute("/concerts/")({
   component: ConcertsList,
 });
 
-const LOCALE_MAP: Record<string, string> = { no: "nb-NO", en: "en-GB", sv: "sv-SE", de: "de-DE", pl: "pl-PL" };
-
 function ConcertsList() {
   const { concerts } = Route.useLoaderData();
   const { lang } = useI18n();
@@ -119,11 +91,11 @@ function ConcertsList() {
         </h1>
         <p className="text-foreground/70 mb-10">
           {tr(lang, {
-            no: "Live blues fra klubber, teatre og festivalarenaer over hele verden.",
-            en: "Live blues from clubs, theatres and festival fields around the world.",
-            sv: "Levande blues från klubbar, teatrar och festivalscener över hela världen.",
-            de: "Live-Blues aus Clubs, Theatern und Festivalgeländen auf der ganzen Welt.",
-            pl: "Blues na żywo z klubów, teatrów i terenów festiwalowych na całym świecie.",
+            no: "Live blues fra klubber og festivaler, med billetter rett fra arrangøren.",
+            en: "Live blues from clubs and festivals, with tickets straight from the organiser.",
+            sv: "Levande blues från klubbar och festivaler, med biljetter direkt från arrangören.",
+            de: "Live-Blues aus Clubs und von Festivals, mit Tickets direkt vom Veranstalter.",
+            pl: "Blues na żywo z klubów i festiwali, z biletami prosto od organizatora.",
           })}
         </p>
 
@@ -138,41 +110,7 @@ function ConcertsList() {
             })}
           </p>
         ) : (
-          <ul className="grid md:grid-cols-2 gap-5">
-            {concerts.map((c: any) => (
-              <li key={c.slug}>
-                <Link
-                  to="/concerts/$slug"
-                  params={{ slug: c.slug }}
-                  className="block bg-card/60 border border-border rounded-lg p-5 hover:border-gold/60 transition"
-                >
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-gold mb-2">
-                    {c.event_type === "festival"
-                      ? tr(lang, { no: "Festival", en: "Festival", sv: "Festival", de: "Festival", pl: "Festiwal" })
-                      : c.event_type === "tour"
-                        ? tr(lang, { no: "Turné", en: "Tour", sv: "Turné", de: "Tournee", pl: "Trasa koncertowa" })
-                        : tr(lang, { no: "Konsert", en: "Concert", sv: "Konsert", de: "Konzert", pl: "Koncert" })}
-                  </div>
-                  <h2 className="font-display text-xl mb-1">{c.title}</h2>
-                  {c.artist_name && <p className="text-sm text-foreground/70 mb-3">{c.artist_name}</p>}
-                  <div className="flex flex-wrap gap-4 text-xs text-foreground/60">
-                    {c.event_date && (
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="size-3.5 text-gold" />
-                        {new Date(c.event_date).toLocaleDateString(LOCALE_MAP[lang] ?? "en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                      </span>
-                    )}
-                    {(c.venue || c.city) && (
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="size-3.5 text-gold" />
-                        {[c.venue, c.city, c.country].filter(Boolean).join(", ")}
-                      </span>
-                    )}
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ConcertListings concerts={concerts} />
         )}
       </main>
       <MerchCta />

@@ -413,6 +413,10 @@ CREATE TABLE concerts (
   event_date           TEXT,
   end_date             TEXT,
   ticket_url           TEXT,
+  organiser            TEXT,                  -- the blues club or promoter
+  start_time           TEXT,                  -- local time, "HH:MM"
+  ticket_status        TEXT,                  -- NULL | free | sold_out | door
+  source_url           TEXT,                  -- the organiser's page for the show
   youtube_video_id     TEXT,
   cover_image          TEXT,
   description_en       TEXT,

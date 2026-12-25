@@ -53,7 +53,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const [{ results: artists }, { results: reviews }, { results: concerts }] = await Promise.all([
           db.prepare("SELECT slug, updated_at FROM artists ORDER BY name ASC").all<SlugRow>(),
           db.prepare(`SELECT slug, updated_at, ${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY created_at DESC`).all<SlugRow & { has_no: number; has_sv: number; has_de: number }>(),
-          db.prepare("SELECT slug, updated_at FROM concerts WHERE status = 'published' ORDER BY event_date DESC").all<SlugRow>(),
+          db.prepare("SELECT slug, updated_at FROM concerts WHERE status = 'published' AND (event_date IS NULL OR COALESCE(end_date, event_date) >= date('now')) ORDER BY event_date ASC").all<SlugRow>(),
         ]);
 
         const urls: string[] = [];

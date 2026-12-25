@@ -99,7 +99,8 @@ async function searchReviews(db: Database, q: string): Promise<SearchResult[]> {
 
 async function searchConcerts(db: Database, q: string): Promise<SearchResult[]> {
   const { results } = await db
-    .prepare(`SELECT slug, title, artist_name, venue, city FROM concerts WHERE status = 'published'`)
+    .prepare(`SELECT slug, title, artist_name, venue, city FROM concerts
+       WHERE status = 'published' AND (event_date IS NULL OR COALESCE(end_date, event_date) >= date('now'))`)
     .all<ConcertRow>();
   const out: SearchResult[] = [];
   for (const c of results ?? []) {
