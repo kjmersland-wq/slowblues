@@ -298,7 +298,7 @@
 
 /* Front-page reminder: a poster that swings in from the side of the page, or up
    from the bottom edge on a phone (components/ConcertReminder.tsx). It hangs on
-   two lines from .gig-hanger; both are measured from the right edge of the page. */
+   two chains from .gig-hanger; both are measured from the right edge of the page. */
 .gig {
   --gap: 58px; /* from the poster to the edge of the page */
   position: fixed;
@@ -315,7 +315,7 @@
   width: 320px;
   height: 104px;
   margin-left: auto;
-  background: center / 100% 100% no-repeat;
+  background: url(./assets/gig/iron.webp) center / 100% 100% no-repeat;
   filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.55));
   pointer-events: none;
 }
@@ -339,7 +339,7 @@
   88% { transform: rotate(-1.4deg); }
   100% { transform: rotate(-0.8deg); }
 }
-/* Strings or chains, and the eyelets they are tied to. */
+/* The chains and the eyelets they hold. */
 .gig-lines {
   position: absolute;
   z-index: 1;
@@ -347,23 +347,12 @@
   right: calc(-1 * var(--gap));
   width: 320px;
   height: 56px;
-  pointer-events: none;
-}
-.gig-neck .gig-hanger { background-image: url(./assets/gig/neck.webp); }
-.gig-neck .gig-lines {
-  background:
-    radial-gradient(circle, #0c0906 2.4px, #d8b878 3px, #7a5a2b 5px, transparent 5.6px) 44.5px 42px / 14px 14px no-repeat,
-    radial-gradient(circle, #0c0906 2.4px, #d8b878 3px, #7a5a2b 5px, transparent 5.6px) 211.5px 42px / 14px 14px no-repeat,
-    linear-gradient(90deg, #7d5c28, #f3d796 45%, #8d6a31) 50.5px 0 / 2px 49px no-repeat,
-    linear-gradient(90deg, #7d5c28, #f3d796 45%, #8d6a31) 217.5px 0 / 2px 49px no-repeat;
-}
-.gig-iron .gig-hanger { background-image: url(./assets/gig/iron.webp); }
-.gig-iron .gig-lines {
   background:
     url(./assets/gig/chain.webp) 44px 5px / 12px 44px no-repeat,
     url(./assets/gig/chain.webp) 220px 5px / 12px 44px no-repeat,
     radial-gradient(circle, #0c0906 2.8px, #8a6a4c 3.4px, #4b3322 5.4px, transparent 6px) 43px 42px / 14px 14px no-repeat,
     radial-gradient(circle, #0c0906 2.8px, #8a6a4c 3.4px, #4b3322 5.4px, transparent 6px) 219px 42px / 14px 14px no-repeat;
+  pointer-events: none;
 }
 .gig-sheet .poster {
   --torn: polygon(0.5% 0.4%, 12% 0%, 31% 0.8%, 52% 0.1%, 73% 0.9%, 88% 0.2%, 97% 0%, 100% 3.5%, 99.4% 22%, 100% 41%, 99.2% 63%, 100% 82%, 99.5% 99%, 91% 99.4%, 74% 98.7%, 55% 99.8%, 36% 98.8%, 17% 99.7%, 3.5% 99.2%, 0% 96.5%, 0.7% 78%, 0% 57%, 0.8% 35%, 0.1% 14%);

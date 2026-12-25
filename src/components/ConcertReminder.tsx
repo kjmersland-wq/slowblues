@@ -6,11 +6,10 @@ import { useI18n, tr, type Lang } from "@/i18n";
 import { concertPath, localNow, placeLine } from "@/lib/concerts";
 import { concertsToRemember, type ReminderItem } from "@/lib/concerts.functions";
 
-// A concert poster that swings out from the side of the front page on days
-// with a concert or the day before, hangs there for a while and slides back behind a small tab.
+// A concert poster on a wrought-iron sign bracket that swings out from the side of the front
+// page on days with a concert or the day before, hangs there for a while and slides back behind a small tab.
 // Styles: .gig-* in styles.css.
 
-const HANGER = import.meta.env.VITE_HANGER ?? "gig-neck";
 const APPEAR_AFTER_MS = 1500;
 const HANG_MS = 30_000;
 const MAX_SHOWN = 3;
@@ -160,7 +159,7 @@ export function ConcertReminder() {
   return (
     <>
       <aside
-        className={`gig ${HANGER}${state === "out" ? "" : " is-away"}`}
+        className={`gig${state === "out" ? "" : " is-away"}`}
         aria-label={heading}
         aria-hidden={state !== "out"}
         onPointerEnter={() => setHeld(true)}
