@@ -35,6 +35,7 @@ export const DATE_LOCALE: Record<Lang, string> = {
 const TIME_ZONES: Record<string, string> = {
   Finland: "Europe/Helsinki",
   "United Kingdom": "Europe/London",
+  Ireland: "Europe/Dublin",
   Iceland: "Atlantic/Reykjavik",
 };
 
@@ -151,6 +152,24 @@ export function countryLabel(country: string, lang: Lang): string {
         sv: "Storbritannien",
         de: "Großbritannien",
         pl: "Wielka Brytania",
+      });
+    case "Ireland":
+      return tr(lang, { no: "Irland", en: "Ireland", sv: "Irland", de: "Irland", pl: "Irlandia" });
+    case "Austria":
+      return tr(lang, {
+        no: "Østerrike",
+        en: "Austria",
+        sv: "Österrike",
+        de: "Österreich",
+        pl: "Austria",
+      });
+    case "Switzerland":
+      return tr(lang, {
+        no: "Sveits",
+        en: "Switzerland",
+        sv: "Schweiz",
+        de: "Schweiz",
+        pl: "Szwajcaria",
       });
     default:
       return country;
