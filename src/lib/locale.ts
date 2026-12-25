@@ -35,6 +35,12 @@ export function advertisePath(locale: ArtistLocale): string {
   return englishDefaultPath(locale, "/about/advertise");
 }
 
+// Written in English and Norwegian only: English unprefixed, Norwegian under
+// /no. Readers of the other languages get the English page. The two courses
+// (/learn/play/guitar and /harmonica) have one URL for all five languages.
+export const LEARN_GUIDE_LOCALES = ["en", "no"] as const satisfies readonly ArtistLocale[];
+const LEARN_GUIDE_PATH = /^\/learn\/(?:instruments(?:\/[^/]+)?|play\/(?!(?:guitar|harmonica|feedback)$)[^/]+)$/;
+
 /**
  * Maps any URL of a page that exists in all five languages to the same page in
  * `locale`. Pages with a single URL for every language are returned as null.
@@ -42,6 +48,7 @@ export function advertisePath(locale: ArtistLocale): string {
 export function localizedPath(pathname: string, locale: ArtistLocale): string | null {
   const path = pathname.replace(/^\/(?:no|en|sv|de|pl)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
   if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/(?:reviews|guides|festivals|born-this-week)\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
+  if (LEARN_GUIDE_PATH.test(path)) return englishDefaultPath((LEARN_GUIDE_LOCALES as readonly string[]).includes(locale) ? locale : "en", path);
   if (path === "/artists") return artistsListPath(locale);
   const detail = /^\/artists\/([^/]+)$/.exec(path);
   return detail ? artistDetailPath(locale, detail[1]) : null;

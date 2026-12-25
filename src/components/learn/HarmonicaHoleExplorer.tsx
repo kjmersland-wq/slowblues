@@ -1,30 +1,35 @@
 import { useRef, useState } from "react";
 
-// Standard richter tuning, C harmonica, concert pitch. Well-documented
-// standard instrument layout, not something that needs a historical source
-// check the way a blues-history claim does.
-const HOLES: { blow: number; draw: number; blowNote: string; drawNote: string }[] = [
-  { blow: 261.63, draw: 293.66, blowNote: "C4", drawNote: "D4" },
-  { blow: 329.63, draw: 392.0, blowNote: "E4", drawNote: "G4" },
-  { blow: 392.0, draw: 493.88, blowNote: "G4", drawNote: "B4" },
-  { blow: 523.25, draw: 587.33, blowNote: "C5", drawNote: "D5" },
-  { blow: 659.25, draw: 698.46, blowNote: "E5", drawNote: "F5" },
-  { blow: 783.99, draw: 880.0, blowNote: "G5", drawNote: "A5" },
-  { blow: 1046.5, draw: 987.77, blowNote: "C6", drawNote: "B5" },
-  { blow: 1318.51, draw: 1174.66, blowNote: "E6", drawNote: "D6" },
-  { blow: 1567.98, draw: 1396.91, blowNote: "G6", drawNote: "F6" },
-  { blow: 2093.0, draw: 1760.0, blowNote: "C7", drawNote: "A6" },
+// Standard richter tuning as MIDI note numbers for a C harmonica. An A harp has
+// the same layout three semitones lower.
+const HOLES: { blow: number; draw: number }[] = [
+  { blow: 60, draw: 62 },
+  { blow: 64, draw: 67 },
+  { blow: 67, draw: 71 },
+  { blow: 72, draw: 74 },
+  { blow: 76, draw: 77 },
+  { blow: 79, draw: 81 },
+  { blow: 84, draw: 83 },
+  { blow: 88, draw: 86 },
+  { blow: 91, draw: 89 },
+  { blow: 96, draw: 93 },
 ];
+const KEY_OFFSET = { C: 0, A: -3 } as const;
+const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+
+const frequency = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 
 /**
  * Tap a hole (1-10) to see its blow/draw note and optionally hear it (Web
- * Audio oscillator, no audio file). C harmonica, standard richter tuning.
+ * Audio oscillator, no audio file).
  */
 export function HarmonicaHoleExplorer({
   highlight = [],
+  harpKey = "C",
   labels,
 }: {
   highlight?: number[];
+  harpKey?: keyof typeof KEY_OFFSET;
   labels: { blow: string; draw: string; tap: string };
 }) {
   const [selected, setSelected] = useState<number | null>(null);
@@ -47,11 +52,12 @@ export function HarmonicaHoleExplorer({
     osc.stop(ctx.currentTime + 0.72);
   }
 
+  const noteAt = (holeIndex: number, dir: "blow" | "draw") => HOLES[holeIndex][dir] + KEY_OFFSET[harpKey];
+
   const tap = (holeIndex: number, dir: "blow" | "draw") => {
     setSelected(holeIndex);
     setDirection(dir);
-    const h = HOLES[holeIndex];
-    playTone(dir === "blow" ? h.blow : h.draw);
+    playTone(frequency(noteAt(holeIndex, dir)));
   };
 
   return (
@@ -96,7 +102,7 @@ export function HarmonicaHoleExplorer({
 
       {selected !== null && (
         <p className="text-center text-sm text-foreground/90">
-          {labels.tap} {selected + 1} — {direction === "blow" ? labels.blow : labels.draw}: <span className="text-gold font-medium">{direction === "blow" ? HOLES[selected].blowNote : HOLES[selected].drawNote}</span>
+          {labels.tap} {selected + 1} — {direction === "blow" ? labels.blow : labels.draw}: <span className="text-gold font-medium">{NOTES[noteAt(selected, direction) % 12]}</span>
         </p>
       )}
     </div>

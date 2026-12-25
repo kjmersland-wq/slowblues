@@ -5,7 +5,8 @@ import { instrumentsHistory, instrumentCategories, instrumentImages, type Instru
 import { SafeImage } from "@/components/SafeImage";
 import { useState } from "react";
 import { useI18n, tr } from "@/i18n";
-import { artistDetailPath } from "@/lib/locale";
+import { INSTRUMENT_GUIDES_LABEL } from "@/lib/guidesLabel";
+import { artistDetailPath, localizedPath } from "@/lib/locale";
 
 export const Route = createFileRoute("/instruments")({
   component: InstrumentsPage,
@@ -115,6 +116,11 @@ function InstrumentsPage() {
             );
           })}
         </div>
+
+        <p className="mt-12 text-center text-muted-foreground">
+          {tr(lang, { no: "Vil du spille selv?", en: "Want to play one yourself?", sv: "Vill du spela själv?", de: "Willst du selbst spielen?", pl: "Chcesz zagrać samemu?" })}{" "}
+          <Link to={localizedPath("/learn/instruments", lang) as any} className="text-gold hover:underline">{INSTRUMENT_GUIDES_LABEL[lang]}</Link>
+        </p>
       </section>
     </PageShell>
   );
