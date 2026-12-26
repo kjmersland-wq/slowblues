@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ExternalLink, Globe } from "lucide-react";
 import { SafeImage } from "@/components/SafeImage";
@@ -13,6 +13,9 @@ import { NameLink } from "@/components/artists/NameLink";
 import { SongLink } from "@/components/artists/SongLink";
 import { SongList } from "@/components/artists/SongList";
 import { PROFILE_LABELS, type ProfileLabels } from "@/components/artists/profileLabels";
+import { GearLink } from "@/components/learn/GearLink";
+import { GEAR, shopInfo } from "@/data/gearLinks";
+import { similarGear } from "@/data/similarGear";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 import {
   biographyBlocks, buildIntro, collectSources, formatActiveYears, instrumentNames, keySongs, labelNames, originText, parseLifeEvent,
@@ -451,6 +454,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
                     </Tile>
                   ))}
                 </div>
+                <SimilarToday slug={slug} t={t} />
               </SubSection>
             )}
 
@@ -622,6 +626,24 @@ function lifeFacts(a: ArtistRecord, locale: ArtistLocale, t: ProfileLabels) {
     { label: t.active, value: a.born ? formatActiveYears(a.active_years, locale) : "" },
     { label: t.aka, value: a.alt_name && normName(a.alt_name) !== normName(a.birth_name ?? "") ? a.alt_name : "" },
   ].filter((f) => f.value);
+}
+
+function SimilarToday({ slug, t }: { slug: string; t: ProfileLabels }) {
+  const ids = similarGear(slug);
+  if (ids.length === 0) return null;
+  const shop = shopInfo(ids[0]);
+  return (
+    <p className="mt-4 text-sm text-muted-foreground">
+      {t.similarToday}:{" "}
+      {ids.map((id, i) => (
+        <Fragment key={id}>
+          {i > 0 && " · "}
+          <GearLink id={id} from={slug} className="text-gold hover:underline underline-offset-4">{GEAR[id].name}</GearLink>
+        </Fragment>
+      ))}
+      {" "}({shop.name}{shop.affiliate && `, ${t.adLinks}`})
+    </p>
+  );
 }
 
 function groupInstruments(instruments: InstrumentEntry[], locale: ArtistLocale, other: string): Array<[string, InstrumentEntry[]]> {
