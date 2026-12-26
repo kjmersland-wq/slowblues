@@ -339,7 +339,7 @@
         "label": "Vocalion",
         "notes": "Egne sanger fra året da alt skjedde.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "P6jykm4XH0E",
         "producer": "J.B. Long",
         "studio": "New York"
       }
@@ -351,7 +351,7 @@
         "label": "Vocalion",
         "notes": "His own songs from the year when everything happened.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "P6jykm4XH0E",
         "producer": "J.B. Long",
         "studio": "New York"
       }
@@ -363,7 +363,7 @@
         "label": "Vocalion",
         "notes": "Egna låtar från året då allt hände.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "P6jykm4XH0E",
         "producer": "J.B. Long",
         "studio": "New York"
       }
@@ -375,7 +375,7 @@
         "label": "Vocalion",
         "notes": "Eigene Songs aus dem Jahr, in dem alles geschah.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "P6jykm4XH0E",
         "producer": "J.B. Long",
         "studio": "New York"
       }
@@ -387,14 +387,33 @@
         "label": "Vocalion",
         "notes": "Własne utwory z roku, w którym wszystko się wydarzyło.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "P6jykm4XH0E",
         "producer": "J.B. Long",
         "studio": "New York"
       }
     ]
   },
-  "videos": [],
-  "key_recordings": [],
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Runaway Man Blues (1937)",
+      "youtube_id": "P6jykm4XH0E",
+      "channel": "Floyd Council - Topic"
+    },
+    {
+      "kind": "more",
+      "title": "Floyd Council - Runaway Man Blues",
+      "youtube_id": "x9SivL7ebg4",
+      "channel": "Radiation Ranch"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Runaway Man Blues",
+      "youtube_id": "mhqMZa71K8E",
+      "channel": "Floyd Council - Topic"
+    }
+  ],
   "article_references": [
     {
       "title": "Floyd Council, Wikipedia",
