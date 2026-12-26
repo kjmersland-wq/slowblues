@@ -5,9 +5,10 @@ import { artistPhotoTerms } from "@/lib/artistPhotoTerms";
 import { artistShareCard } from "@/lib/artistShareCards";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 import { buildArtistJsonLd, buildBreadcrumb } from "@/lib/artistJsonLd";
-import { pickLang, type Lang, type ArtistRecord } from "@/lib/artists";
+import { pickLang, pickLangJsonb, type Lang, type ArtistRecord } from "@/lib/artists";
 import { SUPPORTED_LOCALES, artistDetailPath, DEFAULT_LOCALE, type ArtistLocale } from "@/lib/locale";
 import { loadArtistForHead } from "@/lib/artistHead.functions";
+import { artistDescription, fallbackArtistTitle, fitTitle, redirectOldArtistUrl } from "@/lib/artistSeo";
 
 export const LOCALE: Lang = DEFAULT_LOCALE;
 const SITE = "https://www.slow-blues.com";
@@ -30,6 +31,7 @@ const FALLBACK_DESC: Record<Lang, (name: string) => string> = {
 };
 
 export const Route = createFileRoute("/artists/$slug")({
+  beforeLoad: ({ params }) => redirectOldArtistUrl(params.slug, LOCALE),
   component: Page,
   loader: ({ params }) => loadArtistOr404(params.slug),
   notFoundComponent: () => <ArtistNotFound locale={LOCALE} />,
@@ -75,13 +77,16 @@ export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
     };
   }
 
-  const title = pickLang(a as any, locale, "seo_title") ?? `${a.name} — ${BLUES_ARTIST_LABEL[locale]} | SlowBlues`;
+  const ownTitle = pickLang(a as any, locale, "seo_title");
+  const title = ownTitle
+    ? fitTitle(ownTitle)
+    : fallbackArtistTitle(a.name, locale, { albums: pickLangJsonb(a, locale, "discography").length > 0, videos: a.youtube_video_ids.length + a.videos.length > 0 });
   const rawDesc =
     pickLang(a as any, locale, "seo_description") ??
     pickLang(a as any, locale, "short") ??
     a.short ??
     FALLBACK_DESC[locale](a.name);
-  const description = clampDescription(rawDesc, a.name);
+  const description = artistDescription(rawDesc, a.name, locale);
   // resolveArtistImage() returns a root-relative path for bundled assets
   // (e.g. "/assets/xxx.jpg") -- og:image and JSON-LD `image` must be a fully
   // qualified URL for Meta/Facebook's scraper to actually fetch it, so
@@ -117,15 +122,4 @@ export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {
       { type: "application/ld+json", children: JSON.stringify(breadcrumb) },
     ],
   };
-}
-
-function clampDescription(text: string, name: string): string {
-  let s = (text ?? "").replace(/\s+/g, " ").trim();
-  if (s.length < 50) {
-    s = `${s} — Read more about ${name} on SlowBlues, the curated blues archive.`.trim();
-  }
-  if (s.length > 160) {
-    s = s.slice(0, 157).replace(/\s+\S*$/, "") + "…";
-  }
-  return s;
 }

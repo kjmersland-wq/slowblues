@@ -1,4 +1,5 @@
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
+import { fitTitle } from "@/lib/artistSeo";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -47,7 +48,7 @@ export const Route = createFileRoute("/concerts/$slug")({
       : null;
     const fallbackTitleBase =
       c.city && dateLabel ? `${c.artist_name ?? c.title} in ${c.city} (${dateLabel})` : c.title;
-    const title = c.seo_title_en ?? `${fallbackTitleBase} | SlowBlues`;
+    const title = fitTitle(c.seo_title_en ?? `${fallbackTitleBase} | SlowBlues`);
     const desc =
       c.seo_description_en ??
       c.description_en?.slice(0, 160) ??

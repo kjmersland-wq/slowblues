@@ -24,10 +24,10 @@ export const Route = createFileRoute("/$locale/artists/")({
     const h = artistListCopy(locale, loaderData?.count ?? 0);
     return {
       meta: [
-        { title: `${h.title} — SlowBlues` },
-        { name: "description", content: h.lead },
-        { property: "og:title", content: `${h.title} — SlowBlues` },
-        { property: "og:description", content: h.lead },
+        { title: h.seo.title },
+        { name: "description", content: h.seo.description },
+        { property: "og:title", content: h.seo.title },
+        { property: "og:description", content: h.seo.description },
         { property: "og:url", content: path },
         { property: "og:type", content: "website" },
         { property: "og:locale", content: OG_LOCALE[locale] },
