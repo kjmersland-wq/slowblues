@@ -38,7 +38,7 @@ const body: LearnGuideBody = {
               ["Satt sammen med", "Skruer", "Spiker"],
               ["Mot leppene", "Glatt", "Kantene kan merkes"],
               ["Fukt", "Sveller ikke", "Treet kan svelle"],
-              ["Pris", "ca. 33 euro", "ca. 33 euro"],
+              ["Pris", "Omtrent den samme", "Omtrent den samme"],
             ],
           },
         },
@@ -56,7 +56,7 @@ const body: LearnGuideBody = {
             { id: "hohner-crossover-a", text: "Forseglet kam av bambus. Læreren David Barrett anbefaler elevene sine denne framfor det vanlige Marine Band, nettopp fordi kammen er tettet. For samme sum får du nesten to Special 20 i hver sin toneart. For de fleste nybegynnere er det mer nyttig." },
           ],
         },
-        "[Paul Butterfield](artist:paul-butterfield) er en av dem som brukte Marine Band. Velger du det, gi det pauser, bank ut fukten og la det tørke. Da varer det lenger. Da vi sjekket, var det sju til ni ukers ventetid på Crossover i A hos Thomann.",
+        "[Paul Butterfield](artist:paul-butterfield) er en av dem som brukte Marine Band. Velger du det, gi det pauser, bank ut fukten og la det tørke. Da varer det lenger.",
       ],
     },
     {

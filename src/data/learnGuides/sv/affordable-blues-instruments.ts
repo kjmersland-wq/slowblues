@@ -8,12 +8,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Runt 35 euro: munspel.** Ett [Hohner Special 20](gear:hohner-special-20-a), ett glas vatten och [vår gratiskurs](/learn/play/harmonica). Sedan har du allt. Inget annat i musiken är så billigt.",
-            "**Runt 200 euro: akustisk gitarr.** En [Yamaha F370](gear:yamaha-f370), en gratis stämapp, några plektrum och en extra uppsättning strängar.",
-            "**Runt 300 euro: elgitarr.** En [Harley Benton TE-52](gear:harley-benton-te52), en [Boss Katana Mini](gear:boss-katana-mini), en sladd och ett axelband. Bas landar på ungefär detsamma med en [PB-50](gear:harley-benton-pb50).",
+            "**Den minsta budgeten: munspel.** Ett [Hohner Special 20](gear:hohner-special-20-a), ett glas vatten och [vår gratiskurs](/learn/play/harmonica). Sedan har du allt. Inget annat i musiken är så billigt.",
+            "**Den mellersta: akustisk gitarr.** En [Yamaha F370](gear:yamaha-f370), en gratis stämapp, några plektrum och en extra uppsättning strängar.",
+            "**Den största av de tre: elgitarr.** En [Harley Benton TE-52](gear:harley-benton-te52), en [Boss Katana Mini](gear:boss-katana-mini), en sladd och ett axelband. Bas landar på ungefär detsamma med en [PB-50](gear:harley-benton-pb50).",
           ],
         },
-        "Har du 400 euro? Lägg 300 på instrumentet och spara resten till en justering och två eller tre timmar med en levande människa. En timme med en bra lärare sparar dig månader med en dålig vana.",
+        "Finns det mer i burken? Lägg ungefär tre fjärdedelar på instrumentet och spara resten till en justering och två eller tre timmar med en levande människa. En timme med en bra lärare sparar dig månader med en dålig vana.",
       ],
     },
     {
@@ -40,7 +40,7 @@ const body: LearnGuideBody = {
             },
             {
               title: "Räkna med det som tillkommer",
-              text: "Nya strängar, runt 10 euro. Justering, kanske 50 till 80 euro. Då vet du vad priset egentligen är.",
+              text: "Nya strängar, och för det mesta en justering. Då vet du vad priset egentligen är.",
             },
             {
               title: "Kolla att säljaren äger den",
@@ -86,7 +86,7 @@ const body: LearnGuideBody = {
         {
           list: [
             "**Stämningen.** Ett instrument som inte håller tonen får dig att låta illa när du spelar bra.",
-            "**Justeringen.** 60 euro på en gitarr för 150 slår 60 euro mer gitarr.",
+            "**Justeringen.** En billig gitarr som är väl justerad slår en dyrare som inte är det.",
             "**Dina öron.** Öronproppar gjorda för musik kostar mindre än en middag ute.",
           ],
         },
@@ -97,7 +97,7 @@ const body: LearnGuideBody = {
   faq: [
     {
       q: "Vilket är det billigaste instrumentet för riktig blues?",
-      a: "Ett bra munspel i rätt tonart, runt 35 euro. Tvåa kommer din egen röst och en fot mot golvet.",
+      a: "Ett bra munspel i rätt tonart. Tvåa kommer din egen röst och en fot mot golvet.",
     },
     {
       q: "Är startpaket värda pengarna?",

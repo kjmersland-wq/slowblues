@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Potrzebujesz diatonicznej harmonijki z dziesięcioma kanałami, w tonacji durowej, szczelnej i znanej marki. Kosztuje około 35 euro i to ten sam rodzaj instrumentu, na którym grali najwięksi. Podchwytliwe jest tylko jedno pytanie: jaka tonacja.",
+  lead: "Potrzebujesz diatonicznej harmonijki z dziesięcioma kanałami, w tonacji durowej, szczelnej i znanej marki. To jeden z najtańszych prawdziwych instrumentów, jakie można kupić, i ten sam rodzaj instrumentu, na którym grali najwięksi. Podchwytliwe jest tylko jedno pytanie: jaka tonacja.",
   sections: [
     {
       heading: "Krótka odpowiedź",
@@ -66,8 +66,8 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "[Lee Oskar](gear:lee-oskar-c) za około 42 euro to też dobry kumpel, a kiedy stroiki się zużyją, dokupisz do niej nowe płytki.",
-        "A te za 6 euro? Wydają dźwięk i dziecko może mieć z taką mnóstwo frajdy. Ale są nieszczelne, a na nieszczelnej nie zrobisz bendu. Jeśli próbujesz od tygodni i nic się nie dzieje, całkiem możliwe, że to wina harmonijki.",
+        "[Lee Oskar](gear:lee-oskar-c) to też dobry kumpel, a kiedy stroiki się zużyją, dokupisz do niej nowe płytki.",
+        "A te zabawkowe? Wydają dźwięk i dziecko może mieć z taką mnóstwo frajdy. Ale są nieszczelne, a na nieszczelnej nie zrobisz bendu. Jeśli próbujesz od tygodni i nic się nie dzieje, całkiem możliwe, że to wina harmonijki.",
       ],
     },
     {

@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { MessageSquare } from "lucide-react";
 import { useI18n, tr } from "@/i18n";
-import { PUBLISHER } from "@/lib/publisher";
+import { PUBLISHER, publisherAddress } from "@/lib/publisher";
 
 export function LegalPage({
   eyebrow,
@@ -37,7 +37,7 @@ export function LegalPage({
           <p className="text-muted-foreground mb-3">
             {tr(lang, { no: "Utgiver", en: "Publisher", sv: "Utgivare", de: "Herausgeber", pl: "Wydawca" })}:{" "}
             <span className="text-foreground/90">{PUBLISHER.name}</span> ·{" "}
-            {tr(lang, PUBLISHER.country)} ·{" "}
+            {publisherAddress(lang).join(", ")} ·{" "}
             {tr(lang, { no: "Ansvarlig redaktør", en: "Editor in charge", sv: "Ansvarig utgivare", de: "Verantwortlicher Redakteur", pl: "Redaktor odpowiedzialny" })}: {PUBLISHER.editor} ·{" "}
             {tr(lang, { no: "Support", en: "Support", sv: "Support", de: "Support", pl: "Wsparcie" })}:{" "}
             <a href={`mailto:${PUBLISHER.email}`} className="text-foreground/90 hover:text-gold">{PUBLISHER.email}</a>
@@ -61,9 +61,9 @@ export function LegalPage({
   );
 }
 
-export function Section({ heading, children }: { heading: string; children: ReactNode }) {
+export function Section({ heading, id, children }: { heading: string; id?: string; children: ReactNode }) {
   return (
-    <section>
+    <section id={id} className={id && "scroll-mt-24"}>
       <h2 className="font-display text-2xl text-gold mb-3">{heading}</h2>
       <div className="space-y-3">{children}</div>
     </section>

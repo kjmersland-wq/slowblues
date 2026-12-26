@@ -14,7 +14,7 @@ const body: LearnGuideBody = {
               ["Brzmienie", "Delta, Piedmont, country blues", "Chicago, Teksas, slow blues"],
               ["Opuszki", "Trudniej: grubsze struny", "Łatwiej: cieńsze struny"],
               ["Bending", "Ciężka praca", "Do tego ją stworzono"],
-              ["Dodatkowy koszt", "Żaden", "Wzmacniacz i kabel, od ok. 110 euro"],
+              ["Dodatkowy koszt", "Żaden", "Wzmacniacz i kabel"],
               ["W nocy", "Ciche skubanie", "Słuchawki"],
             ],
           },
@@ -29,7 +29,7 @@ const body: LearnGuideBody = {
           gear: [
             {
               id: "harley-benton-te52",
-              text: "Telecaster ma dwa przetworniki, jeden przełącznik i żadnego tremolo, z którym trzeba by walczyć, więc łatwo go nastroić. Z małym wzmacniaczem grasz za około 280 euro.",
+              text: "Telecaster ma dwa przetworniki, jeden przełącznik i żadnego tremolo, z którym trzeba by walczyć, więc łatwo go nastroić. Dodaj mały wzmacniacz i już grasz.",
             },
             {
               id: "yamaha-pacifica-112",
@@ -41,7 +41,7 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "Wolisz akustyczną? [Yamaha F370](gear:yamaha-f370) za około 180 euro to porządna pierwsza gitara, a [Yamaha FG800](gear:yamaha-fg800) za około 330 euro ma lity wierzch i więcej tonu.",
+        "Wolisz akustyczną? [Yamaha F370](gear:yamaha-f370) to porządna pierwsza gitara, a [Yamaha FG800](gear:yamaha-fg800) kosztuje trochę więcej i ma lity wierzch i więcej tonu.",
       ],
     },
     {
@@ -92,7 +92,7 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Wszystko na gitarę.** Potrzebujesz jeszcze stroika (darmowa aplikacja wystarczy), paska, kostek, zapasowych strun, a do elektrycznej wzmacniacza i kabla. Odłóż od 30 do 150 euro.",
+            "**Wszystko na gitarę.** Potrzebujesz jeszcze stroika (darmowa aplikacja wystarczy), paska, kostek, zapasowych strun, a do elektrycznej wzmacniacza i kabla. Odłóż coś na to, zanim wybierzesz.",
             "**Gitara idola.** Rąk idola nie ma w zestawie.",
             "**Najtańszy komplet.** Niektóre są w porządku, ale w wielu siedzi wzmacniacz, przez który wszystko brzmi jak osa w puszce. Najpierw wybierz gitarę.",
             "**Czekanie na idealną.** [Hound Dog Taylor](artist:hound-dog-taylor) robił cudowny hałas na taniej japońskiej gitarze, przez wzmacniacz z popękanymi głośnikami.",

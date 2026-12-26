@@ -55,7 +55,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "harley-benton-tube15", text: "15 watów lampy, głośnik 12 cali, pogłos sprężynowy i przełącznik na 1 wat. Dużo bluesa za te pieniądze." },
-            { id: "boss-katana-50", text: "50 watów, które można zmniejszyć do połowy wata. W nocy słuchawki, w sobotę perkusista. Gdy sprawdzaliśmy, miał wrócić do magazynu za dwa do trzech tygodni." },
+            { id: "boss-katana-50", text: "50 watów, które można zmniejszyć do połowy wata. W nocy słuchawki, w sobotę perkusista." },
             { id: "fender-blues-junior", text: "Mała legenda. 15 watów lampy, głośnik 12 cali, pogłos sprężynowy i przełącznik FAT, który pogrubia brzmienie." },
           ],
         },
@@ -103,7 +103,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Jaki tani wzmacniacz do bluesa jest najlepszy?", a: "Jeśli chcesz prawdziwych lamp, Harley Benton TUBE5 za około 150 euro to uczciwy początek. Jeśli potrzebujesz słuchawek, weź Boss Katana Mini za około 110 euro albo Katana 25 za około 200." },
+    { q: "Jaki tani wzmacniacz do bluesa jest najlepszy?", a: "Jeśli chcesz prawdziwych lamp, Harley Benton TUBE5 to uczciwy początek. Jeśli potrzebujesz słuchawek, weź Boss Katana Mini albo Katana 25." },
     { q: "Czy Fender Blues Junior jest za głośny do domu?", a: "Może być. 15 watów lampy wypełni mały klub, a przełącznika mocy nie ma. W mieszkaniu 1 do 5 watów to życzliwszy wybór." },
     { q: "Czy do bluesa potrzebny jest wzmacniacz lampowy?", a: "Nie. [B.B. King](artist:bb-king) latami grał na Lab Series L5, a w nim nie ma ani jednej lampy. Nikt nie chciał zwrotu pieniędzy." },
   ],

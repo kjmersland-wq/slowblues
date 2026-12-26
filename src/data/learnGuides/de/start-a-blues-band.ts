@@ -219,7 +219,7 @@ const body: LearnGuideBody = {
     },
     {
       q: "Was kostet es, eine Bluesband zu gründen?",
-      a: "Hat jeder schon ein Instrument, fast nichts: ein geliehener Raum und ein geliehenes Mikrofon. Kauft ihr alles neu, rechnet mit ein paar hundert Euro pro Kopf, und kauft das Gesangsmikrofon zusammen.",
+      a: "Hat jeder schon ein Instrument, fast nichts: ein geliehener Raum und ein geliehenes Mikrofon. Kauft ihr alles neu, bleibt bei einfachem Equipment, gern gebraucht, und kauft das Gesangsmikrofon zusammen.",
     },
     {
       q: "Wann kann eine neue Band auftreten?",

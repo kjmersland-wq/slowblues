@@ -55,7 +55,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "harley-benton-tube15", text: "15 watt rör, 12-tumshögtalare och fjäderreverb, och en omkopplare ner till 1 watt. Mycket blues för pengarna." },
-            { id: "boss-katana-50", text: "50 watt som går att vrida ner till en halv. Hörlurar på natten, trummis på lördag. Den väntades in i lager om två till tre veckor när vi tittade." },
+            { id: "boss-katana-50", text: "50 watt som går att vrida ner till en halv. Hörlurar på natten, trummis på lördag." },
             { id: "fender-blues-junior", text: "Den lilla legenden. 15 watt rör, 12-tumshögtalare, fjäderreverb och en FAT-knapp som gör tonen tjockare." },
           ],
         },
@@ -103,7 +103,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Vilken är den bästa billiga förstärkaren för blues?", a: "Vill du ha riktiga rör är Harley Benton TUBE5 för runt 150 euro ett ärligt ställe att börja. Behöver du hörlurar, ta en Boss Katana Mini för runt 110 euro eller en Katana 25 för runt 200." },
+    { q: "Vilken är den bästa billiga förstärkaren för blues?", a: "Vill du ha riktiga rör är Harley Benton TUBE5 ett ärligt ställe att börja. Behöver du hörlurar, ta en Boss Katana Mini eller en Katana 25." },
     { q: "Är Fender Blues Junior för stark att ha hemma?", a: "Den kan bli det. 15 watt rör fyller en liten klubb, och den har ingen omkopplare för lägre effekt. I lägenhet är 1 till 5 watt ett vänligare val." },
     { q: "Måste jag ha rörförstärkare för att spela blues?", a: "Nej. [B.B. King](artist:bb-king) spelade i åratal på en Lab Series L5, och i den finns inte ett enda rör. Ingen bad om pengarna tillbaka." },
   ],

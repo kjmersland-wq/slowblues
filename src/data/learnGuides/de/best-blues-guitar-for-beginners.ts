@@ -14,7 +14,7 @@ const body: LearnGuideBody = {
               ["Klang", "Delta, Piedmont, Country Blues", "Chicago, Texas, Slow Blues"],
               ["Fingerkuppen", "Härter: dickere Saiten", "Leichter: dünnere Saiten"],
               ["Bending", "Schwerarbeit", "Dafür ist sie gemacht"],
-              ["Kommt dazu", "Nichts", "Verstärker und Kabel, ab ca. 110 Euro"],
+              ["Kommt dazu", "Nichts", "Verstärker und Kabel"],
               ["Nachts", "Leises Zupfen", "Kopfhörer"],
             ],
           },
@@ -29,7 +29,7 @@ const body: LearnGuideBody = {
           gear: [
             {
               id: "harley-benton-te52",
-              text: "Die Telecaster-Form hat zwei Tonabnehmer, einen Schalter und kein Vibratosystem, mit dem du dich herumärgern musst. Sie lässt sich also leicht stimmen. Mit kleinem Verstärker spielst du für rund 280 Euro.",
+              text: "Die Telecaster-Form hat zwei Tonabnehmer, einen Schalter und kein Vibratosystem, mit dem du dich herumärgern musst. Sie lässt sich also leicht stimmen. Dazu ein kleiner Verstärker, und du spielst.",
             },
             {
               id: "yamaha-pacifica-112",
@@ -41,7 +41,7 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "Doch lieber akustisch? Die [Yamaha F370](gear:yamaha-f370) für rund 180 Euro ist eine gute erste Gitarre, und die [Yamaha FG800](gear:yamaha-fg800) für rund 330 Euro hat eine massive Decke und mehr Ton.",
+        "Doch lieber akustisch? Die [Yamaha F370](gear:yamaha-f370) ist eine gute erste Gitarre, und die [Yamaha FG800](gear:yamaha-fg800) kostet etwas mehr und hat eine massive Decke und mehr Ton.",
       ],
     },
     {
@@ -92,7 +92,7 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Alles für die Gitarre ausgeben.** Du brauchst auch ein Stimmgerät (eine kostenlose App reicht), Gurt, Plektren, Ersatzsaiten und für die Elektrische Verstärker und Kabel. Leg 30 bis 150 Euro zurück.",
+            "**Alles für die Gitarre ausgeben.** Du brauchst auch ein Stimmgerät (eine kostenlose App reicht), Gurt, Plektren, Ersatzsaiten und für die Elektrische Verstärker und Kabel. Leg dafür etwas zurück, bevor du dich entscheidest.",
             "**Die Gitarre des Helden kaufen.** Die Hände des Helden liegen nicht bei.",
             "**Das billigste Komplettpaket.** Manche sind in Ordnung, viele haben einen Verstärker, der alles nach Wespe in der Blechdose klingen lässt. Such erst die Gitarre aus.",
             "**Auf die perfekte warten.** [Hound Dog Taylor](artist:hound-dog-taylor) machte herrlichen Krach auf einer billigen japanischen Gitarre, durch einen Verstärker mit gerissenen Lautsprechern.",

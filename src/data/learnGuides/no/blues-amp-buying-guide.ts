@@ -55,7 +55,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "harley-benton-tube15", text: "15 watt rør, 12 tommers høyttaler og fjærklang, og en bryter ned til 1 watt. Mye blues for pengene." },
-            { id: "boss-katana-50", text: "50 watt som kan skrus ned til en halv. Hodetelefoner om natta, trommeslager på lørdag. Var ventet inn på lager om to til tre uker da vi så etter." },
+            { id: "boss-katana-50", text: "50 watt som kan skrus ned til en halv. Hodetelefoner om natta, trommeslager på lørdag." },
             { id: "fender-blues-junior", text: "Den lille legenden. 15 watt rør, 12 tommers høyttaler, fjærklang og en FAT-bryter som gjør tonen tykkere." },
           ],
         },
@@ -103,7 +103,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Hva er den beste billige forsterkeren til blues?", a: "Vil du ha ekte rør, er Harley Benton TUBE5 til rundt 150 euro et ærlig sted å begynne. Trenger du hodetelefoner, ta en Boss Katana Mini til rundt 110 euro eller en Katana 25 til rundt 200." },
+    { q: "Hva er den beste billige forsterkeren til blues?", a: "Vil du ha ekte rør, er Harley Benton TUBE5 et ærlig sted å begynne. Trenger du hodetelefoner, ta en Boss Katana Mini eller en Katana 25." },
     { q: "Er Fender Blues Junior for høy til å ha hjemme?", a: "Den kan bli det. 15 watt rør fyller en liten klubb, og den har ingen bryter for lavere effekt. I leilighet er 1 til 5 watt et vennligere valg." },
     { q: "Må jeg ha rørforsterker for å spille blues?", a: "Nei. [B.B. King](artist:bb-king) spilte i årevis på en Lab Series L5, og den har ikke et eneste rør. Ingen ba om pengene tilbake." },
   ],

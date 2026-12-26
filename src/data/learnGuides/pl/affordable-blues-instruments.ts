@@ -8,12 +8,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Około 35 euro: harmonijka.** Jeden [Hohner Special 20](gear:hohner-special-20-a), szklanka wody i [nasz darmowy kurs](/learn/play/harmonica). To już komplet. Nic innego w muzyce nie jest tak tanie.",
-            "**Około 200 euro: gitara akustyczna.** [Yamaha F370](gear:yamaha-f370), darmowa aplikacja do strojenia, kilka kostek i zapasowy komplet strun.",
-            "**Około 300 euro: gitara elektryczna.** [Harley Benton TE-52](gear:harley-benton-te52), [Boss Katana Mini](gear:boss-katana-mini), kabel i pasek. Z basem wyjdzie podobnie, jeśli weźmiesz [PB-50](gear:harley-benton-pb50).",
+            "**Najmniejszy budżet: harmonijka.** Jeden [Hohner Special 20](gear:hohner-special-20-a), szklanka wody i [nasz darmowy kurs](/learn/play/harmonica). To już komplet. Nic innego w muzyce nie jest tak tanie.",
+            "**Średni: gitara akustyczna.** [Yamaha F370](gear:yamaha-f370), darmowa aplikacja do strojenia, kilka kostek i zapasowy komplet strun.",
+            "**Największy z trzech: gitara elektryczna.** [Harley Benton TE-52](gear:harley-benton-te52), [Boss Katana Mini](gear:boss-katana-mini), kabel i pasek. Z basem wyjdzie podobnie, jeśli weźmiesz [PB-50](gear:harley-benton-pb50).",
           ],
         },
-        "Masz 400 euro? Wydaj 300 na instrument, a resztę zostaw na regulację i dwie, trzy lekcje z żywym człowiekiem. Godzina z dobrym nauczycielem oszczędza miesiące ze złym nawykiem.",
+        "W skarbonce jest więcej? Wydaj jakieś trzy czwarte na instrument, a resztę zostaw na regulację i dwie, trzy lekcje z żywym człowiekiem. Godzina z dobrym nauczycielem oszczędza miesiące ze złym nawykiem.",
       ],
     },
     {
@@ -40,7 +40,7 @@ const body: LearnGuideBody = {
             },
             {
               title: "Dolicz resztę",
-              text: "Nowe struny, około 10 euro. Regulacja, może od 50 do 80 euro. Dopiero wtedy wiesz, ile to naprawdę kosztuje.",
+              text: "Nowe struny i zwykle regulacja. Dopiero wtedy wiesz, ile to naprawdę kosztuje.",
             },
             {
               title: "Sprawdź, czy należy do sprzedającego",
@@ -86,7 +86,7 @@ const body: LearnGuideBody = {
         {
           list: [
             "**Strój.** Na instrumencie, który go nie trzyma, zabrzmisz źle, nawet kiedy grasz dobrze.",
-            "**Regulacja.** 60 euro włożone w gitarę za 150 daje więcej niż gitara droższa o 60 euro.",
+            "**Regulacja.** Tania gitara dobrze wyregulowana jest lepsza niż droższa bez regulacji.",
             "**Twoje uszy.** Zatyczki dla muzyków kosztują mniej niż kolacja.",
           ],
         },
@@ -97,7 +97,7 @@ const body: LearnGuideBody = {
   faq: [
     {
       q: "Jaki jest najtańszy instrument do prawdziwego bluesa?",
-      a: "Dobra harmonijka we właściwej tonacji, około 35 euro. Na drugim miejscu twój własny głos i stopa na podłodze.",
+      a: "Dobra harmonijka we właściwej tonacji. Na drugim miejscu twój własny głos i stopa na podłodze.",
     },
     {
       q: "Czy zestawy startowe są coś warte?",

@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Du behöver ett diatoniskt munspel med tio hål i dur, tätt och från ett känt märke. Det kostar runt 35 euro och är samma sorts instrument som de stora använde. Den enda kluriga frågan är tonarten.",
+  lead: "Du behöver ett diatoniskt munspel med tio hål i dur, tätt och från ett känt märke. Det är ett av de billigaste riktiga instrumenten du kan köpa, och samma sorts instrument som de stora använde. Den enda kluriga frågan är tonarten.",
   sections: [
     {
       heading: "Kort svar",
@@ -66,8 +66,8 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "[Lee Oskar](gear:lee-oskar-c) för runt 42 euro är en annan god vän, och du kan köpa nya tungplattor till det när de gamla är slut.",
-        "Och de för 6 euro då? De låter, och ett barn kan ha jättekul med ett. Men de läcker, och ett munspel som läcker går inte att benda på. Har du försökt i veckor utan att något händer kan det mycket väl vara munspelets fel.",
+        "[Lee Oskar](gear:lee-oskar-c) är en annan god vän, och du kan köpa nya tungplattor till det när de gamla är slut.",
+        "Och leksaksmunspelen då? De låter, och ett barn kan ha jättekul med ett. Men de läcker, och ett munspel som läcker går inte att benda på. Har du försökt i veckor utan att något händer kan det mycket väl vara munspelets fel.",
       ],
     },
     {

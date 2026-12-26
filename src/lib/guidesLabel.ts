@@ -25,3 +25,21 @@ export const PLAY_LABEL: Record<ArtistLocale, string> = {
   de: "Blues spielen",
   pl: "Graj bluesa",
 };
+
+/** Name of /learn/gear in breadcrumbs. */
+export const GEAR_LABEL: Record<ArtistLocale, string> = {
+  en: "Gear",
+  no: "Utstyr",
+  sv: "Utrustning",
+  de: "Equipment",
+  pl: "Sprzęt",
+};
+
+/** The two courses under /learn/play. */
+export const COURSE_LABEL: Record<ArtistLocale, { guitar: string; harmonica: string }> = {
+  en: { guitar: "Free guitar course", harmonica: "Free harmonica course" },
+  no: { guitar: "Gratis gitarkurs", harmonica: "Gratis munnspillkurs" },
+  sv: { guitar: "Gratis gitarrkurs", harmonica: "Gratis munspelskurs" },
+  de: { guitar: "Kostenloser Gitarrenkurs", harmonica: "Kostenloser Harpkurs" },
+  pl: { guitar: "Darmowy kurs gitary", harmonica: "Darmowy kurs harmonijki" },
+};

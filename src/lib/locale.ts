@@ -20,7 +20,7 @@ export function artistDetailPath(locale: ArtistLocale, slug: string): string {
 
 // English at the unprefixed URL (artists are Norwegian there), with the other
 // four languages under /no, /sv, /de, /pl.
-const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week"];
+const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week", "/instruments", "/learn/gear"];
 
 function englishDefaultPath(locale: ArtistLocale, path: string): string {
   if (locale === "en") return path;
@@ -35,9 +35,9 @@ export function advertisePath(locale: ArtistLocale): string {
   return englishDefaultPath(locale, "/about/advertise");
 }
 
-// The guides under /learn. The two courses (/learn/play/guitar and /harmonica)
+// The guides and the brand pages under /learn. The two courses (/learn/play/guitar and /harmonica)
 // are left out: they have one URL for all five languages.
-const LEARN_GUIDE_PATH = /^\/learn\/(?:instruments(?:\/[^/]+)?|play\/(?!(?:guitar|harmonica|feedback)$)[^/]+)$/;
+const LEARN_PATH = /^\/learn\/(?:instruments(?:\/[^/]+)?|gear\/[^/]+|play\/(?!(?:guitar|harmonica|feedback)$)[^/]+)$/;
 
 /**
  * Maps any URL of a page that exists in all five languages to the same page in
@@ -46,7 +46,7 @@ const LEARN_GUIDE_PATH = /^\/learn\/(?:instruments(?:\/[^/]+)?|play\/(?!(?:guita
 export function localizedPath(pathname: string, locale: ArtistLocale): string | null {
   const path = pathname.replace(/^\/(?:no|en|sv|de|pl)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
   if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/(?:reviews|guides|festivals|born-this-week)\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
-  if (LEARN_GUIDE_PATH.test(path)) return englishDefaultPath(locale, path);
+  if (LEARN_PATH.test(path)) return englishDefaultPath(locale, path);
   if (path === "/artists") return artistsListPath(locale);
   const detail = /^\/artists\/([^/]+)$/.exec(path);
   return detail ? artistDetailPath(locale, detail[1]) : null;

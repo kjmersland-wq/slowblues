@@ -14,7 +14,7 @@ const body: LearnGuideBody = {
               ["Ljud", "Delta, Piedmont, country blues", "Chicago, Texas, slow blues"],
               ["Fingertoppar", "Tuffare: tjockare strängar", "Lättare: tunnare strängar"],
               ["Bending", "Hårt arbete", "Det den är gjord för"],
-              ["Extra kostnad", "Ingen", "Förstärkare och sladd, från ca 110 euro"],
+              ["Extra kostnad", "Ingen", "Förstärkare och sladd"],
               ["På natten", "Tyst plock", "Hörlurar"],
             ],
           },
@@ -29,7 +29,7 @@ const body: LearnGuideBody = {
           gear: [
             {
               id: "harley-benton-te52",
-              text: "Telecaster-formen har två mickar, en omkopplare och inget svaj att slåss med, så den är lätt att stämma. Med en liten förstärkare är du igång för runt 280 euro.",
+              text: "Telecaster-formen har två mickar, en omkopplare och inget svaj att slåss med, så den är lätt att stämma. Lägg till en liten förstärkare, så är du igång.",
             },
             {
               id: "yamaha-pacifica-112",
@@ -41,7 +41,7 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "Vill du hellre ha akustiskt? [Yamaha F370](gear:yamaha-f370) för runt 180 euro är en bra första gitarr, och [Yamaha FG800](gear:yamaha-fg800) för runt 330 euro har massivt lock och mer klang.",
+        "Vill du hellre ha akustiskt? [Yamaha F370](gear:yamaha-f370) är en bra första gitarr, och [Yamaha FG800](gear:yamaha-fg800) kostar lite mer och har massivt lock och mer klang.",
       ],
     },
     {
@@ -92,7 +92,7 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Att lägga allt på gitarren.** Du behöver också stämapparat (en gratisapp duger fint), axelband, plektrum, extra strängar, och till elgitarren en förstärkare och en sladd. Räkna med 30 till 150 euro.",
+            "**Att lägga allt på gitarren.** Du behöver också stämapparat (en gratisapp duger fint), axelband, plektrum, extra strängar, och till elgitarren en förstärkare och en sladd. Lägg undan lite till det innan du väljer.",
             "**Att köpa hjältens gitarr.** Hjältens händer följer inte med.",
             "**Det billigaste kompletta paketet.** En del är okej, många har en förstärkare som får allt att låta som en geting i en konservburk. Välj gitarren först.",
             "**Att vänta på den perfekta.** [Hound Dog Taylor](artist:hound-dog-taylor) förde ett underbart oväsen på en billig japansk gitarr genom en förstärkare med trasiga högtalare.",

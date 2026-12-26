@@ -8,12 +8,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Rundt 35 euro: munnspill.** Ett [Hohner Special 20](gear:hohner-special-20-a), et glass vann og [det gratis kurset vårt](/learn/play/harmonica). Da har du alt. Ingenting annet i musikken er så billig.",
-            "**Rundt 200 euro: akustisk gitar.** En [Yamaha F370](gear:yamaha-f370), en gratis stemmeapp, noen plekter og et ekstra strengesett.",
-            "**Rundt 300 euro: elektrisk gitar.** En [Harley Benton TE-52](gear:harley-benton-te52), en [Boss Katana Mini](gear:boss-katana-mini), en kabel og en reim. Bass kommer omtrent på det samme med en [PB-50](gear:harley-benton-pb50).",
+            "**Det minste budsjettet: munnspill.** Ett [Hohner Special 20](gear:hohner-special-20-a), et glass vann og [det gratis kurset vårt](/learn/play/harmonica). Da har du alt. Ingenting annet i musikken er så billig.",
+            "**Det midterste: akustisk gitar.** En [Yamaha F370](gear:yamaha-f370), en gratis stemmeapp, noen plekter og et ekstra strengesett.",
+            "**Det største av de tre: elektrisk gitar.** En [Harley Benton TE-52](gear:harley-benton-te52), en [Boss Katana Mini](gear:boss-katana-mini), en kabel og en reim. Bass kommer omtrent på det samme med en [PB-50](gear:harley-benton-pb50).",
           ],
         },
-        "Har du 400 euro? Bruk 300 på instrumentet, og spar resten til en justering og to eller tre timer med et levende menneske. En time med en god lærer sparer deg for måneder med en dårlig vane.",
+        "Er det mer på boka? Bruk rundt tre fjerdedeler på instrumentet, og spar resten til en justering og to eller tre timer med et levende menneske. En time med en god lærer sparer deg for måneder med en dårlig vane.",
       ],
     },
     {
@@ -26,7 +26,7 @@ const body: LearnGuideBody = {
             { title: "Sjekk skjøtene", text: "Sprekker der halsen møter kroppen, eller en stol som løsner fra lokket på en akustisk, er dyrt. Riper er bare historie." },
             { title: "Spill eller bank på hver tone", text: "Alle bånd, alle strenger. Ta med noen som spiller hvis du ikke gjør det selv." },
             { title: "Plugg den i", text: "Vri på alle knottene og rikk på kabelen. Be om å få høre den gjennom forsterkeren til selgeren." },
-            { title: "Regn med det ekstra", text: "Nye strenger, rundt 10 euro. Justering, kanskje 50 til 80 euro. Da vet du hva prisen egentlig er." },
+            { title: "Regn med det ekstra", text: "Nye strenger, og som regel en justering. Da vet du hva prisen egentlig er." },
             { title: "Sjekk at selgeren eier den", text: "Spør etter kvittering eller historien. Er prisen for god og historien for kort, så gå." },
           ],
         },
@@ -68,7 +68,7 @@ const body: LearnGuideBody = {
         {
           list: [
             "**Stemming.** Et instrument som ikke holder stemmingen, får deg til å låte dårlig når du spiller bra.",
-            "**Justeringen.** 60 euro på en gitar til 150 slår 60 euro mer gitar.",
+            "**Justeringen.** En billig gitar som er godt justert, slår en dyrere som ikke er det.",
             "**Ørene dine.** Ørepropper laget for musikk koster mindre enn en middag ute.",
           ],
         },
@@ -77,7 +77,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Hva er det billigste instrumentet til ekte blues?", a: "Et godt munnspill i riktig toneart, rundt 35 euro. Andreplassen går til din egen stemme og en fot mot gulvet." },
+    { q: "Hva er det billigste instrumentet til ekte blues?", a: "Et godt munnspill i riktig toneart. Andreplassen går til din egen stemme og en fot mot gulvet." },
     { q: "Er startpakker verdt det?", a: "Noen ganger. Se på gitaren først, og regn resten som bonus. Står det ikke hvilken gitar som er i pakka, så velg noe annet." },
     { q: "Er det smartere å leie?", a: "For trommer, piano og barn som vokser, ofte ja. Spør om noe av leien trekkes fra hvis du bestemmer deg for å kjøpe." },
   ],
