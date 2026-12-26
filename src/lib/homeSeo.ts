@@ -35,6 +35,20 @@ export function homeHead(locale: ArtistLocale, artistCount: number | undefined) 
   const title = HOME_SEO[locale].title(artistCount ? `${artistCount}+ ` : "");
   const description = HOME_SEO[locale].description;
   const url = `${SITE}${homePath(locale)}`;
+  const webpage = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: locale,
+    isPartOf: {
+      "@type": "WebSite",
+      name: "SlowBlues",
+      url: SITE,
+    },
+  };
   return {
     meta: [
       { title },
@@ -45,13 +59,26 @@ export function homeHead(locale: ArtistLocale, artistCount: number | undefined) 
       { property: "og:type", content: "website" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "SlowBlues.com — Global Blues Encyclopedia. Live the blues. Discover more." },
+      {
+        property: "og:image:alt",
+        content: "SlowBlues.com — Global Blues Encyclopedia. Live the blues. Discover more.",
+      },
       { property: "og:locale", content: OG_LOCALE[locale] },
     ],
     links: [
       { rel: "canonical", href: url },
-      ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${homePath(l)}` })),
+      ...SUPPORTED_LOCALES.map((l) => ({
+        rel: "alternate",
+        hreflang: l,
+        href: `${SITE}${homePath(l)}`,
+      })),
       { rel: "alternate", hreflang: "x-default", href: `${SITE}${homePath("en")}` },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(webpage).replace(/</g, "\\u003c"),
+      },
     ],
   };
 }

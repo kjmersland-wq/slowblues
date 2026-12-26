@@ -45,8 +45,15 @@ export const Route = createFileRoute("/")({
   loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), searched: await fetchSearchedArtists(), hasQuiz: await hasPublishedQuizCycle() }),
   // The artist count is live from the database; it is omitted if the loader failed.
   head: ({ loaderData }) => {
-    const { meta, links } = homeHead("en", loaderData?.artistCount);
-    return { meta, links: [...links, { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any] };
+    const { meta, links, scripts } = homeHead("en", loaderData?.artistCount);
+    return {
+      meta,
+      links: [
+        ...links,
+        { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any,
+      ],
+      scripts,
+    };
   },
 });
 
@@ -848,6 +855,21 @@ function DeltaVsChicago() {
             de: "«Als wir in Chicago ankamen und einsteckten, wurde der Blues lauter — und die Welt begann zuzuhören.»",
           })}
         />
+      </div>
+      <div className="mt-10 text-center">
+        <Link
+          to="/compare"
+          className="inline-flex items-center gap-2 text-gold hover:gap-3 transition-all"
+        >
+          {tr(lang, {
+            no: "Sammenlign flere bluesstiler",
+            en: "Compare more blues styles",
+            pl: "Porównaj więcej stylów bluesa",
+            sv: "Jämför fler bluesstilar",
+            de: "Weitere Bluesstile vergleichen",
+          })}{" "}
+          <ArrowRight className="size-4" />
+        </Link>
       </div>
     </section>
   );
