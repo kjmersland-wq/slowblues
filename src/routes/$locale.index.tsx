@@ -17,5 +17,5 @@ export const Route = createFileRoute("/$locale/")({
     return <Home stats={stats} />;
   },
   loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), searched: await fetchSearchedArtists(), hasQuiz: await hasPublishedQuizCycle() }),
-  head: ({ params, loaderData }) => homeHead(isLocale(params.locale) ? params.locale : "en", loaderData?.artistCount),
+  head: ({ params }) => homeHead(isLocale(params.locale) ? params.locale : "en"),
 });
