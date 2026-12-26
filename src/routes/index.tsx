@@ -849,6 +849,21 @@ function DeltaVsChicago() {
           })}
         />
       </div>
+      <div className="mt-10 text-center">
+        <Link
+          to="/compare"
+          className="inline-flex items-center gap-2 text-gold hover:gap-3 transition-all"
+        >
+          {tr(lang, {
+            no: "Sammenlign flere bluesstiler",
+            en: "Compare more blues styles",
+            pl: "Porównaj więcej stylów bluesa",
+            sv: "Jämför fler bluesstilar",
+            de: "Weitere Bluesstile vergleichen",
+          })}{" "}
+          <ArrowRight className="size-4" />
+        </Link>
+      </div>
     </section>
   );
 }
