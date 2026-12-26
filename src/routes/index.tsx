@@ -45,8 +45,15 @@ export const Route = createFileRoute("/")({
   loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), searched: await fetchSearchedArtists(), hasQuiz: await hasPublishedQuizCycle() }),
   // The artist count is live from the database; it is omitted if the loader failed.
   head: ({ loaderData }) => {
-    const { meta, links } = homeHead("en", loaderData?.artistCount);
-    return { meta, links: [...links, { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any] };
+    const { meta, links, scripts } = homeHead("en", loaderData?.artistCount);
+    return {
+      meta,
+      links: [
+        ...links,
+        { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any,
+      ],
+      scripts,
+    };
   },
 });
 
