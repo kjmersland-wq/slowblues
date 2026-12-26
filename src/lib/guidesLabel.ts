@@ -25,3 +25,21 @@ export const PLAY_LABEL: Record<ArtistLocale, string> = {
   de: "Blues spielen",
   pl: "Graj bluesa",
 };
+
+/** Menu name of /instruments, under the "Instruments & Gear" heading. */
+export const GEAR_HISTORY_LABEL: Record<ArtistLocale, string> = {
+  en: "Gear History",
+  no: "Utstyrets historie",
+  sv: "Utrustningens historia",
+  de: "Geschichte des Equipments",
+  pl: "Historia sprzętu",
+};
+
+/** Menu name of /learn/gear, under the "Instruments & Gear" heading. */
+export const GEAR_BRANDS_LABEL: Record<ArtistLocale, string> = {
+  en: "The Brands",
+  no: "Merkene",
+  sv: "Märkena",
+  de: "Die Marken",
+  pl: "Marki",
+};
