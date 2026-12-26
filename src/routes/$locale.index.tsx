@@ -1,7 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { isLocale } from "@/lib/locale";
 import { homeHead } from "@/lib/homeSeo";
-import { fetchArtistStats, fetchVoiceArtists } from "@/lib/artists";
+import { fetchArtistStats, fetchSearchedArtists, fetchVoiceArtists } from "@/lib/artists";
 import { hasPublishedQuizCycle } from "@/lib/quiz.server";
 import { Home } from "./index";
 
@@ -16,6 +16,6 @@ export const Route = createFileRoute("/$locale/")({
     const stats = Route.useLoaderData();
     return <Home stats={stats} />;
   },
-  loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), hasQuiz: await hasPublishedQuizCycle() }),
+  loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), searched: await fetchSearchedArtists(), hasQuiz: await hasPublishedQuizCycle() }),
   head: ({ params, loaderData }) => homeHead(isLocale(params.locale) ? params.locale : "en", loaderData?.artistCount),
 });
