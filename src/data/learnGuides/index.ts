@@ -199,6 +199,117 @@ export const LEARN_GUIDES = {
       },
     },
   },
+  "muddy-waters-gear": {
+    path: "/learn/instruments/muddy-waters-gear",
+    group: "instruments",
+    image: IMG.muddyWaters,
+    text: {
+      en: {
+        title: "What did Muddy Waters really play?",
+        seoTitle: "What Gear Did Muddy Waters Use? Guitars and Amp",
+        description:
+          "Not just one red Telecaster. The guitars, the amp and the slide Muddy Waters actually used, and five sensibly priced things that take you the same way.",
+      },
+      no: {
+        title: "Hva brukte Muddy Waters egentlig?",
+        seoTitle: "Hva brukte Muddy Waters? Gitarer og forsterker",
+        description:
+          "Ikke bare én rød Telecaster. Gitarene, forsterkeren og sliden Muddy Waters faktisk brukte, og fem ting til vanlige penger som tar deg i samme retning.",
+      },
+      sv: {
+        title: "Vad använde Muddy Waters egentligen?",
+        seoTitle: "Muddy Waters utrustning: gitarrer och förstärkare",
+        description:
+          "Inte bara en röd Telecaster. Gitarrerna, förstärkaren och sliden Muddy Waters faktiskt använde, och fem saker för vanliga pengar som tar dig åt samma håll.",
+      },
+      de: {
+        title: "Was spielte Muddy Waters wirklich?",
+        seoTitle: "Muddy Waters: Gitarren, Verstärker und Slide",
+        description:
+          "Nicht nur eine rote Telecaster. Die Gitarren, der Verstärker und der Slide, die Muddy Waters wirklich nutzte, und fünf bezahlbare Dinge für dieselbe Richtung.",
+      },
+      pl: {
+        title: "Na czym naprawdę grał Muddy Waters?",
+        seoTitle: "Sprzęt Muddy'ego Watersa: gitary i wzmacniacz",
+        description:
+          "Nie tylko jeden czerwony Telecaster. Gitary, wzmacniacz i slide, których Muddy Waters naprawdę używał, i pięć rzeczy za zwykłe pieniądze w tym samym kierunku.",
+      },
+    },
+  },
+  "telecaster-vs-stratocaster-for-blues": {
+    path: "/learn/instruments/telecaster-vs-stratocaster-for-blues",
+    group: "instruments",
+    image: IMG.guitar,
+    text: {
+      en: {
+        title: "Telecaster or Stratocaster for blues?",
+        seoTitle: "Telecaster vs Stratocaster for Blues",
+        description:
+          "Two pickups or three, fixed bridge or floating? The difference you notice when you play blues, from Muddy Waters to Buddy Guy, and four guitars to look at.",
+      },
+      no: {
+        title: "Telecaster eller Stratocaster til blues?",
+        seoTitle: "Telecaster eller Stratocaster til blues?",
+        description:
+          "To mikrofoner eller tre, fast bro eller vippebro? Forskjellen du merker når du spiller blues, fra Muddy Waters til Buddy Guy, og fire gitarer å se på.",
+      },
+      sv: {
+        title: "Telecaster eller Stratocaster för blues?",
+        seoTitle: "Telecaster eller Stratocaster för blues?",
+        description:
+          "Två mikrofoner eller tre, fast stall eller svajstall? Skillnaden du märker när du spelar blues, från Muddy Waters till Buddy Guy, och fyra gitarrer att titta på.",
+      },
+      de: {
+        title: "Telecaster oder Stratocaster für Blues?",
+        seoTitle: "Telecaster oder Stratocaster für Blues?",
+        description:
+          "Zwei Tonabnehmer oder drei, fester oder schwebender Steg? Der Unterschied, den du beim Blues merkst, von Muddy Waters bis Buddy Guy, und vier Gitarren dazu.",
+      },
+      pl: {
+        title: "Telecaster czy Stratocaster do bluesa?",
+        seoTitle: "Telecaster czy Stratocaster do bluesa?",
+        description:
+          "Dwa przetworniki czy trzy, mostek stały czy ruchomy? Różnica, którą czuć w bluesie, od Muddy'ego Watersa po Buddy'ego Guya, i cztery gitary do obejrzenia.",
+      },
+    },
+  },
+  "hohner-special-20-vs-marine-band": {
+    path: "/learn/instruments/hohner-special-20-vs-marine-band",
+    group: "instruments",
+    image: IMG.harmonica,
+    text: {
+      en: {
+        title: "Hohner Special 20 or Marine Band?",
+        seoTitle: "Hohner Special 20 vs Marine Band: Which First?",
+        description:
+          "Same price, same notes, different build. How the Hohner Special 20 and the Marine Band differ, which one to start with for blues, and which key to buy.",
+      },
+      no: {
+        title: "Hohner Special 20 eller Marine Band?",
+        seoTitle: "Hohner Special 20 eller Marine Band til blues?",
+        description:
+          "Samme pris, samme toner, ulik oppbygning. Slik skiller Hohner Special 20 og Marine Band seg, hvilket du bør starte med til blues, og hvilken toneart du kjøper.",
+      },
+      sv: {
+        title: "Hohner Special 20 eller Marine Band?",
+        seoTitle: "Hohner Special 20 eller Marine Band för blues?",
+        description:
+          "Samma pris, samma toner, olika bygge. Så skiljer sig Hohner Special 20 och Marine Band, vilket du ska börja med för blues, och vilken tonart du köper.",
+      },
+      de: {
+        title: "Hohner Special 20 oder Marine Band?",
+        seoTitle: "Hohner Special 20 oder Marine Band für Blues?",
+        description:
+          "Gleicher Preis, gleiche Töne, anderer Aufbau. Was Hohner Special 20 und Marine Band unterscheidet, womit du im Blues anfängst und welche Tonart du kaufst.",
+      },
+      pl: {
+        title: "Hohner Special 20 czy Marine Band?",
+        seoTitle: "Hohner Special 20 czy Marine Band do bluesa?",
+        description:
+          "Ta sama cena, te same dźwięki, inna budowa. Czym różnią się Hohner Special 20 i Marine Band, od której zacząć bluesa i jaką tonację kupić.",
+      },
+    },
+  },
   "affordable-blues-instruments": {
     path: "/learn/instruments/affordable-blues-instruments",
     group: "instruments",
