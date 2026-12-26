@@ -70,7 +70,20 @@ export function HomeLearnToPlay() {
             sv: "Två kurser från första tonen, och ärliga råd om vad du behöver köpa. Och vad du kan låta ligga.",
             de: "Zwei Kurse ab dem ersten Ton und ehrlicher Rat, was du kaufen musst. Und was du liegen lassen kannst.",
             pl: "Dwa kursy od pierwszego dźwięku i uczciwe rady, co warto kupić. I co można zostawić w sklepie.",
-          })}
+          })}{" "}
+          <Link
+            to={lang === "en" ? "/guides/$slug" : "/$locale/guides/$slug"}
+            params={{ locale: lang, slug: "12-bar-blues" }}
+            className="text-gold hover:underline"
+          >
+            {tr(lang, {
+              no: "Slik fungerer 12-bar blues.",
+              en: "Here's how the 12-bar blues works.",
+              sv: "Så fungerar 12-bar blues.",
+              de: "So funktioniert der 12-bar Blues.",
+              pl: "Tak działa 12-bar blues.",
+            })}
+          </Link>
         </p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">

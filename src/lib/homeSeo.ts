@@ -1,40 +1,40 @@
 import { SUPPORTED_LOCALES, OG_LOCALE, homePath, type ArtistLocale } from "@/lib/locale";
+import heroJukeImg from "@/assets/hero-juke.webp";
 
 const SITE = "https://www.slow-blues.com";
 
-// `n` is the live artist count ("236+ "), or "" when the database is unreachable.
-const HOME_SEO: Record<ArtistLocale, { title: (n: string) => string; description: string }> = {
+const HOME_SEO: Record<ArtistLocale, { title: string; description: string }> = {
   en: {
-    title: (n) => `SlowBlues — The Blues Encyclopedia: ${n}Artists, History & Reviews`,
+    title: "SlowBlues — Blues Artists, History & Listening Guides",
     description:
-      "From the Delta porch to Chicago electric — artist stories, blues history, reviews and the living scene. An independent blues archive with no display ads in the articles.",
+      "Explore blues artist stories, recordings and history, from Delta roots to Chicago electric. Find listening guides and learn to play guitar or harmonica.",
   },
   no: {
-    title: (n) => `SlowBlues — Bluesleksikonet: ${n}artister, historie og anmeldelser`,
+    title: "SlowBlues — Bluesartister, historie og lytteguider",
     description:
-      "Fra verandaen i deltaet til det elektriske Chicago — artisthistorier, blueshistorie, anmeldelser og scenen i dag. Et uavhengig bluesarkiv uten displayannonser i artiklene.",
+      "Bli kjent med bluesens artister, opptak og historie, fra Delta til elektriske Chicago. Finn lytteguider og lær å spille gitar eller munnspill.",
   },
   sv: {
-    title: (n) => `SlowBlues — Blueslexikonet: ${n}artister, historia och recensioner`,
+    title: "SlowBlues — Bluesartister, historia och lyssningsguider",
     description:
-      "Från verandan i deltat till det elektriska Chicago — artisthistorier, blueshistoria, recensioner och dagens scen. Ett oberoende bluesarkiv utan displayannonser i artiklarna.",
+      "Upptäck bluesens artister, inspelningar och historia, från deltat till elektriska Chicago. Hitta lyssningstips och lär dig spela gitarr eller munspel.",
   },
   de: {
-    title: (n) => `SlowBlues — Die Blues-Enzyklopädie: ${n}Künstler, Geschichte & Rezensionen`,
+    title: "SlowBlues — Blues-Künstler, Geschichte & Hörtipps",
     description:
-      "Von der Veranda im Delta bis zum elektrischen Chicago — Künstlerporträts, Bluesgeschichte, Rezensionen und die Szene von heute. Ein unabhängiges Blues-Archiv ohne Display-Werbung in den Artikeln.",
+      "Entdecke Blues-Künstler, Aufnahmen und Geschichte, vom Delta bis zum elektrischen Chicago. Finde Hörtipps und lerne Gitarre oder Mundharmonika spielen.",
   },
   pl: {
-    title: (n) => `SlowBlues — Encyklopedia bluesa: ${n}artystów, historia i recenzje`,
+    title: "SlowBlues — Artyści bluesowi, historia i czego posłuchać",
     description:
-      "Od werandy w Delcie po elektryczne Chicago — sylwetki artystów, historia bluesa, recenzje i dzisiejsza scena. Niezależne archiwum bluesa bez reklam displayowych w artykułach.",
+      "Poznaj artystów, nagrania i historię bluesa, od Delty po elektryczne Chicago. Sprawdź, czego posłuchać, i zacznij grać na gitarze lub harmonijce.",
   },
 };
 
-export function homeHead(locale: ArtistLocale, artistCount: number | undefined) {
-  const title = HOME_SEO[locale].title(artistCount ? `${artistCount}+ ` : "");
-  const description = HOME_SEO[locale].description;
+export function homeHead(locale: ArtistLocale) {
+  const { title, description } = HOME_SEO[locale];
   const url = `${SITE}${homePath(locale)}`;
+  const imageUrl = new URL(heroJukeImg, SITE).href;
   return {
     meta: [
       { title },
@@ -52,6 +52,34 @@ export function homeHead(locale: ArtistLocale, artistCount: number | undefined) 
       { rel: "canonical", href: url },
       ...SUPPORTED_LOCALES.map((l) => ({ rel: "alternate", hreflang: l, href: `${SITE}${homePath(l)}` })),
       { rel: "alternate", hreflang: "x-default", href: `${SITE}${homePath("en")}` },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": `${url}#webpage`,
+              url,
+              name: title,
+              description,
+              inLanguage: locale,
+              isPartOf: { "@id": `${SITE}/#website` },
+              publisher: { "@id": `${SITE}/#publisher` },
+              primaryImageOfPage: { "@id": `${url}#primaryimage` },
+            },
+            {
+              "@type": "ImageObject",
+              "@id": `${url}#primaryimage`,
+              contentUrl: imageUrl,
+              width: 1920,
+              height: 1080,
+            },
+          ],
+        }).replace(/</g, "\\u003c"),
+      },
     ],
   };
 }

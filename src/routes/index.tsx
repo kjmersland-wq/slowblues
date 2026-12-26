@@ -43,10 +43,16 @@ export const Route = createFileRoute("/")({
     return <Home stats={stats} />;
   },
   loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), searched: await fetchSearchedArtists(), hasQuiz: await hasPublishedQuizCycle() }),
-  // The artist count is live from the database; it is omitted if the loader failed.
-  head: ({ loaderData }) => {
-    const { meta, links } = homeHead("en", loaderData?.artistCount);
-    return { meta, links: [...links, { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any] };
+  // Keep metadata stable; the live artist count remains visible in the hero.
+  head: () => {
+    const head = homeHead("en");
+    return {
+      ...head,
+      links: [
+        ...head.links,
+        { rel: "preload", as: "image", href: heroJukeImg, fetchpriority: "high" } as any,
+      ],
+    };
   },
 });
 
@@ -75,10 +81,11 @@ function getHeroSlides(lang: Lang) {
       }),
       attr: "— Willie Dixon",
       body: tr(lang, {
-        no: "Tre inn i Chicago. Historien, pionerene og lyden som la grunnlaget for rock, jazz og alt som kom etter.",
-        en: "Step into Chicago. The history, pioneers and sound that laid the foundation for rock, jazz and everything that came after.", pl: "Wkrocz do Chicago. Historia, pionierzy i brzmienie, które stworzyły podwaliny rocka, jazzu i wszystkiego, co nadeszło później.",
-        sv: "Stig in i Chicago. Historien, pionjärerna och ljudet som lade grunden för rock, jazz och allt som kom efter.",
-        de: "Tritt ein in Chicago. Die Geschichte, Pioniere und der Klang, der den Grundstein für Rock, Jazz und alles Spätere legte.",
+        no: "Bluesen vokste fram i afroamerikanske miljøer i Sørstatene. Følg lyden fra Delta til elektriske Chicago, gjennom artistportretter, opptak og historie.",
+        en: "The blues grew out of African American communities in the Deep South. Follow the sound from Delta roots to Chicago electric through artist stories, recordings and history.",
+        pl: "Blues wyrósł z afroamerykańskich społeczności na głębokim Południu USA. Rusz od Delty do elektrycznego Chicago: poznaj artystów, posłuchaj nagrań i odkryj ich historię.",
+        sv: "Bluesen växte fram i afroamerikanska samhällen i den djupa Södern. Följ ljudet från deltat till elektriska Chicago genom artistporträtt, inspelningar och historia.",
+        de: "Der Blues entstand in afroamerikanischen Gemeinschaften im tiefen Süden der USA. Folge seinem Klang vom Delta bis zum elektrischen Chicago – mit Künstlerporträts, Aufnahmen und Geschichte.",
       }),
       showButtons: true,
     },
@@ -409,7 +416,54 @@ function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, body, showBu
           <p className="mt-8 italic text-lg md:text-xl text-foreground/85 font-display">{quote}</p>
         )}
         {attr && <p className="mt-2 text-sm text-muted-foreground">{attr}</p>}
-        {body && <p className="mt-6 max-w-2xl mx-auto text-foreground/75 leading-relaxed">{body}</p>}
+        {body && (
+          <p className="mt-6 max-w-2xl mx-auto text-foreground/75 leading-relaxed">
+            {body}{" "}
+            {showButtons && (
+              <>
+                <Link
+                  to={lang === "en" ? "/guides/$slug" : "/$locale/guides/$slug"}
+                  params={{ locale: lang, slug: "what-is-the-blues" }}
+                  className="text-gold hover:underline"
+                >
+                  {tr(lang, {
+                    no: "Hva er blues?",
+                    en: "What is the blues?",
+                    sv: "Vad är blues?",
+                    de: "Was ist Blues?",
+                    pl: "Czym jest blues?",
+                  })}
+                </Link>{" "}
+                <Link
+                  to={lang === "en" ? "/guides/$slug" : "/$locale/guides/$slug"}
+                  params={{ locale: lang, slug: "blues-for-beginners" }}
+                  className="text-gold hover:underline"
+                >
+                  {tr(lang, {
+                    no: "Ny her? Start med åtte opptak.",
+                    en: "New here? Start with eight recordings.",
+                    sv: "Ny här? Börja med åtta inspelningar.",
+                    de: "Neu hier? Fang mit acht Aufnahmen an.",
+                    pl: "Pierwsza wizyta? Zacznij od ośmiu nagrań.",
+                  })}
+                </Link>{" "}
+                <Link
+                  to={lang === "en" ? "/reviews" : "/$locale/reviews"}
+                  params={{ locale: lang }}
+                  className="text-gold hover:underline"
+                >
+                  {tr(lang, {
+                    no: "Les anmeldelsene våre.",
+                    en: "Read our reviews.",
+                    sv: "Läs våra recensioner.",
+                    de: "Lies unsere Rezensionen.",
+                    pl: "Przeczytaj nasze recenzje.",
+                  })}
+                </Link>
+              </>
+            )}
+          </p>
+        )}
         {showButtons && (
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link to={artistsListPath(lang) as any} className="px-7 py-3.5 rounded-md bg-gold text-primary-foreground font-medium hover:bg-gold/90 transition">
@@ -806,7 +860,20 @@ function DeltaVsChicago() {
             en: "One man and a guitar on a porch in Clarksdale. A full band shaking the walls at Chess Records. Same pain, different voltage.", pl: "Jeden człowiek i gitara na werandzie w Clarksdale. Cały zespół trzęsący murami w Chess Records. Ten sam ból, inne napięcie.",
             sv: "En man med en gitarr på en veranda i Clarksdale. Ett helt band som skakar väggarna hos Chess Records. Samma smärta, olika spänning.",
             de: "Ein Mann mit einer Gitarre auf einer Veranda in Clarksdale. Eine ganze Band, die die Wände bei Chess Records erschüttert. Gleicher Schmerz, andere Spannung.",
-          })}
+          })}{" "}
+          <Link
+            to={lang === "en" ? "/guides/$slug" : "/$locale/guides/$slug"}
+            params={{ locale: lang, slug: "delta-blues-vs-chicago-blues" }}
+            className="text-gold hover:underline"
+          >
+            {tr(lang, {
+              no: "Hør forskjellen på Delta- og Chicago-blues.",
+              en: "Hear the difference between Delta and Chicago blues.",
+              sv: "Hör skillnaden mellan Delta- och Chicago-blues.",
+              de: "Hör den Unterschied zwischen Delta und Chicago Blues.",
+              pl: "Posłuchaj różnic między bluesem Delty a Chicago.",
+            })}
+          </Link>
         </p>
       </div>
       <div className="grid md:grid-cols-2 gap-6">
