@@ -156,7 +156,7 @@ const body: LearnGuideBody = {
   ],
   faq: [
     { q: "Hvor mange må man være i et bluesband?", a: "To er nok til å begynne, og tre er et fullt lite band: gitar, bass og trommer der en av dere synger. Fire eller fem gir plass til munnspill, piano eller en gitar til." },
-    { q: "Hva koster det å starte et bluesband?", a: "Har alle et instrument, går det nesten gratis: et lånt rom og en lånt mikrofon. Kjøper dere alt, må dere regne med noen hundre euro hver, og spleise på mikrofonen til sangeren." },
+    { q: "Hva koster det å starte et bluesband?", a: "Har alle et instrument, går det nesten gratis: et lånt rom og en lånt mikrofon. Kjøper dere alt, lønner det seg med enkelt utstyr, gjerne brukt, og å spleise på mikrofonen til sangeren." },
     { q: "Hvor lang tid tar det før et nytt band kan spille konsert?", a: "Med én øving i uka tar det rundt tre måneder å få til et kort sett på seks eller sju låter. Avtal datoen først." },
     { q: "Må vi skrive egne låter?", a: "Nei. Bluesband har alltid spilt hverandres låter. Når dere er klare, bytter dere ut teksten på en 12-bar så den handler om hjemstedet deres. Da har dere skrevet en." },
   ],

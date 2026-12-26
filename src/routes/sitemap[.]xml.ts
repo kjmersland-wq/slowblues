@@ -102,11 +102,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { p: "/worldmap", cf: "monthly", pr: "0.6" },
           { p: "/radio", cf: "weekly", pr: "0.6" },
           { p: "/gallery", cf: "monthly", pr: "0.6" },
-          { p: "/instruments", cf: "monthly", pr: "0.6" },
           { p: "/watch", cf: "weekly", pr: "0.6" },
           { p: "/listen", cf: "weekly", pr: "0.6" },
           { p: "/compare", cf: "monthly", pr: "0.5" },
-          { p: "/learn/gear", cf: "monthly", pr: "0.7" },
           { p: "/concerts", cf: "weekly", pr: "0.7" },
           { p: "/about", cf: "monthly", pr: "0.6" },
           { p: "/about/blues-organisations", cf: "monthly", pr: "0.5" },
@@ -147,7 +145,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
 
         // Pages with the same content in all five languages
-        for (const p of [...Object.keys(PAGE_SEO), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`)]) {
+        for (const p of [...Object.keys(PAGE_SEO), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`), ...Object.keys(FOUNDERS).map((id) => `/learn/gear/${id}`)]) {
           for (const loc of SUPPORTED_LOCALES) {
             urls.push(buildUrl({ path: localizedPath(p, loc)!, changefreq: "weekly", priority: "0.7", alternates: alternatesFor(p, SUPPORTED_LOCALES) }));
           }
@@ -203,18 +201,6 @@ export const Route = createFileRoute("/sitemap.xml")({
               }),
             );
           }
-        }
-
-
-        // Gear founder profiles
-        for (const id of Object.keys(FOUNDERS)) {
-          urls.push(
-            buildUrl({
-              path: `/learn/gear/${id}`,
-              changefreq: "monthly",
-              priority: "0.5",
-            }),
-          );
         }
 
         // Reviews

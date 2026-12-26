@@ -11,12 +11,12 @@ const body: LearnGuideBody = {
           table: {
             columns: ["Instrument", "Brukbar start koster", "Første låt etter", "Naboene"],
             rows: [
-              ["[Munnspill](#harmonica)", "ca. 35 euro", "noen dager", "Ganske greit"],
-              ["[Akustisk gitar](#acoustic-guitar)", "180 til 330 euro", "noen uker", "Greit"],
-              ["[Elektrisk gitar](#electric-guitar)", "280 euro med liten forsterker", "noen uker", "Lydløst med hodetelefoner"],
-              ["[Bass](#bass)", "250 euro med liten forsterker", "noen uker", "Lydløst med hodetelefoner"],
-              ["[Piano](#piano-and-organ)", "ca. 300 euro, digitalt", "noen uker", "Lydløst med hodetelefoner"],
-              ["[Trommer](#drums)", "ca. 300 euro", "noen uker", "Elektronisk sett, eller ta en prat"],
+              ["[Munnspill](#harmonica)", "svært lite", "noen dager", "Ganske greit"],
+              ["[Akustisk gitar](#acoustic-guitar)", "en del mer", "noen uker", "Greit"],
+              ["[Elektrisk gitar](#electric-guitar)", "en del mer, med liten forsterker", "noen uker", "Lydløst med hodetelefoner"],
+              ["[Bass](#bass)", "en del mer, med liten forsterker", "noen uker", "Lydløst med hodetelefoner"],
+              ["[Piano](#piano-and-organ)", "en del mer, digitalt", "noen uker", "Lydløst med hodetelefoner"],
+              ["[Trommer](#drums)", "en del mer", "noen uker", "Elektronisk sett, eller ta en prat"],
             ],
           },
         },
@@ -40,7 +40,7 @@ const body: LearnGuideBody = {
           list: [
             "**Se etter:** strenger som ligger lavt nok til at du kan trykke dem ned uten smerte, særlig ved første bånd.",
             "**Vanlig feil:** å kjøpe en resonator med firkantet hals. Den er laget for å ligge flatt i fanget og kan ikke holdes som en vanlig gitar.",
-            "**Kjøpstips:** bruk 500 kroner på justering hos en gitarreparatør før du bruker 2000 kroner mer på gitaren.",
+            "**Kjøpstips:** betal en gitarreparatør for justering før du betaler mer for gitaren.",
           ],
         },
         "Les mer: [Resonator eller elektrisk til delta blues?](/learn/instruments/resonator-vs-electric-guitar-for-delta-blues)",
@@ -63,7 +63,7 @@ const body: LearnGuideBody = {
           list: [
             "**Se etter:** en hals som ligger godt i hånda. Fargen kommer som nummer to, men en gitar du liker å se på, blir spilt mer på.",
             "**Vanlig feil:** en stor forsterker til et lite soverom. Fem til tjue watt er mer enn nok hjemme.",
-            "**Kjøpstips:** en liten forsterker som [Boss Katana Mini](gear:boss-katana-mini) koster rundt 110 euro og går på batterier.",
+            "**Kjøpstips:** en liten forsterker som [Boss Katana Mini](gear:boss-katana-mini) er blant de rimeligste og går på batterier.",
           ],
         },
         "Les mer: [Beste bluesgitar for nybegynnere](/learn/instruments/best-blues-guitar-for-beginners)",
@@ -168,7 +168,7 @@ const body: LearnGuideBody = {
   faq: [
     { q: "Hvilket bluesinstrument er lettest å lære?", a: "Munnspillet gir deg blueslyd raskest og koster minst, men å bende toner tar måneder. Bass er den korteste veien inn i et band. Gitar tar lengre tid i starten, og har flest lærere, leksjoner og låter." },
     { q: "Hvilke instrumenter er det i et bluesband?", a: "Som regel sang, én eller to gitarer, bass og trommer. Munnspill, piano og orgel er vanlig, og blåsere dukker opp i de større bandene. To personer er nok til å begynne." },
-    { q: "Hvor mye bør jeg bruke på mitt første instrument?", a: "Rundt 35 euro for et munnspill, 180 til 330 euro for en akustisk gitar og rundt 280 euro for en elektrisk gitar med liten forsterker. Under det er instrumentene ofte vanskelige å stemme og vanskelige å spille på, og det er verre enn dyrt." },
+    { q: "Hvor mye bør jeg bruke på mitt første instrument?", a: "Lite, hvis det blir munnspill fra en kjent produsent. Til gitar tar du den billigste fra et merke med godt navn, og til elektrisk sparer du litt til en liten forsterker. Under det er instrumentene ofte vanskelige å stemme og vanskelige å spille på, og det er verre enn dyrt." },
   ],
 };
 

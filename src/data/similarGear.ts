@@ -1,6 +1,6 @@
 import type { GearId } from "@/data/gearLinks";
 
-// The "Similar today" line under the instruments on an artist profile: new models that resemble
+// The "Similar today" line in the gear section of an artist profile: new models that resemble
 // the gear the profile names. A profile without a fair match is left out and gets no line.
 const SIMILAR_GEAR: Record<string, GearId[]> = {
   "adriano-viterbini": ["harley-benton-n150ce"],

@@ -11,12 +11,12 @@ const body: LearnGuideBody = {
           table: {
             columns: ["Instrument", "A decent start costs", "First tune within", "Neighbours"],
             rows: [
-              ["[Harmonica](#harmonica)", "about €35", "days", "Quite friendly"],
-              ["[Acoustic guitar](#acoustic-guitar)", "€180 to €330", "weeks", "Friendly"],
-              ["[Electric guitar](#electric-guitar)", "€280 with a small amp", "weeks", "Silent with headphones"],
-              ["[Bass](#bass)", "€250 with a small amp", "weeks", "Silent with headphones"],
-              ["[Piano](#piano-and-organ)", "about €300, digital", "weeks", "Silent with headphones"],
-              ["[Drums](#drums)", "about €300", "weeks", "Electronic kit, or talk to them"],
+              ["[Harmonica](#harmonica)", "very little", "days", "Quite friendly"],
+              ["[Acoustic guitar](#acoustic-guitar)", "a fair bit more", "weeks", "Friendly"],
+              ["[Electric guitar](#electric-guitar)", "a fair bit more, with a small amp", "weeks", "Silent with headphones"],
+              ["[Bass](#bass)", "a fair bit more, with a small amp", "weeks", "Silent with headphones"],
+              ["[Piano](#piano-and-organ)", "a fair bit more, digital", "weeks", "Silent with headphones"],
+              ["[Drums](#drums)", "a fair bit more", "weeks", "Electronic kit, or talk to them"],
             ],
           },
         },
@@ -40,7 +40,7 @@ const body: LearnGuideBody = {
           list: [
             "**Look for:** strings that sit low enough to press down without pain, especially at the first fret.",
             "**Common mistake:** buying a resonator with a square neck. It is made for playing flat on your lap and cannot be held like a normal guitar.",
-            "**Buying tip:** spend €50 on a setup by a guitar repairer before you spend €200 more on the guitar.",
+            "**Buying tip:** pay a guitar repairer for a setup before you pay more for the guitar.",
           ],
         },
         "Read more: [Resonator or electric for Delta blues?](/learn/instruments/resonator-vs-electric-guitar-for-delta-blues)",
@@ -63,7 +63,7 @@ const body: LearnGuideBody = {
           list: [
             "**Look for:** a neck that feels good in your hand. Colour comes second, though a guitar you love to look at gets played more.",
             "**Common mistake:** a big amp for a small bedroom. Five to twenty watts is plenty at home.",
-            "**Buying tip:** a small amp such as the [Boss Katana Mini](gear:boss-katana-mini) costs about €110 and runs on batteries.",
+            "**Buying tip:** a small amp such as the [Boss Katana Mini](gear:boss-katana-mini) is among the cheapest and runs on batteries.",
           ],
         },
         "Read more: [Best blues guitar for beginners](/learn/instruments/best-blues-guitar-for-beginners)",
@@ -168,7 +168,7 @@ const body: LearnGuideBody = {
   faq: [
     { q: "What is the easiest blues instrument to learn?", a: "The harmonica gives you a blues sound fastest and costs least. Bending notes takes months, though. Bass is the quickest way into a band. Guitar takes longer to start and has the most teachers, lessons and songs." },
     { q: "What instruments are in a blues band?", a: "Usually vocals, one or two guitars, bass and drums. Harmonica, piano and organ are common, and horns turn up in the bigger bands. Two people are enough to begin." },
-    { q: "How much should I spend on my first instrument?", a: "About €35 for a harmonica, €180 to €330 for an acoustic guitar, and about €280 for an electric guitar with a small amp. Below that, instruments are often hard to tune and hard to play, which is worse than expensive." },
+    { q: "How much should I spend on my first instrument?", a: "Not much, if it is a harmonica from a known maker. For a guitar, go for the cheapest one from a maker with a good name, and for electric leave room for a small amp. Below that, instruments are often hard to tune and hard to play, which is worse than expensive." },
   ],
 };
 

@@ -55,7 +55,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "harley-benton-tube15", text: "15 Watt Röhre, 12-Zoll-Lautsprecher und Federhall, dazu ein Schalter auf 1 Watt. Viel Blues fürs Geld." },
-            { id: "boss-katana-50", text: "50 Watt, die sich auf ein halbes herunterregeln lassen. Nachts Kopfhörer, samstags Schlagzeug. Als wir nachsahen, sollte er in zwei bis drei Wochen wieder auf Lager sein." },
+            { id: "boss-katana-50", text: "50 Watt, die sich auf ein halbes herunterregeln lassen. Nachts Kopfhörer, samstags Schlagzeug." },
             { id: "fender-blues-junior", text: "Die kleine Legende. 15 Watt Röhre, 12-Zoll-Lautsprecher, Federhall und ein FAT-Schalter, der den Ton dicker macht." },
           ],
         },
@@ -103,7 +103,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Was ist der beste günstige Verstärker für Blues?", a: "Willst du echte Röhren, ist der Harley Benton TUBE5 für rund 150 Euro ein ehrlicher Anfang. Brauchst du Kopfhörer, nimm einen Boss Katana Mini für rund 110 Euro oder einen Katana 25 für rund 200." },
+    { q: "Was ist der beste günstige Verstärker für Blues?", a: "Willst du echte Röhren, ist der Harley Benton TUBE5 ein ehrlicher Anfang. Brauchst du Kopfhörer, nimm einen Boss Katana Mini oder einen Katana 25." },
     { q: "Ist der Fender Blues Junior zu laut für zu Hause?", a: "Das kann passieren. 15 Watt Röhre füllen einen kleinen Club, und einen Schalter für weniger Leistung hat er nicht. In der Mietwohnung sind 1 bis 5 Watt die freundlichere Wahl." },
     { q: "Brauche ich einen Röhrenverstärker, um Blues zu spielen?", a: "Nein. [B.B. King](artist:bb-king) spielte jahrelang über einen Lab Series L5, und darin steckt keine einzige Röhre. Niemand wollte sein Geld zurück." },
   ],

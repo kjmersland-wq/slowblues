@@ -14,7 +14,7 @@ const body: LearnGuideBody = {
               ["Sound", "Delta, Piedmont, country blues", "Chicago, Texas, slow blues"],
               ["Fingertips", "Harder: thicker strings", "Easier: thinner strings"],
               ["Bending notes", "Hard work", "What it was made for"],
-              ["Extra cost", "Nothing", "Amp and cable, from about €110"],
+              ["Extra cost", "Nothing", "Amp and cable"],
               ["At night", "Quiet picking", "Headphones"],
             ],
           },
@@ -27,12 +27,12 @@ const body: LearnGuideBody = {
         "One new guitar for each budget, all common enough to find used as well.",
         {
           gear: [
-            { id: "harley-benton-te52", text: "The Telecaster shape has two pickups, one switch and no spring bridge to fight with, so it is easy to tune. With a small amp you are playing for about €280." },
+            { id: "harley-benton-te52", text: "The Telecaster shape has two pickups, one switch and no spring bridge to fight with, so it is easy to tune. Add a small amp and you are playing." },
             { id: "yamaha-pacifica-112", text: "Two single coils and a humbucker, so it goes from thin and stinging to thick and warm. A guitar you can keep for years." },
             { id: "epiphone-es335", text: "Semi-hollow, two humbuckers, a warm voice that loves slow blues. The body is big: try it sitting down if you are small." },
           ],
         },
-        "Prefer acoustic? The [Yamaha F370](gear:yamaha-f370) at about €180 is a sound first guitar, and the [Yamaha FG800](gear:yamaha-fg800) at about €330 has a solid top and more tone.",
+        "Prefer acoustic? The [Yamaha F370](gear:yamaha-f370) is a sound first guitar, and the [Yamaha FG800](gear:yamaha-fg800) costs a little more and has a solid top and more tone.",
       ],
     },
     {
@@ -68,7 +68,7 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Spending it all on the guitar.** You also need a tuner (a free app is fine), a strap, picks, spare strings, and for electric an amp and a cable. Set aside €30 to €150.",
+            "**Spending it all on the guitar.** You also need a tuner (a free app is fine), a strap, picks, spare strings, and for electric an amp and a cable. Set aside something for that before you choose.",
             "**Buying the hero's guitar.** The hero's hands are not included.",
             "**The cheapest full pack.** Some are fine, many have an amp that makes everything sound like a wasp in a tin. Choose the guitar first.",
             "**Waiting for the perfect one.** [Hound Dog Taylor](artist:hound-dog-taylor) made glorious noise on a cheap Japanese guitar through an amp with cracked speakers.",

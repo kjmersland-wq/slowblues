@@ -204,7 +204,7 @@ const body: LearnGuideBody = {
     },
     {
       q: "Vad kostar det att starta ett bluesband?",
-      a: "Har alla ett instrument går det nästan gratis: ett lånat rum och en lånad mikrofon. Köper ni allt får ni räkna med några hundra euro var, och dela på sångarens mikrofon.",
+      a: "Har alla ett instrument går det nästan gratis: ett lånat rum och en lånad mikrofon. Köper ni allt räcker det med enkla grejer, gärna begagnade, och dela på sångarens mikrofon.",
     },
     {
       q: "Hur lång tid tar det innan ett nytt band kan spela live?",

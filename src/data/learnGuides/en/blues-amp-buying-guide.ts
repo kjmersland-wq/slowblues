@@ -55,7 +55,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "harley-benton-tube15", text: "15 tube watts, a 12-inch speaker and spring reverb, and a switch down to 1 watt. A lot of blues for the money." },
-            { id: "boss-katana-50", text: "50 watts that turn down to half a watt. Headphones at night, a drummer on Saturday. It was due back in stock in two to three weeks when we looked." },
+            { id: "boss-katana-50", text: "50 watts that turn down to half a watt. Headphones at night, a drummer on Saturday." },
             { id: "fender-blues-junior", text: "The little legend. 15 tube watts, a 12-inch speaker, spring reverb and a FAT switch that thickens the tone." },
           ],
         },
@@ -103,7 +103,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "What is the best cheap amp for blues?", a: "If you want real tubes, the Harley Benton TUBE5 at about €150 is an honest place to begin. If you need headphones, take a Boss Katana Mini at about €110 or a Katana 25 at about €200." },
+    { q: "What is the best cheap amp for blues?", a: "If you want real tubes, the Harley Benton TUBE5 is an honest place to begin. If you need headphones, take a Boss Katana Mini or a Katana 25." },
     { q: "Is the Fender Blues Junior too loud for home?", a: "It can be. 15 tube watts fill a small club, and it has no switch for lower power. In a flat, 1 to 5 watts is the kinder choice." },
     { q: "Do I need a tube amp to play blues?", a: "No. [B.B. King](artist:bb-king) played a Lab Series L5 for years, and there is not a single tube in it. Nobody asked for their money back." },
   ],

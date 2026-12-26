@@ -156,7 +156,7 @@ const body: LearnGuideBody = {
   ],
   faq: [
     { q: "How many people do you need for a blues band?", a: "Two is enough to begin, and three is a full small band: guitar, bass and drums with one of you singing. Four or five gives room for harmonica, piano or a second guitar." },
-    { q: "What does it cost to start a blues band?", a: "If everyone has an instrument, it can be done for almost nothing: a borrowed room and a borrowed microphone. If you buy everything, expect a few hundred euros each, and buy the singer's microphone together." },
+    { q: "What does it cost to start a blues band?", a: "If everyone has an instrument, it can be done for almost nothing: a borrowed room and a borrowed microphone. If you buy everything, keep to simple gear, buy some of it used, and buy the singer's microphone together." },
     { q: "How long before a new band can play a gig?", a: "With one rehearsal a week, about three months for a short set of six or seven songs. Book the date first." },
     { q: "Do we need to write our own songs?", a: "No. Blues bands have always played each other's songs. When you are ready, change the words of a 12-bar so they are about your own town. Then you have written one." },
   ],

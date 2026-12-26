@@ -11,34 +11,34 @@ const body: LearnGuideBody = {
           table: {
             columns: ["Instrument", "Przyzwoity start kosztuje", "Pierwsza melodia po", "Sąsiedzi"],
             rows: [
-              ["[Harmonijka](#harmonica)", "ok. 35 euro", "kilku dniach", "Raczej zadowoleni"],
+              ["[Harmonijka](#harmonica)", "bardzo mało", "kilku dniach", "Raczej zadowoleni"],
               [
                 "[Gitara akustyczna](#acoustic-guitar)",
-                "od 180 do 330 euro",
+                "sporo więcej",
                 "kilku tygodniach",
                 "Zadowoleni",
               ],
               [
                 "[Gitara elektryczna](#electric-guitar)",
-                "280 euro z małym wzmacniaczem",
+                "sporo więcej, z małym wzmacniaczem",
                 "kilku tygodniach",
                 "Cisza, bo słuchawki",
               ],
               [
                 "[Bas](#bass)",
-                "250 euro z małym wzmacniaczem",
+                "sporo więcej, z małym wzmacniaczem",
                 "kilku tygodniach",
                 "Cisza, bo słuchawki",
               ],
               [
                 "[Pianino](#piano-and-organ)",
-                "ok. 300 euro, cyfrowe",
+                "sporo więcej, cyfrowe",
                 "kilku tygodniach",
                 "Cisza, bo słuchawki",
               ],
               [
                 "[Perkusja](#drums)",
-                "ok. 300 euro",
+                "sporo więcej",
                 "kilku tygodniach",
                 "Zestaw elektroniczny albo szczera rozmowa",
               ],
@@ -74,7 +74,7 @@ const body: LearnGuideBody = {
           list: [
             "**Zwróć uwagę na:** struny na tyle nisko, żeby dało się je docisnąć bez bólu, zwłaszcza na pierwszym progu.",
             "**Częsty błąd:** zakup rezonatora z kwadratowym gryfem. Taki leży płasko na kolanach i nie da się go trzymać jak zwykłej gitary.",
-            "**Rada przy zakupie:** najpierw wydaj 50 euro na regulację u lutnika, a dopiero potem 200 euro więcej na gitarę.",
+            "**Rada przy zakupie:** najpierw zapłać lutnikowi za regulację, a dopiero potem dopłacaj do gitary.",
           ],
         },
         "Czytaj dalej: [Rezonator czy gitara elektryczna do bluesa z Delty?](/learn/instruments/resonator-vs-electric-guitar-for-delta-blues)",
@@ -106,7 +106,7 @@ const body: LearnGuideBody = {
           list: [
             "**Zwróć uwagę na:** gryf, który dobrze leży w dłoni. Kolor jest na drugim miejscu, choć na gitarze, na którą lubisz patrzeć, gra się częściej.",
             "**Częsty błąd:** duży wzmacniacz w małej sypialni. W domu od pięciu do dwudziestu watów wystarczy aż nadto.",
-            "**Rada przy zakupie:** mały wzmacniacz, na przykład [Boss Katana Mini](gear:boss-katana-mini), kosztuje około 110 euro i działa na baterie.",
+            "**Rada przy zakupie:** mały wzmacniacz, na przykład [Boss Katana Mini](gear:boss-katana-mini), należy do najtańszych i działa na baterie.",
           ],
         },
         "Czytaj dalej: [Najlepsza gitara bluesowa dla początkujących](/learn/instruments/best-blues-guitar-for-beginners)",
@@ -252,7 +252,7 @@ const body: LearnGuideBody = {
     },
     {
       q: "Ile wydać na pierwszy instrument?",
-      a: "Około 35 euro na harmonijkę, od 180 do 330 euro na gitarę akustyczną i mniej więcej 280 euro na elektryczną z małym wzmacniaczem. Poniżej tego instrumenty często trudno nastroić i trudno na nich grać, a to gorsze niż wysoka cena.",
+      a: "Niewiele, jeśli będzie to harmonijka znanej marki. Z gitar weź najtańszą od marki z dobrym nazwiskiem, a przy elektrycznej zostaw trochę na mały wzmacniacz. Poniżej tego instrumenty często trudno nastroić i trudno na nich grać, a to gorsze niż wysoka cena.",
     },
   ],
 };

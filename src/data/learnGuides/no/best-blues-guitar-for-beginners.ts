@@ -14,7 +14,7 @@ const body: LearnGuideBody = {
               ["Lyd", "Delta, Piedmont, country blues", "Chicago, Texas, slow blues"],
               ["Fingertupper", "Tyngre: tykkere strenger", "Lettere: tynnere strenger"],
               ["Bending", "Hardt arbeid", "Det den er laget for"],
-              ["Ekstra kostnad", "Ingenting", "Forsterker og kabel, fra ca. 110 euro"],
+              ["Ekstra kostnad", "Ingenting", "Forsterker og kabel"],
               ["Om natta", "Stille plukking", "Hodetelefoner"],
             ],
           },
@@ -27,12 +27,12 @@ const body: LearnGuideBody = {
         "Én ny gitar til hvert budsjett. Alle er så vanlige at du også finner dem brukt.",
         {
           gear: [
-            { id: "harley-benton-te52", text: "Telecaster-formen har to mikrofoner, én bryter og ingen fjærstol å slåss med, så den er lett å stemme. Med en liten forsterker spiller du for rundt 280 euro." },
+            { id: "harley-benton-te52", text: "Telecaster-formen har to mikrofoner, én bryter og ingen fjærstol å slåss med, så den er lett å stemme. Legg til en liten forsterker, så er du i gang." },
             { id: "yamaha-pacifica-112", text: "To single coils og en humbucker, så den går fra tynn og stikkende til tykk og varm. En gitar du kan beholde i årevis." },
             { id: "epiphone-es335", text: "Halvhul, to humbuckere og en varm stemme som elsker slow blues. Kroppen er stor: prøv den sittende hvis du er liten." },
           ],
         },
-        "Vil du heller ha akustisk? [Yamaha F370](gear:yamaha-f370) til rundt 180 euro er en god førstegitar, og [Yamaha FG800](gear:yamaha-fg800) til rundt 330 euro har heltre lokk og mer klang.",
+        "Vil du heller ha akustisk? [Yamaha F370](gear:yamaha-f370) er en god førstegitar, og [Yamaha FG800](gear:yamaha-fg800) koster litt mer og har heltre lokk og mer klang.",
       ],
     },
     {
@@ -68,7 +68,7 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Å bruke alt på gitaren.** Du trenger også stemmeapparat (en gratis app er fin), reim, plekter, ekstra strenger, og til elektrisk en forsterker og en kabel. Sett av 30 til 150 euro.",
+            "**Å bruke alt på gitaren.** Du trenger også stemmeapparat (en gratis app er fin), reim, plekter, ekstra strenger, og til elektrisk en forsterker og en kabel. Sett av litt til det før du velger.",
             "**Å kjøpe gitaren til helten.** Hendene til helten følger ikke med.",
             "**Den billigste komplette pakka.** Noen er greie, mange har en forsterker som får alt til å låte som en veps i en blikkboks. Velg gitaren først.",
             "**Å vente på den perfekte.** [Hound Dog Taylor](artist:hound-dog-taylor) laget herlig bråk på en billig japansk gitar gjennom en forsterker med sprukne høyttalere.",

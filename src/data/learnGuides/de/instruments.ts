@@ -18,37 +18,37 @@ const body: LearnGuideBody = {
             rows: [
               [
                 "[Mundharmonika](#harmonica)",
-                "ca. 35 Euro",
+                "sehr wenig",
                 "ein paar Tagen",
                 "Ziemlich freundlich",
               ],
               [
                 "[Akustische Gitarre](#acoustic-guitar)",
-                "180 bis 330 Euro",
+                "einiges mehr",
                 "ein paar Wochen",
                 "Freundlich",
               ],
               [
                 "[E-Gitarre](#electric-guitar)",
-                "280 Euro mit kleinem Verstärker",
+                "einiges mehr, mit kleinem Verstärker",
                 "ein paar Wochen",
                 "Still mit Kopfhörern",
               ],
               [
                 "[Bass](#bass)",
-                "250 Euro mit kleinem Verstärker",
+                "einiges mehr, mit kleinem Verstärker",
                 "ein paar Wochen",
                 "Still mit Kopfhörern",
               ],
               [
                 "[Klavier](#piano-and-organ)",
-                "ca. 300 Euro, digital",
+                "einiges mehr, digital",
                 "ein paar Wochen",
                 "Still mit Kopfhörern",
               ],
               [
                 "[Schlagzeug](#drums)",
-                "ca. 300 Euro",
+                "einiges mehr",
                 "ein paar Wochen",
                 "E-Drums, oder vorher reden",
               ],
@@ -84,7 +84,7 @@ const body: LearnGuideBody = {
           list: [
             "**Achte auf:** Saiten, die so tief liegen, dass du sie ohne Schmerzen drücken kannst, vor allem am ersten Bund.",
             "**Häufiger Fehler:** ein Resonator mit eckigem Hals. Der ist dafür gemacht, flach auf dem Schoß zu liegen, und lässt sich nicht wie eine normale Gitarre halten.",
-            "**Kauftipp:** Gib erst 50 Euro für eine Einstellung beim Gitarrenbauer aus, bevor du 200 Euro mehr in die Gitarre steckst.",
+            "**Kauftipp:** Bezahl erst eine Einstellung beim Gitarrenbauer, bevor du mehr Geld in die Gitarre steckst.",
           ],
         },
         "Weiterlesen: [Resonator oder E-Gitarre für Delta Blues?](/learn/instruments/resonator-vs-electric-guitar-for-delta-blues)",
@@ -116,7 +116,7 @@ const body: LearnGuideBody = {
           list: [
             "**Achte auf:** einen Hals, der gut in der Hand liegt. Die Farbe kommt danach, auch wenn eine Gitarre, die du gern ansiehst, öfter gespielt wird.",
             "**Häufiger Fehler:** ein großer Verstärker im kleinen Schlafzimmer. Fünf bis zwanzig Watt reichen zu Hause dicke.",
-            "**Kauftipp:** Ein kleiner Verstärker wie der [Boss Katana Mini](gear:boss-katana-mini) kostet rund 110 Euro und läuft mit Batterien.",
+            "**Kauftipp:** Ein kleiner Verstärker wie der [Boss Katana Mini](gear:boss-katana-mini) gehört zu den günstigsten und läuft mit Batterien.",
           ],
         },
         "Weiterlesen: [Die beste Bluesgitarre für Anfänger](/learn/instruments/best-blues-guitar-for-beginners)",
@@ -265,7 +265,7 @@ const body: LearnGuideBody = {
     },
     {
       q: "Wie viel soll ich für mein erstes Instrument ausgeben?",
-      a: "Rund 35 Euro für eine Mundharmonika, 180 bis 330 Euro für eine akustische Gitarre und etwa 280 Euro für eine E-Gitarre mit kleinem Verstärker. Darunter sind Instrumente oft schwer zu stimmen und schwer zu spielen, und das ist schlimmer als teuer.",
+      a: "Wenig, wenn es eine Mundharmonika von einer bekannten Marke wird. Bei Gitarren nimmst du die günstigste von einer Marke mit gutem Namen, und bei der E-Gitarre planst du einen kleinen Verstärker ein. Darunter sind Instrumente oft schwer zu stimmen und schwer zu spielen, und das ist schlimmer als teuer.",
     },
   ],
 };

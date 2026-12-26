@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Du brauchst eine diatonische Mundharmonika mit zehn Löchern in einer Durtonart, dicht und von einer bekannten Marke. Sie kostet rund 35 Euro und ist die gleiche Art Instrument, die auch die Großen spielten. Knifflig ist nur eine Frage: die Tonart.",
+  lead: "Du brauchst eine diatonische Mundharmonika mit zehn Löchern in einer Durtonart, dicht und von einer bekannten Marke. Sie gehört zu den günstigsten richtigen Instrumenten, die es gibt, und ist die gleiche Art Instrument, die auch die Großen spielten. Knifflig ist nur eine Frage: die Tonart.",
   sections: [
     {
       heading: "Die kurze Antwort",
@@ -66,8 +66,8 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "Die [Lee Oskar](gear:lee-oskar-c) für rund 42 Euro ist auch eine gute Freundin, und wenn die Stimmplatten durch sind, kaufst du einfach neue.",
-        "Und die für 6 Euro? Sie macht Töne, und ein Kind kann riesigen Spaß damit haben. Aber sie ist undicht, und auf einer undichten Harp geht kein Bending. Hast du es wochenlang versucht und nichts passiert, liegt es gut möglich an der Harp.",
+        "Die [Lee Oskar](gear:lee-oskar-c) ist auch eine gute Freundin, und wenn die Stimmplatten durch sind, kaufst du einfach neue.",
+        "Und die aus dem Spielzeugregal? Sie macht Töne, und ein Kind kann riesigen Spaß damit haben. Aber sie ist undicht, und auf einer undichten Harp geht kein Bending. Hast du es wochenlang versucht und nichts passiert, liegt es gut möglich an der Harp.",
       ],
     },
     {

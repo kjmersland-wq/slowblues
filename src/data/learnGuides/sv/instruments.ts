@@ -11,32 +11,32 @@ const body: LearnGuideBody = {
           table: {
             columns: ["Instrument", "En hygglig start kostar", "Första låten efter", "Grannarna"],
             rows: [
-              ["[Munspel](#harmonica)", "ca 35 euro", "några dagar", "Ganska snällt"],
+              ["[Munspel](#harmonica)", "väldigt lite", "några dagar", "Ganska snällt"],
               [
                 "[Akustisk gitarr](#acoustic-guitar)",
-                "180 till 330 euro",
+                "en hel del mer",
                 "några veckor",
                 "Snällt",
               ],
               [
                 "[Elgitarr](#electric-guitar)",
-                "280 euro med liten förstärkare",
+                "en hel del mer, med liten förstärkare",
                 "några veckor",
                 "Tyst med hörlurar",
               ],
               [
                 "[Bas](#bass)",
-                "250 euro med liten förstärkare",
+                "en hel del mer, med liten förstärkare",
                 "några veckor",
                 "Tyst med hörlurar",
               ],
               [
                 "[Piano](#piano-and-organ)",
-                "ca 300 euro, digitalt",
+                "en hel del mer, digitalt",
                 "några veckor",
                 "Tyst med hörlurar",
               ],
-              ["[Trummor](#drums)", "ca 300 euro", "några veckor", "Eltrummor, eller ta ett snack"],
+              ["[Trummor](#drums)", "en hel del mer", "några veckor", "Eltrummor, eller ta ett snack"],
             ],
           },
         },
@@ -69,7 +69,7 @@ const body: LearnGuideBody = {
           list: [
             "**Titta efter:** strängar som ligger så lågt att du kan trycka ner dem utan att det gör ont, särskilt vid första bandet.",
             "**Vanligt misstag:** att köpa en resonator med fyrkantig hals. Den är gjord för att ligga platt i knät och går inte att hålla som en vanlig gitarr.",
-            "**Köptips:** lägg 50 euro på en justering hos en gitarrmakare innan du lägger 200 till på själva gitarren.",
+            "**Köptips:** betala en gitarrmakare för en justering innan du betalar mer för själva gitarren.",
           ],
         },
         "Läs mer: [Resonator eller elgitarr för deltablues?](/learn/instruments/resonator-vs-electric-guitar-for-delta-blues)",
@@ -101,7 +101,7 @@ const body: LearnGuideBody = {
           list: [
             "**Titta efter:** en hals som känns rätt i handen. Färgen kommer i andra hand, fast en gitarr du gillar att titta på blir spelad oftare.",
             "**Vanligt misstag:** en stor förstärkare i ett litet sovrum. Fem till tjugo watt räcker gott hemma.",
-            "**Köptips:** en liten förstärkare som [Boss Katana Mini](gear:boss-katana-mini) kostar runt 110 euro och går på batteri.",
+            "**Köptips:** en liten förstärkare som [Boss Katana Mini](gear:boss-katana-mini) hör till de billigaste och går på batteri.",
           ],
         },
         "Läs mer: [Bästa bluesgitarren för nybörjare](/learn/instruments/best-blues-guitar-for-beginners)",
@@ -247,7 +247,7 @@ const body: LearnGuideBody = {
     },
     {
       q: "Hur mycket ska jag lägga på mitt första instrument?",
-      a: "Runt 35 euro för ett munspel, 180 till 330 euro för en akustisk gitarr och ungefär 280 euro för en elgitarr med liten förstärkare. Under det blir instrumenten ofta svåra att stämma och svåra att spela på, och det är värre än dyrt.",
+      a: "Inte mycket, om det blir ett munspel från ett känt märke. Till gitarr tar du den billigaste från ett märke med gott namn, och till elgitarr sparar du lite till en liten förstärkare. Under det blir instrumenten ofta svåra att stämma och svåra att spela på, och det är värre än dyrt.",
     },
   ],
 };
