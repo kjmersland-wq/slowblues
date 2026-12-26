@@ -169,7 +169,20 @@ function RootShell({ children }: { children: React.ReactNode }) {
   const htmlLang = routeLangFromPath(location.pathname) ?? "en";
   return (
     <html lang={htmlLang}>
-      <head><HeadContent /></head>
+      <head>
+        <HeadContent />
+        {/* KM Marketing Hub (mmpboard.com). Kept here and not in head().scripts: the router re-inserts
+            those after client-side navigation, which runs the tracker again and double-counts.
+            data-storage="none" keeps it from storing a visitor ID in the browser, which /cookies and
+            /privacy promise we don't do. The feedback delete link has a secret token in its path. */}
+        <script
+          defer
+          src="https://www.mmpboard.com/t.js"
+          data-site="mmp_114b2d53b3df4674d57e8b7a"
+          data-storage="none"
+          data-exclude="/admin,/login,/learn/play/feedback/delete"
+        />
+      </head>
       <body>
         <I18nProvider>
           <HomeScreenManifest />
