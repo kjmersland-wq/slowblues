@@ -21,10 +21,10 @@ export const Route = createFileRoute("/artists/")({
     const copy = artistListCopy(DEFAULT_LOCALE, count);
     return {
     meta: [
-      { title: "Artister — SlowBlues" },
-      { name: "description", content: copy.lead },
-      { property: "og:title", content: "Artister — SlowBlues" },
-      { property: "og:description", content: `${copy.lead} Biografier, diskografi, video og mer.` },
+      { title: copy.seo.title },
+      { name: "description", content: copy.seo.description },
+      { property: "og:title", content: copy.seo.title },
+      { property: "og:description", content: copy.seo.description },
       { property: "og:url", content: `${SITE}${artistsListPath(DEFAULT_LOCALE)}` },
       { property: "og:type", content: "website" },
     ],
