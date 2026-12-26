@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
+import { FOUNDERS } from "@/data/gearFounders";
 import { IMG } from "@/data/images";
 import { instrumentsHistory, instrumentCategories, instrumentImages, type InstrumentHistory } from "@/data/instruments";
 import { INSTRUMENT_TEXT } from "@/data/instrumentsText";
@@ -8,20 +9,11 @@ import { useState } from "react";
 import { useI18n, tr } from "@/i18n";
 import { INSTRUMENT_GUIDES_LABEL } from "@/lib/guidesLabel";
 import { artistDetailPath, localizedPath } from "@/lib/locale";
+import { pageHead } from "@/lib/pageSeo";
 
 export const Route = createFileRoute("/instruments")({
   component: InstrumentsPage,
-  head: () => ({
-    meta: [
-      { title: "The Gear That Built the Blues Sound — SlowBlues" },
-      { name: "description", content: "The guitars, harmonicas, amps and gear that shaped the blues sound — from the National resonator to Fender tweed." },
-      { property: "og:title", content: "The Gear That Built the Blues Sound — SlowBlues" },
-      { property: "og:description", content: "The guitars, harmonicas, amps and gear that shaped the blues sound — from the National resonator to Fender tweed." },
-      { property: "og:url", content: "https://www.slow-blues.com/instruments" },
-      { property: "og:image", content: IMG.guitar },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/instruments" }],
-  }),
+  head: () => pageHead("/instruments", "en"),
 });
 
 const CATEGORY_LABELS: Record<string, { no: string; en: string; sv: string; de: string; pl: string }> = {
@@ -31,7 +23,15 @@ const CATEGORY_LABELS: Record<string, { no: string; en: string; sv: string; de: 
   other: { no: "Annet utstyr", en: "Other Equipment", sv: "Annan utrustning", de: "Sonstiges Equipment", pl: "Inny sprzęt" },
 };
 
-function InstrumentsPage() {
+/** The page about the maker, under /learn/gear. */
+function brandPage({ manufacturer, category }: InstrumentHistory): string | undefined {
+  if (manufacturer === "Fender" && category === "amplifiers") return "fender-amps";
+  if (manufacturer?.startsWith("National")) return "national";
+  const id = manufacturer?.toLowerCase();
+  return id && Object.hasOwn(FOUNDERS, id) ? id : undefined;
+}
+
+export function InstrumentsPage() {
   const [cat, setCat] = useState<string>("all");
   const { lang } = useI18n();
   const filtered: InstrumentHistory[] = cat === "all" ? instrumentsHistory : instrumentsHistory.filter((i) => i.category === cat);
@@ -73,6 +73,7 @@ function InstrumentsPage() {
             const img = instrumentImages[i.id];
             const text = lang === "en" ? undefined : INSTRUMENT_TEXT[lang][i.id];
             const name = text?.name ?? i.name;
+            const brand = brandPage(i);
             return (
             <article key={i.id} className="bg-card/60 border border-border rounded-xl overflow-hidden hover:border-gold/40 transition flex flex-col">
               {img && (
@@ -83,7 +84,7 @@ function InstrumentsPage() {
               <div className="p-6 flex-1 flex flex-col">
                 <div className="text-[10px] tracking-[0.25em] text-gold uppercase mb-2">{tr(lang, CATEGORY_LABELS[i.category] ?? { no: i.category, en: i.category })} {i.yearsProduced && `· ${i.yearsProduced.replace("1900s", tr(lang, { no: "1900-tallet", en: "1900s", sv: "1900-talet", de: "1900er", pl: "ok. 1900" })).replace("present", tr(lang, { no: "i dag", en: "present", sv: "i dag", de: "heute", pl: "dziś" }))}`}</div>
                 <h2 className="font-display text-2xl mb-2">{name}</h2>
-                {i.manufacturer && <div className="text-xs text-muted-foreground mb-3">{i.manufacturer === "Various / Handmade" ? tr(lang, { no: "Ulike / håndlaget", en: i.manufacturer, sv: "Olika / handgjord", de: "Verschiedene / handgemacht", pl: "Różni / ręczna robota" }) : i.manufacturer}</div>}
+                {i.manufacturer && <div className="text-xs text-muted-foreground mb-3">{brand ? <Link to={localizedPath(`/learn/gear/${brand}`, lang) as any} className="text-gold hover:underline">{i.manufacturer}</Link> : i.manufacturer === "Various / Handmade" ? tr(lang, { no: "Ulike / håndlaget", en: i.manufacturer, sv: "Olika / handgjord", de: "Verschiedene / handgemacht", pl: "Różni / ręczna robota" }) : i.manufacturer}</div>}
                 <p className="text-sm leading-relaxed mb-3">{text?.description ?? i.description}</p>
                 <p className="text-sm leading-relaxed text-muted-foreground mb-4">
                   <span className="text-gold">

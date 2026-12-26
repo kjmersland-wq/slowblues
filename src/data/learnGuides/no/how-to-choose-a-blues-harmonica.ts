@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Du trenger et diatonisk munnspill med ti hull i dur, tett og fra en kjent produsent. Det koster rundt 35 euro og er samme type instrument som de store brukte. Det eneste vanskelige spørsmålet er tonearten.",
+  lead: "Du trenger et diatonisk munnspill med ti hull i dur, tett og fra en kjent produsent. Det er et av de billigste ordentlige instrumentene du kan kjøpe, og samme type instrument som de store brukte. Det eneste vanskelige spørsmålet er tonearten.",
   sections: [
     {
       heading: "Kort svar",
@@ -50,8 +50,8 @@ const body: LearnGuideBody = {
             { id: "hohner-crossover-a", text: "Bambuskam og skruer i stedet for spiker, så du kan åpne det, rense det og reparere det." },
           ],
         },
-        "[Lee Oskar](gear:lee-oskar-c) til rundt 42 euro er en annen god venn, og du kan kjøpe nye stemmeplater til det når de gamle er utslitt.",
-        "Hva med dem til 6 euro? De lager lyd, og et barn kan ha det kjempegøy med et. Men de lekker, og et munnspill som lekker, lar seg ikke bende. Har du prøvd i ukesvis uten at noe skjer, kan det godt være munnspillet.",
+        "[Lee Oskar](gear:lee-oskar-c) er en annen god venn, og du kan kjøpe nye stemmeplater til det når de gamle er utslitt.",
+        "Hva med lekemunnspillene? De lager lyd, og et barn kan ha det kjempegøy med et. Men de lekker, og et munnspill som lekker, lar seg ikke bende. Har du prøvd i ukesvis uten at noe skjer, kan det godt være munnspillet.",
       ],
     },
     {

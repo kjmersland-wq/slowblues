@@ -95,31 +95,31 @@ export const LEARN_GUIDES = {
     text: {
       en: {
         title: "Best amp for blues",
-        seoTitle: "Best Blues Amp: A Buying Guide, €110 to €830",
+        seoTitle: "Best Blues Amp: A Buying Guide for Home and Stage",
         description:
           "Tube or modeling, five watts or fifty? An honest buying guide to blues amps, from the Fender Blues Junior down to small, affordable ones that fit at home.",
       },
       no: {
         title: "Beste forsterker til blues",
-        seoTitle: "Bluesforsterker: kjøpeguide fra 110 til 830 euro",
+        seoTitle: "Bluesforsterker: kjøpeguide for hjem og scene",
         description:
           "Rør eller modellering, fem eller femti watt? En ærlig kjøpeguide til bluesforsterkere, fra Fender Blues Junior til små og rimelige som passer hjemme.",
       },
       sv: {
         title: "Bästa förstärkaren för blues",
-        seoTitle: "Bluesförstärkare: köpguide från 110 till 830 euro",
+        seoTitle: "Bluesförstärkare: köpguide för hem och scen",
         description:
           "Rör eller modellering, fem eller femtio watt? En ärlig köpguide till bluesförstärkare, från Fender Blues Junior till små och prisvärda som passar hemma.",
       },
       de: {
         title: "Der beste Verstärker für Blues",
-        seoTitle: "Blues-Verstärker kaufen: von 110 bis 830 Euro",
+        seoTitle: "Blues-Verstärker kaufen: für zu Hause und Bühne",
         description:
           "Röhre oder Modeling, fünf oder fünfzig Watt? Ein ehrlicher Rat zum Blues-Verstärker, vom Fender Blues Junior bis zu kleinen, günstigen für zu Hause.",
       },
       pl: {
         title: "Najlepszy wzmacniacz do bluesa",
-        seoTitle: "Wzmacniacz do bluesa: co kupić, 110–830 euro",
+        seoTitle: "Wzmacniacz do bluesa: co kupić do domu i na scenę",
         description:
           "Lampa czy modelowanie, pięć czy pięćdziesiąt watów? Uczciwy poradnik zakupu wzmacniacza do bluesa, od Fender Blues Junior po małe i niedrogie do domu.",
       },
@@ -138,25 +138,25 @@ export const LEARN_GUIDES = {
       },
       no: {
         title: "Slik velger du munnspill til blues",
-        seoTitle: "Munnspill til blues: toneart, modell og pris",
+        seoTitle: "Munnspill til blues: velg toneart og modell",
         description:
           "Hvilket munnspill bruker bluesfolk, hvilken toneart kjøper du først, og holder det med et billig? Cross harp, modeller og stell, forklart med enkle ord.",
       },
       sv: {
         title: "Så väljer du munspel för blues",
-        seoTitle: "Munspel för blues: tonart, modell och pris",
+        seoTitle: "Munspel för blues: välj tonart och modell",
         description:
           "Vilket munspel använder bluesfolk, vilken tonart köper du först, och räcker ett billigt? Cross harp, modeller och skötsel, förklarat med enkla ord.",
       },
       de: {
         title: "So findest du die richtige Blues Harp",
-        seoTitle: "Blues Harp kaufen: Tonart, Modell und Preis",
+        seoTitle: "Blues Harp kaufen: Tonart und Modell",
         description:
           "Welche Mundharmonika spielen Bluesleute, welche Tonart kaufst du zuerst, und reicht eine billige? Cross Harp, Modelle und Pflege in einfachen Worten.",
       },
       pl: {
         title: "Jak wybrać harmonijkę do bluesa",
-        seoTitle: "Harmonijka do bluesa: tonacja, model i cena",
+        seoTitle: "Harmonijka do bluesa: jaka tonacja i model",
         description:
           "Na jakiej harmonijce gra się bluesa, jaką tonację kupić najpierw i czy tania wystarczy? Cross harp, modele i pielęgnacja, wyjaśnione prostymi słowami.",
       },
@@ -319,31 +319,31 @@ export const LEARN_GUIDES = {
         title: "Affordable blues instruments for all ages",
         seoTitle: "Affordable Blues Instruments for Teens and Adults",
         description:
-          "How to start playing blues for 35, 200 or 400 euros: complete budgets, what to check on a used instrument, and what fits a 12-year-old or stiff fingers.",
+          "How to start playing blues without spending much: three complete budgets, what to check on a used instrument, and what fits a 12-year-old or stiff fingers.",
       },
       no: {
         title: "Rimelige bluesinstrumenter for alle aldre",
         seoTitle: "Rimelige bluesinstrumenter for unge og voksne",
         description:
-          "Slik kommer du i gang med blues for 35, 200 eller 400 euro: hele budsjetter, hva du sjekker på et brukt instrument, og hva som passer for 12-åringen og stive fingre.",
+          "Slik kommer du i gang med blues uten å bruke så mye: tre hele budsjetter, hva du sjekker på et brukt instrument, og hva som passer for 12-åringen og stive fingre.",
       },
       sv: {
         title: "Prisvärda bluesinstrument för alla åldrar",
         seoTitle: "Prisvärda bluesinstrument för unga och vuxna",
         description:
-          "Så kommer du igång med blues för 35, 200 eller 400 euro: hela budgetar, vad du kollar på ett begagnat instrument, och vad som passar tolvåringen och stela fingrar.",
+          "Så kommer du igång med blues utan att lägga så mycket: tre hela budgetar, vad du kollar på ett begagnat instrument, och vad som passar tolvåringen och stela fingrar.",
       },
       de: {
         title: "Günstige Bluesinstrumente für jedes Alter",
         seoTitle: "Günstige Bluesinstrumente für Jung und Alt",
         description:
-          "So startest du mit Blues für 35, 200 oder 400 Euro: ganze Budgets, was du bei gebrauchten Instrumenten prüfst und was zu Zwölfjährigen und steifen Fingern passt.",
+          "So startest du mit Blues, ohne viel auszugeben: drei ganze Budgets, was du bei gebrauchten Instrumenten prüfst und was zu Zwölfjährigen und steifen Fingern passt.",
       },
       pl: {
         title: "Niedrogie instrumenty bluesowe w każdym wieku",
         seoTitle: "Niedrogie instrumenty bluesowe dla każdego",
         description:
-          "Jak zacząć grać bluesa za 35, 200 albo 400 euro: całe budżety, co sprawdzić w używanym instrumencie i co pasuje dwunastolatkom oraz sztywnym palcom.",
+          "Jak zacząć grać bluesa bez dużych wydatków: trzy całe budżety, co sprawdzić w używanym instrumencie i co pasuje dwunastolatkom oraz sztywnym palcom.",
       },
     },
   },

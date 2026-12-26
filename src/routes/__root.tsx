@@ -13,7 +13,7 @@ import appCss from "../styles.css?url";
 import interLatin from "@/assets/fonts/inter-latin.woff2?url";
 import playfairLatin from "@/assets/fonts/playfair-latin.woff2?url";
 import { I18nProvider, useI18n, tr, routeLangFromPath } from "@/i18n";
-import { PUBLISHER } from "@/lib/publisher";
+import { PUBLISHER, publisherPostalAddress } from "@/lib/publisher";
 import { CAPTURE_INSTALL_PROMPT } from "@/lib/homeScreen";
 import { HomeScreenManifest } from "@/components/HomeScreenManifest";
 
@@ -109,7 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: "SlowBlues",
               url: "https://www.slow-blues.com",
               founder: { "@id": "https://www.slow-blues.com/#publisher" },
-              address: { "@type": "PostalAddress", addressCountry: PUBLISHER.countryCode },
+              address: publisherPostalAddress(),
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "editorial",
@@ -124,7 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: PUBLISHER.name,
               email: PUBLISHER.email,
               url: "https://www.slow-blues.com/about",
-              address: { "@type": "PostalAddress", addressCountry: PUBLISHER.countryCode },
+              address: publisherPostalAddress(),
             },
             {
               "@type": "WebSite",

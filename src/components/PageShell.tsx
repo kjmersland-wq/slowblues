@@ -1,4 +1,5 @@
 import { ReactNode } from "react";
+import { AffiliateDisclosure } from "@/components/gear/AffiliateDisclosure";
 import { SafeImage } from "@/components/SafeImage";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -9,16 +10,22 @@ export function PageShell({
   children,
   hideHeader,
   hideMerchCta,
+  shopLinks,
 }: {
   children: ReactNode;
   hideHeader?: boolean;
   /** Opt out of the shared merch CTA banner — legal pages, login, admin only. */
   hideMerchCta?: boolean;
+  /** The page links to a shop: show the affiliate disclosure at the top. */
+  shopLinks?: boolean;
 }) {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       {!hideHeader && <SiteHeader />}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        {shopLinks && <AffiliateDisclosure />}
+        {children}
+      </main>
       {!hideMerchCta && <MerchCta />}
       <SiteFooter />
     </div>

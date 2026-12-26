@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "You need a ten-hole diatonic harmonica in a major key, airtight and from a known maker. It costs about €35, and it is the same kind of instrument the great players used. The only hard question is the key.",
+  lead: "You need a ten-hole diatonic harmonica in a major key, airtight and from a known maker. It is one of the cheapest real instruments you can buy, and the same kind of instrument the great players used. The only hard question is the key.",
   sections: [
     {
       heading: "The short answer",
@@ -49,8 +49,8 @@ const body: LearnGuideBody = {
             { id: "hohner-crossover-a", text: "Bamboo comb and screws instead of nails, so you can open it, clean it and repair it." },
           ],
         },
-        "The [Lee Oskar](gear:lee-oskar-c) at about €42 is another good friend, and you can buy new reed plates for it when the old ones are worn.",
-        "What about the ones for €6? They make a sound, and a child can have great fun with one. But they leak, and a leaky harp will not bend. If you have tried for weeks and nothing happens, it may well be the harp.",
+        "The [Lee Oskar](gear:lee-oskar-c) is another good friend, and you can buy new reed plates for it when the old ones are worn.",
+        "What about the toy ones? They make a sound, and a child can have great fun with one. But they leak, and a leaky harp will not bend. If you have tried for weeks and nothing happens, it may well be the harp.",
       ],
     },
     {

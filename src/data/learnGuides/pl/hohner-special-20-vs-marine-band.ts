@@ -38,7 +38,7 @@ const body: LearnGuideBody = {
               ["Połączenie", "Śruby", "Gwoździe"],
               ["Przy ustach", "Gładko", "Krawędzie mogą być wyczuwalne"],
               ["Wilgoć", "Nie pęcznieje", "Drewno może spęcznieć"],
-              ["Cena", "ok. 33 euro", "ok. 33 euro"],
+              ["Cena", "Mniej więcej ta sama", "Mniej więcej ta sama"],
             ],
           },
         },
@@ -56,7 +56,7 @@ const body: LearnGuideBody = {
             { id: "hohner-crossover-a", text: "Zabezpieczony korpus z bambusa. Nauczyciel David Barrett poleca ją uczniom zamiast zwykłej Marine Band właśnie dlatego, że korpus jest uszczelniony. Za te same pieniądze masz prawie dwie Special 20 w różnych tonacjach. Większości początkujących przyda się to bardziej." },
           ],
         },
-        "[Paul Butterfield](artist:paul-butterfield) to jeden z tych, którzy grali na Marine Band. Jeśli ją wybierzesz, dawaj jej odpocząć, wytrząsaj wilgoć i pozwól jej wyschnąć. Posłuży dłużej. Gdy sprawdzaliśmy, na Crossover w A czekało się w Thomannie od siedmiu do dziewięciu tygodni.",
+        "[Paul Butterfield](artist:paul-butterfield) to jeden z tych, którzy grali na Marine Band. Jeśli ją wybierzesz, dawaj jej odpocząć, wytrząsaj wilgoć i pozwól jej wyschnąć. Posłuży dłużej.",
       ],
     },
     {

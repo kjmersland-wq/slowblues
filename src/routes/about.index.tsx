@@ -7,7 +7,7 @@ import { useI18n, tr } from "@/i18n";
 import { fetchArtistStats } from "@/lib/artists";
 import { MigrationNotice } from "@/components/MigrationAnnouncement";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
-import { PUBLISHER } from "@/lib/publisher";
+import { PUBLISHER, publisherAddress } from "@/lib/publisher";
 
 /** Closing sentence on what pays for the site, empty while donations and the shop are both off. */
 function funding(both: string, donations: string, merch: string, rest: string): string {
@@ -83,7 +83,8 @@ function AboutPage() {
             <div className="rounded-lg border border-border bg-card/50 p-4">
               <div className="flex items-center gap-2 text-gold mb-1.5"><Building2 className="size-4" aria-hidden="true" /><span className="text-[10px] tracking-[0.25em] uppercase">{tr(lang, { no: "Utgiver", en: "Publisher", sv: "Utgivare", de: "Herausgeber", pl: "Wydawca" })}</span></div>
               <p className="font-medium">{PUBLISHER.name}</p>
-              <p className="text-sm text-muted-foreground">{tr(lang, PUBLISHER.country)}</p>
+              {publisherAddress(lang).map((line) => <p key={line} className="text-sm text-muted-foreground">{line}</p>)}
+              <p className="text-sm"><a href={`mailto:${PUBLISHER.email}`} className="text-foreground/90 hover:text-gold">{PUBLISHER.email}</a></p>
             </div>
             <div className="rounded-lg border border-border bg-card/50 p-4">
               <div className="flex items-center gap-2 text-gold mb-1.5"><Headphones className="size-4" aria-hidden="true" /><span className="text-[10px] tracking-[0.25em] uppercase">{tr(lang, { no: "Ansvarlig redaktør", en: "Editor in charge", sv: "Ansvarig utgivare", de: "Verantwortlicher Redakteur", pl: "Redaktor odpowiedzialny" })}</span></div>

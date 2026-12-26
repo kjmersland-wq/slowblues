@@ -1,6 +1,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { ArtistDetailView } from "@/components/artists/ArtistDetailView";
+import { similarGear } from "@/data/similarGear";
 import { isLocale, type ArtistLocale } from "@/lib/locale";
 import { ArtistNotFound, buildHead, loadArtistOr404 } from "./artists.$slug";
 
@@ -27,5 +28,5 @@ function Page() {
   const { slug, locale } = Route.useParams();
   const { artist, ...links } = Route.useLoaderData();
   const loc = (isLocale(locale) ? locale : "en") as ArtistLocale;
-  return <PageShell><ArtistDetailView slug={slug} locale={loc} initial={artist} {...links} /></PageShell>;
+  return <PageShell shopLinks={similarGear(slug).length > 0}><ArtistDetailView slug={slug} locale={loc} initial={artist} {...links} /></PageShell>;
 }

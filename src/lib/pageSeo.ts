@@ -68,6 +68,26 @@ export const PAGE_SEO = {
       pl: { title: "Bluesowe urodziny w tym tygodniu — SlowBlues", description: "Którzy artyści bluesowi mają urodziny w tym tygodniu? Nowa lista w każdy poniedziałek i wszystkie miesiące roku." },
     },
   },
+  "/instruments": {
+    image: IMG.guitar,
+    text: {
+      en: { title: "Blues Instruments: The Gear That Built the Sound — SlowBlues", description: "The guitars, harmonicas and amps that gave the blues its voice, from the National resonator to the Fender Bassman, and who played them." },
+      no: { title: "Bluesinstrumenter: utstyret som skapte lyden — SlowBlues", description: "Gitarene, munnspillene og forsterkerne som ga bluesen stemme, fra National-resonatoren til Fender Bassman, og hvem som spilte på dem." },
+      sv: { title: "Bluesinstrument: utrustningen som skapade ljudet — SlowBlues", description: "Gitarrerna, munspelen och förstärkarna som gav bluesen sin röst, från National-resonatorn till Fender Bassman, och vilka som spelade på dem." },
+      de: { title: "Bluesinstrumente: das Equipment hinter dem Sound — SlowBlues", description: "Die Gitarren, Harps und Verstärker, die dem Blues seine Stimme gaben, von der National-Resonator bis zum Fender Bassman, und wer sie spielte." },
+      pl: { title: "Instrumenty bluesowe: sprzęt, który stworzył brzmienie — SlowBlues", description: "Gitary, harmonijki i wzmacniacze, które dały bluesowi głos: od rezofonicznego Nationala po Fendera Bassmana. I kto na nich grał." },
+    },
+  },
+  "/learn/gear": {
+    image: IMG.guitar,
+    text: {
+      en: { title: "Blues Gear and Brands: Fender, Gibson, Hohner & More — SlowBlues", description: "The guitars, amps, harmonicas, drums and mics behind the blues sound. The people who built them, and what to look for if you want one yourself." },
+      no: { title: "Bluesutstyr og merker: Fender, Gibson, Hohner og flere — SlowBlues", description: "Gitarene, forsterkerne, munnspillene, trommene og mikrofonene bak bluesen. Folkene som bygde dem, og hva du ser etter hvis du vil ha en selv." },
+      sv: { title: "Bluesutrustning och märken: Fender, Gibson, Hohner — SlowBlues", description: "Gitarrerna, förstärkarna, munspelen, trummorna och mikrofonerna bakom bluesen. Människorna som byggde dem, och vad du ska titta efter om du vill ha en." },
+      de: { title: "Blues-Equipment und Marken: Fender, Gibson, Hohner — SlowBlues", description: "Gitarren, Verstärker, Harps, Drums und Mikrofone hinter dem Blues. Die Menschen, die sie bauten, und worauf du achtest, wenn du selbst eins willst." },
+      pl: { title: "Sprzęt bluesowy i marki: Fender, Gibson, Hohner — SlowBlues", description: "Gitary, wzmacniacze, harmonijki, bębny i mikrofony, które stoją za bluesem. Ludzie, którzy je zbudowali, i na co patrzeć, gdy chcesz mieć własne." },
+    },
+  },
 } satisfies Record<string, { image: string; text: Record<ArtistLocale, PageText> }>;
 
 export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {

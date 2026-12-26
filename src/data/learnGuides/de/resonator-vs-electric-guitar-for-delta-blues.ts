@@ -27,7 +27,7 @@ const body: LearnGuideBody = {
               ["Fingerpicking", "Gut, mit Biss", "Am besten", "Gut"],
               ["Bending", "Schwer", "Schwer", "Leicht"],
               ["Gewicht", "Metall ist schwer", "Leicht", "Mittel"],
-              ["Brauchbar ab", "ca. 220 Euro", "ca. 180 Euro", "ca. 280 Euro mit Verstärker"],
+              ["Für den Einstieg", "In der Mitte", "Am günstigsten", "Am teuersten, weil ein Verstärker dazukommt"],
               [
                 "Hör dir an",
                 "[Son House](artist:son-house)",
@@ -80,7 +80,7 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "Neue National-Gitarren fangen bei über 3.000 Euro an. Sie sind wunderbar, und du brauchst keine.",
+        "Neue National-Gitarren kosten ein Vielfaches davon. Sie sind wunderbar, und du brauchst keine.",
         "Das günstigste Upgrade überhaupt ist ein Slide. Ein [Slide aus Glas](gear:dunlop-202-slide) kostet kaum mehr als ein Satz Saiten. Glas ist glatt und weich im Ton, Stahl ist heller und härter. Er soll gut auf dem Ringfinger oder dem kleinen Finger sitzen und nicht abfallen, wenn du die Hand schüttelst.",
       ],
     },

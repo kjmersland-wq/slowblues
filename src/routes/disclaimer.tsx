@@ -26,7 +26,7 @@ function DisclaimerPage() {
         de: "Wofür wir einstehen — und was wir nicht garantieren können.",
         pl: "Za czym stoimy — i czego nie możemy zagwarantować.",
       })}
-      updated={tr(lang, { no: "Mai 2026", en: "May 2026", sv: "Maj 2026", de: "Mai 2026", pl: "Maj 2026" })}
+      updated={tr(lang, { no: "Desember 2026", en: "December 2026", sv: "December 2026", de: "Dezember 2026", pl: "Grudzień 2026" })}
     >
       <Section heading={tr(lang, { no: "Generelt om innholdet", en: "About the content", sv: "Allmänt om innehållet", de: "Allgemeines zum Inhalt", pl: "Ogólnie o treści" })}>
         <p>
@@ -76,14 +76,23 @@ function DisclaimerPage() {
         </p>
       </Section>
 
-      <Section heading={tr(lang, { no: "Tilknyttede lenker / merch", en: "Affiliate links / merch", sv: "Anknutna länkar / merch", de: "Partnerlinks / Merchandise", pl: "Linki partnerskie / gadżety" })}>
+      <Section id="affiliate" heading={tr(lang, { no: "Annonselenker og provisjon", en: "Affiliate links and commission", sv: "Annonslänkar och provision", de: "Werbelinks und Provision", pl: "Linki reklamowe i prowizja" })}>
         <p>
           {tr(lang, {
-            no: "Enkelte lenker (merch, billetter) kan være partnerlenker som genererer en liten provisjon. Det påvirker aldri redaksjonelt innhold eller anmeldelser, og det er ingen ekstra kostnad for deg.",
-            en: "Some links (merch, tickets) may be affiliate links that generate a small commission. This never affects editorial content or reviews, and there's no extra cost to you.",
-            sv: "Vissa länkar (merch, biljetter) kan vara partnerlänkar som genererar en liten provision. Det påverkar aldrig redaktionellt innehåll eller recensioner, och det innebär ingen extra kostnad för dig.",
-            de: "Einige Links (Merchandise, Tickets) können Partnerlinks sein, die eine kleine Provision generieren. Dies beeinflusst niemals redaktionelle Inhalte oder Rezensionen, und es entstehen Ihnen keine zusätzlichen Kosten.",
-            pl: "Niektóre linki (gadżety, bilety) mogą być linkami partnerskimi generującymi niewielką prowizję. Nigdy nie wpływa to na treści redakcyjne ani recenzje i nie wiąże się dla Ciebie z żadnymi dodatkowymi kosztami.",
+            no: "Noen lenker på siden går til butikker, for eksempel til instrumenter og utstyr hos Thomann, og til merch og billetter. Slike lenker kan være annonselenker. Handler du etter å ha klikket på en, kan vi få en liten provisjon fra butikken. Du betaler det samme som ellers.",
+            en: "Some links on this site go to shops, for example to instruments and gear at Thomann, and to merch and tickets. Such links may be affiliate links. If you buy something after clicking one, the shop may pay us a small commission. You pay the same as you would otherwise.",
+            sv: "Vissa länkar på sidan går till butiker, till exempel till instrument och utrustning hos Thomann, och till merch och biljetter. Sådana länkar kan vara annonslänkar. Handlar du efter att ha klickat på en kan vi få en liten provision av butiken. Du betalar samma pris som annars.",
+            de: "Einige Links auf dieser Seite führen zu Shops, zum Beispiel zu Instrumenten und Equipment bei Thomann oder zu Merchandise und Tickets. Solche Links können Werbelinks sein. Kaufen Sie nach dem Klick etwas, erhalten wir vom Shop möglicherweise eine kleine Provision. Sie zahlen denselben Preis wie sonst.",
+            pl: "Niektóre linki na tej stronie prowadzą do sklepów, na przykład do instrumentów i sprzętu w Thomannie oraz do gadżetów i biletów. Mogą to być linki reklamowe. Jeśli po kliknięciu coś kupisz, sklep może wypłacić nam niewielką prowizję. Płacisz tyle samo co zwykle.",
+          })}
+        </p>
+        <p>
+          {tr(lang, {
+            no: "Vi merker lenkene der de står, og velger selv hva vi anbefaler. Provisjonen påvirker aldri artikler eller anmeldelser. Vi er ikke en del av Thomann eller noen annen butikk. Kjøpet, prisen, frakten og garantien er mellom deg og butikken.",
+            en: "We mark the links where they appear, and we choose what we recommend ourselves. The commission never affects articles or reviews. We are not part of Thomann or any other shop. The purchase, the price, the shipping and the warranty are between you and the shop.",
+            sv: "Vi märker länkarna där de står och väljer själva vad vi rekommenderar. Provisionen påverkar aldrig artiklar eller recensioner. Vi är inte en del av Thomann eller någon annan butik. Köpet, priset, frakten och garantin är mellan dig och butiken.",
+            de: "Wir kennzeichnen die Links dort, wo sie stehen, und suchen selbst aus, was wir empfehlen. Die Provision beeinflusst niemals Artikel oder Rezensionen. Wir gehören weder zu Thomann noch zu einem anderen Shop. Kauf, Preis, Versand und Garantie sind Sache zwischen Ihnen und dem Shop.",
+            pl: "Oznaczamy linki tam, gdzie się pojawiają, i sami wybieramy, co polecamy. Prowizja nigdy nie wpływa na artykuły ani recenzje. Nie jesteśmy częścią Thomanna ani żadnego innego sklepu. Zakup, cena, wysyłka i gwarancja to sprawa między Tobą a sklepem.",
           })}
         </p>
       </Section>

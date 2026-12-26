@@ -27,7 +27,7 @@ const body: LearnGuideBody = {
               ["Fingerspel", "Bra, med bett", "Bäst", "Bra"],
               ["Bending", "Tungt", "Tungt", "Lätt"],
               ["Vikt", "Metallkropp är tung", "Lätt", "Mitt emellan"],
-              ["Spelbar från", "ca 220 euro", "ca 180 euro", "ca 280 euro med förstärkare"],
+              ["För att komma igång", "Mitt emellan", "Billigast", "Dyrast, eftersom du behöver förstärkare"],
               [
                 "Lyssna på",
                 "[Son House](artist:son-house)",
@@ -80,7 +80,7 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "Nya National-gitarrer börjar på över 3000 euro. De är underbara, och du behöver ingen.",
+        "Nya National-gitarrer kostar många gånger så mycket. De är underbara, och du behöver ingen.",
         "Den billigaste uppgraderingen av alla är en slide. En [slide av glas](gear:dunlop-202-slide) kostar inte mycket mer än en uppsättning strängar. Glas är halt och mjukt i klangen, stål är ljusare och hårdare. Den ska sitta skönt på ringfingret eller lillfingret utan att ramla av när du skakar på handen.",
       ],
     },
