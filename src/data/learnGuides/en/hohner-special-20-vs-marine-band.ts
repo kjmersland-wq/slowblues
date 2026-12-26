@@ -38,7 +38,7 @@ const body: LearnGuideBody = {
               ["Held together by", "Screws", "Nails"],
               ["Against the lips", "Smooth", "You may feel the edges"],
               ["Moisture", "Does not swell", "The wood can swell"],
-              ["Price", "about 33 euros", "about 33 euros"],
+              ["Price", "About the same", "About the same"],
             ],
           },
         },
@@ -56,7 +56,7 @@ const body: LearnGuideBody = {
             { id: "hohner-crossover-a", text: "Sealed bamboo comb. The teacher David Barrett recommends this one to his students over the standard Marine Band, precisely because the comb is sealed. For the same money you nearly get two Special 20s in different keys. For most beginners that is more useful." },
           ],
         },
-        "[Paul Butterfield](artist:paul-butterfield) is one of those who used the Marine Band. If you choose it, give it rests, tap out the moisture and let it dry. It will last longer. When we checked, there was a wait of seven to nine weeks for the Crossover in A at Thomann.",
+        "[Paul Butterfield](artist:paul-butterfield) is one of those who used the Marine Band. If you choose it, give it rests, tap out the moisture and let it dry. It will last longer.",
       ],
     },
     {

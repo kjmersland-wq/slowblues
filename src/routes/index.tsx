@@ -3,7 +3,7 @@ import { SafeImage } from "@/components/SafeImage";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { TickerItem } from "@/lib/newsfeed.functions";
-import { fetchArtistStats, fetchVoiceArtists, type ArtistStats, type VoiceRow } from "@/lib/artists";
+import { fetchArtistStats, fetchSearchedArtists, fetchVoiceArtists, type ArtistStats, type SearchedArtists, type VoiceRow } from "@/lib/artists";
 import { hasPublishedQuizCycle } from "@/lib/quiz.server";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 
@@ -17,6 +17,8 @@ import { MerchCta } from "@/components/MerchCta";
 import { ConcertReminder } from "@/components/ConcertReminder";
 import { PosterTicker } from "@/components/PosterTicker";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
+import { HomeLearnToPlay } from "@/components/HomeLearnToPlay";
+import { HomeSearchedArtists } from "@/components/HomeSearchedArtists";
 import { LegalChangeNotice } from "@/components/LegalChangeNotice";
 import { IMG } from "@/data/images";
 import { useI18n, tr, type Lang } from "@/i18n";
@@ -40,7 +42,7 @@ export const Route = createFileRoute("/")({
     const stats = Route.useLoaderData();
     return <Home stats={stats} />;
   },
-  loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), hasQuiz: await hasPublishedQuizCycle() }),
+  loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), searched: await fetchSearchedArtists(), hasQuiz: await hasPublishedQuizCycle() }),
   // The artist count is live from the database; it is omitted if the loader failed.
   head: ({ loaderData }) => {
     const { meta, links } = homeHead("en", loaderData?.artistCount);
@@ -266,7 +268,7 @@ function getVoices(lang: Lang, rows: VoiceRow[]) {
   ].filter((v) => v.name);
 }
 
-type HomeStats = ArtistStats & { voices: VoiceRow[]; hasQuiz: boolean };
+type HomeStats = ArtistStats & { voices: VoiceRow[]; searched: SearchedArtists | null; hasQuiz: boolean };
 
 // Exported so $locale.index.tsx (the real /no, /sv, /de, /pl homepage
 // documents) can render the exact same page -- only the loader call site
@@ -340,7 +342,9 @@ export function Home({ stats }: { stats: HomeStats }) {
       {SHOP_ENABLED && <MerchDrop />}
       <Timeline />
       <Voices voices={stats.voices} />
+      {stats.searched && <HomeSearchedArtists artists={stats.searched[lang]} />}
       <DeltaVsChicago />
+      <HomeLearnToPlay />
       <MerchCta />
       <SiteFooter />
       <ConcertReminder />

@@ -219,7 +219,7 @@ const body: LearnGuideBody = {
     },
     {
       q: "Ile kosztuje założenie zespołu bluesowego?",
-      a: "Jeśli każdy ma instrument, prawie nic: pożyczona sala i pożyczony mikrofon. Jeśli kupujecie wszystko, liczcie po kilkaset euro na osobę, a mikrofon dla wokalisty kupcie razem.",
+      a: "Jeśli każdy ma instrument, prawie nic: pożyczona sala i pożyczony mikrofon. Jeśli kupujecie wszystko, postawcie na prosty sprzęt, chętnie używany, a mikrofon dla wokalisty kupcie razem.",
     },
     {
       q: "Po jakim czasie nowy zespół może zagrać koncert?",

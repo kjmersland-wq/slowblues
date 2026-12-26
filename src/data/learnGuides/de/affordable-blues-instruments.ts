@@ -8,12 +8,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Rund 35 Euro: Mundharmonika.** Eine [Hohner Special 20](gear:hohner-special-20-a), ein Glas Wasser und [unser kostenloser Kurs](/learn/play/harmonica). Fertig. So billig ist sonst nichts in der Musik.",
-            "**Rund 200 Euro: akustische Gitarre.** Eine [Yamaha F370](gear:yamaha-f370), eine kostenlose Stimm-App, ein paar Plektren und ein Satz Ersatzsaiten.",
-            "**Rund 300 Euro: E-Gitarre.** Eine [Harley Benton TE-52](gear:harley-benton-te52), ein [Boss Katana Mini](gear:boss-katana-mini), ein Kabel und ein Gurt. Beim Bass kommst du mit einem [PB-50](gear:harley-benton-pb50) etwa genauso raus.",
+            "**Das kleinste Budget: Mundharmonika.** Eine [Hohner Special 20](gear:hohner-special-20-a), ein Glas Wasser und [unser kostenloser Kurs](/learn/play/harmonica). Fertig. So billig ist sonst nichts in der Musik.",
+            "**Das mittlere: akustische Gitarre.** Eine [Yamaha F370](gear:yamaha-f370), eine kostenlose Stimm-App, ein paar Plektren und ein Satz Ersatzsaiten.",
+            "**Das größte von den dreien: E-Gitarre.** Eine [Harley Benton TE-52](gear:harley-benton-te52), ein [Boss Katana Mini](gear:boss-katana-mini), ein Kabel und ein Gurt. Beim Bass kommst du mit einem [PB-50](gear:harley-benton-pb50) etwa genauso raus.",
           ],
         },
-        "Du hast 400 Euro? Gib 300 für das Instrument aus und heb den Rest auf, für eine Einstellung und zwei oder drei Stunden bei einem echten Menschen. Eine Stunde bei einem guten Lehrer erspart dir Monate mit einer schlechten Angewohnheit.",
+        "Es ist mehr im Glas? Gib etwa drei Viertel für das Instrument aus und heb den Rest auf, für eine Einstellung und zwei oder drei Stunden bei einem echten Menschen. Eine Stunde bei einem guten Lehrer erspart dir Monate mit einer schlechten Angewohnheit.",
       ],
     },
     {
@@ -40,7 +40,7 @@ const body: LearnGuideBody = {
             },
             {
               title: "Rechne dazu, was noch kommt",
-              text: "Neue Saiten, rund 10 Euro. Eine Einstellung, vielleicht 50 bis 80 Euro. Dann weißt du, was der Preis wirklich ist.",
+              text: "Neue Saiten und meistens eine Einstellung. Dann weißt du, was der Preis wirklich ist.",
             },
             {
               title: "Prüf, ob sie dem Verkäufer gehört",
@@ -86,7 +86,7 @@ const body: LearnGuideBody = {
         {
           list: [
             "**Stimmung.** Ein Instrument, das sie nicht hält, lässt dich schlecht klingen, wenn du gut spielst.",
-            "**Die Einstellung.** 60 Euro in eine Gitarre für 150 zu stecken bringt mehr als 60 Euro mehr Gitarre.",
+            "**Die Einstellung.** Eine günstige Gitarre, die gut eingestellt ist, schlägt eine teurere, die es nicht ist.",
             "**Deine Ohren.** Ohrstöpsel für Musik kosten weniger als ein Abendessen.",
           ],
         },
@@ -97,7 +97,7 @@ const body: LearnGuideBody = {
   faq: [
     {
       q: "Was ist das billigste Instrument für echten Blues?",
-      a: "Eine gute Mundharmonika in der richtigen Tonart, rund 35 Euro. Auf Platz zwei: deine eigene Stimme und ein Fuß auf dem Boden.",
+      a: "Eine gute Mundharmonika in der richtigen Tonart. Auf Platz zwei: deine eigene Stimme und ein Fuß auf dem Boden.",
     },
     {
       q: "Lohnen sich Einsteigersets?",

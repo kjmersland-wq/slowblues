@@ -1,24 +1,39 @@
-# Butikklenker og affiliate
+# Butikklenker og annonselenker
 
-Alle butikklenker på siden bygges fra `src/data/gearLinks.ts`. Sidene inneholder aldri en butikkadresse. De lenker til `/go/<produkt-id>?from=<side>`, og `src/routes/go.$product.ts` sender leseren videre med `utm_source=slow-blues.com`, `utm_medium` og `utm_campaign=<side>`. `/go/` er sperret i `robots.txt`.
+Sidene inneholder aldri en butikkadresse. De lenker til `/go/<produkt-id>?from=<side>`, og `src/routes/go.$product.ts` sender leseren videre. `/go/` er sperret i `robots.txt`.
 
-## Slå på Thomann
+| Hva | Hvor |
+| --- | --- |
+| Partnerlenker, per produkt, merke og land | `src/data/affiliateLinks.ts` |
+| Produktene og prisnivået (€, €€, €€€) | `src/data/gearLinks.ts` |
+| Tekstene på knapper, merking og opplysning | `src/components/gear/shopText.ts` |
+| Tabell, kjøpsguide og FAQ på merkesidene | `src/data/gearGuides/<merke>.ts` |
+| «Lignende i dag» på artistsidene | `src/data/similarGear.ts` |
+| Boksen «Blueslyd og utstyr» på artistsidene | `src/lib/artistGear.ts` |
+| Navn, postadresse og e-post til utgiveren | `src/lib/publisher.ts` |
 
-1. Søk om partnerskap hos Thomann. De krever at nettstedet viser tydelig hvem som eier det.
-2. Fyll inn `tracking` for `thomann` i `STORES`, for eksempel `"offid=1&affid=<din id>"`. Bruk nøyaktig de parameterne partnerprogrammet oppgir.
+## Slå på partnerlenker
 
-Da skjer resten av seg selv: alle lenkene får partner-id og `rel="sponsored"`, og sidene viser at det er annonselenker. Så lenge `tracking` er tom, står det at vi ikke tjener noe på lenkene.
+Alt gjøres i `src/data/affiliateLinks.ts`. Nettverkene prøves ovenfra og ned, så det du helst vil bruke skal stå øverst. Uten noe fylt inn går leseren rett til produktet hos Thomann.
 
-3. Oppdater teksten på `/disclaimer`, som i dag bare nevner merch og billetter.
+- **Thomann direkte:** lim inn parameterne i `params`, nøyaktig slik partnerprogrammet oppgir dem.
+- **MyLead og Sovrn:** bruk `deepLink` hvis nettverket kan lenke til en hvilken som helst side. Skriv `{url}` der butikkadressen skal stå. Ellers legger du en lenke per produkt i `products` eller per merke i `brands`.
+- **Land:** `{ NO: "…", DE: "…", default: "…" }`. Landet er der leseren er, ikke språket på siden.
+
+Sjekk vilkårene til nettverket først. Noen forbyr at klikket går via en egen adresse som `/go/`.
+
+## Regler som alltid gjelder
+
+- Ingen priser. Vis bare prisnivå og knappen til butikken.
+- Lenk med `GearLink`, `ShopButton`, `ThomannProductCard` eller `GearTable`. De setter `rel="nofollow sponsored noopener noreferrer"` og `target="_blank"`.
+- Sett `shopLinks` på `PageShell` når siden har butikklenker. Da kommer opplysningen øverst.
+- Ikke bruk logoen, fargene eller bildene til butikken.
+
+## Legge til et produkt
+
+1. Legg det til i `GEAR`. Bruk `{ path }` når du har en fast produktside og `{ search }` ellers. Sett `tier` etter reglene over `PriceTier`.
+2. Vis det i en guide med `{ gear: [{ id, text }] }` eller `[tekst](gear:<id>)` i `src/data/learnGuides/`, eller i tabellen på en merkeside.
 
 ## Legge til en butikk
 
-1. Legg butikken til i `StoreId` og `STORES`.
-2. Legg den til under `shops` på produktene den fører. Den første butikken i lista er den vi lenker til.
-
-## Legge til et produkt eller oppdatere priser
-
-- Produktene står i `GEAR`. Bruk `{ path }` når du har en fast produktside og `{ search }` ellers.
-- `eur` er en avrundet pris med moms. Utelat den hvis du ikke har sett prisen selv.
-- Sett `PRICES_CHECKED` til måneden prisene ble sjekket. Den vises på sidene.
-- Produktet vises i en guide med `{ gear: [{ id, text }] }` eller `[tekst](gear:<id>)` i `src/data/learnGuides/`.
+Legg den til i `StoreId` og `STORES`, og under `shops` på produktene den fører. Den første butikken i lista er den vi lenker til.

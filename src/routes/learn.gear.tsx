@@ -4,7 +4,10 @@ import { useI18n, tr } from "@/i18n";
 import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { ExternalLink, Share2, Music, Guitar, Mic, Speaker, Drum } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { artistDetailPath } from "@/lib/locale";
+import { hasGearGuide } from "@/data/gearGuides/load";
+import { GEAR_LABEL } from "@/lib/guidesLabel";
+import { artistDetailPath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { PAGE_SEO, breadcrumbs, pageHead } from "@/lib/pageSeo";
 
 export const Route = createFileRoute("/learn/gear")({
   // This route doubles as a layout for /learn/gear/$id (GearRoute below
@@ -16,54 +19,41 @@ export const Route = createFileRoute("/learn/gear")({
   head: ({ match, matches }) => {
     const isLeaf = matches[matches.length - 1]?.routeId === match.routeId;
     if (!isLeaf) return {};
-    return {
-      meta: [
-        { title: "Blues Gear & Brands — Fender, Gibson, Hohner & More | SlowBlues" },
-        { name: "description", content: "The instruments, amplifiers, harmonicas and microphones that built the blues sound. Fender, Gibson, Marshall, Hohner, Shure — history, key models and the blues musicians who played them." },
-        { property: "og:title", content: "Blues Gear & Brands | SlowBlues" },
-        { property: "og:description", content: "The tools that shaped the blues sound — guitars, amps, harmonicas, mics." },
-        { property: "og:url", content: "https://www.slow-blues.com/learn/gear" },
-      ],
-      links: [{ rel: "canonical", href: "https://www.slow-blues.com/learn/gear" }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "@id": "https://www.slow-blues.com/learn/gear#brands",
-            name: "Blues Gear Brands",
-            url: "https://www.slow-blues.com/learn/gear",
-            itemListElement: BRANDS.map((b, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              item: {
-                "@type": "Brand",
-                "@id": `https://www.slow-blues.com/learn/gear#${b.id}`,
-                name: b.name,
-                url: b.url,
-                description: b.editorial.en.slice(0, 240),
-                ...(b.founder ? { founder: { "@type": "Person", name: b.founder.name } } : {}),
-              },
-            })),
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.slow-blues.com/" },
-              { "@type": "ListItem", position: 2, name: "Gear", item: "https://www.slow-blues.com/learn/gear" },
-            ],
-          }),
-        },
-      ],
-    };
+    return gearHead("en");
   },
   component: GearRoute,
 });
+
+/** Head for /learn/gear and its /no, /sv, /de and /pl versions. */
+export function gearHead(locale: ArtistLocale) {
+  const url = `https://www.slow-blues.com${localizedPath("/learn/gear", locale)}`;
+  const brands = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#brands`,
+    name: PAGE_SEO["/learn/gear"].text[locale].title,
+    url,
+    itemListElement: BRANDS.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Brand",
+        "@id": `${url}#${b.id}`,
+        name: b.name,
+        url: b.url,
+        description: b.editorial[locale].slice(0, 240),
+        ...(b.founder ? { founder: { "@type": "Person", name: b.founder.name } } : {}),
+      },
+    })),
+  };
+  return {
+    ...pageHead("/learn/gear", locale),
+    scripts: [brands, breadcrumbs(locale, { name: GEAR_LABEL[locale], path: localizedPath("/learn/gear", locale)! })].map((data) => ({
+      type: "application/ld+json",
+      children: JSON.stringify(data),
+    })),
+  };
+}
 
 type Cat = "guitars" | "amps" | "harmonicas" | "drums" | "mics";
 
@@ -261,11 +251,11 @@ const BRANDS: Brand[] = [
     founder: { name: "Matthias Hohner", years: "1833–1902" },
     models: ["Marine Band (1896)", "Special 20", "Chromonica", "Blues Harp"],
     editorial: {
-      en: "A Marine Band harmonica costs around 50 dollars. Little Walter put one through a PA system in the 1950s and invented amplified blues harp. He cupped a bullet microphone in his hands with the harmonica and created a sound nobody had heard before — part saxophone, part guitar, entirely blues. Fifty dollars. Changed music forever.",
-      no: "Et Marine Band-munnspill koster rundt 50 dollar. Little Walter kjørte ett gjennom et PA-anlegg på 1950-tallet og oppfant forsterket bluesharp. Han kuppet en bullet-mikrofon sammen med munnspillet og skapte en lyd ingen hadde hørt før — halvt saksofon, halvt gitar, helt blues. Femti dollar. Forandret musikken for alltid.",
-      sv: "Ett Marine Band-munspel kostar runt 50 dollar. Little Walter körde ett genom en PA-anläggning på 1950-talet och uppfann förstärkt bluesharpa. Han kupade en bullet-mikrofon tillsammans med munspelet och skapade ett ljud ingen hade hört tidigare — halvt saxofon, halvt gitarr, helt blues. Femtio dollar. Förändrade musiken för alltid.",
-      de: "Eine Marine-Band-Mundharmonika kostet rund 50 Dollar. Little Walter jagte sie in den 1950ern durch eine PA-Anlage und erfand damit die verstärkte Blues-Harp. Er hielt ein Bullet-Mikrofon zusammen mit der Mundharmonika in den Händen und schuf einen Klang, den niemand zuvor gehört hatte — halb Saxofon, halb Gitarre, ganz Blues. Fünfzig Dollar. Veränderten die Musik für immer.",
-      pl: "Harmonijka Marine Band kosztuje około 50 dolarów. W latach pięćdziesiątych Little Walter puścił ją przez nagłośnienie i pokazał światu, czym jest wzmocniona bluesowa harmonijka. Zamknął w dłoniach mikrofon razem z harmonijką i wydobył dźwięk, jakiego nikt wcześniej nie słyszał: trochę saksofon, trochę gitara, a cały blues. Pięćdziesiąt dolarów. Muzyka już nigdy nie była taka sama.",
+      en: "A Marine Band is a small thing that fits in a shirt pocket. Little Walter put one through a PA system in the 1950s and invented amplified blues harp. He cupped a bullet microphone in his hands with the harmonica and created a sound nobody had heard before — part saxophone, part guitar, entirely blues. A thing from a shirt pocket. It changed music forever.",
+      no: "Et Marine Band er en liten ting som får plass i brystlomma. Little Walter kjørte ett gjennom et PA-anlegg på 1950-tallet og oppfant forsterket bluesharp. Han kuppet en bullet-mikrofon sammen med munnspillet og skapte en lyd ingen hadde hørt før — halvt saksofon, halvt gitar, helt blues. En ting fra brystlomma. Den forandret musikken for alltid.",
+      sv: "Ett Marine Band är en liten sak som får plats i bröstfickan. Little Walter körde ett genom en PA-anläggning på 1950-talet och uppfann förstärkt bluesharpa. Han kupade en bullet-mikrofon tillsammans med munspelet och skapade ett ljud ingen hade hört tidigare — halvt saxofon, halvt gitarr, helt blues. En sak ur bröstfickan. Den förändrade musiken för alltid.",
+      de: "Eine Marine Band ist ein kleines Ding, das in die Brusttasche passt. Little Walter jagte sie in den 1950ern durch eine PA-Anlage und erfand damit die verstärkte Blues-Harp. Er hielt ein Bullet-Mikrofon zusammen mit der Mundharmonika in den Händen und schuf einen Klang, den niemand zuvor gehört hatte — halb Saxofon, halb Gitarre, ganz Blues. Ein Ding aus der Brusttasche. Es veränderte die Musik für immer.",
+      pl: "Harmonijka Marine Band to drobiazg, który mieści się w kieszeni koszuli. W latach pięćdziesiątych Little Walter puścił ją przez nagłośnienie i pokazał światu, czym jest wzmocniona bluesowa harmonijka. Zamknął w dłoniach mikrofon razem z harmonijką i wydobył dźwięk, jakiego nikt wcześniej nie słyszał: trochę saksofon, trochę gitara, a cały blues. Drobiazg z kieszeni koszuli. Muzyka już nigdy nie była taka sama.",
     },
     url: "https://www.hohner.com",
     ytQuery: "Hohner Marine Band blues",
@@ -385,7 +375,7 @@ function GearRoute() {
   return <GearPage />;
 }
 
-function GearPage() {
+export function GearPage() {
   const { lang } = useI18n();
   const [cat, setCat] = useState<Cat | "all">("all");
 
@@ -502,19 +492,27 @@ function BrandCard({ brand, lang }: { brand: Brand; lang: ReturnType<typeof useI
             {brand.founder && (
               <p className="text-[11px] text-muted-foreground/80 mt-1">
                 {tr(lang, { no: "Grunnlegger", en: "Founder", pl: "Założyciel", sv: "Grundare", de: "Gründer" })}:{" "}
-                <Link to="/learn/gear/$id" params={{ id: brand.id }} className="text-gold hover:underline">
+                <Link to={localizedPath(`/learn/gear/${brand.id}`, lang) as any} className="text-gold hover:underline">
                   {brand.founder.name}
                 </Link>
                 {brand.founder.years ? ` (${brand.founder.years})` : ""}
               </p>
             )}
             <Link
-              to="/learn/gear/$id"
-              params={{ id: brand.id }}
+              to={localizedPath(`/learn/gear/${brand.id}`, lang) as any}
               className="inline-block mt-2 text-[11px] uppercase tracking-[0.18em] text-gold hover:underline"
             >
               {tr(lang, { no: "Les hele historien →", en: "Read the full story →", pl: "Przeczytaj całą historię →", sv: "Läs hela historien →", de: "Die ganze Geschichte →" })}
             </Link>
+            {hasGearGuide(brand.id) && (
+              <Link
+                to={localizedPath(`/learn/gear/${brand.id}`, lang) as any}
+                hash="gear"
+                className="ml-5 inline-block mt-2 text-[11px] uppercase tracking-[0.18em] text-gold hover:underline"
+              >
+                {tr(lang, { no: "Kjøpsguide →", en: "Buyer's guide →", pl: "Poradnik zakupowy →", sv: "Köpguide →", de: "Kaufberatung →" })}
+              </Link>
+            )}
           </div>
         </div>
         <button

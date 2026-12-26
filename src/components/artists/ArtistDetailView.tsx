@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, Globe } from "lucide-react";
 import { SafeImage } from "@/components/SafeImage";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { ArtistBiography, ChapterTitle } from "@/components/artists/ArtistBiography";
+import { ARTIST_GEAR_HEADING, ArtistGear } from "@/components/artists/ArtistGear";
 import { ArtistHero } from "@/components/artists/ArtistHero";
 import { ArtistInitialsPlaceholder } from "@/components/artists/ArtistInitialsPlaceholder";
 import { ArtistTabs } from "@/components/artists/ArtistTabs";
@@ -13,9 +14,8 @@ import { NameLink } from "@/components/artists/NameLink";
 import { SongLink } from "@/components/artists/SongLink";
 import { SongList } from "@/components/artists/SongList";
 import { PROFILE_LABELS, type ProfileLabels } from "@/components/artists/profileLabels";
-import { GearLink } from "@/components/learn/GearLink";
-import { GEAR, shopInfo } from "@/data/gearLinks";
 import { similarGear } from "@/data/similarGear";
+import { artistGearLinks } from "@/lib/artistGear";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 import {
   biographyBlocks, buildIntro, collectSources, formatActiveYears, instrumentNames, keySongs, labelNames, originText, parseLifeEvent,
@@ -151,6 +151,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
   );
 
   const { songs, milestones, discography, instruments, influences, family, collaborators, anecdotes, awards, pressQuotes, videos, sources } = profile;
+  const gearLinks = artistGearLinks(a, locale);
   const notActive = isNotActive(a);
   const gallery = a.gallery_images.map((p) => resolveArtistImage(p)).filter(Boolean) as string[];
   const youtubeIds = Array.from(new Set([...a.youtube_video_ids, ...videos.map((v) => v.youtube_id)])).filter(Boolean);
@@ -177,7 +178,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
     [SECTION.overview]: true,
     [SECTION.biography]: profile.biography.length > 0 || profile.influence.length > 0,
     [SECTION.discography]: discography.length > 0 || songs.length > 5,
-    [SECTION.gear]: instruments.length > 0 || anecdotes.length > 0 || collaborators.length > 0,
+    [SECTION.gear]: instruments.length > 0 || gearLinks.length > 0 || similarGear(slug).length > 0 || anecdotes.length > 0 || collaborators.length > 0,
     [SECTION.listen]: storedMedia || searchesYouTube,
     [SECTION.related]: related.length > 0,
   };
@@ -454,7 +455,12 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
                     </Tile>
                   ))}
                 </div>
-                <SimilarToday slug={slug} t={t} />
+              </SubSection>
+            )}
+
+            {(gearLinks.length > 0 || similarGear(slug).length > 0) && (
+              <SubSection title={ARTIST_GEAR_HEADING[locale]}>
+                <ArtistGear slug={slug} links={gearLinks} locale={locale} similarLabel={t.similarToday} />
               </SubSection>
             )}
 
@@ -626,24 +632,6 @@ function lifeFacts(a: ArtistRecord, locale: ArtistLocale, t: ProfileLabels) {
     { label: t.active, value: a.born ? formatActiveYears(a.active_years, locale) : "" },
     { label: t.aka, value: a.alt_name && normName(a.alt_name) !== normName(a.birth_name ?? "") ? a.alt_name : "" },
   ].filter((f) => f.value);
-}
-
-function SimilarToday({ slug, t }: { slug: string; t: ProfileLabels }) {
-  const ids = similarGear(slug);
-  if (ids.length === 0) return null;
-  const shop = shopInfo(ids[0]);
-  return (
-    <p className="mt-4 text-sm text-muted-foreground">
-      {t.similarToday}:{" "}
-      {ids.map((id, i) => (
-        <Fragment key={id}>
-          {i > 0 && " · "}
-          <GearLink id={id} from={slug} className="text-gold hover:underline underline-offset-4">{GEAR[id].name}</GearLink>
-        </Fragment>
-      ))}
-      {" "}({shop.name}{shop.affiliate && `, ${t.adLinks}`})
-    </p>
-  );
 }
 
 function groupInstruments(instruments: InstrumentEntry[], locale: ArtistLocale, other: string): Array<[string, InstrumentEntry[]]> {

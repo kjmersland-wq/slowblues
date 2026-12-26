@@ -27,7 +27,7 @@ const body: LearnGuideBody = {
               ["Fingerpicking", "Dobrze, z pazurem", "Najlepiej", "Dobrze"],
               ["Bending", "Ciężko", "Ciężko", "Łatwo"],
               ["Waga", "Metal swoje waży", "Lekka", "Średnia"],
-              ["Przyzwoita od", "ok. 220 euro", "ok. 180 euro", "ok. 280 euro ze wzmacniaczem"],
+              ["Na początek", "Pośrodku", "Najtaniej", "Najdrożej, bo potrzebny jest wzmacniacz"],
               [
                 "Posłuchaj",
                 "[Son House](artist:son-house)",
@@ -80,7 +80,7 @@ const body: LearnGuideBody = {
             },
           ],
         },
-        "Nowe gitary National zaczynają się powyżej 3000 euro. Są cudowne i wcale ich nie potrzebujesz.",
+        "Nowe gitary National kosztują wielokrotnie więcej. Są cudowne i wcale ich nie potrzebujesz.",
         "Najtańsze ulepszenie ze wszystkich to slide. [Szklany slide](gear:dunlop-202-slide) kosztuje niewiele więcej niż komplet strun. Szkło jest gładkie i miękkie w tonie, stal jaśniejsza i twardsza. Ma siedzieć pewnie na palcu serdecznym albo małym i nie spadać, kiedy potrząśniesz ręką.",
       ],
     },

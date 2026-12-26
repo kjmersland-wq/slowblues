@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageShell } from "@/components/PageShell";
 import { ArtistDetailView } from "@/components/artists/ArtistDetailView";
+import { similarGear } from "@/data/similarGear";
 import { artistPhotoTerms } from "@/lib/artistPhotoTerms";
 import { artistShareCard } from "@/lib/artistShareCards";
 import { resolveArtistImage } from "@/lib/artistImageMap";
@@ -52,7 +53,7 @@ export function ArtistNotFound({ locale }: { locale: ArtistLocale }) {
 function Page() {
   const { slug } = Route.useParams();
   const { artist, ...links } = Route.useLoaderData();
-  return <PageShell><ArtistDetailView slug={slug} locale={LOCALE} initial={artist} {...links} /></PageShell>;
+  return <PageShell shopLinks={similarGear(slug).length > 0}><ArtistDetailView slug={slug} locale={LOCALE} initial={artist} {...links} /></PageShell>;
 }
 
 export function buildHead(slug: string, a: ArtistRecord | null, locale: Lang) {

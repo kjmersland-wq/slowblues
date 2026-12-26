@@ -38,7 +38,7 @@ const body: LearnGuideBody = {
               ["Verbunden mit", "Schrauben", "Nägeln"],
               ["An den Lippen", "Glatt", "Kanten können spürbar sein"],
               ["Feuchtigkeit", "Quillt nicht", "Das Holz kann quellen"],
-              ["Preis", "ca. 33 Euro", "ca. 33 Euro"],
+              ["Preis", "Etwa gleich", "Etwa gleich"],
             ],
           },
         },
@@ -56,7 +56,7 @@ const body: LearnGuideBody = {
             { id: "hohner-crossover-a", text: "Versiegelter Körper aus Bambus. Der Lehrer David Barrett rät seinen Schülern zu dieser statt zur normalen Marine Band, eben weil der Körper versiegelt ist. Fürs gleiche Geld bekommst du fast zwei Special 20 in verschiedenen Tonarten. Den meisten Anfängern nützt das mehr." },
           ],
         },
-        "[Paul Butterfield](artist:paul-butterfield) gehört zu denen, die Marine Band spielten. Nimmst du sie, gönn ihr Pausen, klopf die Feuchtigkeit aus und lass sie trocknen. Dann hält sie länger. Als wir nachsahen, betrug die Wartezeit für die Crossover in A bei Thomann sieben bis neun Wochen.",
+        "[Paul Butterfield](artist:paul-butterfield) gehört zu denen, die Marine Band spielten. Nimmst du sie, gönn ihr Pausen, klopf die Feuchtigkeit aus und lass sie trocknen. Dann hält sie länger.",
       ],
     },
     {
