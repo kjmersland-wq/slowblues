@@ -62,6 +62,60 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
       url: "https://www.premierguitar.com/gear/resonator-guitars-101",
     },
   ],
+  "muddy-waters-gear": [
+    {
+      name: "The story of Muddy Waters' \"The Hoss\" Telecaster, Guitar World",
+      url: "https://www.guitarworld.com/gear/electric-guitars/the-story-of-muddy-waters-the-hoss-telecaster",
+    },
+    {
+      name: "\"The Hoss\" Telecaster, The Metropolitan Museum of Art",
+      url: "https://www.metmuseum.org/art/collection/search/814630",
+    },
+    {
+      name: "What Guitars Did Muddy Waters Play?, American Blues Scene",
+      url: "https://www.americanbluesscene.com/2023/04/guitars-muddy-waters-play/",
+    },
+    {
+      name: "Muddy Waters: Life After Chess, Louder",
+      url: "https://www.loudersound.com/features/muddy-waters-life-after-chess",
+    },
+    {
+      name: "Muddy Waters quotes and recollections, Don's Tunes",
+      url: "https://www.donstunes.com/muddy-waters-quotes-and-recollections-from-the-chicago-blues-legend/",
+    },
+  ],
+  "telecaster-vs-stratocaster-for-blues": [
+    {
+      name: "Fender in the 1950s, Fender",
+      url: "https://www.fender.com/articles/behind-the-scenes/a-decade-of-beginnings-fender-in-the-1950s",
+    },
+    {
+      name: "Buddy Guy on his first Stratocaster, Guitar.com",
+      url: "https://www.guitar.com/news/music-news/buddy-guy-first-stratocaster/",
+    },
+    {
+      name: "Albert Collins, Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Albert_Collins",
+    },
+  ],
+  "hohner-special-20-vs-marine-band": [
+    {
+      name: "Hohner Marine Band vs Special 20, The Harmonica Company",
+      url: "https://theharmonicacompany.com/harmonica-comparisons/hohner-marine-band-vs-special-20",
+    },
+    {
+      name: "Marine Band vs. Special 20, David Barrett, BluesHarmonica.com",
+      url: "https://www.bluesharmonica.com/marine_band_vs_special_20",
+    },
+    {
+      name: "Hohner, Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Hohner",
+    },
+    {
+      name: "Little Walter, Wikipedia",
+      url: "https://en.wikipedia.org/wiki/Little_Walter",
+    },
+  ],
   "affordable-blues-instruments": [
     {
       name: "Hound Dog Taylor on SlowBlues, with sources",
