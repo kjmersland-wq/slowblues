@@ -1,0 +1,754 @@
+{
+  "slug": "buddy-moss",
+  "name": "Buddy Moss",
+  "tag": "Piedmont",
+  "era": "Pioneers",
+  "region": "North America",
+  "country": "United States",
+  "styles": [
+    "Piedmont Blues",
+    "Country Blues",
+    "Acoustic Blues"
+  ],
+  "labels": [
+    "Columbia",
+    "ARC",
+    "OKeh",
+    "Biograph"
+  ],
+  "instruments_simple": [
+    "Guitar",
+    "Harmonica",
+    "Vocals"
+  ],
+  "active_years": "1928–1976",
+  "origin": "Atlanta, Georgia",
+  "birth_name": "Eugene Moss",
+  "born": "January 16, 1914 (some sources say 1906), Jewell, Georgia",
+  "died": "October 19, 1984, Atlanta, Georgia",
+  "birth_place": "Jewell, Georgia",
+  "img": null,
+  "image_credit": null,
+  "base_path": "/artists",
+  "short": "Atlanta's big blues star of the 1930s, and the man most people forgot.",
+  "short_no": "Atlantas store bluesstjerne på 1930-tallet, og mannen de fleste glemte.",
+  "biography_no": "Det finnes en tom stol i historien om bluesen fra Georgia, og den tilhører Buddy Moss. Blind Willie McTell kjenner du. Blind Boy Fuller kanskje også. Men i 1933 var det Moss som solgte plater, en ung mann på nitten med lette fingre og en stemme som lå midt mellom Leroy Carr og en varm sommerkveld.\n\nEugene Moss var ett av tolv barn i en familie av forpaktere. Han lærte seg munnspill på egen hånd og spilte på gatene i Atlanta fra 1928. Barbecue Bob og Curley Weaver fikk øye på ham, og i desember 1930 satt sekstenåringen på Campbell Hotel og blåste munnspill med dem som The Georgia Cotton Pickers. Da Barbecue Bob døde året etter, hadde Moss alt begynt på gitaren.\n\nI januar 1933 reiste han til New York og spilte inn elleve sanger under eget navn på fire dager. Alle ble gitt ut. Så kom flere, og i 1934 kom «Oh Lordy Mama», låta verden siden har kjent som «Hey Lawdy Mama». I 1935 spilte han inn femten sanger med Josh White. Alt lå åpent.\n\nSå gikk det galt. Moss ble dømt for drapet på kona og satt inne til 1941. Da han slapp ut, spilte han inn tretten sanger sammen med Sonny Terry og Brownie McGhee, men bare tre kom ut. Så kom krigen, og platebransjen stanset. Resten av arbeidslivet kjørte han lastebil, plukket tobakk og styrte en heis.\n\nI 1964 gikk han bak scenen for å hilse på Josh White i Atlanta, og musikken tok ham tilbake. Han spilte på Newport og i Washington, stolt og ofte bitter, og døde i Atlanta i 1984. Spill «Bye Bye Mama» og hør hva vi gikk glipp av.",
+  "influence_no": "Moss er bindeleddet mellom Blind Blake og Blind Boy Fuller. Mange mener Fuller lærte av platene hans, og «Oh Lordy Mama» lever videre som en av bluesens mest brukte låter.",
+  "seo_title_no": "Buddy Moss: Atlantas glemte bluesstjerne",
+  "seo_description_no": "Buddy Moss (1914–1984) solgte plater i Atlanta før Blind Boy Fuller, og ga oss «Hey Lawdy Mama». Les om fengselet, comebacket og låtene.",
+  "short_en": "Atlanta's big blues star of the 1930s, and the man most people forgot.",
+  "biography_en": "There is an empty chair in the story of Georgia blues, and it belongs to Buddy Moss. You know Blind Willie McTell. You may know Blind Boy Fuller. But in 1933 it was Moss who sold the records, a nineteen-year-old with light fingers and a voice somewhere between Leroy Carr and a warm summer night.\n\nEugene Moss was one of twelve children in a sharecropping family. He taught himself harmonica and was playing the streets of Atlanta by 1928. Barbecue Bob and Curley Weaver noticed him, and in December 1930 the sixteen-year-old sat in the Campbell Hotel blowing harp with them as the Georgia Cotton Pickers. When Barbecue Bob died the year after, Moss had already picked up the guitar.\n\nIn January 1933 he went to New York and cut eleven songs under his own name in four days. Every one was released. More followed, and in 1934 came \"Oh Lordy Mama\", the song the world has since known as \"Hey Lawdy Mama\". In 1935 he recorded fifteen songs with Josh White. The road lay open.\n\nThen it all went wrong. Moss was convicted of killing his wife and stayed locked up until 1941. Once out, he cut thirteen songs with Sonny Terry and Brownie McGhee, but only three were issued. Then the war came and the record business stopped. For most of his working life after that he drove trucks, worked tobacco and ran an elevator.\n\nIn 1964 he went backstage to say hello to Josh White in Atlanta, and music took him back. He played Newport and Washington, proud and often bitter, and died in Atlanta in 1984. Put on \"Bye Bye Mama\" and hear what we missed.",
+  "influence_en": "Moss is the link between Blind Blake and Blind Boy Fuller. Many believe Fuller learned from his records, and \"Oh Lordy Mama\" lives on as one of the most borrowed songs in the blues.",
+  "seo_title_en": "Buddy Moss: Atlanta's Forgotten Blues Star",
+  "seo_description_en": "Buddy Moss (1914–1984) sold records in Atlanta before Blind Boy Fuller and gave us Hey Lawdy Mama. The prison years, the comeback and the songs.",
+  "short_sv": "Atlantas stora bluesstjärna på 1930-talet, och mannen de flesta glömde.",
+  "biography_sv": "Det står en tom stol i berättelsen om Georgiabluesen, och den tillhör Buddy Moss. Blind Willie McTell känner du till. Kanske Blind Boy Fuller också. Men 1933 var det Moss som sålde skivorna, en nittonåring med lätta fingrar och en röst någonstans mellan Leroy Carr och en varm sommarkväll.\n\nEugene Moss var ett av tolv barn i en familj av arrendatorer. Han lärde sig munspel på egen hand och spelade på gatorna i Atlanta från 1928. Barbecue Bob och Curley Weaver fick syn på honom, och i december 1930 satt sextonåringen på Campbell Hotel och blåste munspel med dem som The Georgia Cotton Pickers. När Barbecue Bob dog året därpå hade Moss redan börjat på gitarren.\n\nI januari 1933 for han till New York och spelade in elva låtar i eget namn på fyra dagar. Alla gavs ut. Det kom fler, och 1934 kom \"Oh Lordy Mama\", låten världen sedan dess känner som \"Hey Lawdy Mama\". 1935 spelade han in femton låtar med Josh White. Vägen låg öppen.\n\nSedan gick allt fel. Moss dömdes för mordet på sin fru och satt inne till 1941. När han kom ut spelade han in tretton låtar med Sonny Terry och Brownie McGhee, men bara tre gavs ut. Så kom kriget och skivbranschen stannade. Resten av arbetslivet körde han lastbil, slet på tobaksfält och skötte en hiss.\n\n1964 gick han bakom scenen för att hälsa på Josh White i Atlanta, och musiken tog honom tillbaka. Han spelade på Newport och i Washington, stolt och ofta bitter, och dog i Atlanta 1984. Sätt på \"Bye Bye Mama\" och hör vad vi gick miste om.",
+  "influence_sv": "Moss är länken mellan Blind Blake och Blind Boy Fuller. Många tror att Fuller lärde sig av hans skivor, och \"Oh Lordy Mama\" lever vidare som en av bluesens mest lånade låtar.",
+  "seo_title_sv": "Buddy Moss: Atlantas glömda bluesstjärna",
+  "seo_description_sv": "Buddy Moss (1914–1984) sålde skivor i Atlanta före Blind Boy Fuller och gav oss Hey Lawdy Mama. Läs om fängelset, comebacken och låtarna.",
+  "short_de": "Atlantas großer Bluesstar der 1930er, und der Mann, den fast alle vergaßen.",
+  "biography_de": "In der Geschichte des Georgia Blues steht ein leerer Stuhl, und er gehört Buddy Moss. Blind Willie McTell kennt man. Blind Boy Fuller vielleicht auch. Aber 1933 verkaufte Moss die Platten, ein Neunzehnjähriger mit leichten Fingern und einer Stimme irgendwo zwischen Leroy Carr und einem warmen Sommerabend.\n\nEugene Moss war eines von zwölf Kindern einer Pächterfamilie. Mundharmonika brachte er sich selbst bei, und ab 1928 spielte er auf den Straßen von Atlanta. Barbecue Bob und Curley Weaver wurden auf ihn aufmerksam, und im Dezember 1930 saß der Sechzehnjährige im Campbell Hotel und blies mit ihnen als The Georgia Cotton Pickers. Als Barbecue Bob im Jahr darauf starb, hatte Moss schon zur Gitarre gegriffen.\n\nIm Januar 1933 fuhr er nach New York und nahm in vier Tagen elf Songs unter eigenem Namen auf. Alle erschienen. Es folgten weitere, und 1934 kam „Oh Lordy Mama“, der Song, den die Welt seither als „Hey Lawdy Mama“ kennt. 1935 nahm er fünfzehn Songs mit Josh White auf. Der Weg war frei.\n\nDann ging alles schief. Moss wurde wegen des Mordes an seiner Frau verurteilt und saß bis 1941 ein. Wieder draußen, nahm er dreizehn Songs mit Sonny Terry und Brownie McGhee auf, doch nur drei wurden veröffentlicht. Dann kam der Krieg, und das Plattengeschäft stand still. Danach fuhr er Lastwagen, arbeitete im Tabak und bediente einen Aufzug.\n\n1964 ging er in Atlanta hinter die Bühne, um Josh White zu begrüßen, und die Musik holte ihn zurück. Er spielte in Newport und Washington, stolz und oft bitter, und starb 1984 in Atlanta. Leg „Bye Bye Mama“ auf und hör, was uns entgangen ist.",
+  "influence_de": "Moss ist das Bindeglied zwischen Blind Blake und Blind Boy Fuller. Viele glauben, dass Fuller von seinen Platten lernte, und „Oh Lordy Mama“ lebt als einer der meistgespielten Songs des Blues weiter.",
+  "seo_title_de": "Buddy Moss: Atlantas vergessener Bluesstar",
+  "seo_description_de": "Buddy Moss (1914–1984) verkaufte in Atlanta Platten, bevor es Blind Boy Fuller tat, und gab uns Hey Lawdy Mama. Gefängnis, Comeback und die Songs.",
+  "short_pl": "Wielka gwiazda bluesa z Atlanty lat 30. i człowiek, o którym prawie wszyscy zapomnieli.",
+  "biography_pl": "W opowieści o bluesie z Georgii stoi puste krzesło i należy ono do Buddy'ego Mossa. Blind Williego McTella znasz. Blind Boy Fullera może też. Ale w 1933 roku to Moss sprzedawał płyty, dziewiętnastolatek o lekkich palcach i głosie gdzieś pomiędzy Leroyem Carrem a ciepłym letnim wieczorem.\n\nEugene Moss był jednym z dwanaściorga dzieci dzierżawców. Sam nauczył się grać na harmonijce i od 1928 roku grywał na ulicach Atlanty. Wypatrzyli go Barbecue Bob i Curley Weaver, i w grudniu 1930 roku szesnastolatek siedział w Campbell Hotel, dmuchając z nimi w harmonijkę jako The Georgia Cotton Pickers. Gdy rok później Barbecue Bob zmarł, Moss miał już w rękach gitarę.\n\nW styczniu 1933 roku pojechał do Nowego Jorku i w cztery dni nagrał jedenaście utworów pod własnym nazwiskiem. Wydano wszystkie. Przyszły kolejne, a w 1934 roku „Oh Lordy Mama”, piosenka, którą świat zna dziś jako „Hey Lawdy Mama”. W 1935 roku nagrał piętnaście utworów z Joshem White'em. Droga stała otworem.\n\nA potem wszystko się posypało. Moss został skazany za zabójstwo żony i siedział do 1941 roku. Na wolności nagrał trzynaście utworów z Sonnym Terrym i Browniem McGhee, ale wydano tylko trzy. Przyszła wojna i branża płytowa stanęła. Później jeździł ciężarówką, pracował przy tytoniu i obsługiwał windę.\n\nW 1964 roku poszedł w Atlancie za kulisy przywitać się z Joshem White'em i muzyka wzięła go z powrotem. Grał w Newport i w Waszyngtonie, dumny i często rozgoryczony. Zmarł w Atlancie w 1984 roku. Włącz „Bye Bye Mama” i posłuchaj, co nas ominęło.",
+  "influence_pl": "Moss łączy Blind Blake’a z Blind Boy Fullerem. Wielu uważa, że Fuller uczył się z jego płyt, a „Oh Lordy Mama” żyje dalej jako jeden z najczęściej granych utworów bluesa.",
+  "seo_title_pl": "Buddy Moss: zapomniana gwiazda bluesa z Atlanty",
+  "seo_description_pl": "Buddy Moss (1914–1984) sprzedawał płyty w Atlancie przed Blind Boy Fullerem i dał nam Hey Lawdy Mama. Więzienie, powrót i najważniejsze utwory.",
+  "signature_songs": [
+    "Oh Lordy Mama",
+    "Bye Bye Mama",
+    "Red River Blues",
+    "Daddy Don't Care",
+    "Some Lonesome Day"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "Oh Lordy Mama",
+      "Bye Bye Mama",
+      "Red River Blues",
+      "Daddy Don't Care",
+      "Some Lonesome Day"
+    ],
+    "en": [
+      "Oh Lordy Mama",
+      "Bye Bye Mama",
+      "Red River Blues",
+      "Daddy Don't Care",
+      "Some Lonesome Day"
+    ],
+    "sv": [
+      "Oh Lordy Mama",
+      "Bye Bye Mama",
+      "Red River Blues",
+      "Daddy Don't Care",
+      "Some Lonesome Day"
+    ],
+    "de": [
+      "Oh Lordy Mama",
+      "Bye Bye Mama",
+      "Red River Blues",
+      "Daddy Don't Care",
+      "Some Lonesome Day"
+    ],
+    "pl": [
+      "Oh Lordy Mama",
+      "Bye Bye Mama",
+      "Red River Blues",
+      "Daddy Don't Care",
+      "Some Lonesome Day"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Blind Blake",
+      "Barbecue Bob"
+    ],
+    "en": [
+      "Blind Blake",
+      "Barbecue Bob"
+    ],
+    "sv": [
+      "Blind Blake",
+      "Barbecue Bob"
+    ],
+    "de": [
+      "Blind Blake",
+      "Barbecue Bob"
+    ],
+    "pl": [
+      "Blind Blake",
+      "Barbecue Bob"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "1930: Spiller munnspill med The Georgia Cotton Pickers i Atlanta, seksten år gammel.",
+      "1933: Elleve sanger under eget navn i New York på fire dager. Alle gis ut.",
+      "1936: Dømt for drap. Karrieren stopper.",
+      "1941: Prøveløslatt, og tilbake i studio med Sonny Terry og Brownie McGhee.",
+      "1966: Konsert i Washington som blir til comebackplata «Atlanta Blues Legend»."
+    ],
+    "en": [
+      "1930: Blows harp with the Georgia Cotton Pickers in Atlanta, sixteen years old.",
+      "1933: Eleven songs under his own name in New York in four days. All are released.",
+      "1936: Convicted of murder. The career stops.",
+      "1941: Paroled, and back in the studio with Sonny Terry and Brownie McGhee.",
+      "1966: A Washington concert becomes the comeback album Atlanta Blues Legend."
+    ],
+    "sv": [
+      "1930: Spelar munspel med The Georgia Cotton Pickers i Atlanta, sexton år gammal.",
+      "1933: Elva låtar i eget namn i New York på fyra dagar. Alla ges ut.",
+      "1936: Dömd för mord. Karriären tar slut.",
+      "1941: Villkorligt frigiven, och tillbaka i studion med Sonny Terry och Brownie McGhee.",
+      "1966: En konsert i Washington blir comebackskivan Atlanta Blues Legend."
+    ],
+    "de": [
+      "1930: Spielt mit sechzehn Mundharmonika bei The Georgia Cotton Pickers in Atlanta.",
+      "1933: Elf Songs unter eigenem Namen in vier Tagen in New York. Alle erscheinen.",
+      "1936: Wegen Mordes verurteilt. Die Karriere bricht ab.",
+      "1941: Auf Bewährung frei und mit Sonny Terry und Brownie McGhee wieder im Studio.",
+      "1966: Aus einem Konzert in Washington wird das Comeback-Album Atlanta Blues Legend."
+    ],
+    "pl": [
+      "1930: Jako szesnastolatek gra na harmonijce z The Georgia Cotton Pickers w Atlancie.",
+      "1933: Jedenaście utworów pod własnym nazwiskiem w Nowym Jorku w cztery dni. Wszystkie wydane.",
+      "1936: Skazany za zabójstwo. Kariera się urywa.",
+      "1941: Zwolniony warunkowo, wraca do studia z Sonnym Terrym i Browniem McGhee.",
+      "1966: Z koncertu w Waszyngtonie powstaje płyta powrotu, Atlanta Blues Legend."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "I 1975 ble han spurt hvem han hadde lært munnspillet av. «Ingen», svarte han.",
+      "Da Blind Boy Fuller døde i 1941, sto manageren hans uten stjerne. Han hjalp Moss ut av fengselet for å fylle plassen.",
+      "På 1960-tallet spilte han inn for Columbia i Nashville. Ingenting av det kom ut mens han levde."
+    ],
+    "en": [
+      "In 1975 he was asked who had influenced his harmonica playing. Nobody, he said.",
+      "When Blind Boy Fuller died in 1941 his manager had no star. He helped get Moss out of prison to fill the gap.",
+      "In the 1960s he recorded for Columbia in Nashville. None of it came out while he was alive."
+    ],
+    "sv": [
+      "1975 fick han frågan vem som påverkat hans munspel. Ingen, svarade han.",
+      "När Blind Boy Fuller dog 1941 stod hans manager utan stjärna. Han hjälpte Moss ut ur fängelset för att fylla platsen.",
+      "På 1960-talet spelade han in för Columbia i Nashville. Inget av det kom ut medan han levde."
+    ],
+    "de": [
+      "1975 fragte man ihn nach Vorbildern an der Mundharmonika. Niemand, sagte er.",
+      "Als Blind Boy Fuller 1941 starb, fehlte seinem Manager der Star. Er half Moss aus dem Gefängnis, um die Lücke zu füllen.",
+      "In den 1960ern nahm er für Columbia in Nashville auf. Zu Lebzeiten erschien nichts davon."
+    ],
+    "pl": [
+      "W 1975 roku zapytano go, od kogo uczył się harmonijki. Od nikogo, odpowiedział.",
+      "Gdy w 1941 roku zmarł Blind Boy Fuller, jego menedżer został bez gwiazdy. Pomógł Mossowi wyjść z więzienia, by wypełnić lukę.",
+      "W latach 60. nagrywał dla Columbii w Nashville. Za jego życia nic z tego nie wydano."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Curley Weaver",
+        "note": "Gitaristen ved siden av ham på de fleste platene fra 1933."
+      },
+      {
+        "name": "Blind Willie McTell",
+        "note": "Makker i Atlanta tidlig på 1930-tallet."
+      },
+      {
+        "name": "Josh White",
+        "note": "Femten sanger sammen i 1935, og grunnen til comebacket i 1964."
+      },
+      {
+        "name": "Brownie McGhee",
+        "note": "Med på innspillingene i oktober 1941."
+      }
+    ],
+    "en": [
+      {
+        "name": "Curley Weaver",
+        "note": "The guitarist beside him on most of the 1933 records."
+      },
+      {
+        "name": "Blind Willie McTell",
+        "note": "Partner in Atlanta in the early 1930s."
+      },
+      {
+        "name": "Josh White",
+        "note": "Fifteen songs together in 1935, and the reason for the 1964 comeback."
+      },
+      {
+        "name": "Brownie McGhee",
+        "note": "On the October 1941 recordings."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Curley Weaver",
+        "note": "Gitarristen vid hans sida på de flesta skivorna från 1933."
+      },
+      {
+        "name": "Blind Willie McTell",
+        "note": "Parhäst i Atlanta i början av 1930-talet."
+      },
+      {
+        "name": "Josh White",
+        "note": "Femton låtar tillsammans 1935, och orsaken till comebacken 1964."
+      },
+      {
+        "name": "Brownie McGhee",
+        "note": "Med på inspelningarna i oktober 1941."
+      }
+    ],
+    "de": [
+      {
+        "name": "Curley Weaver",
+        "note": "Der Gitarrist an seiner Seite auf den meisten Platten von 1933."
+      },
+      {
+        "name": "Blind Willie McTell",
+        "note": "Partner in Atlanta Anfang der 1930er."
+      },
+      {
+        "name": "Josh White",
+        "note": "Fünfzehn gemeinsame Songs 1935 und der Anlass für das Comeback 1964."
+      },
+      {
+        "name": "Brownie McGhee",
+        "note": "Bei den Aufnahmen im Oktober 1941 dabei."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Curley Weaver",
+        "note": "Gitarzysta u jego boku na większości płyt z 1933 roku."
+      },
+      {
+        "name": "Blind Willie McTell",
+        "note": "Partner w Atlancie na początku lat 30."
+      },
+      {
+        "name": "Josh White",
+        "note": "Piętnaście wspólnych utworów w 1935 roku i powód powrotu w 1964."
+      },
+      {
+        "name": "Brownie McGhee",
+        "note": "Na nagraniach z października 1941 roku."
+      }
+    ]
+  },
+  "family_i18n": {
+    "no": [],
+    "en": [],
+    "sv": [],
+    "de": [],
+    "pl": []
+  },
+  "instruments_i18n": {
+    "no": [
+      {
+        "category": "Gitar",
+        "name": "Akustisk gitar",
+        "note": "Lett fingerspill i tradisjonen etter Blind Blake."
+      },
+      {
+        "category": "Munnspill",
+        "name": "Munnspill",
+        "note": "Hans første instrument, og det han debuterte på plate med."
+      }
+    ],
+    "en": [
+      {
+        "category": "Guitar",
+        "name": "Acoustic guitar",
+        "note": "Light fingerpicking in the tradition of Blind Blake."
+      },
+      {
+        "category": "Harmonica",
+        "name": "Harmonica",
+        "note": "His first instrument, and the one on his first record."
+      }
+    ],
+    "sv": [
+      {
+        "category": "Gitarr",
+        "name": "Akustisk gitarr",
+        "note": "Lätt fingerspel i traditionen efter Blind Blake."
+      },
+      {
+        "category": "Munspel",
+        "name": "Munspel",
+        "note": "Hans första instrument, och det han skivdebuterade på."
+      }
+    ],
+    "de": [
+      {
+        "category": "Gitarre",
+        "name": "Akustische Gitarre",
+        "note": "Leichtes Fingerpicking in der Tradition von Blind Blake."
+      },
+      {
+        "category": "Mundharmonika",
+        "name": "Mundharmonika",
+        "note": "Sein erstes Instrument und das seiner ersten Platte."
+      }
+    ],
+    "pl": [
+      {
+        "category": "Gitara",
+        "name": "Gitara akustyczna",
+        "note": "Lekki fingerpicking w tradycji Blind Blake’a."
+      },
+      {
+        "category": "Harmonijka",
+        "name": "Harmonijka",
+        "note": "Jego pierwszy instrument i ten z płytowego debiutu."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [],
+    "en": [],
+    "sv": [],
+    "de": [],
+    "pl": []
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 1930,
+        "title": "I'm on My Way Down Home / Diddle-Da-Diddle (78, The Georgia Cotton Pickers)",
+        "label": "Columbia",
+        "notes": "Debuten. Moss blåser munnspill bak to av Atlantas beste gitarister.",
+        "musicians": [
+          {
+            "name": "Barbecue Bob",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitar"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "Campbell Hotel, Atlanta"
+      },
+      {
+        "year": 1933,
+        "title": "Bye Bye Mama / Daddy Don't Care (78)",
+        "label": "ARC",
+        "notes": "De første sangene under eget navn.",
+        "musicians": [
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitar"
+          },
+          {
+            "name": "Fred McMullen",
+            "instrument": "Gitar"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1934,
+        "title": "Oh Lordy Mama (78)",
+        "label": "ARC",
+        "notes": "Alene med gitaren. Låta ble siden kjent som «Hey Lawdy Mama».",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1967,
+        "title": "Atlanta Blues Legend",
+        "label": "Biograph",
+        "notes": "Konserten fra juni 1966. Gitt ut på nytt som «Rediscovery».",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "Washington, D.C."
+      },
+      {
+        "year": 1984,
+        "title": "Red River Blues 1933–1941",
+        "label": "Travelin' Man",
+        "notes": "Samling fra storhetstida.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 1992,
+        "title": "Complete Recorded Works Vol. 1–3",
+        "label": "Document",
+        "notes": "Alt fra 1933 til 1941 i rekkefølge. Start med første del.",
+        "musicians": [],
+        "youtube_id": ""
+      }
+    ],
+    "en": [
+      {
+        "year": 1930,
+        "title": "I'm on My Way Down Home / Diddle-Da-Diddle (78, The Georgia Cotton Pickers)",
+        "label": "Columbia",
+        "notes": "The debut. Moss blows harp behind two of Atlanta's finest guitarists.",
+        "musicians": [
+          {
+            "name": "Barbecue Bob",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Curley Weaver",
+            "instrument": "Guitar"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "Campbell Hotel, Atlanta"
+      },
+      {
+        "year": 1933,
+        "title": "Bye Bye Mama / Daddy Don't Care (78)",
+        "label": "ARC",
+        "notes": "The first songs under his own name.",
+        "musicians": [
+          {
+            "name": "Curley Weaver",
+            "instrument": "Guitar"
+          },
+          {
+            "name": "Fred McMullen",
+            "instrument": "Guitar"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1934,
+        "title": "Oh Lordy Mama (78)",
+        "label": "ARC",
+        "notes": "Alone with his guitar. The song later became known as \"Hey Lawdy Mama\".",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1967,
+        "title": "Atlanta Blues Legend",
+        "label": "Biograph",
+        "notes": "The June 1966 concert. Reissued as Rediscovery.",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "Washington, D.C."
+      },
+      {
+        "year": 1984,
+        "title": "Red River Blues 1933–1941",
+        "label": "Travelin' Man",
+        "notes": "Collection from the great years.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 1992,
+        "title": "Complete Recorded Works Vol. 1–3",
+        "label": "Document",
+        "notes": "Everything from 1933 to 1941 in order. Start with volume one.",
+        "musicians": [],
+        "youtube_id": ""
+      }
+    ],
+    "sv": [
+      {
+        "year": 1930,
+        "title": "I'm on My Way Down Home / Diddle-Da-Diddle (78, The Georgia Cotton Pickers)",
+        "label": "Columbia",
+        "notes": "Debuten. Moss blåser munspel bakom två av Atlantas bästa gitarrister.",
+        "musicians": [
+          {
+            "name": "Barbecue Bob",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitarr"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "Campbell Hotel, Atlanta"
+      },
+      {
+        "year": 1933,
+        "title": "Bye Bye Mama / Daddy Don't Care (78)",
+        "label": "ARC",
+        "notes": "De första låtarna i eget namn.",
+        "musicians": [
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitarr"
+          },
+          {
+            "name": "Fred McMullen",
+            "instrument": "Gitarr"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1934,
+        "title": "Oh Lordy Mama (78)",
+        "label": "ARC",
+        "notes": "Ensam med gitarren. Låten blev sedan känd som \"Hey Lawdy Mama\".",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1967,
+        "title": "Atlanta Blues Legend",
+        "label": "Biograph",
+        "notes": "Konserten från juni 1966. Återutgiven som Rediscovery.",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "Washington, D.C."
+      },
+      {
+        "year": 1984,
+        "title": "Red River Blues 1933–1941",
+        "label": "Travelin' Man",
+        "notes": "Samling från storhetstiden.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 1992,
+        "title": "Complete Recorded Works Vol. 1–3",
+        "label": "Document",
+        "notes": "Allt från 1933 till 1941 i ordning. Börja med första delen.",
+        "musicians": [],
+        "youtube_id": ""
+      }
+    ],
+    "de": [
+      {
+        "year": 1930,
+        "title": "I'm on My Way Down Home / Diddle-Da-Diddle (78, The Georgia Cotton Pickers)",
+        "label": "Columbia",
+        "notes": "Das Debüt. Moss bläst Mundharmonika hinter zwei der besten Gitarristen Atlantas.",
+        "musicians": [
+          {
+            "name": "Barbecue Bob",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitarre"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "Campbell Hotel, Atlanta"
+      },
+      {
+        "year": 1933,
+        "title": "Bye Bye Mama / Daddy Don't Care (78)",
+        "label": "ARC",
+        "notes": "Die ersten Songs unter eigenem Namen.",
+        "musicians": [
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitarre"
+          },
+          {
+            "name": "Fred McMullen",
+            "instrument": "Gitarre"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1934,
+        "title": "Oh Lordy Mama (78)",
+        "label": "ARC",
+        "notes": "Allein mit der Gitarre. Der Song wurde später als „Hey Lawdy Mama“ bekannt.",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1967,
+        "title": "Atlanta Blues Legend",
+        "label": "Biograph",
+        "notes": "Das Konzert vom Juni 1966. Als Rediscovery neu aufgelegt.",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "Washington, D.C."
+      },
+      {
+        "year": 1984,
+        "title": "Red River Blues 1933–1941",
+        "label": "Travelin' Man",
+        "notes": "Sammlung aus den großen Jahren.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 1992,
+        "title": "Complete Recorded Works Vol. 1–3",
+        "label": "Document",
+        "notes": "Alles von 1933 bis 1941 der Reihe nach. Am besten mit Teil eins beginnen.",
+        "musicians": [],
+        "youtube_id": ""
+      }
+    ],
+    "pl": [
+      {
+        "year": 1930,
+        "title": "I'm on My Way Down Home / Diddle-Da-Diddle (78, The Georgia Cotton Pickers)",
+        "label": "Columbia",
+        "notes": "Debiut. Moss gra na harmonijce za dwoma z najlepszych gitarzystów Atlanty.",
+        "musicians": [
+          {
+            "name": "Barbecue Bob",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitara"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "Campbell Hotel, Atlanta"
+      },
+      {
+        "year": 1933,
+        "title": "Bye Bye Mama / Daddy Don't Care (78)",
+        "label": "ARC",
+        "notes": "Pierwsze utwory pod własnym nazwiskiem.",
+        "musicians": [
+          {
+            "name": "Curley Weaver",
+            "instrument": "Gitara"
+          },
+          {
+            "name": "Fred McMullen",
+            "instrument": "Gitara"
+          }
+        ],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1934,
+        "title": "Oh Lordy Mama (78)",
+        "label": "ARC",
+        "notes": "Sam z gitarą. Utwór stał się później znany jako „Hey Lawdy Mama”.",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "New York"
+      },
+      {
+        "year": 1967,
+        "title": "Atlanta Blues Legend",
+        "label": "Biograph",
+        "notes": "Koncert z czerwca 1966 roku. Wznowiony jako Rediscovery.",
+        "musicians": [],
+        "youtube_id": "",
+        "studio": "Washington, D.C."
+      },
+      {
+        "year": 1984,
+        "title": "Red River Blues 1933–1941",
+        "label": "Travelin' Man",
+        "notes": "Zbiór z najlepszych lat.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 1992,
+        "title": "Complete Recorded Works Vol. 1–3",
+        "label": "Document",
+        "notes": "Wszystko z lat 1933–1941 po kolei. Zacznij od części pierwszej.",
+        "musicians": [],
+        "youtube_id": ""
+      }
+    ]
+  },
+  "videos": [],
+  "key_recordings": [],
+  "article_references": [
+    {
+      "title": "Buddy Moss, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Buddy_Moss"
+    },
+    {
+      "title": "Buddy Moss, Kansas City Blues Society (Doyle M. Pace)",
+      "url": "https://blueskc.org/?p=202"
+    },
+    {
+      "title": "Buddy Moss, Blues-Sessions",
+      "url": "https://blues-sessions.com/buddymoss.php"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Buddy+Moss"
+    }
+  ],
+  "related_slugs": [
+    "blind-willie-mctell",
+    "blind-lemon-jefferson",
+    "lonnie-johnson",
+    "tampa-red"
+  ],
+  "_sources": {
+    "death": [
+      "https://en.wikipedia.org/wiki/Buddy_Moss",
+      "https://blueskc.org/?p=202",
+      "https://blues-sessions.com/buddymoss.php"
+    ]
+  }
+}

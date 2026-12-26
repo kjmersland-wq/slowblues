@@ -1,0 +1,434 @@
+{
+  "slug": "floyd-council",
+  "name": "Floyd Council",
+  "tag": "Piedmont",
+  "era": "Pioneers",
+  "region": "North America",
+  "country": "United States",
+  "styles": [
+    "Piedmont Blues",
+    "Country Blues",
+    "Acoustic Blues"
+  ],
+  "labels": [
+    "ARC",
+    "Vocalion"
+  ],
+  "instruments_simple": [
+    "Guitar",
+    "Mandolin",
+    "Vocals"
+  ],
+  "active_years": "1920s–1960s",
+  "origin": "Chapel Hill, North Carolina",
+  "born": "September 2, 1911, Chapel Hill, North Carolina",
+  "died": "May 9, 1976, North Carolina (sources name both Sanford and Chapel Hill)",
+  "birth_place": "Chapel Hill, North Carolina",
+  "img": null,
+  "image_credit": null,
+  "base_path": "/artists",
+  "short": "Six songs on record, and still his name is on millions of them.",
+  "short_no": "Seks sanger på plate, og likevel står navnet hans på millioner av dem.",
+  "biography_no": "Du har sagt navnet hans tusen ganger uten å vite det. En kveld i 1965 satt en ung engelskmann som het Syd Barrett og bladde i platesamlingen sin. På baksida av en plate med Blind Boy Fuller sto navnene på to andre gitarister fra Carolina: Pink Anderson og Floyd Council. Barrett satte dem sammen. Bandet hans fikk hete Pink Floyd.\n\nDen ekte Floyd hørte til i Chapel Hill i Nord-Carolina. Som guttunge spilte han på gata med brødrene Leo og Thomas Strowd, for studenter som ville ha dansemusikk. I helgene bar det til Durham og tobakkslagrene, der bøndene hadde penger på lomma og bluesen kunne slippes løs. Der ble han kjent med Blind Boy Fuller.\n\nI januar 1937 hørte talentspeideren J.B. Long ham på gata og tok ham med til New York. Floyd spilte andregitar for Fuller og fikk synge egne sanger også. Det ble 27 spor på elleve måneder, åtte av dem hans egne. To er borte. Seks kan du høre i dag, og «Runaway Man Blues» viser hvor lett og stødig han spilte. På etiketten sto det gjerne bare «Blind Boy Fuller's Buddy».\n\nSå var det over. Floyd kjørte langtransport, forsørget familien i Sanford og spilte når han hadde fri. Et slag på slutten av 1960-tallet tok sangstemmen. Han døde i mai 1976. Samme år satt fire engelskmenn i studio og laget en plate som het «Animals». Sønnen husket faren slik: Han var flink med en gitar.",
+  "influence_no": "Som gitarist holdt han Blind Boy Fuller oppe på noen av 1930-tallets beste Piedmont-plater. Som navn er han med hver gang noen setter på Pink Floyd.",
+  "seo_title_no": "Floyd Council: bluesmannen bak navnet Pink Floyd",
+  "seo_description_no": "Syd Barrett fant navnet hans på et platecover i 1965. Les om Floyd Council (1911–1976) fra Chapel Hill, Blind Boy Fuller og de seks sangene.",
+  "short_en": "Six songs on record, and still his name is on millions of them.",
+  "biography_en": "You have said his name a thousand times without knowing it. In 1965 a young Englishman called Syd Barrett was going through his record collection. The sleeve of a Blind Boy Fuller album mentioned two other guitar players from the Carolinas: Pink Anderson and Floyd Council. Barrett put them together. His band became Pink Floyd.\n\nThe real Floyd belonged to Chapel Hill, North Carolina. As a boy he played the streets with the brothers Leo and Thomas Strowd, for students who wanted dance tunes. At weekends it was off to Durham and the tobacco warehouses, where farmers had cash in their pockets and the blues could be let out. That is where he got to know Blind Boy Fuller.\n\nIn January 1937 the talent scout J.B. Long heard him on the street and took him to New York. Floyd played second guitar for Fuller and got to sing songs of his own. It came to 27 tracks in eleven months, eight of them his. Two are lost. Six you can hear today, and \"Runaway Man Blues\" shows how light and steady his playing was. The label often just said \"Blind Boy Fuller's Buddy\".\n\nThen it was over. Floyd drove trucks across the country, supported his family in Sanford and played when he was off. A stroke in the late 1960s took his singing voice. He died in May 1976. That same year four Englishmen were in a studio making a record called Animals. His son remembered him simply: he was smart with a guitar.",
+  "influence_en": "As a guitarist he held up Blind Boy Fuller on some of the finest Piedmont records of the 1930s. As a name he is there every time somebody plays Pink Floyd.",
+  "seo_title_en": "Floyd Council: The Bluesman Behind the Name Pink Floyd",
+  "seo_description_en": "Syd Barrett found his name on a record sleeve in 1965. Meet Floyd Council (1911–1976) of Chapel Hill, Blind Boy Fuller's partner, and hear his six songs.",
+  "short_sv": "Sex låtar på skiva, och ändå står hans namn på miljoner av dem.",
+  "biography_sv": "Du har sagt hans namn tusen gånger utan att veta om det. 1965 satt en ung engelsman som hette Syd Barrett och bläddrade i sin skivsamling. På omslaget till en skiva med Blind Boy Fuller nämndes två andra gitarrister från Carolina: Pink Anderson och Floyd Council. Barrett satte ihop dem. Hans band fick heta Pink Floyd.\n\nDen riktige Floyd hörde hemma i Chapel Hill i North Carolina. Som pojke spelade han på gatan med bröderna Leo och Thomas Strowd, för studenter som ville ha dansmusik. På helgerna bar det av till Durham och tobakslagren, där bönderna hade pengar på fickan och bluesen fick släppas lös. Där lärde han känna Blind Boy Fuller.\n\nI januari 1937 hörde talangscouten J.B. Long honom på gatan och tog med honom till New York. Floyd spelade andragitarr åt Fuller och fick sjunga egna låtar också. Det blev 27 spår på elva månader, åtta av dem hans egna. Två är försvunna. Sex kan du höra i dag, och \"Runaway Man Blues\" visar hur lätt och stadigt han spelade. På etiketten stod det ofta bara \"Blind Boy Fuller's Buddy\".\n\nSedan var det över. Floyd körde långtradare, försörjde familjen i Sanford och spelade när han var ledig. En stroke i slutet av 1960-talet tog sångrösten. Han dog i maj 1976. Samma år satt fyra engelsmän i en studio och gjorde en skiva som hette Animals. Sonen mindes honom så här: han var duktig med en gitarr.",
+  "influence_sv": "Som gitarrist bar han upp Blind Boy Fuller på några av 1930-talets bästa Piedmontskivor. Som namn är han med varje gång någon sätter på Pink Floyd.",
+  "seo_title_sv": "Floyd Council: bluesmannen bakom namnet Pink Floyd",
+  "seo_description_sv": "Syd Barrett hittade hans namn på ett skivomslag 1965. Läs om Floyd Council (1911–1976) från Chapel Hill, Blind Boy Fuller och de sex låtarna.",
+  "short_de": "Sechs Songs auf Platte, und doch steht sein Name auf Millionen davon.",
+  "biography_de": "Du hast seinen Namen tausendmal ausgesprochen, ohne es zu wissen. 1965 blätterte ein junger Engländer namens Syd Barrett in seiner Plattensammlung. Auf der Hülle eines Albums von Blind Boy Fuller standen zwei weitere Gitarristen aus den Carolinas: Pink Anderson und Floyd Council. Barrett setzte die Vornamen zusammen. Seine Band hieß fortan Pink Floyd.\n\nDer echte Floyd gehörte nach Chapel Hill in North Carolina. Als Junge spielte er mit den Brüdern Leo und Thomas Strowd auf der Straße, für Studenten, die Tanzmusik wollten. Am Wochenende ging es nach Durham in die Tabaklager, wo die Bauern Bargeld in der Tasche hatten und der Blues von der Leine durfte. Dort lernte er Blind Boy Fuller kennen.\n\nIm Januar 1937 hörte ihn der Talentsucher J.B. Long auf der Straße und nahm ihn mit nach New York. Floyd spielte die zweite Gitarre für Fuller und durfte auch eigene Songs singen. In elf Monaten kamen 27 Aufnahmen zusammen, acht davon seine eigenen. Zwei sind verschollen. Sechs kann man heute hören, und „Runaway Man Blues“ zeigt, wie leicht und sicher er spielte. Auf dem Etikett stand oft nur „Blind Boy Fuller's Buddy“.\n\nDann war es vorbei. Floyd fuhr Fernlastwagen, ernährte die Familie in Sanford und spielte, wenn er frei hatte. Ein Schlaganfall Ende der 1960er nahm ihm die Singstimme. Er starb im Mai 1976. Im selben Jahr saßen vier Engländer im Studio und machten eine Platte namens Animals. Sein Sohn sagte über ihn, er habe mit der Gitarre einfach Köpfchen gehabt.",
+  "influence_de": "Als Gitarrist trug er Blind Boy Fuller auf einigen der besten Piedmont-Platten der 1930er. Als Name ist er jedes Mal dabei, wenn jemand Pink Floyd auflegt.",
+  "seo_title_de": "Floyd Council: der Bluesmann hinter dem Namen Pink Floyd",
+  "seo_description_de": "Syd Barrett fand seinen Namen 1965 auf einer Plattenhülle. Floyd Council (1911–1976) aus Chapel Hill, sein Partner Blind Boy Fuller und die sechs Songs.",
+  "short_pl": "Sześć utworów na płytach, a jednak jego imię widnieje na milionach z nich.",
+  "biography_pl": "Wymawiałeś jego imię tysiąc razy, nie wiedząc o tym. W 1965 roku młody Anglik Syd Barrett przeglądał swoje płyty. Na okładce albumu Blind Boy Fullera wymieniono dwóch innych gitarzystów z obu Karolin: Pinka Andersona i Floyda Councila. Barrett połączył ich imiona. Jego zespół nazwał się Pink Floyd.\n\nPrawdziwy Floyd był z Chapel Hill w Karolinie Północnej. Jako chłopak grał na ulicy z braćmi Leo i Thomasem Strowdami, dla studentów, którzy chcieli tańczyć. W weekendy jechało się do Durham, do składów tytoniu, gdzie farmerzy mieli gotówkę w kieszeni, a bluesa można było spuścić ze smyczy. Tam poznał Blind Boy Fullera.\n\nW styczniu 1937 roku łowca talentów J.B. Long usłyszał go na ulicy i zabrał do Nowego Jorku. Floyd grał na drugiej gitarze u Fullera i mógł też zaśpiewać własne utwory. W jedenaście miesięcy powstało 27 nagrań, w tym osiem jego własnych. Dwa zaginęły. Sześć możesz dziś usłyszeć, a „Runaway Man Blues” pokazuje, jak lekko i pewnie grał. Na etykiecie bywało tylko „Blind Boy Fuller's Buddy”.\n\nI to był koniec. Floyd jeździł ciężarówką w długie trasy, utrzymywał rodzinę w Sanford i grał, gdy miał wolne. Udar pod koniec lat 60. odebrał mu głos. Zmarł w maju 1976 roku. W tym samym roku czterech Anglików siedziało w studiu nad płytą Animals. Syn zapamiętał go po prostu: miał smykałkę do gitary.",
+  "influence_pl": "Jako gitarzysta wspierał Blind Boy Fullera na jednych z najlepszych płyt Piedmont lat 30. Jako imię jest obecny za każdym razem, gdy ktoś włącza Pink Floyd.",
+  "seo_title_pl": "Floyd Council: bluesman, od którego nazwano Pink Floyd",
+  "seo_description_pl": "Syd Barrett znalazł jego imię na okładce płyty w 1965 roku. Floyd Council (1911–1976) z Chapel Hill, Blind Boy Fuller i sześć ocalałych utworów.",
+  "signature_songs": [
+    "Runaway Man Blues",
+    "I'm Grievin' and I'm Worryin'",
+    "I Don't Want No Hungry Woman",
+    "Working Man Blues",
+    "Poor and Ain't Got a Dime"
+  ],
+  "signature_songs_i18n": {
+    "no": [
+      "Runaway Man Blues",
+      "I'm Grievin' and I'm Worryin'",
+      "I Don't Want No Hungry Woman",
+      "Working Man Blues",
+      "Poor and Ain't Got a Dime"
+    ],
+    "en": [
+      "Runaway Man Blues",
+      "I'm Grievin' and I'm Worryin'",
+      "I Don't Want No Hungry Woman",
+      "Working Man Blues",
+      "Poor and Ain't Got a Dime"
+    ],
+    "sv": [
+      "Runaway Man Blues",
+      "I'm Grievin' and I'm Worryin'",
+      "I Don't Want No Hungry Woman",
+      "Working Man Blues",
+      "Poor and Ain't Got a Dime"
+    ],
+    "de": [
+      "Runaway Man Blues",
+      "I'm Grievin' and I'm Worryin'",
+      "I Don't Want No Hungry Woman",
+      "Working Man Blues",
+      "Poor and Ain't Got a Dime"
+    ],
+    "pl": [
+      "Runaway Man Blues",
+      "I'm Grievin' and I'm Worryin'",
+      "I Don't Want No Hungry Woman",
+      "Working Man Blues",
+      "Poor and Ain't Got a Dime"
+    ]
+  },
+  "influences_i18n": {
+    "no": [
+      "Blind Boy Fuller",
+      "Thomas Strowd"
+    ],
+    "en": [
+      "Blind Boy Fuller",
+      "Thomas Strowd"
+    ],
+    "sv": [
+      "Blind Boy Fuller",
+      "Thomas Strowd"
+    ],
+    "de": [
+      "Blind Boy Fuller",
+      "Thomas Strowd"
+    ],
+    "pl": [
+      "Blind Boy Fuller",
+      "Thomas Strowd"
+    ]
+  },
+  "formative_i18n": {
+    "no": [
+      "1930: Møter Willie Trice på fest og slipper inn i bluesmiljøet i Durham.",
+      "1937: Tre turer til New York, 27 innspillinger, åtte av dem hans egne.",
+      "1965: Syd Barrett leser navnet hans og gir det til Pink Floyd.",
+      "1970: Peter Lowry gjør et siste opptak, men sykdommen har tatt stemmen."
+    ],
+    "en": [
+      "1930: Meets Willie Trice at a party and finds his way into the Durham blues scene.",
+      "1937: Three trips to New York, 27 recordings, eight of them his own.",
+      "1965: Syd Barrett reads his name and gives it to Pink Floyd.",
+      "1970: Peter Lowry makes a last recording, but illness has taken the voice."
+    ],
+    "sv": [
+      "1930: Träffar Willie Trice på en fest och kommer in i bluesmiljön i Durham.",
+      "1937: Tre resor till New York, 27 inspelningar, åtta av dem hans egna.",
+      "1965: Syd Barrett läser hans namn och ger det till Pink Floyd.",
+      "1970: Peter Lowry gör en sista inspelning, men sjukdomen har tagit rösten."
+    ],
+    "de": [
+      "1930: Lernt auf einer Party Willie Trice kennen und findet in die Bluesszene von Durham.",
+      "1937: Drei Fahrten nach New York, 27 Aufnahmen, acht davon eigene.",
+      "1965: Syd Barrett liest seinen Namen und gibt ihn Pink Floyd.",
+      "1970: Peter Lowry macht eine letzte Aufnahme, doch die Krankheit hat die Stimme genommen."
+    ],
+    "pl": [
+      "1930: Poznaje na zabawie Williego Trice’a i trafia do bluesowego środowiska Durham.",
+      "1937: Trzy wyjazdy do Nowego Jorku, 27 nagrań, w tym osiem własnych.",
+      "1965: Syd Barrett czyta jego imię i daje je zespołowi Pink Floyd.",
+      "1970: Peter Lowry robi ostatnie nagrania, ale choroba zabrała już głos."
+    ]
+  },
+  "anecdotes_i18n": {
+    "no": [
+      "Plateselskapet ga ham tilnavn som «Dipper Boy» og «The Devil's Daddy-in-Law». Trolig fant de på begge selv.",
+      "I folketellinga fra 1940 står han som skolevaktmester. Husleia var ti dollar i måneden.",
+      "Både Floyd og Pink Anderson levde da bandet ble døpt. De to var aldri kolleger, bare naboer på et platecover."
+    ],
+    "en": [
+      "The record company billed him as \"Dipper Boy\" and \"The Devil's Daddy-in-Law\". They probably made both up.",
+      "The 1940 census lists him as a school janitor. The rent was ten dollars a month.",
+      "Floyd and Pink Anderson were both alive when the band got its name. They were never partners, just neighbours on a record sleeve."
+    ],
+    "sv": [
+      "Skivbolaget kallade honom \"Dipper Boy\" och \"The Devil's Daddy-in-Law\". Troligen hittade de på båda själva.",
+      "I folkräkningen 1940 står han som skolvaktmästare. Hyran var tio dollar i månaden.",
+      "Både Floyd och Pink Anderson levde när bandet fick sitt namn. De var aldrig kollegor, bara grannar på ett skivomslag."
+    ],
+    "de": [
+      "Die Plattenfirma nannte ihn „Dipper Boy“ und „The Devil's Daddy-in-Law“. Wahrscheinlich hat sie beides erfunden.",
+      "Die Volkszählung von 1940 führt ihn als Schulhausmeister. Die Miete betrug zehn Dollar im Monat.",
+      "Floyd und Pink Anderson lebten beide noch, als die Band ihren Namen bekam. Partner waren sie nie, nur Nachbarn auf einer Plattenhülle."
+    ],
+    "pl": [
+      "Wytwórnia reklamowała go jako „Dipper Boy” i „The Devil's Daddy-in-Law”. Oba przydomki pewnie sama wymyśliła.",
+      "W spisie z 1940 roku figuruje jako woźny szkolny. Czynsz wynosił dziesięć dolarów miesięcznie.",
+      "Gdy zespół dostał nazwę, Floyd i Pink Anderson obaj jeszcze żyli. Nigdy nie grali razem, sąsiadowali tylko na okładce płyty."
+    ]
+  },
+  "collaborators_i18n": {
+    "no": [
+      {
+        "name": "Blind Boy Fuller",
+        "note": "Floyd spilte andregitar på platene hans i 1937."
+      },
+      {
+        "name": "Leo Strowd",
+        "note": "Gatemusikant sammen med Floyd i The Chapel Hillbillies."
+      },
+      {
+        "name": "Thomas Strowd",
+        "note": "Lærte ham mye av gitarspillet."
+      }
+    ],
+    "en": [
+      {
+        "name": "Blind Boy Fuller",
+        "note": "Floyd played second guitar on his 1937 records."
+      },
+      {
+        "name": "Leo Strowd",
+        "note": "Played the streets with Floyd in the Chapel Hillbillies."
+      },
+      {
+        "name": "Thomas Strowd",
+        "note": "Taught him much of his guitar playing."
+      }
+    ],
+    "sv": [
+      {
+        "name": "Blind Boy Fuller",
+        "note": "Floyd spelade andragitarr på hans skivor 1937."
+      },
+      {
+        "name": "Leo Strowd",
+        "note": "Spelade på gatan med Floyd i The Chapel Hillbillies."
+      },
+      {
+        "name": "Thomas Strowd",
+        "note": "Lärde honom mycket av gitarrspelet."
+      }
+    ],
+    "de": [
+      {
+        "name": "Blind Boy Fuller",
+        "note": "Floyd spielte die zweite Gitarre auf seinen Platten von 1937."
+      },
+      {
+        "name": "Leo Strowd",
+        "note": "Spielte mit Floyd als The Chapel Hillbillies auf der Straße."
+      },
+      {
+        "name": "Thomas Strowd",
+        "note": "Brachte ihm viel vom Gitarrenspiel bei."
+      }
+    ],
+    "pl": [
+      {
+        "name": "Blind Boy Fuller",
+        "note": "Floyd grał na drugiej gitarze na jego płytach z 1937 roku."
+      },
+      {
+        "name": "Leo Strowd",
+        "note": "Grał z Floydem na ulicy w The Chapel Hillbillies."
+      },
+      {
+        "name": "Thomas Strowd",
+        "note": "Nauczył go wiele z gry na gitarze."
+      }
+    ]
+  },
+  "family_i18n": {
+    "no": [
+      {
+        "relation": "Kone",
+        "name": "Pearl Farrington",
+        "note": "Gift med Floyd til hun døde i 1970."
+      }
+    ],
+    "en": [
+      {
+        "relation": "Wife",
+        "name": "Pearl Farrington",
+        "note": "Married to Floyd until she died in 1970."
+      }
+    ],
+    "sv": [
+      {
+        "relation": "Hustru",
+        "name": "Pearl Farrington",
+        "note": "Gift med Floyd tills hon dog 1970."
+      }
+    ],
+    "de": [
+      {
+        "relation": "Ehefrau",
+        "name": "Pearl Farrington",
+        "note": "Bis zu ihrem Tod 1970 mit Floyd verheiratet."
+      }
+    ],
+    "pl": [
+      {
+        "relation": "Żona",
+        "name": "Pearl Farrington",
+        "note": "Żona Floyda aż do śmierci w 1970 roku."
+      }
+    ]
+  },
+  "instruments_i18n": {
+    "no": [
+      {
+        "category": "Gitar",
+        "name": "Akustisk gitar",
+        "note": "Lett og stødig fingerspill, like godt bak en sanger som alene."
+      }
+    ],
+    "en": [
+      {
+        "category": "Guitar",
+        "name": "Acoustic guitar",
+        "note": "Light, steady fingerpicking, as good behind a singer as alone."
+      }
+    ],
+    "sv": [
+      {
+        "category": "Gitarr",
+        "name": "Akustisk gitarr",
+        "note": "Lätt och stadigt fingerspel, lika bra bakom en sångare som ensam."
+      }
+    ],
+    "de": [
+      {
+        "category": "Gitarre",
+        "name": "Akustische Gitarre",
+        "note": "Leichtes, sicheres Fingerpicking, hinter einem Sänger so gut wie allein."
+      }
+    ],
+    "pl": [
+      {
+        "category": "Gitara",
+        "name": "Gitara akustyczna",
+        "note": "Lekki i pewny fingerpicking, równie dobry za śpiewakiem jak solo."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [],
+    "en": [],
+    "sv": [],
+    "de": [],
+    "pl": []
+  },
+  "discography_i18n": {
+    "no": [
+      {
+        "year": 1937,
+        "title": "Runaway Man Blues / I'm Grievin' and I'm Worryin' (78)",
+        "label": "Vocalion",
+        "notes": "Egne sanger fra året da alt skjedde.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "J.B. Long",
+        "studio": "New York"
+      }
+    ],
+    "en": [
+      {
+        "year": 1937,
+        "title": "Runaway Man Blues / I'm Grievin' and I'm Worryin' (78)",
+        "label": "Vocalion",
+        "notes": "His own songs from the year when everything happened.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "J.B. Long",
+        "studio": "New York"
+      }
+    ],
+    "sv": [
+      {
+        "year": 1937,
+        "title": "Runaway Man Blues / I'm Grievin' and I'm Worryin' (78)",
+        "label": "Vocalion",
+        "notes": "Egna låtar från året då allt hände.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "J.B. Long",
+        "studio": "New York"
+      }
+    ],
+    "de": [
+      {
+        "year": 1937,
+        "title": "Runaway Man Blues / I'm Grievin' and I'm Worryin' (78)",
+        "label": "Vocalion",
+        "notes": "Eigene Songs aus dem Jahr, in dem alles geschah.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "J.B. Long",
+        "studio": "New York"
+      }
+    ],
+    "pl": [
+      {
+        "year": 1937,
+        "title": "Runaway Man Blues / I'm Grievin' and I'm Worryin' (78)",
+        "label": "Vocalion",
+        "notes": "Własne utwory z roku, w którym wszystko się wydarzyło.",
+        "musicians": [],
+        "youtube_id": "",
+        "producer": "J.B. Long",
+        "studio": "New York"
+      }
+    ]
+  },
+  "videos": [],
+  "key_recordings": [],
+  "article_references": [
+    {
+      "title": "Floyd Council, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Floyd_Council"
+    },
+    {
+      "title": "Smart with a Guitar, Oxford American",
+      "url": "https://www.oxfordamerican.org/web-only/smart-with-a-guitar"
+    },
+    {
+      "title": "Floyd Council, From the Vaults",
+      "url": "https://fromthevaults-boppinbob.blogspot.com/2022/09/floyd-council-born-2-september-1911.html"
+    },
+    {
+      "title": "Floyd Council mural, North Carolina Music Trails",
+      "url": "https://music.nc.gov/music-trails/nc-musician-murals-trail/floyd-council"
+    }
+  ],
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Floyd+Council"
+    }
+  ],
+  "related_slugs": [
+    "buddy-moss",
+    "blind-willie-mctell",
+    "mississippi-john-hurt",
+    "lonnie-johnson"
+  ],
+  "_sources": {
+    "death": [
+      "https://en.wikipedia.org/wiki/Floyd_Council",
+      "https://www.oxfordamerican.org/web-only/smart-with-a-guitar"
+    ]
+  }
+}
