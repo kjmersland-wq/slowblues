@@ -2,7 +2,8 @@
  * Photos that are never cropped, and whose credit links to the photographer. Blues
  * Magazine asked that theirs keeps its original composition, and Pete Dovgan's carry a
  * signature that a crop would cut off. Stefano Galli's shows two artists, so a crop could
- * lose one of them. The profile shows the photo whole, and
+ * lose one of them. Kraków Street Band and Onus Blues are group photos the bands sent
+ * for use at an adjusted size, with everyone in the frame. The profile shows the photo whole, and
  * `shareImage` is the whole photo padded to the 1200x630 that social networks would
  * otherwise crop to.
  */
@@ -38,6 +39,16 @@ const TERMS: Record<string, PhotoTerms> = {
     whole: true,
     shareImage: "/images/share/kevin-borich-photo.jpg",
     creditUrl: "https://www.flickr.com/photos/petedov/",
+  },
+  "krakow-street-band": {
+    whole: true,
+    shareImage: "/images/share/krakow-street-band-photo.jpg",
+    creditUrl: "https://krakowstreetband.com/pl/",
+  },
+  "onus-blues": {
+    whole: true,
+    shareImage: "/images/share/onus-blues-photo.jpg",
+    creditUrl: "https://www.facebook.com/onusbluesband/",
   },
 };
 
