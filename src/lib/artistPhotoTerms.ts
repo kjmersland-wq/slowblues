@@ -1,7 +1,8 @@
 /**
  * Photos that are never cropped, and whose credit links to the photographer. Blues
  * Magazine asked that theirs keeps its original composition, and Pete Dovgan's carry a
- * signature that a crop would cut off. The profile shows the photo whole, and
+ * signature that a crop would cut off. Stefano Galli's shows two artists, so a crop could
+ * lose one of them. The profile shows the photo whole, and
  * `shareImage` is the whole photo padded to the 1200x630 that social networks would
  * otherwise crop to.
  */
@@ -17,6 +18,16 @@ const TERMS: Record<string, PhotoTerms> = {
     whole: true,
     shareImage: "/images/share/la-perra-blanco-photo.jpg",
     creditUrl: "https://www.bluesmagazine.nl",
+  },
+  "marco-pandolfi": {
+    whole: true,
+    shareImage: "/images/share/marco-pandolfi-mauro-ferrarese-photo.jpg",
+    creditUrl: "https://www.stefanogalli.me",
+  },
+  "mauro-ferrarese": {
+    whole: true,
+    shareImage: "/images/share/marco-pandolfi-mauro-ferrarese-photo.jpg",
+    creditUrl: "https://www.stefanogalli.me",
   },
   "dave-hole": {
     whole: true,
