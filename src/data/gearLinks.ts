@@ -26,12 +26,13 @@ const STORES: Record<StoreId, Store> = {
 type Listing = { path: string } | { search: string };
 
 export type MakerId =
-  | "boss" | "casio" | "danelectro" | "dunlop" | "epiphone" | "fender" | "gibson" | "gretsch" | "harley-benton" | "hohner" | "lee-oskar"
-  | "ludwig" | "marshall" | "millenium" | "roland" | "seydel" | "shure" | "squier" | "vox" | "yamaha";
+  | "boss" | "casio" | "daddario" | "danelectro" | "dunlop" | "epiphone" | "fender" | "gibson" | "gretsch" | "harley-benton" | "hohner" | "ibanez" | "korg" | "lee-oskar"
+  | "ludwig" | "marshall" | "millenium" | "pro-snake" | "roland" | "seydel" | "shure" | "squier" | "tc-electronic" | "vox" | "yamaha";
 
 /**
  * Shown as €, €€ or €€€. The site never states a price, because it would soon be wrong.
- * Harmonicas, slides and microphones: under 40, 40 to 100, over 100 euros.
+ * Harmonicas, slides, microphones and accessories: under 40, 40 to 100, over 100 euros.
+ * Pedals: under 60, 60 to 150, over 150 euros.
  * Everything else: under 250, 250 to 700, over 700 euros.
  */
 export type PriceTier = 1 | 2 | 3;
@@ -58,6 +59,7 @@ export const GEAR = {
   "harley-benton-te62db": { name: "Harley Benton TE-62DB", maker: "harley-benton", tier: 1, shops: { thomann: { path: "harley_benton_te_62db_car" } } },
   "harley-benton-st62": { name: "Harley Benton ST-62", maker: "harley-benton", tier: 1, shops: { thomann: { path: "harley_benton_hbms60_vw" } } },
   "harley-benton-sc450-p90": { name: "Harley Benton SC-450 P90 Goldtop", maker: "harley-benton", tier: 1, shops: { thomann: { path: "harley_benton_sc_450_p90_gt_classic_series" } } },
+  "harley-benton-hb35plus": { name: "Harley Benton HB-35Plus", maker: "harley-benton", tier: 1, shops: { thomann: { path: "harley_benton_hb_35plus_cherry" } } },
   "squier-cv60-custom-tele": { name: "Squier Classic Vibe '60s Custom Telecaster", maker: "squier", tier: 2, shops: { thomann: { path: "fender_sq_cv_60s_custom_tele_3_sb" } } },
   "squier-cv60-strat": { name: "Squier Classic Vibe '60s Stratocaster", maker: "squier", tier: 2, shops: { thomann: { path: "fender_classic_vibe_60s_strat_lpb" } } },
   "fender-player-ii-tele": { name: "Fender Player II Telecaster", maker: "fender", tier: 3, shops: { thomann: { path: "fender_player_ii_tele_rw_pwt" } } },
@@ -85,6 +87,16 @@ export const GEAR = {
   "vox-cambridge-50": { name: "Vox Cambridge 50", maker: "vox", tier: 2, shops: { thomann: { path: "vox_cambridge_50" } } },
   "vox-ac15-c1": { name: "Vox AC15 C1", maker: "vox", tier: 3, shops: { thomann: { path: "vox_ac15_cc1" } } },
   "vox-ac30-c2": { name: "Vox AC30 C2", maker: "vox", tier: 3, shops: { thomann: { path: "vox_ac30_c2_gitarrencombo" } } },
+  // Pedals
+  "ibanez-ts-mini": { name: "Ibanez TS Mini Tube Screamer", maker: "ibanez", tier: 2, shops: { thomann: { path: "ibanez_ts_mini" } } },
+  "boss-bd2": { name: "Boss BD-2 Blues Driver", maker: "boss", tier: 2, shops: { thomann: { path: "boss_bd2_blues_driver" } } },
+  "tc-hof2-mini": { name: "TC Electronic Hall of Fame 2 Mini", maker: "tc-electronic", tier: 2, shops: { thomann: { path: "tc_electronic_hall_of_fame_2_mini_reverb" } } },
+  // Accessories
+  "korg-pitchclip-2": { name: "Korg Pitchclip 2", maker: "korg", tier: 1, shops: { thomann: { path: "korg_pc_2_pitchclip" } } },
+  "daddario-exl110": { name: "D'Addario EXL110 strings", maker: "daddario", tier: 1, shops: { thomann: { path: "daddario_exl110" } } },
+  "dunlop-tortex-088": { name: "Dunlop Tortex 0.88 mm, 12 picks", maker: "dunlop", tier: 1, shops: { thomann: { path: "dunlop_tortex_standard" } } },
+  "pro-snake-cable-3m": { name: "pro snake guitar cable, 3 m", maker: "pro-snake", tier: 1, shops: { thomann: { path: "pro_snake_tpi_3" } } },
+  "dunlop-trigger-fly": { name: "Dunlop Trigger Fly capo", maker: "dunlop", tier: 1, shops: { thomann: { path: "dunlop_trigger_fly_capo_bk" } } },
   // Harmonicas
   "hohner-special-20-a": { name: "Hohner Special 20 in A", maker: "hohner", tier: 1, shops: { thomann: { path: "hohner_special20classic_adur" } } },
   "hohner-special-20-c": { name: "Hohner Special 20 in C", maker: "hohner", tier: 1, shops: { thomann: { path: "hohner_special_20_classic_cdur_mundharmonika" } } },

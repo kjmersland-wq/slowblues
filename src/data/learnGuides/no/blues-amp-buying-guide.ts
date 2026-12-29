@@ -75,6 +75,26 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "pedals",
+      heading: "Romklang og overdrive: de to pedalene som betyr noe",
+      blocks: [
+        "Slow blues trenger ikke noe pedalbrett. Skal du først kjøpe noe, kjøp disse to, og i denne rekkefølgen.",
+        {
+          list: [
+            "**Romklang** setter tonen inn i et rom. Skru opp til du hører den, og så litt tilbake. Fender Blues Junior, TUBE15 og Katana-forsterkerne har det innebygd. TUBE5 har det ikke, og der passer [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fint: tre knotter og ikke noe batteri, så du trenger strømforsyning.",
+            "**Overdrive** gir tonen et dytt, så den sprekker litt uten at hele gata hører det. Hold gain lavt og nivået høyt, og la forsterkeren gjøre resten.",
+          ],
+        },
+        {
+          gear: [
+            { id: "ibanez-ts-mini", text: "Den klassiske grønne i en liten boks. Stevie Ray Vaughan gjorde Tube Screameren berømt. Den løfter mellomtonen, og det er der gitaren synger. Den trenger strømforsyning." },
+            { id: "boss-bd2", text: "Åpnere og litt røffere. Den følger hånda godt: spill mykt, så blir den ren. Går på 9-volts batteri eller strømforsyning." },
+          ],
+        },
+        "Har du en modelleringsforsterker? Prøv lydene som alt ligger i den, før du bruker penger.",
+      ],
+    },
+    {
       heading: "Munnspill gjennom forsterker",
       blocks: [
         "En liten rørforsterker er en gammel venn av munnspillet. Hold mikrofonen tett i hendene, begynn med lavt volum, og skru ned diskanten. Hyler det, gå et steg unna høyttaleren før du skrur på noe annet.",

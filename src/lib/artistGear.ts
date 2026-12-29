@@ -38,6 +38,10 @@ const EXTRA: Record<string, { brands: BrandId[]; guides?: LearnGuideId[] }> = {
   "luther-allison": { brands: ["gibson"] },
   "joe-bonamassa": { brands: ["gibson"] },
   "vibe-brothers-band": { brands: ["fender"] },
+  "freddie-king": { brands: ["gibson"] },
+  "lightnin-hopkins": { brands: ["gibson"] },
+  "jimmy-reed": { brands: ["hohner"] },
+  "good-time-charlie": { brands: ["hohner"] },
 };
 
 // Brands an instrument note mentions only to say that the artist did not play them.
@@ -51,10 +55,39 @@ const LABEL: Record<ArtistLocale, { withGuide: string; story: string }> = {
   pl: { withGuide: "{brand}: historia i poradnik zakupowy", story: "Historia marki {brand}" },
 };
 
+// Profiles with an empty instrument list, where the text says what is played.
+const PLAYS: Record<string, string> = {
+  "amund-maarud": "Guitar",
+  "big-bill-broonzy": "Acoustic guitar",
+  "blind-willie-johnson": "Slide guitar",
+  "copenhagen-blues-band": "Guitar",
+  "free-band": "Guitar",
+  "hungry-john-bergen-blues-band": "Guitar",
+  "skip-james": "Acoustic guitar",
+};
+
+// When a profile names no make, it still says what is played. Then we link to the guide for that
+// kind of instrument, and claim nothing about which one the artist has.
+function byInstrument(played: string): { guides: LearnGuideId[]; course?: "guitar" } {
+  const guitar = played.replace(/bass[- ]?(guitar|git)/gi, "");
+  if (/\b(slide|bottleneck|lap[- ]?(steel|style))/i.test(guitar)) return { guides: ["resonator-vs-electric-guitar-for-delta-blues"], course: "guitar" };
+  if (/guitar|gitar/i.test(guitar)) {
+    const electric = /electric|elektrisk/i.test(guitar);
+    const acoustic = /acoustic|akustisk|12-string/i.test(guitar);
+    if (acoustic && !electric) return { guides: ["best-blues-guitar-for-beginners"], course: "guitar" };
+    return { guides: ["best-guitars-for-slow-blues-under-500", electric ? "blues-amp-buying-guide" : "best-blues-guitar-for-beginners"], course: "guitar" };
+  }
+  if (/\b(piano|keyboards?|bass|drums?|trommer|kontrabass)\b/i.test(played)) return { guides: ["instruments"] };
+  return { guides: [] };
+}
+
 export type ArtistGearLink = { path: string; label: string };
 
-/** Guides and brand pages for the instruments a profile lists, for the "Blues Sound & Gear" box. */
-export function artistGearLinks(a: ArtistRecord, locale: ArtistLocale): ArtistGearLink[] {
+/**
+ * Guides and brand pages for the instruments a profile lists, for the "Blues Sound & Gear" box.
+ * `documented` is false when the profile only says which kind of instrument is played.
+ */
+export function artistGearLinks(a: ArtistRecord, locale: ArtistLocale): { links: ArtistGearLink[]; documented: boolean } {
   const row = a as unknown as Record<string, unknown>;
   // Every language is read, so that the box says the same in all five.
   const listed = ["instruments", "instruments_en", "instruments_no"].flatMap((field) => (Array.isArray(row[field]) ? (row[field] as Array<InstrumentEntry | string | null>) : []));
@@ -62,14 +95,19 @@ export function artistGearLinks(a: ArtistRecord, locale: ArtistLocale): ArtistGe
   const extra = Object.hasOwn(EXTRA, a.slug) ? EXTRA[a.slug] : undefined;
   const not = Object.hasOwn(NOT, a.slug) ? NOT[a.slug] : [];
   const hits = RULES.filter(({ match, brand }) => (match.test(text) && !not.includes(brand.id)) || extra?.brands.includes(brand.id));
-  const guides = new Set([...(extra?.guides ?? []), ...hits.flatMap((r) => r.guides ?? [])]);
+  const documented = hits.length > 0 || !!extra?.guides;
+  const played = [...listed.map((i) => (typeof i === "string" ? i : [i?.category, i?.name].filter(Boolean).join(" "))), ...(a.instruments_simple ?? []), Object.hasOwn(PLAYS, a.slug) ? PLAYS[a.slug] : ""].join("\n");
+  const kind = documented ? undefined : byInstrument(played);
+  const courses = [...(hits.some((r) => r.course) ? (["harmonica"] as const) : []), ...(kind?.course ? [kind.course] : [])];
+  const guides = new Set([...(extra?.guides ?? []), ...hits.flatMap((r) => r.guides ?? []), ...(kind?.guides ?? [])]);
 
-  return [
+  const links = [
     ...hits.map(({ brand }) => ({
       path: localizedPath(`/learn/gear/${brand.id}`, locale)!,
       label: LABEL[locale][hasGearGuide(brand.id) ? "withGuide" : "story"].replace("{brand}", brand.name),
     })),
-    ...(hits.some((r) => r.course) ? [{ path: "/learn/play/harmonica", label: COURSE_LABEL[locale].harmonica }] : []),
+    ...courses.map((course) => ({ path: `/learn/play/${course}`, label: COURSE_LABEL[locale][course] })),
     ...[...guides].map((id) => ({ path: learnGuidePath(id, locale), label: learnGuideText(id, locale).title })),
   ];
+  return { links, documented };
 }
