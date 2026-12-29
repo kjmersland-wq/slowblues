@@ -75,6 +75,26 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "pedals",
+      heading: "Reverb och overdrive: de två pedalerna som betyder något",
+      blocks: [
+        "Slow blues behöver inget pedalbord. Ska du köpa något alls, köp de här två, och i den här ordningen.",
+        {
+          list: [
+            "**Reverb** ställer tonen i ett rum. Vrid upp tills du hör det, och sedan tillbaka lite. Fender Blues Junior, TUBE15 och Katana-förstärkarna har det inbyggt. TUBE5 har det inte, och där passar [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fint: tre rattar och inget batteri, så du behöver nätadapter.",
+            "**Overdrive** ger tonen en knuff, så att den spricker upp utan att hela gatan hör det. Håll gain lågt och nivån högt, och låt förstärkaren göra resten.",
+          ],
+        },
+        {
+          gear: [
+            { id: "ibanez-ts-mini", text: "Den klassiska gröna i en liten låda. Stevie Ray Vaughan gjorde Tube Screamern berömd. Den lyfter mellanregistret, och det är där gitarren sjunger. Den behöver nätadapter." },
+            { id: "boss-bd2", text: "Öppnare och lite strävare. Den följer handen väl: spela mjukt så blir den ren. Går på 9-voltsbatteri eller nätadapter." },
+          ],
+        },
+        "Har du en modelleringsförstärkare? Prova ljuden som redan finns i den innan du lägger några pengar.",
+      ],
+    },
+    {
       heading: "Munspel genom förstärkare",
       blocks: [
         "En liten rörförstärkare är munspelets gamla vän. Kupa händerna tätt om mikrofonen, börja på låg volym och vrid ner diskanten. Tjuter det, ta ett steg bort från högtalaren innan du rör något annat.",

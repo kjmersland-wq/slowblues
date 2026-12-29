@@ -19,7 +19,22 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
       url: "https://gazette.gibson.com/gear/how-to-dial-in-your-amp-settings-for-humbucking-pickups",
     },
   ],
+  "best-guitars-for-slow-blues-under-500": [
+    { name: "Harley Benton HB-35Plus, Thomann", url: "https://www.thomann.de/intl/harley_benton_hb_35plus_cherry.htm" },
+    { name: "Squier Classic Vibe '60s Stratocaster, Thomann", url: "https://www.thomann.de/intl/fender_classic_vibe_60s_strat_lpb.htm" },
+    { name: "Freddie King's Goldtop and ES-345, Guitar Player", url: "https://guitarplayer.com/players/watch-freddie-king-set-the-gold-standard-in-gibson-paf-humbucker-tone" },
+    { name: "Buddy Guy on his first Stratocaster, Guitar.com", url: "https://www.guitar.com/news/music-news/buddy-guy-first-stratocaster/" },
+    { name: "Albert Collins, Wikipedia", url: "https://en.wikipedia.org/wiki/Albert_Collins" },
+  ],
+  "beginner-blues-gear-checklist": [
+    { name: "How to choose your first electric guitar, Thomann", url: "https://www.thomannmusic.com/blog/learn/how-to-choose-your-first-electric-guitar/" },
+    { name: "D'Addario EXL110, Thomann", url: "https://www.thomann.de/intl/daddario_exl110.htm" },
+    { name: "Dunlop Trigger Fly capo, Thomann", url: "https://www.thomann.de/intl/dunlop_trigger_fly_capo_bk.htm" },
+    { name: "Albert Collins, Wikipedia", url: "https://en.wikipedia.org/wiki/Albert_Collins" },
+  ],
   "blues-amp-buying-guide": [
+    { name: "Stevie Ray Vaughan's guitar tone, Guitar World", url: "https://guitarworld.com/features/how-to-nail-stevie-ray-vaughans-guitar-tone-on-a-budget" },
+    { name: "Boss BD-2 Blues Driver, Thomann", url: "https://www.thomann.de/intl/boss_bd2_blues_driver.htm" },
     {
       name: "Fender Blues Junior IV, Thomann",
       url: "https://www.thomann.de/intl/fender_blues_junior_iv.htm",

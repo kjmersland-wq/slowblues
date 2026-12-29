@@ -151,7 +151,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
   );
 
   const { songs, milestones, discography, instruments, influences, family, collaborators, anecdotes, awards, pressQuotes, videos, sources } = profile;
-  const gearLinks = artistGearLinks(a, locale);
+  const { links: gearLinks, documented: gearDocumented } = artistGearLinks(a, locale);
   const notActive = isNotActive(a);
   const gallery = a.gallery_images.map((p) => resolveArtistImage(p)).filter(Boolean) as string[];
   const youtubeIds = Array.from(new Set([...a.youtube_video_ids, ...videos.map((v) => v.youtube_id)])).filter(Boolean);
@@ -460,7 +460,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
 
             {(gearLinks.length > 0 || similarGear(slug).length > 0) && (
               <SubSection title={ARTIST_GEAR_HEADING[locale]}>
-                <ArtistGear slug={slug} links={gearLinks} locale={locale} similarLabel={t.similarToday} />
+                <ArtistGear slug={slug} links={gearLinks} documented={gearDocumented} locale={locale} similarLabel={t.similarToday} />
               </SubSection>
             )}
 

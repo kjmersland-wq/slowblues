@@ -10,7 +10,9 @@ Sidene inneholder aldri en butikkadresse. De lenker til `/go/<produkt-id>?from=<
 | Tabell, kjøpsguide og FAQ på merkesidene | `src/data/gearGuides/<merke>.ts` |
 | «Lignende i dag» på artistsidene | `src/data/similarGear.ts` |
 | Boksen «Blueslyd og utstyr» på artistsidene | `src/lib/artistGear.ts` |
-| Navn, postadresse og e-post til utgiveren | `src/lib/publisher.ts` |
+| Boksen «Anbefalt utstyr» under leksjonene | `src/data/lessonGear.ts` |
+| Navn og e-post til utgiveren | `src/lib/publisher.ts` |
+| Postadressen til utgiveren | Miljøvariabler i Vercel, se under |
 
 ## Slå på partnerlenker
 
@@ -21,6 +23,19 @@ Alt gjøres i `src/data/affiliateLinks.ts`. Nettverkene prøves ovenfra og ned, 
 - **Land:** `{ NO: "…", DE: "…", default: "…" }`. Landet er der leseren er, ikke språket på siden.
 
 Sjekk vilkårene til nettverket først. Noen forbyr at klikket går via en egen adresse som `/go/`.
+
+## Postadressen
+
+Adressen ligger bare i Vercel, aldri i repoet, for historikken her kan ikke slettes. Legg inn `VITE_PUBLISHER_STREET`, `VITE_PUBLISHER_POSTAL_CODE` og `VITE_PUBLISHER_CITY` for Production, og kjør en ny deploy. Uten gate viser siden bare landet. Alt med `VITE_` er synlig for leserne, så legg aldri hemmeligheter der.
+
+## Hva Thomann krever
+
+Kontrollert 29. desember 2026 mot [Thomanns side](https://www.thomann.co.uk/faq_question_how_do_i_become_a_thomann_affiliate.html), [Clickfire](https://thomann.clickfire.de/) og [partnerreglene](https://intercom.help/clickfire/en/articles/3651013-thomann-affiliate-policy).
+
+- Minst 500 besøk om dagen, eller 5000 følgere i en sosial kanal. Provisjonen er 3,5 % for nettsider, og informasjonskapselen varer i 14 dager.
+- Siden må ha et tydelig impressum.
+- Ikke tillatt: butikklenker i nyhetsbrev, kjøpt annonsering i søk eller sosiale medier, rabattkodesider, prissammenligning og bruk av Thomanns merkenavn i reklame.
+- Tilleggsbonusen «Referrer Bonus» krever at butikken ser hvilken side leseren kom fra. Lenkene våre har `noreferrer`, så den må avklares med Thomann først.
 
 ## Regler som alltid gjelder
 

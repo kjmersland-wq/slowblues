@@ -2,15 +2,21 @@ import type { ArtistLocale } from "@/lib/locale";
 
 /**
  * Publisher details shown in the footer, on the legal pages, /about and
- * /contact, and in the site-wide Organization schema. Change them here.
+ * /contact, and in the site-wide Organization schema. All but the address is changed here.
  */
 export const PUBLISHER = {
   name: "Kjell Mersland",
   editor: "Kjell Mersland",
   email: "support@slow-blues.com",
-  // The postal address German law (Impressum, § 5 DDG) and the Thomann programme ask for.
-  // Everything here is public. While `street` is empty, only the country is shown.
-  address: { street: "", postalCode: "", city: "" },
+  // The postal address German law (Impressum, § 5 DDG) and the Thomann programme ask for. It is
+  // shown to everyone on the site, but it is never written here, because this repository keeps its
+  // history. It comes from the environment variables in Vercel, see docs/AFFILIATE.md. While the
+  // street is missing, only the country is shown.
+  address: {
+    street: (import.meta.env.VITE_PUBLISHER_STREET ?? "").trim(),
+    postalCode: (import.meta.env.VITE_PUBLISHER_POSTAL_CODE ?? "").trim(),
+    city: (import.meta.env.VITE_PUBLISHER_CITY ?? "").trim(),
+  },
   /** VAT number (USt-IdNr. / NIP), if there is one. */
   vatId: "",
   countryCode: "PL",

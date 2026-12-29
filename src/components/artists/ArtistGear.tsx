@@ -23,14 +23,23 @@ const INTRO: Record<ArtistLocale, string> = {
   pl: "Chcesz zbliżyć się do tego brzmienia? Zacznij tutaj.",
 };
 
+/** For profiles that say which instrument is played, but not which make. */
+const INTRO_KIND: Record<ArtistLocale, string> = {
+  en: "Want to play the same kind of instrument? Start here.",
+  no: "Vil du spille samme type instrument? Begynn her.",
+  sv: "Vill du spela samma sorts instrument? Börja här.",
+  de: "Willst du dieselbe Art Instrument spielen? Fang hier an.",
+  pl: "Chcesz grać na takim samym instrumencie? Zacznij tutaj.",
+};
+
 /** Links from a profile to our own pages about the gear, and to similar new models in the shop. */
-export function ArtistGear({ slug, links, locale, similarLabel }: { slug: string; links: ArtistGearLink[]; locale: ArtistLocale; similarLabel: string }) {
+export function ArtistGear({ slug, links, documented, locale, similarLabel }: { slug: string; links: ArtistGearLink[]; documented: boolean; locale: ArtistLocale; similarLabel: string }) {
   const similar = similarGear(slug);
   return (
     <div className="rounded-xl border border-border bg-card/40 p-5">
       {links.length > 0 && (
         <>
-          <p className="mb-3 text-sm text-muted-foreground">{INTRO[locale]}</p>
+          <p className="mb-3 text-sm text-muted-foreground">{(documented ? INTRO : INTRO_KIND)[locale]}</p>
           <ul className="flex flex-wrap gap-2 text-sm">
             {links.map(({ path, label }) => (
               <li key={path}>

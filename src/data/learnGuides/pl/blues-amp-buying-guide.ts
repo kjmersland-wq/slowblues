@@ -75,6 +75,26 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "pedals",
+      heading: "Pogłos i overdrive: dwa efekty, które naprawdę coś dają",
+      blocks: [
+        "Slow blues nie potrzebuje pedalboardu. Jeśli już coś kupujesz, kup te dwa, i to w tej kolejności.",
+        {
+          list: [
+            "**Pogłos** stawia dźwięk w pokoju. Odkręć, aż go usłyszysz, a potem trochę cofnij. Fender Blues Junior, TUBE15 i wzmacniacze Katana mają go w środku. TUBE5 nie ma i tam dobrze pasuje [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini): trzy gałki i żadnej baterii, więc potrzebny jest zasilacz.",
+            "**Overdrive** popycha dźwięk, żeby zaczął pękać, zanim usłyszy go cała ulica. Trzymaj gain nisko, a level wysoko, i resztę zostaw wzmacniaczowi.",
+          ],
+        },
+        {
+          gear: [
+            { id: "ibanez-ts-mini", text: "Zielony klasyk w małym pudełku. Tube Screamer stał się sławny dzięki Steviemu Rayowi Vaughanowi. Podbija środek, a tam gitara śpiewa. Potrzebuje zasilacza." },
+            { id: "boss-bd2", text: "Bardziej otwarty i trochę szorstki. Dobrze słucha ręki: zagraj delikatnie, a się oczyści. Działa na baterię 9 V albo z zasilaczem." },
+          ],
+        },
+        "Masz wzmacniacz modelujący? Najpierw wypróbuj brzmienia, które już w nim są, a dopiero potem wydawaj pieniądze.",
+      ],
+    },
+    {
       heading: "Harmonijka przez wzmacniacz",
       blocks: [
         "Mały wzmacniacz lampowy to stary przyjaciel harmonijki. Obejmij mikrofon szczelnie dłońmi, zacznij cicho i skręć wysokie tony. Jeśli piszczy, najpierw odejdź krok od głośnika, a dopiero potem ruszaj gałki.",

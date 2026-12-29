@@ -75,6 +75,26 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "pedals",
+      heading: "Hall und Overdrive: die zwei Pedale, auf die es ankommt",
+      blocks: [
+        "Slow Blues braucht kein Pedalboard. Wenn du überhaupt etwas kaufst, dann diese zwei, und in dieser Reihenfolge.",
+        {
+          list: [
+            "**Hall** stellt den Ton in einen Raum. Dreh auf, bis du ihn hörst, und dann ein Stück zurück. Fender Blues Junior, TUBE15 und die Katana-Verstärker haben ihn eingebaut. Der TUBE5 hat keinen, und dort passt der [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) gut: drei Regler und keine Batterie, du brauchst also ein Netzteil.",
+            "**Overdrive** gibt dem Ton einen Schubs, damit er aufbricht, ohne dass die ganze Straße mithört. Halt Gain niedrig und Level hoch, und lass den Verstärker den Rest machen.",
+          ],
+        },
+        {
+          gear: [
+            { id: "ibanez-ts-mini", text: "Der grüne Klassiker im kleinen Gehäuse. Stevie Ray Vaughan hat den Tube Screamer berühmt gemacht. Er hebt die Mitten an, und dort singt die Gitarre. Er braucht ein Netzteil." },
+            { id: "boss-bd2", text: "Offener und etwas rauer. Er folgt deiner Hand: Spiel sanft, und er wird sauber. Läuft mit 9-Volt-Batterie oder Netzteil." },
+          ],
+        },
+        "Du hast einen Modeling-Verstärker? Dann probier erst die Sounds, die schon drin sind, bevor du Geld ausgibst.",
+      ],
+    },
+    {
       heading: "Harp über den Verstärker",
       blocks: [
         "Ein kleiner Röhrenverstärker ist ein alter Freund der Harp. Umschließ das Mikrofon fest mit den Händen, fang leise an und dreh die Höhen zurück. Wenn es pfeift, geh erst einen Schritt vom Lautsprecher weg, bevor du an etwas anderem drehst.",
