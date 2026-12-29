@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
 import { parseJsonColumn } from "@/integrations/d1/client";
 import { REVIEW_LANGUAGE_COLUMNS } from "@/lib/reviewLocales";
+import { withReviewTranslations } from "@/lib/reviewTranslations.server";
 
 const LIST_COLUMNS =
   "id,slug,artist_slug,artist_name,album_title,release_year,label,blues_style,cover_image,title_en,title_no,title_sv,title_de,verdict_en,verdict_no,verdict_sv,verdict_de,score_songwriting,score_instrumentation,score_production,total_score,published_at";
@@ -11,7 +12,7 @@ export const fetchPublishedReviews = createServerFn({ method: "GET" }).handler(a
   const { results } = await db
     .prepare(`SELECT ${LIST_COLUMNS},${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY published_at DESC LIMIT 100`)
     .all<Record<string, any>>();
-  return results ?? [];
+  return (results ?? []).map(withReviewTranslations);
 });
 
 export const fetchPublishedReviewBySlug = createServerFn({ method: "GET" })
@@ -23,7 +24,7 @@ export const fetchPublishedReviewBySlug = createServerFn({ method: "GET" })
       .bind(data.slug)
       .first<Record<string, any>>();
     if (!row) return null;
-    return { ...row, tracks: parseJsonColumn(row.tracks, []) };
+    return { ...withReviewTranslations(row), tracks: parseJsonColumn(row.tracks, []) };
   });
 
 export type HomeReview = {
@@ -48,7 +49,7 @@ export const fetchLatestReviews = createServerFn({ method: "GET" }).handler(asyn
         `SELECT slug,artist_name,album_title,title_en,title_no,title_sv,title_de,total_score,${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY published_at DESC LIMIT 3`,
       )
       .all<HomeReview>();
-    return results;
+    return results.map(withReviewTranslations);
   } catch (e) {
     console.error("fetchLatestReviews failed", e);
     return [];

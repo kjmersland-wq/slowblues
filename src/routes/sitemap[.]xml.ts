@@ -5,6 +5,7 @@ import { getDB } from "@/integrations/d1/client";
 import { SUPPORTED_LOCALES, advertisePath, artistDetailPath, artistsListPath, localizedPath, type ArtistLocale } from "@/lib/locale";
 import { PAGE_SEO } from "@/lib/pageSeo";
 import { REVIEW_LANGUAGE_COLUMNS, reviewLocales } from "@/lib/reviewLocales";
+import { withReviewTranslations } from "@/lib/reviewTranslations.server";
 import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
@@ -207,7 +208,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         for (const r of reviews ?? []) {
           if (!r.slug) continue;
           const lastmod = r.updated_at ? new Date(r.updated_at).toISOString().slice(0, 10) : undefined;
-          const locales = reviewLocales(r);
+          const locales = reviewLocales(withReviewTranslations(r));
           for (const loc of locales) {
             urls.push(
               buildUrl({
