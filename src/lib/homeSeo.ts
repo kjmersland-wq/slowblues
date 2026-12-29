@@ -7,27 +7,27 @@ const HOME_SEO: Record<ArtistLocale, { title: (n: string) => string; description
   en: {
     title: (n) => `SlowBlues — The Blues Encyclopedia: ${n}Artists, History & Reviews`,
     description:
-      "From the Delta porch to Chicago electric — artist stories, blues history, reviews and the living scene. An independent blues archive with no display ads in the articles.",
+      "From the Delta porch to electric Chicago: artist stories, blues history, guides, album reviews and concerts. An independent blues archive.",
   },
   no: {
     title: (n) => `SlowBlues — Bluesleksikonet: ${n}artister, historie og anmeldelser`,
     description:
-      "Fra verandaen i deltaet til det elektriske Chicago — artisthistorier, blueshistorie, anmeldelser og scenen i dag. Et uavhengig bluesarkiv uten displayannonser i artiklene.",
+      "Fra verandaen i deltaet til det elektriske Chicago: artisthistorier, blueshistorie, guider, anmeldelser og konserter. Et uavhengig bluesarkiv.",
   },
   sv: {
     title: (n) => `SlowBlues — Blueslexikonet: ${n}artister, historia och recensioner`,
     description:
-      "Från verandan i deltat till det elektriska Chicago — artisthistorier, blueshistoria, recensioner och dagens scen. Ett oberoende bluesarkiv utan displayannonser i artiklarna.",
+      "Från verandan i deltat till det elektriska Chicago: artisthistorier, blueshistoria, guider, recensioner och konserter. Ett oberoende bluesarkiv.",
   },
   de: {
     title: (n) => `SlowBlues — Die Blues-Enzyklopädie: ${n}Künstler, Geschichte & Rezensionen`,
     description:
-      "Von der Veranda im Delta bis zum elektrischen Chicago — Künstlerporträts, Bluesgeschichte, Rezensionen und die Szene von heute. Ein unabhängiges Blues-Archiv ohne Display-Werbung in den Artikeln.",
+      "Von der Veranda im Delta bis ins elektrische Chicago: Künstlerporträts, Bluesgeschichte, Ratgeber, Rezensionen und Konzerte. Ein unabhängiges Archiv.",
   },
   pl: {
     title: (n) => `SlowBlues — Encyklopedia bluesa: ${n}artystów, historia i recenzje`,
     description:
-      "Od werandy w Delcie po elektryczne Chicago — sylwetki artystów, historia bluesa, recenzje i dzisiejsza scena. Niezależne archiwum bluesa bez reklam displayowych w artykułach.",
+      "Od werandy w Delcie po elektryczne Chicago: sylwetki artystów, historia bluesa, poradniki, recenzje i koncerty. Niezależne archiwum bluesa.",
   },
 };
 

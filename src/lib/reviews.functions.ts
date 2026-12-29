@@ -25,3 +25,32 @@ export const fetchPublishedReviewBySlug = createServerFn({ method: "GET" })
     if (!row) return null;
     return { ...row, tracks: parseJsonColumn(row.tracks, []) };
   });
+
+export type HomeReview = {
+  slug: string;
+  artist_name: string;
+  album_title: string;
+  title_en: string | null;
+  title_no: string | null;
+  title_sv: string | null;
+  title_de: string | null;
+  total_score: number | null;
+  has_no: number;
+  has_sv: number;
+  has_de: number;
+};
+
+/** The three newest reviews for the front page. An error leaves them out, it does not stop the page. */
+export const fetchLatestReviews = createServerFn({ method: "GET" }).handler(async (): Promise<HomeReview[]> => {
+  try {
+    const { results } = await getDB()
+      .prepare(
+        `SELECT slug,artist_name,album_title,title_en,title_no,title_sv,title_de,total_score,${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY published_at DESC LIMIT 3`,
+      )
+      .all<HomeReview>();
+    return results;
+  } catch (e) {
+    console.error("fetchLatestReviews failed", e);
+    return [];
+  }
+});

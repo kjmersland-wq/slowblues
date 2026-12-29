@@ -108,6 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": "https://www.slow-blues.com/#organization",
               name: "SlowBlues",
               url: "https://www.slow-blues.com",
+              logo: "https://www.slow-blues.com/icons/icon-512.png",
               founder: { "@id": "https://www.slow-blues.com/#publisher" },
               address: publisherPostalAddress(),
               contactPoint: {
