@@ -8,7 +8,7 @@ Nye konserter legges i `listings.tsv` (én per linje, tabulator mellom kolonnene
 4. Kolonner: dato, klokkeslett, sluttdato, type (tom, `jam` eller `festival`), tittel, artist, artist-slug (bare når profilen finnes på siden), arrangør, sted, by, land på engelsk, billettlenke, status (`free`, `sold_out`, `door`, `cancelled` eller tom), kildelenke.
 5. Rette eller avlyse: legg inn en linje med samme artist, arrangør/sted og dato. Den erstatter det som står i databasen. `cancelled` fjerner konserten. Flyttet dato: avlys den gamle og legg inn den nye.
 6. Nye steder: legg gateadressen i `src/data/venueAddresses.ts` når den er bekreftet. Uten adresse søker kartlenken på stedsnavnet.
-   Gode kilder: bluesireland.com/events (tre sider), swissblues.ch/de/agenda, mariansjazzroom.ch, bluesconvention.com, viennabluesspring.org, konzertefinder.de/genre/blues, mvp.de, datathistle.com.
+   Gode kilder: bluesireland.com/events (tre sider), swissblues.ch/de/agenda, mariansjazzroom.ch, bluesconvention.com, viennabluesspring.org, konzertefinder.de/genre/blues, mvp.de, datathistle.com, bluesinmunich.de, vischersbluesjam.de, jensidrums.de, alcook.at, amuzzme.at/en/vienna/blues, brumbluesgigs.co.uk/whatson, bluesnews.fi, blakaktus.com, bluesnews.dk/koncertkalender, bluesnews.no/konserter/konserter-nbu.
 7. Kjør `python3 scripts/concerts_json.py`, `npx tsc --noEmit` og `npx vite build`.
 
 `nordic.tsv` og `uk-de-pl.tsv` er de første listene, som ligger i databasen.
