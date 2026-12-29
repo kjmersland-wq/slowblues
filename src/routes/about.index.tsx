@@ -30,7 +30,7 @@ export const Route = createFileRoute("/about/")({
     const n = loaderData?.artistCount ? `${loaderData.artistCount}+ ` : "";
     return {
     meta: [
-      { title: "About SlowBlues — A Blues Archive from Norway" },
+      { title: "About SlowBlues — An Independent Blues Archive" },
       { name: "description", content: `Slow-Blues.com is an editorial archive of the blues: ${n}artist profiles, reviews and history. Published and edited by Kjell Mersland.` },
       { property: "og:title", content: "About SlowBlues" },
       { property: "og:description", content: `An editorial blues archive published by Kjell Mersland: ${n}artist profiles, reviews and history.` },
@@ -53,11 +53,11 @@ function AboutPage() {
         eyebrow={tr(lang, { no: "Om oss", en: "About us", sv: "Om oss", de: "Über uns", pl: "O nas" })}
         title={t.footer.aboutLink}
         lead={tr(lang, {
-          no: "Et redaksjonelt arkiv som feirer bluesens langsomme, sjelfulle røtter — fra Mississippi-deltaet til dagens nordiske scene.",
-          en: "An editorial archive celebrating the slow, soulful roots of the blues — from the Mississippi Delta to today's Nordic scene.",
-          sv: "Ett redaktionellt arkiv som firar bluesens långsamma, själfulla rötter — från Mississippideltat till dagens nordiska scen.",
-          de: "Ein redaktionelles Archiv, das die langsamen, seelenvollen Wurzeln des Blues feiert — vom Mississippi-Delta bis zur heutigen nordischen Szene.",
-          pl: "Redakcyjne archiwum celebrujące powolne, pełne duszy korzenie bluesa — od delty Missisipi po dzisiejszą scenę nordycką.",
+          no: "Et redaksjonelt arkiv som feirer bluesens langsomme, sjelfulle røtter — fra Mississippi-deltaet til dagens scene over hele verden.",
+          en: "An editorial archive celebrating the slow, soulful roots of the blues — from the Mississippi Delta to today's scene around the world.",
+          sv: "Ett redaktionellt arkiv som firar bluesens långsamma, själfulla rötter — från Mississippideltat till dagens scen över hela världen.",
+          de: "Ein redaktionelles Archiv, das die langsamen, seelenvollen Wurzeln des Blues feiert — vom Mississippi-Delta bis zur heutigen Szene in aller Welt.",
+          pl: "Redakcyjne archiwum celebrujące powolne, pełne duszy korzenie bluesa — od delty Missisipi po dzisiejszą scenę na całym świecie.",
         })}
       />
       <HomeFilmSection compact />
@@ -66,11 +66,11 @@ function AboutPage() {
           <h2 className="font-display text-2xl text-gold mb-3">{tr(lang, { no: "Hva vi gjør", en: "What we do", sv: "Vad vi gör", de: "Was wir tun", pl: "Co robimy" })}</h2>
           <p>
             {tr(lang, {
-              no: `Slow-Blues.com er min samling av alt jeg er glad i med bluesen: over ${n} artister, festivaler, et verdenskart, radio, anmeldelser og historier — med kilder, så du kan grave videre selv.${fundedBy.no}`,
-              en: `Slow-Blues.com is my collection of everything I love about the blues: over ${n} artists, festivals, a world map, radio, reviews and stories — with sources, so you can keep digging yourself.${fundedBy.en}`,
-              sv: `Slow-Blues.com är min samling av allt jag älskar med bluesen: över ${n} artister, festivaler, en världskarta, radio, recensioner och berättelser — med källor, så att du kan gräva vidare själv.${fundedBy.sv}`,
-              de: `Slow-Blues.com ist meine Sammlung von allem, was ich am Blues liebe: über ${n} Künstler, Festivals, eine Weltkarte, Radio, Rezensionen und Geschichten — mit Quellen, damit du selbst weitergraben kannst.${fundedBy.de}`,
-              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ponad ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, możesz więc kopać dalej na własną rękę.${fundedBy.pl}`,
+              no: `Slow-Blues.com er min samling av alt jeg er glad i med bluesen: ${n} artister, festivaler, et verdenskart, radio, anmeldelser og historier — med kilder, så du kan grave videre selv.${fundedBy.no}`,
+              en: `Slow-Blues.com is my collection of everything I love about the blues: ${n} artists, festivals, a world map, radio, reviews and stories — with sources, so you can keep digging yourself.${fundedBy.en}`,
+              sv: `Slow-Blues.com är min samling av allt jag älskar med bluesen: ${n} artister, festivaler, en världskarta, radio, recensioner och berättelser — med källor, så att du kan gräva vidare själv.${fundedBy.sv}`,
+              de: `Slow-Blues.com ist meine Sammlung von allem, was ich am Blues liebe: ${n} Künstler, Festivals, eine Weltkarte, Radio, Rezensionen und Geschichten — mit Quellen, damit du selbst weitergraben kannst.${fundedBy.de}`,
+              pl: `Slow-Blues.com to moja kolekcja wszystkiego, co kocham w bluesie: ${n} artystów, festiwale, mapa świata, radio, recenzje i opowieści — ze źródłami, możesz więc kopać dalej na własną rękę.${fundedBy.pl}`,
             })}
           </p>
         </div>

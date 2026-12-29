@@ -25,11 +25,11 @@ export function SupportPage() {
 
   async function handleShare() {
     const shareText = tr(lang, {
-      no: "Uavhengig blueskultur — 236+ artistprofiler, anmeldelser og mer.",
-      en: "Independent blues culture — 236+ artist profiles, reviews and more.",
-      sv: "Oberoende blueskultur — 236+ artistprofiler, recensioner och mer.",
-      de: "Unabhängige Blues-Kultur — 236+ Künstlerprofile, Rezensionen und mehr.",
-      pl: "Niezależna kultura bluesowa — ponad 360 profili artystów, recenzje i więcej.",
+      no: "Uavhengig blueskultur — artistprofiler, anmeldelser og mer.",
+      en: "Independent blues culture — artist profiles, reviews and more.",
+      sv: "Oberoende blueskultur — artistprofiler, recensioner och mer.",
+      de: "Unabhängige Blues-Kultur — Künstlerprofile, Rezensionen und mehr.",
+      pl: "Niezależna kultura bluesowa — profile artystów, recenzje i więcej.",
     });
     if (navigator.share) {
       try {
