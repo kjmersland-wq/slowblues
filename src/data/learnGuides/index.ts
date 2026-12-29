@@ -88,6 +88,80 @@ export const LEARN_GUIDES = {
       },
     },
   },
+  "best-guitars-for-slow-blues-under-500": {
+    path: "/learn/instruments/best-guitars-for-slow-blues-under-500",
+    group: "instruments",
+    image: IMG.guitar,
+    text: {
+      en: {
+        title: "Best guitars for slow blues under €500",
+        seoTitle: "Best Guitars for Slow Blues Under €500",
+        description:
+          "Strat, Tele, Les Paul or 335? Six guitars for slow blues under 500 euros, what each shape sounds like, and how to make a cheap guitar sing.",
+      },
+      no: {
+        title: "Beste gitarer til slow blues under 500 euro",
+        seoTitle: "Beste gitarer til slow blues under 500 euro",
+        description:
+          "Strat, Tele, Les Paul eller 335? Seks gitarer til slow blues under 500 euro, hvordan hver form låter, og slik får du en billig gitar til å synge.",
+      },
+      sv: {
+        title: "Bästa gitarrerna för slow blues under 500 euro",
+        seoTitle: "Bästa gitarrerna för slow blues under 500 euro",
+        description:
+          "Strat, Tele, Les Paul eller 335? Sex gitarrer för slow blues under 500 euro, hur varje form låter, och så får du en billig gitarr att sjunga.",
+      },
+      de: {
+        title: "Die besten Gitarren für Slow Blues unter 500 Euro",
+        seoTitle: "Beste Gitarren für Slow Blues unter 500 Euro",
+        description:
+          "Strat, Tele, Les Paul oder 335? Sechs Gitarren für Slow Blues unter 500 Euro, wie jede Form klingt und wie eine günstige Gitarre singen lernt.",
+      },
+      pl: {
+        title: "Najlepsze gitary do slow bluesa do 500 euro",
+        seoTitle: "Najlepsze gitary do slow bluesa do 500 euro",
+        description:
+          "Strat, Tele, Les Paul czy 335? Sześć gitar do slow bluesa do 500 euro, jak brzmi każdy kształt i jak sprawić, by tania gitara zaśpiewała.",
+      },
+    },
+  },
+  "beginner-blues-gear-checklist": {
+    path: "/learn/instruments/beginner-blues-gear-checklist",
+    group: "instruments",
+    image: IMG.jukeJoint,
+    text: {
+      en: {
+        title: "Beginner blues gear checklist",
+        seoTitle: "Beginner Blues Gear Checklist: What You Need",
+        description:
+          "Strings, picks, tuner, cable, capo and a practice amp: the whole blues starter list, with what you need now, what can wait and what each thing is for.",
+      },
+      no: {
+        title: "Sjekkliste: utstyr til bluesgitar",
+        seoTitle: "Utstyr til bluesgitar: sjekkliste for nybegynnere",
+        description:
+          "Strenger, plekter, stemmeapparat, kabel, capo og øvingsforsterker: hele startlista for blues, med det du trenger nå, og det som kan vente.",
+      },
+      sv: {
+        title: "Checklista: utrustning för bluesgitarr",
+        seoTitle: "Utrustning för bluesgitarr: checklista för nybörjare",
+        description:
+          "Strängar, plektrum, stämapparat, kabel, capo och övningsförstärkare: hela startlistan för blues, med det du behöver nu och det som kan vänta.",
+      },
+      de: {
+        title: "Checkliste: Zubehör für Bluesgitarre",
+        seoTitle: "Bluesgitarre: Zubehör-Checkliste für Anfänger",
+        description:
+          "Saiten, Plektren, Stimmgerät, Kabel, Kapodaster und Übungsverstärker: die ganze Startliste für Blues, mit dem, was du jetzt brauchst und was warten kann.",
+      },
+      pl: {
+        title: "Lista sprzętu do gitary bluesowej",
+        seoTitle: "Sprzęt do gitary bluesowej: lista na początek",
+        description:
+          "Struny, kostki, stroik, kabel, kapodaster i wzmacniacz do ćwiczeń: cała lista na bluesowy start, z tym, co potrzebne teraz, i tym, co może poczekać.",
+      },
+    },
+  },
   "blues-amp-buying-guide": {
     path: "/learn/instruments/blues-amp-buying-guide",
     group: "instruments",

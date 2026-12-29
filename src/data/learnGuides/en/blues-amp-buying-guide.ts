@@ -75,6 +75,26 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "pedals",
+      heading: "Reverb and overdrive: the two pedals that matter",
+      blocks: [
+        "Slow blues needs no pedalboard. If you buy anything at all, buy these two, and in this order.",
+        {
+          list: [
+            "**Reverb** puts the note in a room. Turn it up until you hear it, then back a little. The Fender Blues Junior, the TUBE15 and the Katana amps have it built in. The TUBE5 does not, and there the [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fits nicely: three knobs, no battery, so you need a power supply.",
+            "**Overdrive** gives the note a push, so that it breaks up without the whole street hearing it. Keep the gain low and the level high, and let the amp do the rest.",
+          ],
+        },
+        {
+          gear: [
+            { id: "ibanez-ts-mini", text: "The classic green one in a small box. Stevie Ray Vaughan made the Tube Screamer famous. It lifts the middle, where the guitar sings. It needs a power supply." },
+            { id: "boss-bd2", text: "More open and a bit rougher. It follows your hand well: play softly and it cleans up. Runs on a 9-volt battery or a power supply." },
+          ],
+        },
+        "Is your amp a modeling amp? Then try the sounds that are already in it before you spend anything.",
+      ],
+    },
+    {
       heading: "Harmonica through an amp",
       blocks: [
         "A small tube amp is an old friend of the harmonica. Cup the microphone tight in your hands, start at low volume, and turn the treble down. If it howls, take a step away from the speaker before you touch anything else.",

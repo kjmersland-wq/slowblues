@@ -10,6 +10,8 @@ import { ChordDiagram } from "@/components/learn/ChordDiagram";
 import { GuideFigure } from "@/components/learn/GuideFigure";
 import { HarpMap } from "@/components/learn/HarpMap";
 import { getTrack, type Media, type Illustration, type LearnLang } from "@/data/learnPlay";
+import { LessonGearBox } from "@/components/learn/LessonGearBox";
+import { LESSON_GEAR } from "@/data/lessonGear";
 import { CourseFeedbackWidget } from "@/components/learn/CourseFeedbackWidget";
 
 // No "coming soon" state: a lesson either has a real Media object for a
@@ -78,6 +80,7 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
 
   const lesson = track.lessons[lessonIndex];
   const total = track.lessons.length;
+  const lessonGear = LESSON_GEAR[lesson.id];
 
   const goNext = () => {
     setDone((d) => new Set(d).add(lesson.id));
@@ -104,7 +107,7 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
   }, [lang, lessonIndex, total]);
 
   return (
-    <PageShell>
+    <PageShell shopLinks>
       <PageHero
         eyebrow={tr(lang, { en: "Play Blues", no: "Spill blues", sv: "Spela blues", de: "Blues spielen", pl: "Graj bluesa" })}
         title={track.title[lang] ?? track.title.en}
@@ -234,6 +237,8 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
             </button>
           )}
         </div>
+
+        {lessonGear && <LessonGearBox item={lessonGear} from={`lesson-${lesson.id}`} locale={lang} />}
 
         <p className="mt-8 text-sm text-muted-foreground text-center">
           <Link to={learnGuidePath("first-12-weeks", lang) as any} className="text-gold hover:underline">
