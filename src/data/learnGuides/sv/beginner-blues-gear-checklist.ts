@@ -36,7 +36,7 @@ const body: LearnGuideBody = {
             { id: "korg-pitchclip-2", text: "Kläms på huvudet och känner tonen genom träet, så den struntar i att tv:n är på." },
             { id: "daddario-exl110", text: "Nickelsträngar från 10 till 46. Ett vanligt set, tunt nog att benda och tjockt nog att ge något tillbaka." },
             { id: "dunlop-tortex-088", text: "Tolv plektrum på 0,88 mm. Styva nog för enstaka toner, mjuka nog för en shuffle." },
-            { id: "pro-snake-cable-3m", text: "Tre meter med rak plugg i båda ändar. Inget spännande, och det är hela poängen." },
+            { id: "boss-cable-3m", text: "Tre meter med rak plugg i båda ändar. Inget spännande, och det är hela poängen." },
           ],
         },
       ],
@@ -44,7 +44,7 @@ const body: LearnGuideBody = {
     {
       heading: "Den första förstärkaren",
       blocks: [
-        "Hemma behöver du lite effekt och ett hörlursuttag. [Boss Katana Mini](gear:boss-katana-mini) går på batteri och har båda delarna. Vill du hellre ha ett äkta rör, titta på [Harley Benton TUBE5](gear:harley-benton-tube5), men den saknar hörlursuttag. Resten står i [guiden till bluesförstärkare](/learn/instruments/blues-amp-buying-guide).",
+        "Hemma behöver du lite effekt och ett hörlursuttag. [Boss Katana Mini](gear:boss-katana-mini) går på batteri och har båda delarna. Vill du hellre ha ett äkta rör, titta på [Marshall DSL5CR](gear:marshall-dsl5cr). Den kostar mer, går att skruva ner till en halv watt och har hörlursuttag den också. Resten står i [guiden till bluesförstärkare](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

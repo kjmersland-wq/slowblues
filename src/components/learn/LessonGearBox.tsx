@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { Link } from "@tanstack/react-router";
 import { SHOP_TEXT } from "@/components/gear/shopText";
 import { GearLink } from "@/components/learn/GearLink";
-import { GEAR, shopName } from "@/data/gearLinks";
+import { GEAR, SHOP_NAME } from "@/data/gearLinks";
 import { learnGuidePath, learnGuideText } from "@/data/learnGuides";
 import type { LessonGear } from "@/data/lessonGear";
 import type { ArtistLocale } from "@/lib/locale";
@@ -28,7 +28,7 @@ export function LessonGearBox({ item, from, locale }: { item: LessonGear; from: 
             <GearLink id={id} from={from} className="text-gold hover:underline underline-offset-4">{GEAR[id].name}</GearLink>
           </Fragment>
         ))}{" "}
-        ({shopName(item.gear[0])}, {SHOP_TEXT[locale].adLink})
+        ({SHOP_NAME}, {SHOP_TEXT[locale].adLink})
       </p>
       <p className="mt-2">
         <Link to={learnGuidePath(item.guide, locale) as any} className="text-gold hover:underline underline-offset-4">{learnGuideText(item.guide, locale).title}</Link>

@@ -65,7 +65,7 @@ export const LESSON_GEAR: Record<string, LessonGear> = {
       de: "Dämpfen hörst du am besten auf einer trockenen, direkten Gitarre. Die Tele-Form sagt dir die Wahrheit.",
       pl: "Tłumienie najlepiej słychać na suchej, bezpośredniej gitarze. Kształt Tele mówi prawdę.",
     },
-    gear: ["harley-benton-te52"],
+    gear: ["knoxville-electric"],
     guide: "telecaster-vs-stratocaster-for-blues",
   },
   "guitar-5": {
@@ -109,7 +109,7 @@ export const LESSON_GEAR: Record<string, LessonGear> = {
       de: "Nimm für diese Töne den Tonabnehmer am Hals. Auf einer halbhohlen Gitarre kommen sie rund und warm heraus.",
       pl: "Do tych dźwięków użyj przetwornika przy gryfie. Na gitarze semi-hollow wychodzą okrągłe i ciepłe.",
     },
-    gear: ["harley-benton-hb35plus"],
+    gear: ["epiphone-es339"],
     guide: GUITARS,
   },
   "guitar-space": {

@@ -36,7 +36,7 @@ const body: LearnGuideBody = {
             { id: "korg-pitchclip-2", text: "Klemmt an der Kopfplatte und spürt den Ton durchs Holz. Der laufende Fernseher ist ihm egal." },
             { id: "daddario-exl110", text: "Nickelsaiten von 10 bis 46. Ein gängiger Satz, dünn genug zum Ziehen und dick genug, um etwas zurückzugeben." },
             { id: "dunlop-tortex-088", text: "Zwölf Plektren mit 0,88 mm. Steif genug für einzelne Töne, weich genug für einen Shuffle." },
-            { id: "pro-snake-cable-3m", text: "Drei Meter mit geradem Stecker an beiden Enden. Nicht aufregend, und genau darum geht es." },
+            { id: "boss-cable-3m", text: "Drei Meter mit geradem Stecker an beiden Enden. Nicht aufregend, und genau darum geht es." },
           ],
         },
       ],
@@ -44,7 +44,7 @@ const body: LearnGuideBody = {
     {
       heading: "Dein erster Verstärker",
       blocks: [
-        "Zu Hause brauchst du wenig Leistung und einen Kopfhörerausgang. Der [Boss Katana Mini](gear:boss-katana-mini) läuft mit Batterien und hat beides. Willst du lieber eine echte Röhre, schau dir den [Harley Benton TUBE5](gear:harley-benton-tube5) an, aber der hat keinen Kopfhörerausgang. Der Rest steht in unserer [Kaufberatung für Bluesverstärker](/learn/instruments/blues-amp-buying-guide).",
+        "Zu Hause brauchst du wenig Leistung und einen Kopfhörerausgang. Der [Boss Katana Mini](gear:boss-katana-mini) läuft mit Batterien und hat beides. Willst du lieber eine echte Röhre, schau dir den [Marshall DSL5CR](gear:marshall-dsl5cr) an. Er kostet mehr, lässt sich auf ein halbes Watt drosseln und hat auch einen Kopfhörerausgang. Der Rest steht in unserer [Kaufberatung für Bluesverstärker](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

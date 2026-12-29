@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Slow Blues verlangt keine teure Gitarre. Er verlangt einen Ton, der eine Weile in der Luft stehen bleibt. Hier sind sechs Gitarren in Strat-, Tele-, Les-Paul- und 335-Form, alle neu unter 500 Euro, als wir Ende 2026 bei Thomann nachgesehen haben.",
+  lead: "Slow Blues verlangt keine teure Gitarre. Er verlangt einen Ton, der eine Weile in der Luft stehen bleibt. Hier sind sechs Gitarren in Strat-, Tele-, Les-Paul- und 335-Form, alle neu unter 500 Euro, als wir Ende 2026 bei Gear4music nachgesehen haben.",
   sections: [
     {
       heading: "Was Slow Blues von der Gitarre verlangt",
@@ -59,12 +59,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Drei Single Coils und die klassische Form für kleines Geld. Fang mit dem Halstonabnehmer an und dreh die Höhen etwas zurück." },
-            { id: "harley-benton-te52", text: "Zwei Single Coils, ein Korpus aus Esche und ein fester Steg. Keine hier lässt sich leichter in Stimmung halten." },
-            { id: "harley-benton-sc450-p90", text: "Zwei P-90-Tonabnehmer: fetter als eine Strat, rauer als ein Humbucker. Viel alter Blues wohnt genau da." },
-            { id: "harley-benton-hb35plus", text: "Halbhohl, mit einem massiven Block in der Mitte und zwei Humbuckern. Zieh den Volume-Regler hoch, dann werden sie zu Single Coils. Unsere erste Wahl für Slow Blues in dieser Preisklasse." },
+            { id: "la-select-electric", text: "Drei Single Coils und die klassische Form für kleines Geld. Fang mit dem Halstonabnehmer an und dreh die Höhen etwas zurück." },
+            { id: "knoxville-electric", text: "Zwei Single Coils, ein Korpus aus Pappel und ein fester Steg. Keine hier lässt sich leichter in Stimmung halten." },
+            { id: "epiphone-lp-special", text: "Zwei P-90-Tonabnehmer: fetter als eine Strat, rauer als ein Humbucker. Viel alter Blues wohnt genau da." },
+            { id: "epiphone-es339", text: "Die teuerste der sechs. Zwei Humbucker und die Form der ES-335, nur etwas kleiner und leichter, also auch auf dem Sofa bequem. Unsere erste Wahl für Slow Blues in dieser Preisklasse." },
             { id: "yamaha-pacifica-112", text: "Zwei Single Coils und ein Humbucker. Die richtige, wenn du noch nicht weißt, was für ein Gitarrist in dir steckt." },
-            { id: "squier-cv60-strat", text: "Die teuerste der sechs. Drei Alnico-Single-Coils und ein Steg nach altem Vorbild, für alle, die schon wissen, dass es eine Strat sein muss." },
+            { id: "squier-cv60-strat", text: "Drei Alnico-Single-Coils und ein Steg nach alter Art, für alle, die schon wissen, dass es eine Strat sein muss." },
           ],
         },
         "Preise bewegen sich und sind von Land zu Land verschieden. Schau also nach dem aktuellen Preis, bevor du dich verliebst.",
@@ -75,10 +75,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Du willst eine warme Gitarre für Slow Blues:** die HB-35Plus.",
-            "**Du willst möglichst wenig Ärger:** die TE-52.",
+            "**Du willst eine warme Gitarre für Slow Blues:** die ES-339.",
+            "**Du willst möglichst wenig Ärger:** die Knoxville.",
             "**Du willst von allem etwas spielen:** die Pacifica.",
-            "**Du brauchst auch noch einen Verstärker:** die ST-62 oder die SC-450, und der Rest geht in den [Verstärker](/learn/instruments/blues-amp-buying-guide).",
+            "**Du brauchst auch noch einen Verstärker:** die LA Select oder die Knoxville, und der Rest geht in den [Verstärker](/learn/instruments/blues-amp-buying-guide).",
           ],
         },
         "Du kannst dich zwischen den beiden Fender-Formen nicht entscheiden? Wir haben [Telecaster und Stratocaster](/learn/instruments/telecaster-vs-stratocaster-for-blues) nebeneinandergestellt.",
@@ -105,7 +105,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Reicht eine Harley Benton für Blues?", a: "Ja, zum Lernen und auch für die Bühne. Harley Benton ist die Hausmarke von Thomann, du kannst sie also nicht in jedem Laden ausprobieren. Nutz die Rückgabefrist, um Hals, Bünde und Stimmung gründlich zu prüfen." },
+    { q: "Reicht eine richtig günstige Gitarre für Blues?", a: "Ja, zum Lernen und auch für die Bühne. LA Select und Knoxville sind Hausmarken von Gear4music, du kannst sie also nicht in jedem Laden ausprobieren. Nutz die Rückgabefrist, um Hals, Bünde und Stimmung gründlich zu prüfen." },
     { q: "Welche Tonabnehmer passen am besten zu Slow Blues?", a: "Die, mit denen du weniger Töne spielst. Humbucker und P-90 geben einen dickeren Ton, Single Coils einen klareren. Fang für Slow Blues mit dem Tonabnehmer am Hals an." },
     { q: "Bekomme ich für 500 Euro eine echte Fender oder Gibson?", a: "Neu kaum. Gebraucht manchmal eine Fender. Squier gehört zu Fender und Epiphone zu Gibson, und ihre Gitarren folgen denselben Formen." },
   ],

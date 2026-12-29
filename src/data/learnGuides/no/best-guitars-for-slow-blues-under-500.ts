@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Slow blues krever ingen dyr gitar. Den krever en tone som kan bli hengende i lufta en stund. Her er seks gitarer i Strat-, Tele-, Les Paul- og 335-form, alle under 500 euro nye da vi sjekket hos Thomann sent i 2026.",
+  lead: "Slow blues krever ingen dyr gitar. Den krever en tone som kan bli hengende i lufta en stund. Her er seks gitarer i Strat-, Tele-, Les Paul- og 335-form, alle under 500 euro nye da vi sjekket hos Gear4music sent i 2026.",
   sections: [
     {
       heading: "Dette krever slow blues av gitaren",
@@ -59,12 +59,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Tre single coils og den klassiske formen for en liten penge. Begynn på halsmikrofonen og skru tonen litt ned." },
-            { id: "harley-benton-te52", text: "To single coils, kropp i ask og fast bro. Den letteste her å holde stemt." },
-            { id: "harley-benton-sc450-p90", text: "To P-90-mikrofoner: fetere enn en Strat, røffere enn en humbucker. Mye gammel blues bor akkurat der." },
-            { id: "harley-benton-hb35plus", text: "Halvhul med en solid blokk gjennom midten og to humbuckere. Dra opp volumknotten, så blir de single coils. Førstevalget vårt til slow blues i denne prisen." },
+            { id: "la-select-electric", text: "Tre single coils og den klassiske formen for en liten penge. Begynn på halsmikrofonen og skru tonen litt ned." },
+            { id: "knoxville-electric", text: "To single coils, kropp i poppel og fast bro. Den letteste her å holde stemt." },
+            { id: "epiphone-lp-special", text: "To P-90-mikrofoner: fetere enn en Strat, røffere enn en humbucker. Mye gammel blues bor akkurat der." },
+            { id: "epiphone-es339", text: "Den dyreste av de seks. To humbuckere og formen til ES-335, bare litt mindre og lettere, så den ligger godt i sofaen også. Førstevalget vårt til slow blues i denne prisen." },
             { id: "yamaha-pacifica-112", text: "To single coils og en humbucker. Den du kjøper når du ennå ikke vet hva slags gitarist du er." },
-            { id: "squier-cv60-strat", text: "Den dyreste av de seks. Tre alnico single coils og bro i gammel stil, for deg som alt vet at det må være en Strat." },
+            { id: "squier-cv60-strat", text: "Tre alnico single coils og bro i gammel stil, for deg som alt vet at det må være en Strat." },
           ],
         },
         "Prisene flytter seg og er ulike fra land til land, så sjekk dagens pris før du forelsker deg.",
@@ -75,10 +75,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Du vil ha én varm gitar til slow blues:** HB-35Plus.",
-            "**Du vil ha minst mulig styr:** TE-52.",
+            "**Du vil ha én varm gitar til slow blues:** ES-339.",
+            "**Du vil ha minst mulig styr:** Knoxville.",
             "**Du vil spille litt av hvert:** Pacifica.",
-            "**Du skal kjøpe forsterker også:** ST-62 eller SC-450, og bruk resten på [forsterkeren](/learn/instruments/blues-amp-buying-guide).",
+            "**Du skal kjøpe forsterker også:** LA Select eller Knoxville, og bruk resten på [forsterkeren](/learn/instruments/blues-amp-buying-guide).",
           ],
         },
         "Klarer du ikke å velge mellom de to Fender-formene? Vi har satt [Telecaster og Stratocaster](/learn/instruments/telecaster-vs-stratocaster-for-blues) side om side.",
@@ -105,7 +105,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Er en Harley Benton god nok til blues?", a: "Ja, både til å lære på og til å spille ute med. Harley Benton er Thomanns eget merke, så du får ikke prøvd en i en hvilken som helst butikk. Bruk returfristen til å sjekke hals, bånd og stemming skikkelig." },
+    { q: "Er en skikkelig billig gitar god nok til blues?", a: "Ja, både til å lære på og til å spille ute med. LA Select og Knoxville her er Gear4musics egne merker, så du får ikke prøvd en i en hvilken som helst butikk. Bruk returfristen til å sjekke hals, bånd og stemming skikkelig." },
     { q: "Hvilke mikrofoner er best til slow blues?", a: "De som får deg til å spille færre toner. Humbuckere og P-90 gir en tykkere tone, single coils en klarere. Til slow blues begynner du med mikrofonen ved halsen." },
     { q: "Får jeg en ekte Fender eller Gibson for 500 euro?", a: "Ny, neppe. Brukt, av og til en Fender. Squier hører til Fender og Epiphone til Gibson, og gitarene deres følger de samme formene." },
   ],

@@ -27,7 +27,7 @@ const body: LearnGuideBody = {
         "One new guitar for each budget, all common enough to find used as well.",
         {
           gear: [
-            { id: "harley-benton-te52", text: "The Telecaster shape has two pickups, one switch and no spring bridge to fight with, so it is easy to tune. Add a small amp and you are playing." },
+            { id: "knoxville-electric", text: "The Telecaster shape has two pickups, one switch and no spring bridge to fight with, so it is easy to tune. Add a small amp and you are playing." },
             { id: "yamaha-pacifica-112", text: "Two single coils and a humbucker, so it goes from thin and stinging to thick and warm. A guitar you can keep for years." },
             { id: "epiphone-es335", text: "Semi-hollow, two humbuckers, a warm voice that loves slow blues. The body is big: try it sitting down if you are small." },
           ],

@@ -45,10 +45,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Tre single coil-mikrofoner, fem stillinger og vippebro. Du får alle de vanlige Stratocaster-lydene for lite penger. Broen er det svake punktet på rimelige gitarer av denne typen. La armen ligge de første månedene, så holder den stemmingen bedre." },
-            { id: "harley-benton-te52", text: "Thomanns egen utgave av den tidlige Telecasteren, med kropp i ask og hals i lønn. Enkel å stemme og enkel å forstå. Regn med at den kan trenge en justering, og kjenn over båndendene når den kommer." },
+            { id: "la-select-electric", text: "Tre single coil-mikrofoner, fem stillinger og vippebro. Du får alle de vanlige Stratocaster-lydene for lite penger. Broen er det svake punktet på rimelige gitarer av denne typen. La armen ligge de første månedene, så holder den stemmingen bedre." },
+            { id: "knoxville-electric", text: "Gear4musics egen utgave av den tidlige Telecasteren, med kropp i poppel, hals i lønn og tre sadler på broen. Enkel å stemme og enkel å forstå. Regn med at den kan trenge en justering, og kjenn over båndendene når den kommer." },
             { id: "squier-cv60-strat", text: "Bensadel, smale bånd av den gamle typen og et rundere gripebrett, som er godt å ta akkorder på. Med svært lave strenger kan store bendinger dø ut høyt på halsen, så be om litt mer strengehøyde." },
-            { id: "fender-player-ii-tele", text: "En gitar du kan bli boende i. Gripebrett i palisander, 22 bånd og en bro med seks sadler, som gjør det lettere å få hver streng til å stemme. Den koster nesten fem ganger så mye som en TE-52, og den låter ikke fem ganger så godt. Er dette den første gitaren din, kan du trygt vente." },
+            { id: "fender-player-ii-tele", text: "En gitar du kan bli boende i. Gripebrett i palisander, 22 bånd og en bro med seks sadler, som gjør det lettere å få hver streng til å stemme. Den koster mange ganger så mye som Knoxville, og den låter ikke mange ganger så godt. Er dette den første gitaren din, kan du trygt vente." },
           ],
         },
         "Liker du Squier, men vil ha Telecaster, finnes det en [Classic Vibe '60s Custom Telecaster](gear:squier-cv60-custom-tele) til omtrent samme pris som Stratocasteren. Den er med i artikkelen om [hva Muddy Waters brukte](/learn/instruments/muddy-waters-gear).",

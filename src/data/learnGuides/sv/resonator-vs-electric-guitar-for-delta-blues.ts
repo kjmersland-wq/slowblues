@@ -71,7 +71,7 @@ const body: LearnGuideBody = {
               text: "Inte alls en resonator, och det är hela poängen. Med en slide och öppen stämning märker du om det här är något för dig.",
             },
             {
-              id: "harley-benton-n150ce",
+              id: "hartwood-electro-resonator",
               text: "En prisvärd resonator som du kan hålla som en gitarr, med mick för små spelningar. Låt någon justera den.",
             },
             {

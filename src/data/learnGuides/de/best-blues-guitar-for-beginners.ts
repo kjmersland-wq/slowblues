@@ -28,7 +28,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-te52",
+              id: "knoxville-electric",
               text: "Die Telecaster-Form hat zwei Tonabnehmer, einen Schalter und kein Vibratosystem, mit dem du dich herumärgern musst. Sie lässt sich also leicht stimmen. Dazu ein kleiner Verstärker, und du spielst.",
             },
             {

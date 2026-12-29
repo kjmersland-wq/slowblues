@@ -54,7 +54,7 @@ const body: LearnGuideBody = {
         "Derfor passer den til blues: Tynne strenger er lette å bende, tonene blir hengende i lufta, og du kan hviske. Den er også snillere mot såre fingertupper enn en akustisk.",
         {
           gear: [
-            { id: "harley-benton-te52", text: "En enkel gitar i Telecaster-stil med to single coil-mikrofoner. Mye gitar for pengene. Husk å sette av til en liten forsterker." },
+            { id: "knoxville-electric", text: "En enkel gitar i Telecaster-stil med to single coil-mikrofoner. Mye gitar for pengene. Husk å sette av til en liten forsterker." },
             { id: "yamaha-pacifica-112", text: "Godt bygd, behagelig å holde, og dekker både de lyse og de tykke blueslydene." },
             { id: "epiphone-es335", text: "Den halvhule formen som B.B. King og Freddie King er kjent for. Stor kropp, varm stemme." },
           ],
@@ -100,7 +100,7 @@ const body: LearnGuideBody = {
         "Derfor passer den til blues: 12-bar-formen gjentar seg, så én god basslinje bærer en hel låt. Bassister er dessuten vanskelige å finne. Lær deg ti låter, så ringer folk.",
         {
           gear: [
-            { id: "harley-benton-pb50", text: "En enkel bass i Precision-stil. Én mikrofon, to knotter, vanskelig å gjøre feil." },
+            { id: "la-select-bass", text: "En enkel bass i Precision-stil. Én mikrofon, to knotter, vanskelig å gjøre feil." },
             { id: "squier-affinity-pj", text: "En ekstra mikrofon ved stolen gir deg en lysere lyd å velge i." },
             { id: "fender-player-ii-p", text: "Den ekte varen, for den som vet at bassen skal bli." },
           ],
@@ -122,8 +122,8 @@ const body: LearnGuideBody = {
         "Derfor passer de til blues: Du trenger få trommer og mye lytting. Basstromme, skarptromme, hi-hat og én cymbal holder til alle låtene på en jamkveld.",
         {
           gear: [
-            { id: "millenium-mps150x", text: "Elektronisk sett med mesh-skinn. Du hører det i hodetelefonene, familien hører tapping." },
-            { id: "millenium-focus-20", text: "Et komplett akustisk sett med cymbaler og krakk. Fint i øvelokalet. Bytt cymbalene først." },
+            { id: "visiondrum-kit", text: "Elektronisk sett med mesh-skinn. Du hører det i hodetelefonene, familien hører tapping." },
+            { id: "bdk-20-drum-kit", text: "Et komplett akustisk sett med cymbaler og krakk. Fint i øvelokalet. Bytt cymbalene først." },
             { id: "gretsch-catalina-jazz", text: "Små trommer med rund, gammeldags klang. Prisen gjelder bare trommene: stativer og cymbaler kommer i tillegg." },
           ],
         },

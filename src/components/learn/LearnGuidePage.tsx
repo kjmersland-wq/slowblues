@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { PageShell, PageHero } from "@/components/PageShell";
-import { ThomannProductCard } from "@/components/gear/ThomannProductCard";
+import { ProductCard } from "@/components/gear/ProductCard";
 import { SHOP_TEXT } from "@/components/gear/shopText";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { FaqSection } from "@/components/learn/FaqSection";
@@ -217,7 +217,7 @@ function GearCards({ items, from, locale }: { items: { id: GearId; text: string 
     <ul className="grid md:grid-cols-3 gap-4">
       {items.map(({ id, text }, i) => (
         <li key={id}>
-          <ThomannProductCard id={id} text={text} label={items.length === tiers.length ? tiers[i] : undefined} from={from} locale={locale} />
+          <ProductCard id={id} text={text} label={items.length === tiers.length ? tiers[i] : undefined} from={from} locale={locale} />
         </li>
       ))}
     </ul>

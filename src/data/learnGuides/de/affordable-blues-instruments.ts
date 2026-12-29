@@ -10,7 +10,7 @@ const body: LearnGuideBody = {
           list: [
             "**Das kleinste Budget: Mundharmonika.** Eine [Hohner Special 20](gear:hohner-special-20-a), ein Glas Wasser und [unser kostenloser Kurs](/learn/play/harmonica). Fertig. So billig ist sonst nichts in der Musik.",
             "**Das mittlere: akustische Gitarre.** Eine [Yamaha F370](gear:yamaha-f370), eine kostenlose Stimm-App, ein paar Plektren und ein Satz Ersatzsaiten.",
-            "**Das größte von den dreien: E-Gitarre.** Eine [Harley Benton TE-52](gear:harley-benton-te52), ein [Boss Katana Mini](gear:boss-katana-mini), ein Kabel und ein Gurt. Beim Bass kommst du mit einem [PB-50](gear:harley-benton-pb50) etwa genauso raus.",
+            "**Das größte von den dreien: E-Gitarre.** Eine [Knoxville](gear:knoxville-electric), ein [Boss Katana Mini](gear:boss-katana-mini), ein Kabel und ein Gurt. Beim Bass kommst du mit einem [LA Select](gear:la-select-bass) etwa genauso raus.",
           ],
         },
         "Es ist mehr im Glas? Gib etwa drei Viertel für das Instrument aus und heb den Rest auf, für eine Einstellung und zwei oder drei Stunden bei einem echten Menschen. Eine Stunde bei einem guten Lehrer erspart dir Monate mit einer schlechten Angewohnheit.",

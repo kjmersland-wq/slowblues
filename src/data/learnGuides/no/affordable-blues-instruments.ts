@@ -10,7 +10,7 @@ const body: LearnGuideBody = {
           list: [
             "**Det minste budsjettet: munnspill.** Ett [Hohner Special 20](gear:hohner-special-20-a), et glass vann og [det gratis kurset vårt](/learn/play/harmonica). Da har du alt. Ingenting annet i musikken er så billig.",
             "**Det midterste: akustisk gitar.** En [Yamaha F370](gear:yamaha-f370), en gratis stemmeapp, noen plekter og et ekstra strengesett.",
-            "**Det største av de tre: elektrisk gitar.** En [Harley Benton TE-52](gear:harley-benton-te52), en [Boss Katana Mini](gear:boss-katana-mini), en kabel og en reim. Bass kommer omtrent på det samme med en [PB-50](gear:harley-benton-pb50).",
+            "**Det største av de tre: elektrisk gitar.** En [Knoxville](gear:knoxville-electric), en [Boss Katana Mini](gear:boss-katana-mini), en kabel og en reim. Bass kommer omtrent på det samme med en [LA Select](gear:la-select-bass).",
           ],
         },
         "Er det mer på boka? Bruk rundt tre fjerdedeler på instrumentet, og spar resten til en justering og to eller tre timer med et levende menneske. En time med en god lærer sparer deg for måneder med en dårlig vane.",

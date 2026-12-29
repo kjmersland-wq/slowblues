@@ -36,7 +36,7 @@ const body: LearnGuideBody = {
             { id: "korg-pitchclip-2", text: "Klypes på hodet og kjenner tonen gjennom treverket, så den bryr seg ikke om at TV-en står på." },
             { id: "daddario-exl110", text: "Nikkelstrenger fra 10 til 46. Et vanlig sett, tynt nok til å bende og tykt nok til å gi noe tilbake." },
             { id: "dunlop-tortex-088", text: "Tolv plekter på 0,88 mm. Stive nok til enkelttoner, myke nok til en shuffle." },
-            { id: "pro-snake-cable-3m", text: "Tre meter med rett plugg i begge ender. Ikke spennende, og det er hele poenget." },
+            { id: "boss-cable-3m", text: "Tre meter med rett plugg i begge ender. Ikke spennende, og det er hele poenget." },
           ],
         },
       ],
@@ -44,7 +44,7 @@ const body: LearnGuideBody = {
     {
       heading: "Den første forsterkeren",
       blocks: [
-        "Hjemme trenger du lite effekt og en hodetelefonutgang. [Boss Katana Mini](gear:boss-katana-mini) går på batteri og har begge deler. Vil du heller ha et ekte rør, se på [Harley Benton TUBE5](gear:harley-benton-tube5), men den har ikke hodetelefonutgang. Resten står i [guiden til bluesforsterkere](/learn/instruments/blues-amp-buying-guide).",
+        "Hjemme trenger du lite effekt og en hodetelefonutgang. [Boss Katana Mini](gear:boss-katana-mini) går på batteri og har begge deler. Vil du heller ha et ekte rør, se på [Marshall DSL5CR](gear:marshall-dsl5cr). Den koster mer, kan skrus ned til en halv watt og har hodetelefonutgang den også. Resten står i [guiden til bluesforsterkere](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

@@ -8,7 +8,7 @@ export const PUBLISHER = {
   name: "Kjell Mersland",
   editor: "Kjell Mersland",
   email: "support@slow-blues.com",
-  // The postal address German law (Impressum, § 5 DDG) and the Thomann programme ask for. It is
+  // The postal address German law (Impressum, § 5 DDG) and partner programmes ask for. It is
   // shown to everyone on the site, but it is never written here, because this repository keeps its
   // history. It comes from the environment variables in Vercel, see docs/AFFILIATE.md. While the
   // street is missing, only the country is shown.

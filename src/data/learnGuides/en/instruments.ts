@@ -54,7 +54,7 @@ const body: LearnGuideBody = {
         "Why it suits the blues: thin strings bend easily, notes hang in the air, and you can whisper. It is also kinder to sore fingertips than an acoustic.",
         {
           gear: [
-            { id: "harley-benton-te52", text: "A plain Telecaster-style guitar with two single coil pickups. Much guitar for the money. Leave room in the budget for a small amp." },
+            { id: "knoxville-electric", text: "A plain Telecaster-style guitar with two single coil pickups. Much guitar for the money. Leave room in the budget for a small amp." },
             { id: "yamaha-pacifica-112", text: "Well built, comfortable, and covers both the bright and the thick blues sounds." },
             { id: "epiphone-es335", text: "The semi-hollow shape that B.B. King and Freddie King are known for. Big body, warm voice." },
           ],
@@ -100,7 +100,7 @@ const body: LearnGuideBody = {
         "Why it suits the blues: the 12-bar pattern repeats, so one good bass line carries a whole song. Bass players are also hard to find. Learn ten songs and people will ring you.",
         {
           gear: [
-            { id: "harley-benton-pb50", text: "A simple Precision-style bass. One pickup, two knobs, hard to get wrong." },
+            { id: "la-select-bass", text: "A simple Precision-style bass. One pickup, two knobs, hard to get wrong." },
             { id: "squier-affinity-pj", text: "An extra pickup by the bridge gives you a brighter sound to choose from." },
             { id: "fender-player-ii-p", text: "The real thing, for the one who knows the bass is staying." },
           ],
@@ -122,8 +122,8 @@ const body: LearnGuideBody = {
         "Why it suits the blues: you need few drums and a lot of listening. Kick, snare, hi-hat and one cymbal will do for every song on a jam night.",
         {
           gear: [
-            { id: "millenium-mps150x", text: "Electronic kit with mesh heads. You hear it in headphones, the family hears tapping." },
-            { id: "millenium-focus-20", text: "A complete acoustic kit with cymbals and stool. Fine for the rehearsal room. Change the cymbals first." },
+            { id: "visiondrum-kit", text: "Electronic kit with mesh heads. You hear it in headphones, the family hears tapping." },
+            { id: "bdk-20-drum-kit", text: "A complete acoustic kit with cymbals and stool. Fine for the rehearsal room. Change the cymbals first." },
             { id: "gretsch-catalina-jazz", text: "Small drums with a round, old-fashioned tone. The price is for the drums only: stands and cymbals come on top." },
           ],
         },

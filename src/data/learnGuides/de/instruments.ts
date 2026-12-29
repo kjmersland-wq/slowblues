@@ -99,7 +99,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-te52",
+              id: "knoxville-electric",
               text: "Eine schlichte Gitarre im Telecaster-Stil mit zwei Single Coils. Viel Gitarre fürs Geld. Lass noch etwas übrig für einen kleinen Verstärker.",
             },
             {
@@ -163,7 +163,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-pb50",
+              id: "la-select-bass",
               text: "Ein schlichter Bass im Precision-Stil. Ein Tonabnehmer, zwei Regler, da kann man wenig falsch machen.",
             },
             {
@@ -194,11 +194,11 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "millenium-mps150x",
+              id: "visiondrum-kit",
               text: "E-Drums mit Mesh-Fellen. Du hörst sie im Kopfhörer, die Familie hört ein Klopfen.",
             },
             {
-              id: "millenium-focus-20",
+              id: "bdk-20-drum-kit",
               text: "Ein komplettes akustisches Set mit Becken und Hocker. Gut für den Proberaum. Tausch zuerst die Becken.",
             },
             {

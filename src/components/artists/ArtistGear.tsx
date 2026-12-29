@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { Link } from "@tanstack/react-router";
 import { SHOP_TEXT } from "@/components/gear/shopText";
 import { GearLink } from "@/components/learn/GearLink";
-import { GEAR, shopName } from "@/data/gearLinks";
+import { GEAR, SHOP_NAME } from "@/data/gearLinks";
 import { similarGear } from "@/data/similarGear";
 import type { ArtistGearLink } from "@/lib/artistGear";
 import type { ArtistLocale } from "@/lib/locale";
@@ -58,7 +58,7 @@ export function ArtistGear({ slug, links, documented, locale, similarLabel }: { 
               <GearLink id={id} from={slug} className="text-gold hover:underline underline-offset-4">{GEAR[id].name}</GearLink>
             </Fragment>
           ))}{" "}
-          ({shopName(similar[0])}, {SHOP_TEXT[locale].adLink})
+          ({SHOP_NAME}, {SHOP_TEXT[locale].adLink})
         </p>
       )}
     </div>

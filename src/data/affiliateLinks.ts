@@ -1,56 +1,49 @@
-import type { GearId, MakerId } from "./gearLinks";
+import type { GearId, MakerId, ShopCountry } from "./gearLinks";
 
-// Paste partner links here. This is the only file to change when you join or leave a programme.
+// Partner links are switched on here, and only here.
 //
 // Pages never contain these links. They point to /go/<product>, and src/routes/go.$product.ts
-// sends the reader on. For each click it goes through the networks below from the top, and
-// inside a network it takes the first of these that is filled in:
-//
-//   1. products  a tracking link for that exact product
-//   2. deepLink  a link that can lead to any product; write {url} where the shop address goes
-//   3. brands    a tracking link for the brand, used for all its products
-//   4. params    parameters added to the ordinary Thomann address
-//
-// With nothing filled in, the reader goes straight to the product at Thomann.
-//
-// Links are per country: { NO: "https://…", DE: "https://…", default: "https://…" }.
-// The country is where the reader is, not the language of the page. "default" covers the rest.
+// sends the reader on to the Gear4music shop for their language. With nothing filled in below,
+// that is an ordinary link and the site says so. As soon as something is filled in, every
+// label on the site changes to "Affiliate link" (see PARTNER_LINKS_ON).
 
-type Country = "NO" | "SE" | "DK" | "FI" | "DE" | "AT" | "CH" | "PL" | "GB" | "IE" | "NL" | "BE" | "FR" | "ES" | "IT" | "US";
-export type LinksByCountry = Partial<Record<Country | "default", string>>;
+/**
+ * Gear4music runs its partner programme through Awin, with one programme per country.
+ * To switch it on: put your Awin publisher id in publisherId, and add each country to
+ * approved when Gear4music has accepted you there, for example ["GB", "NO", "SE"].
+ */
+export const AWIN: { publisherId: string; approved: ShopCountry[]; programmes: Partial<Record<ShopCountry, string>> } = {
+  publisherId: "",
+  approved: [],
+  // The programme numbers, from Awin's own pages on 29 December 2026.
+  programmes: { GB: "1117", DE: "27578", BE: "27580", ES: "27584", IT: "27590", NL: "27592", PL: "27598", DK: "27600", NO: "27602", SE: "27606" },
+};
 
+/** One link per shop: { NO: "https://…", DE: "https://…", default: "https://…" }. "default" covers the rest. */
+export type LinksByCountry = Partial<Record<ShopCountry | "default", string>>;
+
+/**
+ * Other networks, used where Awin is not. The first of these that is filled in wins:
+ *   1. products  a tracking link for that exact product
+ *   2. deepLink  a link that can lead to any product; write {url} where the shop address goes
+ *   3. brands    a tracking link for the brand, used for all its products
+ */
 export type AffiliateNetwork = {
   name: string;
   products?: Partial<Record<GearId, LinksByCountry>>;
   deepLink?: LinksByCountry;
   brands?: Partial<Record<MakerId, LinksByCountry>>;
-  params?: string;
 };
 
 /** The first network with a usable link wins, so put the one you prefer on top. */
 export const AFFILIATE_NETWORKS: AffiliateNetwork[] = [
-  {
-    // Direct partnership. Copy the parameters exactly as the partner programme gives them,
-    // for example params: "offid=1&affid=123".
-    name: "Thomann",
-    params: "",
-  },
-  {
-    name: "MyLead",
-    deepLink: {
-      // default: "https://…{url}",
-    },
-    products: {
-      // "hohner-special-20-c": { NO: "https://…", DE: "https://…", default: "https://…" },
-    },
-    brands: {
-      // fender: { default: "https://…" },
-    },
-  },
-  {
-    name: "Sovrn",
-    deepLink: {
-      // default: "https://…{url}",
-    },
-  },
+  { name: "MyLead", deepLink: {}, products: {}, brands: {} },
+  { name: "Sovrn", deepLink: {} },
 ];
+
+const filledIn = (links: LinksByCountry | undefined) => Object.values(links ?? {}).some(Boolean);
+
+/** True when at least one shop link can earn us money. Then all shop links are marked as advertising. */
+export const PARTNER_LINKS_ON: boolean =
+  (AWIN.publisherId !== "" && AWIN.approved.length > 0) ||
+  AFFILIATE_NETWORKS.some(({ products, deepLink, brands }) => filledIn(deepLink) || [...Object.values(products ?? {}), ...Object.values(brands ?? {})].some(filledIn));

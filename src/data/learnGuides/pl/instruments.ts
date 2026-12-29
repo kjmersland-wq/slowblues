@@ -89,7 +89,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-te52",
+              id: "knoxville-electric",
               text: "Prosta gitara w stylu Telecastera z dwoma singlami. Dużo gitary za te pieniądze. Zostaw trochę na mały wzmacniacz.",
             },
             {
@@ -153,7 +153,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-pb50",
+              id: "la-select-bass",
               text: "Prosty bas w stylu Precision. Jeden przetwornik, dwie gałki, trudno coś zepsuć.",
             },
             {
@@ -184,11 +184,11 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "millenium-mps150x",
+              id: "visiondrum-kit",
               text: "Zestaw elektroniczny z siatkowymi naciągami. Ty słyszysz bębny w słuchawkach, rodzina słyszy pukanie.",
             },
             {
-              id: "millenium-focus-20",
+              id: "bdk-20-drum-kit",
               text: "Kompletny zestaw akustyczny z talerzami i stołkiem. Dobry do sali prób. Najpierw wymień talerze.",
             },
             {

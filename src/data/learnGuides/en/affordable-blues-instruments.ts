@@ -10,7 +10,7 @@ const body: LearnGuideBody = {
           list: [
             "**The smallest budget: harmonica.** One [Hohner Special 20](gear:hohner-special-20-a), a glass of water and [our free course](/learn/play/harmonica). You are complete. Nothing else in music is this cheap.",
             "**The middle one: acoustic guitar.** A [Yamaha F370](gear:yamaha-f370), a free tuner app, some picks and a spare set of strings.",
-            "**The biggest of the three: electric guitar.** A [Harley Benton TE-52](gear:harley-benton-te52), a [Boss Katana Mini](gear:boss-katana-mini), a cable and a strap. Bass comes out about the same with a [PB-50](gear:harley-benton-pb50).",
+            "**The biggest of the three: electric guitar.** A [Knoxville](gear:knoxville-electric), a [Boss Katana Mini](gear:boss-katana-mini), a cable and a strap. Bass comes out about the same with a [LA Select](gear:la-select-bass).",
           ],
         },
         "Is there more in the jar? Spend about three quarters on the instrument and keep the rest for a setup and two or three lessons with a real person. An hour with a good teacher saves you months of a bad habit.",

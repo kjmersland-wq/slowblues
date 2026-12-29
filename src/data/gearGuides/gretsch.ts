@@ -3,11 +3,11 @@ import type { GearGuideTexts } from "./types";
 const guide: GearGuideTexts = {
   en: {
     seoTitle: "Friedrich Gretsch and the Best Gretsch Drums for Blues",
-    description: "The Brooklyn immigrant behind That Great Gretsch Sound, and a buyer's guide: Catalina Club, Renown or Broadkaster, and what to look for in a small kit.",
+    description: "The Brooklyn immigrant behind That Great Gretsch Sound, and a buyer's guide: Catalina Club, Renown or Brooklyn, and what to look for in a small kit.",
     products: [
       { id: "gretsch-catalina-jazz", bestFor: "Blues clubs and the living room", specs: "Mahogany shells, 18, 12 and 14 inches, snare included, no stands" },
       { id: "gretsch-renown-jazz", bestFor: "The drummer who plays out every week", specs: "7-ply maple shells, 18, 12 and 14 inches, no snare or stands" },
-      { id: "gretsch-broadkaster-jazz", bestFor: "The round old tone, for life", specs: "3-ply maple and poplar shells, 18, 12 and 14 inches, no snare or stands" },
+      { id: "gretsch-brooklyn-jazz", bestFor: "The round old tone, for life", specs: "6-ply maple and poplar shells, 18, 12 and 14 inches, no snare or stands" },
     ],
     heading: "Buyer's guide: how to choose Gretsch drums for blues",
     parts: [
@@ -31,11 +31,11 @@ const guide: GearGuideTexts = {
   },
   no: {
     seoTitle: "Friedrich Gretsch og de beste Gretsch-trommene til blues",
-    description: "Innvandreren i Brooklyn bak That Great Gretsch Sound, og en kjøpsguide: Catalina Club, Renown eller Broadkaster, og hva du ser etter i et lite sett.",
+    description: "Innvandreren i Brooklyn bak That Great Gretsch Sound, og en kjøpsguide: Catalina Club, Renown eller Brooklyn, og hva du ser etter i et lite sett.",
     products: [
       { id: "gretsch-catalina-jazz", bestFor: "Bluesklubben og stua", specs: "Mahognikjeler, 18, 12 og 14 tommer, skarp følger med, uten stativer" },
       { id: "gretsch-renown-jazz", bestFor: "Trommeslageren som spiller ute hver uke", specs: "7-lags lønnekjeler, 18, 12 og 14 tommer, uten skarp og stativer" },
-      { id: "gretsch-broadkaster-jazz", bestFor: "Den runde, gamle tonen, for livet", specs: "3-lags kjeler i lønn og poppel, 18, 12 og 14 tommer, uten skarp og stativer" },
+      { id: "gretsch-brooklyn-jazz", bestFor: "Den runde, gamle tonen, for livet", specs: "6-lags kjeler i lønn og poppel, 18, 12 og 14 tommer, uten skarp og stativer" },
     ],
     heading: "Kjøpsguide: slik velger du Gretsch-trommer til blues",
     parts: [
@@ -59,11 +59,11 @@ const guide: GearGuideTexts = {
   },
   sv: {
     seoTitle: "Friedrich Gretsch och de bästa Gretsch-trummorna för blues",
-    description: "Invandraren i Brooklyn bakom That Great Gretsch Sound, och en köpguide: Catalina Club, Renown eller Broadkaster, och vad du tittar efter i ett litet set.",
+    description: "Invandraren i Brooklyn bakom That Great Gretsch Sound, och en köpguide: Catalina Club, Renown eller Brooklyn, och vad du tittar efter i ett litet set.",
     products: [
       { id: "gretsch-catalina-jazz", bestFor: "Bluesklubben och vardagsrummet", specs: "Mahognystommar, 18, 12 och 14 tum, virvel ingår, utan stativ" },
       { id: "gretsch-renown-jazz", bestFor: "Trummisen som spelar ute varje vecka", specs: "7-lagers lönnstommar, 18, 12 och 14 tum, utan virvel och stativ" },
-      { id: "gretsch-broadkaster-jazz", bestFor: "Den runda, gamla tonen, för livet", specs: "3-lagers stommar i lönn och poppel, 18, 12 och 14 tum, utan virvel och stativ" },
+      { id: "gretsch-brooklyn-jazz", bestFor: "Den runda, gamla tonen, för livet", specs: "6-lagers stommar i lönn och poppel, 18, 12 och 14 tum, utan virvel och stativ" },
     ],
     heading: "Köpguide: så väljer du Gretsch-trummor till blues",
     parts: [
@@ -87,11 +87,11 @@ const guide: GearGuideTexts = {
   },
   de: {
     seoTitle: "Friedrich Gretsch und die besten Gretsch-Drums für Blues",
-    description: "Der Einwanderer in Brooklyn hinter That Great Gretsch Sound und eine Kaufberatung: Catalina Club, Renown oder Broadkaster und worauf du achtest.",
+    description: "Der Einwanderer in Brooklyn hinter That Great Gretsch Sound und eine Kaufberatung: Catalina Club, Renown oder Brooklyn und worauf du achtest.",
     products: [
       { id: "gretsch-catalina-jazz", bestFor: "Bluesclub und Wohnzimmer", specs: "Mahagonikessel, 18, 12 und 14 Zoll, Snare dabei, ohne Ständer" },
       { id: "gretsch-renown-jazz", bestFor: "Alle, die jede Woche auftreten", specs: "7-lagige Ahornkessel, 18, 12 und 14 Zoll, ohne Snare und Ständer" },
-      { id: "gretsch-broadkaster-jazz", bestFor: "Der runde, alte Ton, fürs Leben", specs: "3-lagige Kessel aus Ahorn und Pappel, 18, 12 und 14 Zoll, ohne Snare und Ständer" },
+      { id: "gretsch-brooklyn-jazz", bestFor: "Der runde, alte Ton, fürs Leben", specs: "6-lagige Kessel aus Ahorn und Pappel, 18, 12 und 14 Zoll, ohne Snare und Ständer" },
     ],
     heading: "Kaufberatung: So findest du die richtigen Gretsch-Drums für Blues",
     parts: [
@@ -115,11 +115,11 @@ const guide: GearGuideTexts = {
   },
   pl: {
     seoTitle: "Friedrich Gretsch i najlepsze bębny Gretsch do bluesa",
-    description: "Imigrant z Brooklynu, od którego zaczęło się That Great Gretsch Sound, i poradnik: Catalina Club, Renown czy Broadkaster i na co patrzeć w małym zestawie.",
+    description: "Imigrant z Brooklynu, od którego zaczęło się That Great Gretsch Sound, i poradnik: Catalina Club, Renown czy Brooklyn i na co patrzeć w małym zestawie.",
     products: [
       { id: "gretsch-catalina-jazz", bestFor: "Klub bluesowy i duży pokój", specs: "Korpusy z mahoniu, 18, 12 i 14 cali, werbel w komplecie, bez statywów" },
       { id: "gretsch-renown-jazz", bestFor: "Granie na scenie co tydzień", specs: "7-warstwowe korpusy z klonu, 18, 12 i 14 cali, bez werbla i statywów" },
-      { id: "gretsch-broadkaster-jazz", bestFor: "Okrągły, dawny ton na całe życie", specs: "3-warstwowe korpusy z klonu i topoli, 18, 12 i 14 cali, bez werbla i statywów" },
+      { id: "gretsch-brooklyn-jazz", bestFor: "Okrągły, dawny ton na całe życie", specs: "6-warstwowe korpusy z klonu i topoli, 18, 12 i 14 cali, bez werbla i statywów" },
     ],
     heading: "Poradnik zakupowy: jak wybrać bębny Gretsch do bluesa",
     parts: [

@@ -57,7 +57,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "yamaha-f370", text: "Not a resonator at all, and that is the point. With a slide and an open tuning you find out if this is for you." },
-            { id: "harley-benton-n150ce", text: "An affordable resonator you can hold like a guitar, with a pickup for small gigs. Have it set up." },
+            { id: "hartwood-electro-resonator", text: "An affordable resonator you can hold like a guitar, with a pickup for small gigs. Have it set up." },
             { id: "gretsch-honey-dipper", text: "Metal body, round neck, one cone. It is often out of stock, so ask before you travel." },
           ],
         },

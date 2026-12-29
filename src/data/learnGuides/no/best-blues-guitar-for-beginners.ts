@@ -27,7 +27,7 @@ const body: LearnGuideBody = {
         "Én ny gitar til hvert budsjett. Alle er så vanlige at du også finner dem brukt.",
         {
           gear: [
-            { id: "harley-benton-te52", text: "Telecaster-formen har to mikrofoner, én bryter og ingen fjærstol å slåss med, så den er lett å stemme. Legg til en liten forsterker, så er du i gang." },
+            { id: "knoxville-electric", text: "Telecaster-formen har to mikrofoner, én bryter og ingen fjærstol å slåss med, så den er lett å stemme. Legg til en liten forsterker, så er du i gang." },
             { id: "yamaha-pacifica-112", text: "To single coils og en humbucker, så den går fra tynn og stikkende til tykk og varm. En gitar du kan beholde i årevis." },
             { id: "epiphone-es335", text: "Halvhul, to humbuckere og en varm stemme som elsker slow blues. Kroppen er stor: prøv den sittende hvis du er liten." },
           ],

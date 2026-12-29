@@ -14,41 +14,46 @@ Sidene inneholder aldri en butikkadresse. De lenker til `/go/<produkt-id>?from=<
 | Navn og e-post til utgiveren | `src/lib/publisher.ts` |
 | Postadressen til utgiveren | Miljøvariabler i Vercel, se under |
 
+## Riktig butikk for hver leser
+
+Gear4music har én butikk per land. Språket på siden bestemmer: norsk går til gear4music.no, svensk til .se, tysk til .de (.at og .ch for lesere der) og polsk til .pl. Engelske sider sender leseren til butikken i landet leseren er i, på engelsk, ellers til den britiske. Produktkoden er den samme overalt, men kategorien i adressen er oversatt. Den står i `CATEGORIES` i `src/data/gearLinks.ts`.
+
 ## Slå på partnerlenker
 
-Alt gjøres i `src/data/affiliateLinks.ts`. Nettverkene prøves ovenfra og ned, så det du helst vil bruke skal stå øverst. Uten noe fylt inn går leseren rett til produktet hos Thomann.
+I dag er alle lenkene vanlige lenker, og siden sier det. Alt slås på i `src/data/affiliateLinks.ts`:
 
-- **Thomann direkte:** lim inn parameterne i `params`, nøyaktig slik partnerprogrammet oppgir dem.
-- **MyLead og Sovrn:** bruk `deepLink` hvis nettverket kan lenke til en hvilken som helst side. Skriv `{url}` der butikkadressen skal stå. Ellers legger du en lenke per produkt i `products` eller per merke i `brands`.
-- **Land:** `{ NO: "…", DE: "…", default: "…" }`. Landet er der leseren er, ikke språket på siden.
+1. Lim inn Awin-nummeret ditt i `publisherId`.
+2. Legg landene der Gear4music har godkjent deg i `approved`, for eksempel `["GB", "NO", "SE"]`. Det er ett program per land, og numrene ligger der allerede.
 
-Sjekk vilkårene til nettverket først. Noen forbyr at klikket går via en egen adresse som `/go/`.
+Da bytter merkingen på hele siden til «Annonselenke» av seg selv, også opplysningen øverst, ansvarsfraskrivelsen og `rel="sponsored"`. Land uten godkjenning får fortsatt vanlige lenker.
+
+MyLead og Sovrn kan brukes der Awin ikke gjør det. Skriv `{url}` i `deepLink` der butikkadressen skal stå, eller legg lenker i `products` eller `brands`. Landet i `{ NO: "…", default: "…" }` er butikkens land.
+
+Test før du publiserer: klikk en lenke på hvert språk og se at du havner på riktig produkt.
 
 ## Postadressen
 
 Adressen ligger bare i Vercel, aldri i repoet, for historikken her kan ikke slettes. Legg inn `VITE_PUBLISHER_STREET`, `VITE_PUBLISHER_POSTAL_CODE` og `VITE_PUBLISHER_CITY` for Production, og kjør en ny deploy. Uten gate viser siden bare landet. Alt med `VITE_` er synlig for leserne, så legg aldri hemmeligheter der.
 
-## Hva Thomann krever
+## Hva Gear4music krever
 
-Kontrollert 29. desember 2026 mot [Thomanns side](https://www.thomann.co.uk/faq_question_how_do_i_become_a_thomann_affiliate.html), [Clickfire](https://thomann.clickfire.de/) og [partnerreglene](https://intercom.help/clickfire/en/articles/3651013-thomann-affiliate-policy).
+Kontrollert 29. desember 2026 mot [Gear4musics egen side](https://www.gear4music.com/information/affiliates-program) og [Awin](https://ui.awin.com/merchant-profile/1117).
 
-- Minst 500 besøk om dagen, eller 5000 følgere i en sosial kanal. Provisjonen er 3,5 % for nettsider, og informasjonskapselen varer i 14 dager.
-- Siden må ha et tydelig impressum.
-- Ikke tillatt: butikklenker i nyhetsbrev, kjøpt annonsering i søk eller sosiale medier, rabattkodesider, prissammenligning og bruk av Thomanns merkenavn i reklame.
-- Tilleggsbonusen «Referrer Bonus» krever at butikken ser hvilken side leseren kom fra. Lenkene våre har `noreferrer`, så den må avklares med Thomann først.
+- Søknaden går via Awin, med ett program per land. Spørsmål: affiliate@gear4music.com.
+- Opptil 5 % provisjon. Awin oppgir 3,5 % og 5 % på Gear4musics egne merker for blant annet Polen. Informasjonskapselen varer i 30 dager.
+- Ikke tillatt: rabattkodesider, cashback og kjøpt annonsering i søk. Trafikken må komme fra det registrerte domenet.
 
 ## Regler som alltid gjelder
 
 - Ingen priser. Vis bare prisnivå og knappen til butikken.
-- Lenk med `GearLink`, `ShopButton`, `ThomannProductCard` eller `GearTable`. De setter `rel="nofollow sponsored noopener noreferrer"` og `target="_blank"`.
+- Lenk med `GearLink`, `ShopButton`, `ProductCard` eller `GearTable`. De setter riktig `rel` og `target="_blank"`.
 - Sett `shopLinks` på `PageShell` når siden har butikklenker. Da kommer opplysningen øverst.
 - Ikke bruk logoen, fargene eller bildene til butikken.
 
 ## Legge til et produkt
 
-1. Legg det til i `GEAR`. Bruk `{ path }` når du har en fast produktside og `{ search }` ellers. Sett `tier` etter reglene over `PriceTier`.
-2. Vis det i en guide med `{ gear: [{ id, text }] }` eller `[tekst](gear:<id>)` i `src/data/learnGuides/`, eller i tabellen på en merkeside.
+1. Finn produktet hos gear4music.com. Koden er det siste leddet i adressen, og kategorien er det første. Sjekk at det kan kjøpes.
+2. Legg det til i `GEAR` med `category` og `code`. Sett `tier` etter reglene over `PriceTier`.
+3. Vis det i en guide med `{ gear: [{ id, text }] }` eller `[tekst](gear:<id>)` i `src/data/learnGuides/`, eller i tabellen på en merkeside.
 
-## Legge til en butikk
-
-Legg den til i `StoreId` og `STORES`, og under `shops` på produktene den fører. Den første butikken i lista er den vi lenker til.
+Tar du bort et produkt, så legg den gamle id-en i `REPLACED`. Da virker gamle lenker fortsatt.
