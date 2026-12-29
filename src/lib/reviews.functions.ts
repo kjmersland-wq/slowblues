@@ -35,10 +35,12 @@ export type HomeReview = {
   title_no: string | null;
   title_sv: string | null;
   title_de: string | null;
+  title_pl?: string | null;
   total_score: number | null;
   has_no: number;
   has_sv: number;
   has_de: number;
+  has_pl?: number;
 };
 
 /** The three newest reviews for the front page. An error leaves them out, it does not stop the page. */

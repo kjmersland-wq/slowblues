@@ -15,7 +15,7 @@ export function HomeBluesNow({ reviews, concerts }: { reviews: HomeReview[]; con
   const { lang } = useI18n();
   if (reviews.length === 0 && concerts.length === 0) return null;
 
-  const reviewTitle = (r: HomeReview) => (lang !== "pl" && r[`title_${lang}`]) || r.title_en || r.album_title;
+  const reviewTitle = (r: HomeReview) => r[`title_${lang}`] || r.title_en || r.album_title;
   const day = (c: HomeConcert) => formatConcertDate(c.event_date!, lang, { day: "numeric" });
   const month = (c: HomeConcert) => formatConcertDate(c.event_date!, lang, { month: "short" }).replace(".", "");
 

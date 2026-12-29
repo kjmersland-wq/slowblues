@@ -25,14 +25,17 @@ export type Review = {
   title_no: string | null;
   title_sv: string | null;
   title_de: string | null;
+  title_pl?: string | null;
   verdict_en: string | null;
   verdict_no: string | null;
   verdict_sv: string | null;
   verdict_de: string | null;
+  verdict_pl?: string | null;
   body_en: string | null;
   body_no: string | null;
   body_sv: string | null;
   body_de: string | null;
+  body_pl?: string | null;
   score_vocals: number | null;
   score_instrumentation: number | null;
   score_production: number | null;
@@ -50,10 +53,12 @@ export type Review = {
   seo_title_no: string | null;
   seo_title_sv: string | null;
   seo_title_de: string | null;
+  seo_title_pl?: string | null;
   seo_description_en: string | null;
   seo_description_no: string | null;
   seo_description_sv: string | null;
   seo_description_de: string | null;
+  seo_description_pl?: string | null;
 };
 
 const SITE = "https://www.slow-blues.com";
@@ -84,7 +89,7 @@ export function reviewHead(locale: ArtistLocale, slug: string, r: Review | undef
   }
   const scoreLabel = r.total_score != null ? ` (${r.total_score.toFixed(1)})` : "";
   const own = (field: "seo_title" | "seo_description" | "verdict" | "body") =>
-    locale === "pl" ? null : (r[`${field}_${locale}`] ?? null);
+    r[`${field}_${locale}`] ?? null;
   const locales = reviewLocales(r);
   const title = own("seo_title") || `${r.artist_name} — ${r.album_title}${scoreLabel} | SlowBlues`;
   const description =
@@ -182,17 +187,12 @@ export function ReviewNotFound() {
 export function ReviewDetailPage({ review }: { review: Review }) {
   const { lang } = useI18n();
 
-  const pick = (en: string | null, no: string | null, sv: string | null, de: string | null) => {
-    if (lang === "de" && de) return de;
-    if (lang === "no" && no) return no;
-    if ((lang as string) === "sv" && sv) return sv;
-    return en;
-  };
+  const pick = (field: "title" | "verdict" | "body") => review[`${field}_${lang}`] || review[`${field}_en`];
 
-  const title = pick(review.title_en, review.title_no, review.title_sv, review.title_de) || review.album_title;
-  const verdict = pick(review.verdict_en, review.verdict_no, review.verdict_sv, review.verdict_de);
-  const body = pick(review.body_en, review.body_no, review.body_sv, review.body_de);
-  const usingFallback = lang !== "en" && !pick(null, review.body_no, review.body_sv, review.body_de) && !!body;
+  const title = pick("title") || review.album_title;
+  const verdict = pick("verdict");
+  const body = pick("body");
+  const usingFallback = lang !== "en" && !review[`body_${lang}`] && !!body;
 
   const scores: Array<[string, number | null]> = [
     [tr(lang, { no: "Vokal", en: "Vocals", sv: "Sång", de: "Gesang", pl: "Wokal" }), review.score_vocals],
