@@ -1,0 +1,3 @@
+[
+ "UPDATE artists SET img='/src/assets/artists/la-perra-blanco.jpg', image_credit='Photo: Marco van Rooijen / Blues Magazine' WHERE slug='la-perra-blanco' AND img IS NULL AND image_credit IS NULL"
+]
