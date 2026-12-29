@@ -45,10 +45,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Trzy single, pięć pozycji i ruchomy mostek. Dostajesz wszystkie zwykłe brzmienia Stratocastera za nieduże pieniądze. W niedrogich gitarach tego typu mostek jest słabym punktem. Przez pierwsze miesiące nie zakładaj ramienia, a będzie lepiej trzymać strój." },
-            { id: "harley-benton-te52", text: "Własna wersja wczesnego Telecastera od Thomanna, z korpusem z jesionu i klonowym gryfem. Łatwa do nastrojenia i łatwa do zrozumienia. Może wymagać regulacji, więc gdy przyjdzie, przejedź dłonią po końcach progów." },
+            { id: "la-select-electric", text: "Trzy single, pięć pozycji i ruchomy mostek. Dostajesz wszystkie zwykłe brzmienia Stratocastera za nieduże pieniądze. W niedrogich gitarach tego typu mostek jest słabym punktem. Przez pierwsze miesiące nie zakładaj ramienia, a będzie lepiej trzymać strój." },
+            { id: "knoxville-electric", text: "Własna wersja wczesnego Telecastera od Gear4music, z korpusem z topoli, klonowym gryfem i trzema siodełkami na mostku. Łatwa do nastrojenia i łatwa do zrozumienia. Może wymagać regulacji, więc gdy przyjdzie, przejedź dłonią po końcach progów." },
             { id: "squier-cv60-strat", text: "Kościane siodełko, wąskie progi starego typu i bardziej zaokrąglona podstrunnica, wygodna do akordów. Przy bardzo niskich strunach duże podciągnięcia mogą gasnąć wysoko na gryfie, więc poproś o trochę wyższą akcję." },
-            { id: "fender-player-ii-tele", text: "Gitara, przy której można zostać. Palisandrowa podstrunnica, 22 progi i mostek z sześcioma siodełkami, dzięki czemu łatwiej dostroić każdą strunę. Kosztuje prawie pięć razy tyle co TE-52, a nie brzmi pięć razy lepiej. Jeśli to twoja pierwsza gitara, spokojnie możesz poczekać." },
+            { id: "fender-player-ii-tele", text: "Gitara, przy której można zostać. Palisandrowa podstrunnica, 22 progi i mostek z sześcioma siodełkami, dzięki czemu łatwiej dostroić każdą strunę. Kosztuje wiele razy tyle co Knoxville, a nie brzmi wiele razy lepiej. Jeśli to twoja pierwsza gitara, spokojnie możesz poczekać." },
           ],
         },
         "Lubisz Squiera, ale wolisz Telecastera? Jest [Classic Vibe '60s Custom Telecaster](gear:squier-cv60-custom-tele) w podobnej cenie co Stratocaster. Piszemy o nim w artykule o tym, [na czym grał Muddy Waters](/learn/instruments/muddy-waters-gear).",

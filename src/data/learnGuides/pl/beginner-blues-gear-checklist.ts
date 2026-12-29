@@ -36,7 +36,7 @@ const body: LearnGuideBody = {
             { id: "korg-pitchclip-2", text: "Przypinasz go do główki i czuje dźwięk przez drewno, więc włączony telewizor mu nie przeszkadza." },
             { id: "daddario-exl110", text: "Niklowane struny od 10 do 46. Popularny komplet: na tyle cienki, by podciągać, i na tyle gruby, by coś oddać." },
             { id: "dunlop-tortex-088", text: "Dwanaście kostek 0,88 mm. Dość sztywne do pojedynczych dźwięków, dość miękkie do shuffle." },
-            { id: "pro-snake-cable-3m", text: "Trzy metry i prosty wtyk na obu końcach. Nic ekscytującego i właśnie o to chodzi." },
+            { id: "boss-cable-3m", text: "Trzy metry i prosty wtyk na obu końcach. Nic ekscytującego i właśnie o to chodzi." },
           ],
         },
       ],
@@ -44,7 +44,7 @@ const body: LearnGuideBody = {
     {
       heading: "Pierwszy wzmacniacz",
       blocks: [
-        "W domu potrzebujesz małej mocy i wyjścia na słuchawki. [Boss Katana Mini](gear:boss-katana-mini) działa na baterie i ma jedno i drugie. Jeśli wolisz prawdziwą lampę, spójrz na [Harley Benton TUBE5](gear:harley-benton-tube5), ale on nie ma wyjścia na słuchawki. Resztę znajdziesz w [poradniku o wzmacniaczach do bluesa](/learn/instruments/blues-amp-buying-guide).",
+        "W domu potrzebujesz małej mocy i wyjścia na słuchawki. [Boss Katana Mini](gear:boss-katana-mini) działa na baterie i ma jedno i drugie. Jeśli wolisz prawdziwą lampę, spójrz na [Marshall DSL5CR](gear:marshall-dsl5cr). Kosztuje więcej, można go przyciszyć do pół wata i też ma wyjście na słuchawki. Resztę znajdziesz w [poradniku o wzmacniaczach do bluesa](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

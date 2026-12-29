@@ -45,10 +45,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Three single coil pickups, five positions and a floating bridge. You get all the usual Stratocaster sounds for little money. The bridge is the weak point on inexpensive guitars of this type. Leave the arm off for the first months and it will hold its tuning better." },
-            { id: "harley-benton-te52", text: "Thomann's own version of the early Telecaster, with an ash body and a maple neck. Easy to tune and easy to understand. It may need a setup, so run your hand over the fret ends when it arrives." },
+            { id: "la-select-electric", text: "Three single coil pickups, five positions and a floating bridge. You get all the usual Stratocaster sounds for little money. The bridge is the weak point on inexpensive guitars of this type. Leave the arm off for the first months and it will hold its tuning better." },
+            { id: "knoxville-electric", text: "Gear4music's own version of the early Telecaster, with a poplar body, a maple neck and three saddles on the bridge. Easy to tune and easy to understand. It may need a setup, so run your hand over the fret ends when it arrives." },
             { id: "squier-cv60-strat", text: "Bone nut, narrow frets of the old type and a rounder fingerboard that is comfortable for chords. With very low strings, big bends can choke high up the neck, so ask for slightly higher action." },
-            { id: "fender-player-ii-tele", text: "A guitar you can settle into. Rosewood fingerboard, 22 frets and a bridge with six saddles, which makes it easier to get each string in tune. It costs nearly five times as much as a TE-52, and it does not sound five times as good. If this is your first guitar, you can safely wait." },
+            { id: "fender-player-ii-tele", text: "A guitar you can settle into. Rosewood fingerboard, 22 frets and a bridge with six saddles, which makes it easier to get each string in tune. It costs many times as much as the Knoxville, and it does not sound many times as good. If this is your first guitar, you can safely wait." },
           ],
         },
         "If you like Squier but want a Telecaster, there is a [Classic Vibe '60s Custom Telecaster](gear:squier-cv60-custom-tele) at about the same price as the Stratocaster. It is included in the article on [what Muddy Waters used](/learn/instruments/muddy-waters-gear).",

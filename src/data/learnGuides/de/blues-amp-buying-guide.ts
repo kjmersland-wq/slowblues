@@ -42,8 +42,8 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "boss-katana-mini", text: "Läuft mit Batterien, hat einen Kopfhörerausgang und wiegt gut ein Kilo. Der darf mit in den Urlaub." },
-            { id: "harley-benton-tube5", text: "Echte Röhren, zwei Regler und ein Schalter von 5 auf 1 Watt. Einfach wie ein guter Song. Hall und Kopfhörerausgang hat er nicht." },
             { id: "boss-katana-25", text: "Viele Sounds, 8-Zoll-Lautsprecher und Kopfhörerausgang. Eine sichere Wahl, wenn du noch nicht weißt, was dir gefällt." },
+            { id: "marshall-dsl5cr", text: "Echte Röhren und ein Schalter von 5 auf ein halbes Watt. Hall und Kopfhörerausgang sind dabei, er ist also bereit für späte Abende." },
           ],
         },
         "Der mit 5 Watt kommt den kleinen Verstärkern von früher am nächsten. Dreh ihn auf und mach den Rest mit dem Volume-Regler der Gitarre.",
@@ -54,8 +54,8 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-tube15", text: "15 Watt Röhre, 12-Zoll-Lautsprecher und Federhall, dazu ein Schalter auf 1 Watt. Viel Blues fürs Geld." },
             { id: "boss-katana-50", text: "50 Watt, die sich auf ein halbes herunterregeln lassen. Nachts Kopfhörer, samstags Schlagzeug." },
+            { id: "laney-cub-super12", text: "15 Watt Röhre, 12-Zoll-Lautsprecher und Federhall, dazu ein eigener Eingang mit 1 Watt für ruhige Abende. Viel Blues fürs Geld." },
             { id: "fender-blues-junior", text: "Die kleine Legende. 15 Watt Röhre, 12-Zoll-Lautsprecher, Federhall und ein FAT-Schalter, der den Ton dicker macht." },
           ],
         },
@@ -81,7 +81,7 @@ const body: LearnGuideBody = {
         "Slow Blues braucht kein Pedalboard. Wenn du überhaupt etwas kaufst, dann diese zwei, und in dieser Reihenfolge.",
         {
           list: [
-            "**Hall** stellt den Ton in einen Raum. Dreh auf, bis du ihn hörst, und dann ein Stück zurück. Fender Blues Junior, TUBE15 und die Katana-Verstärker haben ihn eingebaut. Der TUBE5 hat keinen, und dort passt der [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) gut: drei Regler und keine Batterie, du brauchst also ein Netzteil.",
+            "**Hall** stellt den Ton in einen Raum. Dreh auf, bis du ihn hörst, und dann ein Stück zurück. Alle Verstärker auf dieser Seite haben ihn eingebaut. Hat deiner keinen, passt der [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) gut: drei Regler und keine Batterie, du brauchst also ein Netzteil.",
             "**Overdrive** gibt dem Ton einen Schubs, damit er aufbricht, ohne dass die ganze Straße mithört. Halt Gain niedrig und Level hoch, und lass den Verstärker den Rest machen.",
           ],
         },
@@ -123,7 +123,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Was ist der beste günstige Verstärker für Blues?", a: "Willst du echte Röhren, ist der Harley Benton TUBE5 ein ehrlicher Anfang. Brauchst du Kopfhörer, nimm einen Boss Katana Mini oder einen Katana 25." },
+    { q: "Was ist der beste günstige Verstärker für Blues?", a: "Willst du echte Röhren, ist der Marshall DSL5CR ein ehrlicher Anfang. Brauchst du Kopfhörer, nimm einen Boss Katana Mini oder einen Katana 25." },
     { q: "Ist der Fender Blues Junior zu laut für zu Hause?", a: "Das kann passieren. 15 Watt Röhre füllen einen kleinen Club, und einen Schalter für weniger Leistung hat er nicht. In der Mietwohnung sind 1 bis 5 Watt die freundlichere Wahl." },
     { q: "Brauche ich einen Röhrenverstärker, um Blues zu spielen?", a: "Nein. [B.B. King](artist:bb-king) spielte jahrelang über einen Lab Series L5, und darin steckt keine einzige Röhre. Niemand wollte sein Geld zurück." },
   ],

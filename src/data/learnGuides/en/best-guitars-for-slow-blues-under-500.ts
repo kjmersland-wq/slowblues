@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Slow blues does not ask for an expensive guitar. It asks for a note that can hang in the air for a while. Here are six guitars in the Strat, Tele, Les Paul and 335 shapes, all under 500 euros new when we checked at Thomann in late 2026.",
+  lead: "Slow blues does not ask for an expensive guitar. It asks for a note that can hang in the air for a while. Here are six guitars in the Strat, Tele, Les Paul and 335 shapes, all under 500 euros new when we checked at Gear4music in late 2026.",
   sections: [
     {
       heading: "What slow blues asks of a guitar",
@@ -59,12 +59,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Three single coils and the classic shape for very little money. Start with the neck pickup and roll the tone down a little." },
-            { id: "harley-benton-te52", text: "Two single coils, an ash body and a fixed bridge. The easiest one here to keep in tune." },
-            { id: "harley-benton-sc450-p90", text: "Two P-90 pickups: fatter than a Strat, rougher than a humbucker. A lot of old blues lives right there." },
-            { id: "harley-benton-hb35plus", text: "Semi-hollow with a solid block through the middle and two humbuckers. Pull up the volume knob and they split into single coils. Our first choice for slow blues at this price." },
+            { id: "la-select-electric", text: "Three single coils and the classic shape for very little money. Start with the neck pickup and roll the tone down a little." },
+            { id: "knoxville-electric", text: "Two single coils, a poplar body and a fixed bridge. The easiest one here to keep in tune." },
+            { id: "epiphone-lp-special", text: "Two P-90 pickups: fatter than a Strat, rougher than a humbucker. A lot of old blues lives right there." },
+            { id: "epiphone-es339", text: "The dearest of the six. Two humbuckers and the shape of the ES-335, only a little smaller and lighter, so it sits well on the sofa too. Our first choice for slow blues at this price." },
             { id: "yamaha-pacifica-112", text: "Two single coils and a humbucker. The one to buy when you do not know yet which kind of player you are." },
-            { id: "squier-cv60-strat", text: "The dearest of the six. Three alnico single coils and a vintage-style bridge, for those who already know it has to be a Strat." },
+            { id: "squier-cv60-strat", text: "Three alnico single coils and a vintage-style bridge, for those who already know it has to be a Strat." },
           ],
         },
         "Prices move and differ from country to country, so check today's price before you fall in love.",
@@ -75,10 +75,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**You want one warm guitar for slow blues:** the HB-35Plus.",
-            "**You want the least trouble:** the TE-52.",
+            "**You want one warm guitar for slow blues:** the ES-339.",
+            "**You want the least trouble:** the Knoxville.",
             "**You want to play a bit of everything:** the Pacifica.",
-            "**You have an amp to buy as well:** the ST-62 or the SC-450, and spend the rest on the [amp](/learn/instruments/blues-amp-buying-guide).",
+            "**You have an amp to buy as well:** the LA Select or the Knoxville, and spend the rest on the [amp](/learn/instruments/blues-amp-buying-guide).",
           ],
         },
         "Can't choose between the two Fender shapes? We have put [Telecaster and Stratocaster](/learn/instruments/telecaster-vs-stratocaster-for-blues) side by side.",
@@ -105,7 +105,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Is a Harley Benton good enough for blues?", a: "Yes, to learn on and to play out with. Harley Benton is Thomann's own brand, so you cannot try one in just any shop. Use the return period to check neck, frets and tuning properly." },
+    { q: "Is a really cheap guitar good enough for blues?", a: "Yes, to learn on and to play out with. The LA Select and the Knoxville here are Gear4music's own brands, so you cannot try one in just any shop. Use the return period to check neck, frets and tuning properly." },
     { q: "Which pickups are best for slow blues?", a: "The ones that make you play fewer notes. Humbuckers and P-90s give a thicker note, single coils a clearer one. For slow blues, start with the pickup by the neck." },
     { q: "Can I get a real Fender or Gibson for 500 euros?", a: "New, hardly. Used, sometimes a Fender. Squier belongs to Fender and Epiphone to Gibson, and their guitars follow the same shapes." },
   ],

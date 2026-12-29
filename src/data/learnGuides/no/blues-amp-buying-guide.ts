@@ -42,8 +42,8 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "boss-katana-mini", text: "Går på batterier, har hodetelefonutgang og veier litt over en kilo. Den blir med på hytta." },
-            { id: "harley-benton-tube5", text: "Ekte rør, to knotter og en bryter fra 5 ned til 1 watt. Enkel som en god låt. Den har verken klang eller hodetelefonutgang." },
             { id: "boss-katana-25", text: "Mange lyder, 8 tommers høyttaler og hodetelefonutgang. Et trygt valg når du ikke vet hva du liker ennå." },
+            { id: "marshall-dsl5cr", text: "Ekte rør og en bryter fra 5 ned til en halv watt. Klang og hodetelefonutgang følger med, så den er klar for en sen kveld." },
           ],
         },
         "5-watteren er den som ligner mest på de gamle, små forsterkerne. Skru opp, og styr resten med volumknotten på gitaren.",
@@ -54,8 +54,8 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-tube15", text: "15 watt rør, 12 tommers høyttaler og fjærklang, og en bryter ned til 1 watt. Mye blues for pengene." },
             { id: "boss-katana-50", text: "50 watt som kan skrus ned til en halv. Hodetelefoner om natta, trommeslager på lørdag." },
+            { id: "laney-cub-super12", text: "15 watt rør, 12 tommers høyttaler og fjærklang, og en egen inngang på 1 watt til stille kvelder. Mye blues for pengene." },
             { id: "fender-blues-junior", text: "Den lille legenden. 15 watt rør, 12 tommers høyttaler, fjærklang og en FAT-bryter som gjør tonen tykkere." },
           ],
         },
@@ -81,7 +81,7 @@ const body: LearnGuideBody = {
         "Slow blues trenger ikke noe pedalbrett. Skal du først kjøpe noe, kjøp disse to, og i denne rekkefølgen.",
         {
           list: [
-            "**Romklang** setter tonen inn i et rom. Skru opp til du hører den, og så litt tilbake. Fender Blues Junior, TUBE15 og Katana-forsterkerne har det innebygd. TUBE5 har det ikke, og der passer [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fint: tre knotter og ikke noe batteri, så du trenger strømforsyning.",
+            "**Romklang** setter tonen inn i et rom. Skru opp til du hører den, og så litt tilbake. Alle forsterkerne på denne siden har det innebygd. Har ikke din det, passer [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fint: tre knotter og ikke noe batteri, så du trenger strømforsyning.",
             "**Overdrive** gir tonen et dytt, så den sprekker litt uten at hele gata hører det. Hold gain lavt og nivået høyt, og la forsterkeren gjøre resten.",
           ],
         },
@@ -123,7 +123,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Hva er den beste billige forsterkeren til blues?", a: "Vil du ha ekte rør, er Harley Benton TUBE5 et ærlig sted å begynne. Trenger du hodetelefoner, ta en Boss Katana Mini eller en Katana 25." },
+    { q: "Hva er den beste billige forsterkeren til blues?", a: "Vil du ha ekte rør, er Marshall DSL5CR et ærlig sted å begynne. Trenger du hodetelefoner, ta en Boss Katana Mini eller en Katana 25." },
     { q: "Er Fender Blues Junior for høy til å ha hjemme?", a: "Den kan bli det. 15 watt rør fyller en liten klubb, og den har ingen bryter for lavere effekt. I leilighet er 1 til 5 watt et vennligere valg." },
     { q: "Må jeg ha rørforsterker for å spille blues?", a: "Nei. [B.B. King](artist:bb-king) spilte i årevis på en Lab Series L5, og den har ikke et eneste rør. Ingen ba om pengene tilbake." },
   ],

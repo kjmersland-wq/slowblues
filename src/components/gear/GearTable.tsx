@@ -1,4 +1,4 @@
-import { PriceRange, ShopButton } from "@/components/gear/ThomannProductCard";
+import { PriceRange, ShopButton } from "@/components/gear/ProductCard";
 import { SHOP_TEXT } from "@/components/gear/shopText";
 import { GEAR } from "@/data/gearLinks";
 import type { GearGuide } from "@/data/gearGuides/types";

@@ -42,8 +42,8 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "boss-katana-mini", text: "Działa na baterie, ma wyjście słuchawkowe i waży trochę ponad kilogram. Zabierzesz go na działkę." },
-            { id: "harley-benton-tube5", text: "Prawdziwe lampy, dwie gałki i przełącznik z 5 na 1 wat. Prosty jak dobra piosenka. Nie ma pogłosu ani wyjścia słuchawkowego." },
             { id: "boss-katana-25", text: "Dużo brzmień, głośnik 8 cali i wyjście słuchawkowe. Bezpieczny wybór, gdy jeszcze nie wiesz, co lubisz." },
+            { id: "marshall-dsl5cr", text: "Prawdziwe lampy i przełącznik z 5 watów na pół wata. Pogłos i wyjście słuchawkowe są w komplecie, więc nadaje się na późny wieczór." },
           ],
         },
         "Ten 5-watowy jest najbliżej małych wzmacniaczy z dawnych lat. Podkręć go, a resztę załatw gałką głośności w gitarze.",
@@ -54,8 +54,8 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-tube15", text: "15 watów lampy, głośnik 12 cali, pogłos sprężynowy i przełącznik na 1 wat. Dużo bluesa za te pieniądze." },
             { id: "boss-katana-50", text: "50 watów, które można zmniejszyć do połowy wata. W nocy słuchawki, w sobotę perkusista." },
+            { id: "laney-cub-super12", text: "15 watów lampy, głośnik 12 cali, pogłos sprężynowy i osobne wejście o mocy 1 wata na ciche wieczory. Dużo bluesa za te pieniądze." },
             { id: "fender-blues-junior", text: "Mała legenda. 15 watów lampy, głośnik 12 cali, pogłos sprężynowy i przełącznik FAT, który pogrubia brzmienie." },
           ],
         },
@@ -81,7 +81,7 @@ const body: LearnGuideBody = {
         "Slow blues nie potrzebuje pedalboardu. Jeśli już coś kupujesz, kup te dwa, i to w tej kolejności.",
         {
           list: [
-            "**Pogłos** stawia dźwięk w pokoju. Odkręć, aż go usłyszysz, a potem trochę cofnij. Fender Blues Junior, TUBE15 i wzmacniacze Katana mają go w środku. TUBE5 nie ma i tam dobrze pasuje [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini): trzy gałki i żadnej baterii, więc potrzebny jest zasilacz.",
+            "**Pogłos** stawia dźwięk w pokoju. Odkręć, aż go usłyszysz, a potem trochę cofnij. Wszystkie wzmacniacze na tej stronie mają go w środku. Jeśli twój nie ma, dobrze pasuje [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini): trzy gałki i żadnej baterii, więc potrzebny jest zasilacz.",
             "**Overdrive** popycha dźwięk, żeby zaczął pękać, zanim usłyszy go cała ulica. Trzymaj gain nisko, a level wysoko, i resztę zostaw wzmacniaczowi.",
           ],
         },
@@ -123,7 +123,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Jaki tani wzmacniacz do bluesa jest najlepszy?", a: "Jeśli chcesz prawdziwych lamp, Harley Benton TUBE5 to uczciwy początek. Jeśli potrzebujesz słuchawek, weź Boss Katana Mini albo Katana 25." },
+    { q: "Jaki tani wzmacniacz do bluesa jest najlepszy?", a: "Jeśli chcesz prawdziwych lamp, Marshall DSL5CR to uczciwy początek. Jeśli potrzebujesz słuchawek, weź Boss Katana Mini albo Katana 25." },
     { q: "Czy Fender Blues Junior jest za głośny do domu?", a: "Może być. 15 watów lampy wypełni mały klub, a przełącznika mocy nie ma. W mieszkaniu 1 do 5 watów to życzliwszy wybór." },
     { q: "Czy do bluesa potrzebny jest wzmacniacz lampowy?", a: "Nie. [B.B. King](artist:bb-king) latami grał na Lab Series L5, a w nim nie ma ani jednej lampy. Nikt nie chciał zwrotu pieniędzy." },
   ],

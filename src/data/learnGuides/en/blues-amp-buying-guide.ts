@@ -42,8 +42,8 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "boss-katana-mini", text: "Runs on batteries, has a headphone output and weighs a little over a kilo. It comes along to the cabin." },
-            { id: "harley-benton-tube5", text: "Real tubes, two knobs and a switch from 5 watts down to 1. Simple as a good song. It has no reverb and no headphone output." },
             { id: "boss-katana-25", text: "Plenty of sounds, an 8-inch speaker and a headphone output. A safe choice when you do not know what you like yet." },
+            { id: "marshall-dsl5cr", text: "Real tubes and a switch from 5 watts down to half a watt. Reverb and a headphone output come with it, so it is ready for a late evening." },
           ],
         },
         "The 5-watt one is closest to the small amps of the old days. Turn it up, and do the rest with the volume knob on your guitar.",
@@ -54,8 +54,8 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-tube15", text: "15 tube watts, a 12-inch speaker and spring reverb, and a switch down to 1 watt. A lot of blues for the money." },
             { id: "boss-katana-50", text: "50 watts that turn down to half a watt. Headphones at night, a drummer on Saturday." },
+            { id: "laney-cub-super12", text: "15 tube watts, a 12-inch speaker and spring reverb, and a 1 watt input for quiet evenings. A lot of blues for the money." },
             { id: "fender-blues-junior", text: "The little legend. 15 tube watts, a 12-inch speaker, spring reverb and a FAT switch that thickens the tone." },
           ],
         },
@@ -81,7 +81,7 @@ const body: LearnGuideBody = {
         "Slow blues needs no pedalboard. If you buy anything at all, buy these two, and in this order.",
         {
           list: [
-            "**Reverb** puts the note in a room. Turn it up until you hear it, then back a little. The Fender Blues Junior, the TUBE15 and the Katana amps have it built in. The TUBE5 does not, and there the [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fits nicely: three knobs, no battery, so you need a power supply.",
+            "**Reverb** puts the note in a room. Turn it up until you hear it, then back a little. All the amps on this page have it built in. If yours does not, the [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fits nicely: three knobs, no battery, so you need a power supply.",
             "**Overdrive** gives the note a push, so that it breaks up without the whole street hearing it. Keep the gain low and the level high, and let the amp do the rest.",
           ],
         },
@@ -123,7 +123,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "What is the best cheap amp for blues?", a: "If you want real tubes, the Harley Benton TUBE5 is an honest place to begin. If you need headphones, take a Boss Katana Mini or a Katana 25." },
+    { q: "What is the best cheap amp for blues?", a: "If you want real tubes, the Marshall DSL5CR is an honest place to begin. If you need headphones, take a Boss Katana Mini or a Katana 25." },
     { q: "Is the Fender Blues Junior too loud for home?", a: "It can be. 15 tube watts fill a small club, and it has no switch for lower power. In a flat, 1 to 5 watts is the kinder choice." },
     { q: "Do I need a tube amp to play blues?", a: "No. [B.B. King](artist:bb-king) played a Lab Series L5 for years, and there is not a single tube in it. Nobody asked for their money back." },
   ],

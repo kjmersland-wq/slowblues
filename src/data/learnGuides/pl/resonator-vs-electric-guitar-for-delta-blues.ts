@@ -71,7 +71,7 @@ const body: LearnGuideBody = {
               text: "To w ogóle nie jest rezonator i o to chodzi. Ze slide'em i otwartym strojem sprawdzisz, czy to bajka dla ciebie.",
             },
             {
-              id: "harley-benton-n150ce",
+              id: "hartwood-electro-resonator",
               text: "Niedrogi rezonator, który trzymasz jak gitarę, z przetwornikiem na małe koncerty. Oddaj go do regulacji.",
             },
             {

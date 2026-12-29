@@ -45,10 +45,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Tre single coil-mikrofoner, fem lägen och svajstall. Du får alla de vanliga Stratocasterljuden för lite pengar. Stallet är den svaga punkten på billigare gitarrer av den här typen. Låt armen ligga de första månaderna, så håller den stämningen bättre." },
-            { id: "harley-benton-te52", text: "Thomanns egen version av den tidiga Telecastern, med kropp i ask och hals i lönn. Enkel att stämma och enkel att förstå. Räkna med att den kan behöva justeras, och känn över bandändarna när den kommer." },
+            { id: "la-select-electric", text: "Tre single coil-mikrofoner, fem lägen och svajstall. Du får alla de vanliga Stratocasterljuden för lite pengar. Stallet är den svaga punkten på billigare gitarrer av den här typen. Låt armen ligga de första månaderna, så håller den stämningen bättre." },
+            { id: "knoxville-electric", text: "Gear4musics egen version av den tidiga Telecastern, med kropp i poppel, hals i lönn och tre sadlar på stallet. Enkel att stämma och enkel att förstå. Räkna med att den kan behöva justeras, och känn över bandändarna när den kommer." },
             { id: "squier-cv60-strat", text: "Bensadel, smala band av den gamla typen och en rundare greppbräda som är skön för ackord. Med väldigt låga strängar kan stora bendningar dö högt upp på halsen, så be om lite högre stränghöjd." },
-            { id: "fender-player-ii-tele", text: "En gitarr du kan bli kvar i. Greppbräda i palisander, 22 band och ett stall med sex sadlar, som gör det lättare att få varje sträng att stämma. Den kostar nästan fem gånger så mycket som en TE-52, och den låter inte fem gånger så bra. Är det din första gitarr kan du lugnt vänta." },
+            { id: "fender-player-ii-tele", text: "En gitarr du kan bli kvar i. Greppbräda i palisander, 22 band och ett stall med sex sadlar, som gör det lättare att få varje sträng att stämma. Den kostar många gånger så mycket som Knoxville, och den låter inte många gånger så bra. Är det din första gitarr kan du lugnt vänta." },
           ],
         },
         "Gillar du Squier men vill ha en Telecaster finns en [Classic Vibe '60s Custom Telecaster](gear:squier-cv60-custom-tele) för ungefär samma pris som Stratocastern. Den är med i artikeln om [vad Muddy Waters använde](/learn/instruments/muddy-waters-gear).",

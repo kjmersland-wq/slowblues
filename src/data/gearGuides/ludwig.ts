@@ -5,7 +5,7 @@ const guide: GearGuideTexts = {
     seoTitle: "William F. Ludwig and the Best Ludwig Drums for Blues",
     description: "The German in Chicago who built the drums under electric blues, and a buyer's guide: kit sizes, the right snare, and how to tune for a shuffle.",
     products: [
-      { id: "ludwig-breakbeats", bestFor: "Small stages, small cars and small flats", specs: "Poplar shells, 16, 10 and 13 inches plus a 14-inch snare, no stands" },
+      { id: "ludwig-breakbeats", bestFor: "Small stages, small cars and small flats", specs: "Hardwood shells, 16, 10 and 13 inches plus a 14-inch snare, no stands" },
       { id: "ludwig-supralite", bestFor: "Your first good snare", specs: "14 x 6.5 inches, steel shell" },
       { id: "ludwig-supraphonic", bestFor: "The snare that fits any band", specs: "LM402, 14 x 6.5 inches, aluminium shell" },
       { id: "ludwig-black-beauty", bestFor: "A deeper, darker voice for slow blues", specs: "LB417, 14 x 6.5 inches, seamless brass shell" },
@@ -33,7 +33,7 @@ const guide: GearGuideTexts = {
     seoTitle: "William F. Ludwig og de beste Ludwig-trommene til blues",
     description: "Tyskeren i Chicago som bygde trommene under elektrisk blues, og en kjøpsguide: størrelser, riktig skarptromme, og stemming til shuffle.",
     products: [
-      { id: "ludwig-breakbeats", bestFor: "Små scener, små biler og små leiligheter", specs: "Kjeler i poppel, 16, 10 og 13 tommer pluss 14-tommers skarp, uten stativer" },
+      { id: "ludwig-breakbeats", bestFor: "Små scener, små biler og små leiligheter", specs: "Kjeler i løvtre, 16, 10 og 13 tommer pluss 14-tommers skarp, uten stativer" },
       { id: "ludwig-supralite", bestFor: "Din første gode skarptromme", specs: "14 x 6,5 tommer, stålkjele" },
       { id: "ludwig-supraphonic", bestFor: "Skarptromma som passer i alle band", specs: "LM402, 14 x 6,5 tommer, aluminiumskjele" },
       { id: "ludwig-black-beauty", bestFor: "En dypere, mørkere stemme til langsom blues", specs: "LB417, 14 x 6,5 tommer, sømløs messingkjele" },
@@ -61,7 +61,7 @@ const guide: GearGuideTexts = {
     seoTitle: "William F. Ludwig och de bästa Ludwig-trummorna för blues",
     description: "Tysken i Chicago som byggde trummorna under den elektriska bluesen, och en köpguide: storlekar, rätt virveltrumma, och stämning för shuffle.",
     products: [
-      { id: "ludwig-breakbeats", bestFor: "Små scener, små bilar och små lägenheter", specs: "Stommar i poppel, 16, 10 och 13 tum plus 14-tums virvel, utan stativ" },
+      { id: "ludwig-breakbeats", bestFor: "Små scener, små bilar och små lägenheter", specs: "Stommar i lövträ, 16, 10 och 13 tum plus 14-tums virvel, utan stativ" },
       { id: "ludwig-supralite", bestFor: "Din första bra virveltrumma", specs: "14 x 6,5 tum, stålstomme" },
       { id: "ludwig-supraphonic", bestFor: "Virveln som passar i alla band", specs: "LM402, 14 x 6,5 tum, aluminiumstomme" },
       { id: "ludwig-black-beauty", bestFor: "En djupare, mörkare röst till långsam blues", specs: "LB417, 14 x 6,5 tum, skarvfri mässingsstomme" },
@@ -89,7 +89,7 @@ const guide: GearGuideTexts = {
     seoTitle: "William F. Ludwig und die besten Ludwig-Drums für Blues",
     description: "Der Deutsche in Chicago, der die Trommeln unter dem elektrischen Blues baute, und eine Kaufberatung: Größen, Snare und Stimmung für den Shuffle.",
     products: [
-      { id: "ludwig-breakbeats", bestFor: "Kleine Bühnen, kleine Autos, kleine Wohnungen", specs: "Pappelkessel, 16, 10 und 13 Zoll plus 14-Zoll-Snare, ohne Ständer" },
+      { id: "ludwig-breakbeats", bestFor: "Kleine Bühnen, kleine Autos, kleine Wohnungen", specs: "Hartholzkessel, 16, 10 und 13 Zoll plus 14-Zoll-Snare, ohne Ständer" },
       { id: "ludwig-supralite", bestFor: "Die erste gute Snare", specs: "14 x 6,5 Zoll, Stahlkessel" },
       { id: "ludwig-supraphonic", bestFor: "Die Snare, die in jede Band passt", specs: "LM402, 14 x 6,5 Zoll, Aluminiumkessel" },
       { id: "ludwig-black-beauty", bestFor: "Eine tiefere, dunklere Stimme für langsamen Blues", specs: "LB417, 14 x 6,5 Zoll, nahtloser Messingkessel" },
@@ -117,7 +117,7 @@ const guide: GearGuideTexts = {
     seoTitle: "William F. Ludwig i najlepsze bębny Ludwig do bluesa",
     description: "Niemiec w Chicago, który zbudował bębny pod elektryczny blues, i poradnik: rozmiary zestawu, dobry werbel i strojenie do shuffle'a.",
     products: [
-      { id: "ludwig-breakbeats", bestFor: "Małe sceny, małe auta i małe mieszkania", specs: "Korpusy z topoli, 16, 10 i 13 cali plus werbel 14 cali, bez statywów" },
+      { id: "ludwig-breakbeats", bestFor: "Małe sceny, małe auta i małe mieszkania", specs: "Korpusy z drewna liściastego, 16, 10 i 13 cali plus werbel 14 cali, bez statywów" },
       { id: "ludwig-supralite", bestFor: "Pierwszy dobry werbel", specs: "14 x 6,5 cala, stalowy korpus" },
       { id: "ludwig-supraphonic", bestFor: "Werbel, który pasuje do każdego zespołu", specs: "LM402, 14 x 6,5 cala, aluminiowy korpus" },
       { id: "ludwig-black-beauty", bestFor: "Głębszy, ciemniejszy głos do wolnego bluesa", specs: "LB417, 14 x 6,5 cala, bezszwowy korpus z mosiądzu" },

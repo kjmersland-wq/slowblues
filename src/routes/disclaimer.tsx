@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, Section } from "@/components/LegalPage";
 import { useI18n, tr } from "@/i18n";
+import { PARTNER_LINKS_ON } from "@/data/affiliateLinks";
 
 export const Route = createFileRoute("/disclaimer")({
   component: DisclaimerPage,
@@ -76,23 +77,35 @@ function DisclaimerPage() {
         </p>
       </Section>
 
-      <Section id="affiliate" heading={tr(lang, { no: "Annonselenker og provisjon", en: "Affiliate links and commission", sv: "Annonslänkar och provision", de: "Werbelinks und Provision", pl: "Linki reklamowe i prowizja" })}>
+      <Section id="affiliate" heading={PARTNER_LINKS_ON ? tr(lang, { no: "Annonselenker og provisjon", en: "Affiliate links and commission", sv: "Annonslänkar och provision", de: "Werbelinks und Provision", pl: "Linki reklamowe i prowizja" }) : tr(lang, { no: "Lenker til butikker", en: "Links to shops", sv: "Länkar till butiker", de: "Links zu Shops", pl: "Linki do sklepów" })}>
         <p>
-          {tr(lang, {
-            no: "Noen lenker på siden går til butikker, for eksempel til instrumenter og utstyr hos Thomann, og til merch og billetter. Slike lenker kan være annonselenker. Handler du etter å ha klikket på en, kan vi få en liten provisjon fra butikken. Du betaler det samme som ellers.",
-            en: "Some links on this site go to shops, for example to instruments and gear at Thomann, and to merch and tickets. Such links may be affiliate links. If you buy something after clicking one, the shop may pay us a small commission. You pay the same as you would otherwise.",
-            sv: "Vissa länkar på sidan går till butiker, till exempel till instrument och utrustning hos Thomann, och till merch och biljetter. Sådana länkar kan vara annonslänkar. Handlar du efter att ha klickat på en kan vi få en liten provision av butiken. Du betalar samma pris som annars.",
-            de: "Einige Links auf dieser Seite führen zu Shops, zum Beispiel zu Instrumenten und Equipment bei Thomann oder zu Merchandise und Tickets. Solche Links können Werbelinks sein. Kaufen Sie nach dem Klick etwas, erhalten wir vom Shop möglicherweise eine kleine Provision. Sie zahlen denselben Preis wie sonst.",
-            pl: "Niektóre linki na tej stronie prowadzą do sklepów, na przykład do instrumentów i sprzętu w Thomannie oraz do gadżetów i biletów. Mogą to być linki reklamowe. Jeśli po kliknięciu coś kupisz, sklep może wypłacić nam niewielką prowizję. Płacisz tyle samo co zwykle.",
+          {tr(lang, PARTNER_LINKS_ON ? {
+            no: "Noen lenker på siden går til butikker, for eksempel til instrumenter og utstyr hos Gear4music, og til merch og billetter. Slike lenker kan være annonselenker. Handler du etter å ha klikket på en, kan vi få en liten provisjon fra butikken. Du betaler det samme som ellers.",
+            en: "Some links on this site go to shops, for example to instruments and gear at Gear4music, and to merch and tickets. Such links may be affiliate links. If you buy something after clicking one, the shop may pay us a small commission. You pay the same as you would otherwise.",
+            sv: "Vissa länkar på sidan går till butiker, till exempel till instrument och utrustning hos Gear4music, och till merch och biljetter. Sådana länkar kan vara annonslänkar. Handlar du efter att ha klickat på en kan vi få en liten provision av butiken. Du betalar samma pris som annars.",
+            de: "Einige Links auf dieser Seite führen zu Shops, zum Beispiel zu Instrumenten und Equipment bei Gear4music oder zu Merchandise und Tickets. Solche Links können Werbelinks sein. Kaufen Sie nach dem Klick etwas, erhalten wir vom Shop möglicherweise eine kleine Provision. Sie zahlen denselben Preis wie sonst.",
+            pl: "Niektóre linki na tej stronie prowadzą do sklepów, na przykład do instrumentów i sprzętu w Gear4music oraz do gadżetów i biletów. Mogą to być linki reklamowe. Jeśli po kliknięciu coś kupisz, sklep może wypłacić nam niewielką prowizję. Płacisz tyle samo co zwykle.",
+          } : {
+            no: "Noen lenker på siden går til butikker, for eksempel til instrumenter og utstyr hos Gear4music, og til merch og billetter. I dag er lenkene til Gear4music helt vanlige lenker. Vi får ingenting om du handler.",
+            en: "Some links on this site go to shops, for example to instruments and gear at Gear4music, and to merch and tickets. Today the links to Gear4music are ordinary links. We receive nothing if you buy.",
+            sv: "Vissa länkar på sidan går till butiker, till exempel till instrument och utrustning hos Gear4music, och till merch och biljetter. I dag är länkarna till Gear4music helt vanliga länkar. Vi får ingenting om du handlar.",
+            de: "Einige Links auf dieser Seite führen zu Shops, zum Beispiel zu Instrumenten und Equipment bei Gear4music oder zu Merchandise und Tickets. Die Links zu Gear4music sind heute gewöhnliche Links. Wir erhalten nichts, wenn Sie kaufen.",
+            pl: "Niektóre linki na tej stronie prowadzą do sklepów, na przykład do instrumentów i sprzętu w Gear4music oraz do gadżetów i biletów. Dziś linki do Gear4music to zwykłe linki. Nic nie dostajemy, gdy coś kupisz.",
           })}
         </p>
         <p>
-          {tr(lang, {
-            no: "Vi merker lenkene der de står, og velger selv hva vi anbefaler. Provisjonen påvirker aldri artikler eller anmeldelser. Vi er ikke en del av Thomann eller noen annen butikk. Kjøpet, prisen, frakten og garantien er mellom deg og butikken.",
-            en: "We mark the links where they appear, and we choose what we recommend ourselves. The commission never affects articles or reviews. We are not part of Thomann or any other shop. The purchase, the price, the shipping and the warranty are between you and the shop.",
-            sv: "Vi märker länkarna där de står och väljer själva vad vi rekommenderar. Provisionen påverkar aldrig artiklar eller recensioner. Vi är inte en del av Thomann eller någon annan butik. Köpet, priset, frakten och garantin är mellan dig och butiken.",
-            de: "Wir kennzeichnen die Links dort, wo sie stehen, und suchen selbst aus, was wir empfehlen. Die Provision beeinflusst niemals Artikel oder Rezensionen. Wir gehören weder zu Thomann noch zu einem anderen Shop. Kauf, Preis, Versand und Garantie sind Sache zwischen Ihnen und dem Shop.",
-            pl: "Oznaczamy linki tam, gdzie się pojawiają, i sami wybieramy, co polecamy. Prowizja nigdy nie wpływa na artykuły ani recenzje. Nie jesteśmy częścią Thomanna ani żadnego innego sklepu. Zakup, cena, wysyłka i gwarancja to sprawa między Tobą a sklepem.",
+          {tr(lang, PARTNER_LINKS_ON ? {
+            no: "Vi merker lenkene der de står, og velger selv hva vi anbefaler. Provisjonen påvirker aldri artikler eller anmeldelser. Vi er ikke en del av Gear4music eller noen annen butikk. Kjøpet, prisen, frakten og garantien er mellom deg og butikken.",
+            en: "We mark the links where they appear, and we choose what we recommend ourselves. The commission never affects articles or reviews. We are not part of Gear4music or any other shop. The purchase, the price, the shipping and the warranty are between you and the shop.",
+            sv: "Vi märker länkarna där de står och väljer själva vad vi rekommenderar. Provisionen påverkar aldrig artiklar eller recensioner. Vi är inte en del av Gear4music eller någon annan butik. Köpet, priset, frakten och garantin är mellan dig och butiken.",
+            de: "Wir kennzeichnen die Links dort, wo sie stehen, und suchen selbst aus, was wir empfehlen. Die Provision beeinflusst niemals Artikel oder Rezensionen. Wir gehören weder zu Gear4music noch zu einem anderen Shop. Kauf, Preis, Versand und Garantie sind Sache zwischen Ihnen und dem Shop.",
+            pl: "Oznaczamy linki tam, gdzie się pojawiają, i sami wybieramy, co polecamy. Prowizja nigdy nie wpływa na artykuły ani recenzje. Nie jesteśmy częścią Gear4music ani żadnego innego sklepu. Zakup, cena, wysyłka i gwarancja to sprawa między Tobą a sklepem.",
+          } : {
+            no: "Får vi en partneravtale med provisjon, merker vi lenkene der de står. Vi velger selv hva vi anbefaler, og vi er ikke en del av Gear4music eller noen annen butikk. Kjøpet, prisen, frakten og garantien er mellom deg og butikken.",
+            en: "If we enter a partner agreement with commission, we will mark the links where they appear. We choose what we recommend ourselves, and we are not part of Gear4music or any other shop. The purchase, the price, the shipping and the warranty are between you and the shop.",
+            sv: "Får vi ett partneravtal med provision märker vi länkarna där de står. Vi väljer själva vad vi rekommenderar, och vi är inte en del av Gear4music eller någon annan butik. Köpet, priset, frakten och garantin är mellan dig och butiken.",
+            de: "Schließen wir eine Partnervereinbarung mit Provision, kennzeichnen wir die Links dort, wo sie stehen. Wir suchen selbst aus, was wir empfehlen, und gehören weder zu Gear4music noch zu einem anderen Shop. Kauf, Preis, Versand und Garantie sind Sache zwischen Ihnen und dem Shop.",
+            pl: "Jeśli zawrzemy umowę partnerską z prowizją, oznaczymy linki tam, gdzie się pojawiają. Sami wybieramy, co polecamy, i nie jesteśmy częścią Gear4music ani żadnego innego sklepu. Zakup, cena, wysyłka i gwarancja to sprawa między Tobą a sklepem.",
           })}
         </p>
       </Section>

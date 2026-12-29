@@ -28,7 +28,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-te52",
+              id: "knoxville-electric",
               text: "Telecaster-formen har två mickar, en omkopplare och inget svaj att slåss med, så den är lätt att stämma. Lägg till en liten förstärkare, så är du igång.",
             },
             {

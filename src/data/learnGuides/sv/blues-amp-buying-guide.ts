@@ -42,8 +42,8 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "boss-katana-mini", text: "Går på batteri, har hörlursutgång och väger drygt ett kilo. Den får följa med till stugan." },
-            { id: "harley-benton-tube5", text: "Riktiga rör, två rattar och en omkopplare från 5 ner till 1 watt. Enkel som en bra låt. Den har varken reverb eller hörlursutgång." },
             { id: "boss-katana-25", text: "Många ljud, 8-tumshögtalare och hörlursutgång. Ett tryggt val när du inte vet vad du gillar än." },
+            { id: "marshall-dsl5cr", text: "Riktiga rör och en omkopplare från 5 ner till en halv watt. Reverb och hörlursutgång följer med, så den är redo för en sen kväll." },
           ],
         },
         "Femwattaren är den som ligger närmast de gamla, små förstärkarna. Vrid upp, och sköt resten med volymratten på gitarren.",
@@ -54,8 +54,8 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-tube15", text: "15 watt rör, 12-tumshögtalare och fjäderreverb, och en omkopplare ner till 1 watt. Mycket blues för pengarna." },
             { id: "boss-katana-50", text: "50 watt som går att vrida ner till en halv. Hörlurar på natten, trummis på lördag." },
+            { id: "laney-cub-super12", text: "15 watt rör, 12-tumshögtalare och fjäderreverb, och en egen ingång på 1 watt för lugna kvällar. Mycket blues för pengarna." },
             { id: "fender-blues-junior", text: "Den lilla legenden. 15 watt rör, 12-tumshögtalare, fjäderreverb och en FAT-knapp som gör tonen tjockare." },
           ],
         },
@@ -81,7 +81,7 @@ const body: LearnGuideBody = {
         "Slow blues behöver inget pedalbord. Ska du köpa något alls, köp de här två, och i den här ordningen.",
         {
           list: [
-            "**Reverb** ställer tonen i ett rum. Vrid upp tills du hör det, och sedan tillbaka lite. Fender Blues Junior, TUBE15 och Katana-förstärkarna har det inbyggt. TUBE5 har det inte, och där passar [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fint: tre rattar och inget batteri, så du behöver nätadapter.",
+            "**Reverb** ställer tonen i ett rum. Vrid upp tills du hör det, och sedan tillbaka lite. Alla förstärkarna på den här sidan har det inbyggt. Har inte din det passar [TC Electronic Hall of Fame 2 Mini](gear:tc-hof2-mini) fint: tre rattar och inget batteri, så du behöver nätadapter.",
             "**Overdrive** ger tonen en knuff, så att den spricker upp utan att hela gatan hör det. Håll gain lågt och nivån högt, och låt förstärkaren göra resten.",
           ],
         },
@@ -123,7 +123,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Vilken är den bästa billiga förstärkaren för blues?", a: "Vill du ha riktiga rör är Harley Benton TUBE5 ett ärligt ställe att börja. Behöver du hörlurar, ta en Boss Katana Mini eller en Katana 25." },
+    { q: "Vilken är den bästa billiga förstärkaren för blues?", a: "Vill du ha riktiga rör är Marshall DSL5CR ett ärligt ställe att börja. Behöver du hörlurar, ta en Boss Katana Mini eller en Katana 25." },
     { q: "Är Fender Blues Junior för stark att ha hemma?", a: "Den kan bli det. 15 watt rör fyller en liten klubb, och den har ingen omkopplare för lägre effekt. I lägenhet är 1 till 5 watt ett vänligare val." },
     { q: "Måste jag ha rörförstärkare för att spela blues?", a: "Nej. [B.B. King](artist:bb-king) spelade i åratal på en Lab Series L5, och i den finns inte ett enda rör. Ingen bad om pengarna tillbaka." },
   ],

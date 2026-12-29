@@ -84,7 +84,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-te52",
+              id: "knoxville-electric",
               text: "En rak och enkel gitarr i Telecaster-stil med två single coil-mickar. Mycket gitarr för pengarna. Spara lite till en liten förstärkare.",
             },
             {
@@ -148,7 +148,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-pb50",
+              id: "la-select-bass",
               text: "En enkel bas i Precision-stil. En mick, två rattar, svårt att göra fel.",
             },
             {
@@ -179,11 +179,11 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "millenium-mps150x",
+              id: "visiondrum-kit",
               text: "Eltrummor med mesh-skinn. Du hör dem i lurarna, familjen hör ett knackande.",
             },
             {
-              id: "millenium-focus-20",
+              id: "bdk-20-drum-kit",
               text: "Ett komplett akustiskt set med cymbaler och pall. Fint i replokalen. Byt cymbalerna först.",
             },
             {

@@ -57,7 +57,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             { id: "yamaha-f370", text: "Slett ikke en resonator, og det er hele poenget. Med en slide og åpen stemming finner du ut om dette er noe for deg." },
-            { id: "harley-benton-n150ce", text: "En rimelig resonator du kan holde som en gitar, med mikrofon til små spillejobber. Få den justert." },
+            { id: "hartwood-electro-resonator", text: "En rimelig resonator du kan holde som en gitar, med mikrofon til små spillejobber. Få den justert." },
             { id: "gretsch-honey-dipper", text: "Metallkropp, rund hals, én kjegle. Den er ofte utsolgt, så spør før du reiser." },
           ],
         },

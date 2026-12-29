@@ -45,10 +45,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Drei Single Coils, fünf Stellungen und ein beweglicher Steg. Du bekommst alle üblichen Stratocaster-Sounds für wenig Geld. Der Steg ist bei günstigen Gitarren dieser Art der schwache Punkt. Lass den Hebel die ersten Monate weg, dann hält sie die Stimmung besser." },
-            { id: "harley-benton-te52", text: "Thomanns eigene Version der frühen Telecaster, mit Korpus aus Esche und Hals aus Ahorn. Leicht zu stimmen und leicht zu verstehen. Rechne damit, dass sie eingestellt werden muss, und fühl über die Bundenden, wenn sie ankommt." },
+            { id: "la-select-electric", text: "Drei Single Coils, fünf Stellungen und ein beweglicher Steg. Du bekommst alle üblichen Stratocaster-Sounds für wenig Geld. Der Steg ist bei günstigen Gitarren dieser Art der schwache Punkt. Lass den Hebel die ersten Monate weg, dann hält sie die Stimmung besser." },
+            { id: "knoxville-electric", text: "Die eigene Version der frühen Telecaster von Gear4music, mit Korpus aus Pappel, Hals aus Ahorn und drei Reitern am Steg. Leicht zu stimmen und leicht zu verstehen. Rechne damit, dass sie eingestellt werden muss, und fühl über die Bundenden, wenn sie ankommt." },
             { id: "squier-cv60-strat", text: "Knochensattel, schmale Bünde nach alter Art und ein runderes Griffbrett, auf dem Akkorde gut in der Hand liegen. Bei sehr tiefer Saitenlage können weite Bendings weit oben am Hals absterben, also lass die Saiten etwas höher legen." },
-            { id: "fender-player-ii-tele", text: "Eine Gitarre, bei der du bleiben kannst. Palisandergriffbrett, 22 Bünde und ein Steg mit sechs Reitern, mit dem sich jede Saite sauberer einstellen lässt. Sie kostet fast fünfmal so viel wie eine TE-52, und sie klingt nicht fünfmal so gut. Ist es deine erste Gitarre, kannst du ruhig warten." },
+            { id: "fender-player-ii-tele", text: "Eine Gitarre, bei der du bleiben kannst. Palisandergriffbrett, 22 Bünde und ein Steg mit sechs Reitern, mit dem sich jede Saite sauberer einstellen lässt. Sie kostet ein Vielfaches der Knoxville, und sie klingt nicht um ein Vielfaches besser. Ist es deine erste Gitarre, kannst du ruhig warten." },
           ],
         },
         "Magst du Squier, willst aber eine Telecaster, gibt es die [Classic Vibe '60s Custom Telecaster](gear:squier-cv60-custom-tele) zu etwa demselben Preis wie die Stratocaster. Sie kommt im Artikel darüber vor, [was Muddy Waters wirklich spielte](/learn/instruments/muddy-waters-gear).",

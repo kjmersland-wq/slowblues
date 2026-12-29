@@ -1,7 +1,7 @@
 import type { LearnGuideBody } from "../types";
 
 const body: LearnGuideBody = {
-  lead: "Slow blues nie wymaga drogiej gitary. Wymaga dźwięku, który potrafi chwilę powisieć w powietrzu. Oto sześć gitar w kształcie Strata, Tele, Les Paula i 335. Wszystkie kosztowały nowe mniej niż 500 euro, gdy sprawdzaliśmy w Thomannie pod koniec 2026 roku.",
+  lead: "Slow blues nie wymaga drogiej gitary. Wymaga dźwięku, który potrafi chwilę powisieć w powietrzu. Oto sześć gitar w kształcie Strata, Tele, Les Paula i 335. Wszystkie kosztowały nowe mniej niż 500 euro, gdy sprawdzaliśmy w Gear4music pod koniec 2026 roku.",
   sections: [
     {
       heading: "Czego slow blues chce od gitary",
@@ -59,12 +59,12 @@ const body: LearnGuideBody = {
       blocks: [
         {
           gear: [
-            { id: "harley-benton-st62", text: "Trzy single i klasyczny kształt za nieduże pieniądze. Zacznij od przetwornika przy gryfie i trochę skręć barwę." },
-            { id: "harley-benton-te52", text: "Dwa single, jesionowy korpus i stały mostek. Tę najłatwiej tu utrzymać w stroju." },
-            { id: "harley-benton-sc450-p90", text: "Dwa przetworniki P-90: tłustsze niż w Stracie, bardziej szorstkie niż humbucker. Mnóstwo starego bluesa mieszka właśnie tam." },
-            { id: "harley-benton-hb35plus", text: "Semi-hollow z litym blokiem w środku i dwoma humbuckerami. Wyciągnij gałkę głośności, a zmienią się w single. Nasz pierwszy wybór do slow bluesa w tej cenie." },
+            { id: "la-select-electric", text: "Trzy single i klasyczny kształt za nieduże pieniądze. Zacznij od przetwornika przy gryfie i trochę skręć barwę." },
+            { id: "knoxville-electric", text: "Dwa single, korpus z topoli i stały mostek. Tę najłatwiej tu utrzymać w stroju." },
+            { id: "epiphone-lp-special", text: "Dwa przetworniki P-90: tłustsze niż w Stracie, bardziej szorstkie niż humbucker. Mnóstwo starego bluesa mieszka właśnie tam." },
+            { id: "epiphone-es339", text: "Najdroższa z sześciu. Dwa humbuckery i kształt ES-335, tylko trochę mniejszy i lżejszy, więc na kanapie też leży dobrze. Nasz pierwszy wybór do slow bluesa w tej cenie." },
             { id: "yamaha-pacifica-112", text: "Dwa single i humbucker. Dla kogoś, kto jeszcze nie wie, jakim gitarzystą chce być." },
-            { id: "squier-cv60-strat", text: "Najdroższa z szóstki. Trzy single alnico i mostek w dawnym stylu, dla tych, którzy już wiedzą, że to musi być Strat." },
+            { id: "squier-cv60-strat", text: "Trzy single alnico i mostek w starym stylu, dla tych, którzy już wiedzą, że to musi być Strat." },
           ],
         },
         "Ceny się zmieniają i różnią się w zależności od kraju, więc sprawdź aktualną, zanim się zakochasz.",
@@ -75,10 +75,10 @@ const body: LearnGuideBody = {
       blocks: [
         {
           list: [
-            "**Chcesz jednej ciepłej gitary do slow bluesa:** HB-35Plus.",
-            "**Chcesz mieć jak najmniej kłopotów:** TE-52.",
+            "**Chcesz jednej ciepłej gitary do slow bluesa:** ES-339.",
+            "**Chcesz mieć jak najmniej kłopotów:** Knoxville.",
             "**Chcesz grać po trochu wszystkiego:** Pacifica.",
-            "**Musisz jeszcze kupić wzmacniacz:** ST-62 albo SC-450, a resztę wydaj na [wzmacniacz](/learn/instruments/blues-amp-buying-guide).",
+            "**Musisz jeszcze kupić wzmacniacz:** LA Select albo Knoxville, a resztę wydaj na [wzmacniacz](/learn/instruments/blues-amp-buying-guide).",
           ],
         },
         "Nie możesz wybrać między dwoma kształtami Fendera? Postawiliśmy [Telecastera i Stratocastera](/learn/instruments/telecaster-vs-stratocaster-for-blues) obok siebie.",
@@ -105,7 +105,7 @@ const body: LearnGuideBody = {
     },
   ],
   faq: [
-    { q: "Czy Harley Benton wystarczy do bluesa?", a: "Tak, i do nauki, i na scenę. Harley Benton to własna marka Thomanna, więc nie wypróbujesz jej w każdym sklepie. Wykorzystaj czas na zwrot, żeby porządnie sprawdzić gryf, progi i strój." },
+    { q: "Czy naprawdę tania gitara wystarczy do bluesa?", a: "Tak, i do nauki, i na scenę. LA Select i Knoxville to własne marki Gear4music, więc nie wypróbujesz ich w każdym sklepie. Wykorzystaj czas na zwrot, żeby porządnie sprawdzić gryf, progi i strój." },
     { q: "Jakie przetworniki są najlepsze do slow bluesa?", a: "Te, przy których grasz mniej dźwięków. Humbuckery i P-90 dają grubszy dźwięk, single czystszy. Do slow bluesa zacznij od przetwornika przy gryfie." },
     { q: "Czy za 500 euro kupię prawdziwego Fendera albo Gibsona?", a: "Nowego raczej nie. Używanego Fendera czasem tak. Squier należy do Fendera, a Epiphone do Gibsona, i ich gitary mają te same kształty." },
   ],

@@ -10,7 +10,7 @@ const body: LearnGuideBody = {
           list: [
             "**Najmniejszy budżet: harmonijka.** Jeden [Hohner Special 20](gear:hohner-special-20-a), szklanka wody i [nasz darmowy kurs](/learn/play/harmonica). To już komplet. Nic innego w muzyce nie jest tak tanie.",
             "**Średni: gitara akustyczna.** [Yamaha F370](gear:yamaha-f370), darmowa aplikacja do strojenia, kilka kostek i zapasowy komplet strun.",
-            "**Największy z trzech: gitara elektryczna.** [Harley Benton TE-52](gear:harley-benton-te52), [Boss Katana Mini](gear:boss-katana-mini), kabel i pasek. Z basem wyjdzie podobnie, jeśli weźmiesz [PB-50](gear:harley-benton-pb50).",
+            "**Największy z trzech: gitara elektryczna.** [Knoxville](gear:knoxville-electric), [Boss Katana Mini](gear:boss-katana-mini), kabel i pasek. Z basem wyjdzie podobnie, jeśli weźmiesz [LA Select](gear:la-select-bass).",
           ],
         },
         "W skarbonce jest więcej? Wydaj jakieś trzy czwarte na instrument, a resztę zostaw na regulację i dwie, trzy lekcje z żywym człowiekiem. Godzina z dobrym nauczycielem oszczędza miesiące ze złym nawykiem.",

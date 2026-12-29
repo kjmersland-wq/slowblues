@@ -71,7 +71,7 @@ const body: LearnGuideBody = {
               text: "Gar kein Resonator, und genau darum geht es. Mit einem Slide und einer offenen Stimmung merkst du, ob das hier deins ist.",
             },
             {
-              id: "harley-benton-n150ce",
+              id: "hartwood-electro-resonator",
               text: "Ein bezahlbarer Resonator, den du wie eine Gitarre hältst, mit Tonabnehmer für kleine Auftritte. Lass ihn einstellen.",
             },
             {

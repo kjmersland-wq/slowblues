@@ -36,7 +36,7 @@ const body: LearnGuideBody = {
             { id: "korg-pitchclip-2", text: "Clips onto the headstock and feels the note through the wood, so it does not care about the television." },
             { id: "daddario-exl110", text: "Nickel strings from 10 to 46. A common set, thin enough to bend and thick enough to give something back." },
             { id: "dunlop-tortex-088", text: "Twelve picks of 0.88 mm. Stiff enough for single notes, soft enough for a shuffle." },
-            { id: "pro-snake-cable-3m", text: "Three metres with a straight plug at each end. Nothing exciting, and that is the point." },
+            { id: "boss-cable-3m", text: "Three metres with a straight plug at each end. Nothing exciting, and that is the point." },
           ],
         },
       ],
@@ -44,7 +44,7 @@ const body: LearnGuideBody = {
     {
       heading: "Your first amp",
       blocks: [
-        "At home you need little power and a headphone output. The [Boss Katana Mini](gear:boss-katana-mini) runs on batteries and has both. If you would rather have a real tube, look at the [Harley Benton TUBE5](gear:harley-benton-tube5), but it has no headphone output. The rest is in our [guide to blues amps](/learn/instruments/blues-amp-buying-guide).",
+        "At home you need little power and a headphone output. The [Boss Katana Mini](gear:boss-katana-mini) runs on batteries and has both. If you would rather have a real tube, look at the [Marshall DSL5CR](gear:marshall-dsl5cr). It costs more, turns down to half a watt and has a headphone output too. The rest is in our [guide to blues amps](/learn/instruments/blues-amp-buying-guide).",
       ],
     },
     {

@@ -10,8 +10,8 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
   ],
   "best-blues-guitar-for-beginners": [
     {
-      name: "How to choose your first electric guitar, Thomann",
-      url: "https://www.thomannmusic.com/blog/learn/how-to-choose-your-first-electric-guitar/",
+      name: "Which guitar should I buy?, Gear4music",
+      url: "https://www.gear4music.com/blog/which-guitar-should-i-buy-beginners-electric-guitar-guide/",
     },
     { name: "How to dial in any guitar amp, Guitar World", url: "https://www.guitarworld.com/gear/amps/how-to-dial-in-any-guitar-amp" },
     {
@@ -20,24 +20,24 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
     },
   ],
   "best-guitars-for-slow-blues-under-500": [
-    { name: "Harley Benton HB-35Plus, Thomann", url: "https://www.thomann.de/intl/harley_benton_hb_35plus_cherry.htm" },
-    { name: "Squier Classic Vibe '60s Stratocaster, Thomann", url: "https://www.thomann.de/intl/fender_classic_vibe_60s_strat_lpb.htm" },
+    { name: "Epiphone ES-339, Gear4music", url: "https://www.gear4music.com/Guitar-and-Bass/Epiphone-ES-339-Rosewood-Cherry/85I8" },
+    { name: "Squier Classic Vibe '60s Stratocaster, Gear4music", url: "https://www.gear4music.com/Guitar-and-Bass/Squier-Classic-Vibe-60s-Stratocaster-3-Tone-Sunburst/2ZY1" },
     { name: "Freddie King's Goldtop and ES-345, Guitar Player", url: "https://guitarplayer.com/players/watch-freddie-king-set-the-gold-standard-in-gibson-paf-humbucker-tone" },
     { name: "Buddy Guy on his first Stratocaster, Guitar.com", url: "https://www.guitar.com/news/music-news/buddy-guy-first-stratocaster/" },
     { name: "Albert Collins, Wikipedia", url: "https://en.wikipedia.org/wiki/Albert_Collins" },
   ],
   "beginner-blues-gear-checklist": [
-    { name: "How to choose your first electric guitar, Thomann", url: "https://www.thomannmusic.com/blog/learn/how-to-choose-your-first-electric-guitar/" },
-    { name: "D'Addario EXL110, Thomann", url: "https://www.thomann.de/intl/daddario_exl110.htm" },
-    { name: "Dunlop Trigger Fly capo, Thomann", url: "https://www.thomann.de/intl/dunlop_trigger_fly_capo_bk.htm" },
+    { name: "Which guitar should I buy?, Gear4music", url: "https://www.gear4music.com/blog/which-guitar-should-i-buy-beginners-electric-guitar-guide/" },
+    { name: "D'Addario EXL110, Gear4music", url: "https://www.gear4music.com/Guitar-and-Bass/DAddario-EXL110-10-46-Regular-Light-Electric-Guitar-Strings/6F5" },
+    { name: "Dunlop Trigger Fly capo, Gear4music", url: "https://www.gear4music.com/Guitar-and-Bass/Dunlop-Capo-Trigger-Fly-Curved-Black/566G" },
     { name: "Albert Collins, Wikipedia", url: "https://en.wikipedia.org/wiki/Albert_Collins" },
   ],
   "blues-amp-buying-guide": [
     { name: "Stevie Ray Vaughan's guitar tone, Guitar World", url: "https://guitarworld.com/features/how-to-nail-stevie-ray-vaughans-guitar-tone-on-a-budget" },
-    { name: "Boss BD-2 Blues Driver, Thomann", url: "https://www.thomann.de/intl/boss_bd2_blues_driver.htm" },
+    { name: "Boss BD-2 Blues Driver, Gear4music", url: "https://www.gear4music.com/Guitar-and-Bass/Boss-BD-2-Blues-Driver/7OQ" },
     {
-      name: "Fender Blues Junior IV, Thomann",
-      url: "https://www.thomann.de/intl/fender_blues_junior_iv.htm",
+      name: "Fender Blues Junior IV, Gear4music",
+      url: "https://www.gear4music.com/Guitar-and-Bass/Fender-Blues-Junior-IV-1x12-15W-Valve-Combo/28KX",
     },
     {
       name: "Fender Blues Junior, Wikipedia",
@@ -66,8 +66,8 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
       url: "https://www.americanbluesscene.com/2012/02/blues-tools-the-hohner-marine-band-unintended-consequences/",
     },
     {
-      name: "Harmonica positions, Thomann",
-      url: "https://www.thomann.co.uk/onlineexpert_page_harmonicas_positions.html",
+      name: "Harmonica keys and positions, Harmonica.com",
+      url: "https://www.harmonica.com/harmonica-keys-positions/",
     },
   ],
   "resonator-vs-electric-guitar-for-delta-blues": [

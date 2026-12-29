@@ -28,7 +28,7 @@ const body: LearnGuideBody = {
         {
           gear: [
             {
-              id: "harley-benton-te52",
+              id: "knoxville-electric",
               text: "Telecaster ma dwa przetworniki, jeden przełącznik i żadnego tremolo, z którym trzeba by walczyć, więc łatwo go nastroić. Dodaj mały wzmacniacz i już grasz.",
             },
             {
