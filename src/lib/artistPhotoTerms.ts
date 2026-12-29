@@ -13,6 +13,11 @@ const TERMS: Record<string, PhotoTerms> = {
     shareImage: "/images/share/danny-bryant-photo.jpg",
     creditUrl: "https://www.bluesmagazine.nl",
   },
+  "la-perra-blanco": {
+    whole: true,
+    shareImage: "/images/share/la-perra-blanco-photo.jpg",
+    creditUrl: "https://www.bluesmagazine.nl",
+  },
   "dave-hole": {
     whole: true,
     shareImage: "/images/share/dave-hole-photo.jpg",

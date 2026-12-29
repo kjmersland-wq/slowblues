@@ -6,8 +6,8 @@
   "region": "Europe",
   "country": "Spain",
   "base_path": "/artists",
-  "img": null,
-  "image_credit": null,
+  "img": "/src/assets/artists/la-perra-blanco.jpg",
+  "image_credit": "Photo: Marco van Rooijen / Blues Magazine",
   "styles": [
     "Rockabilly",
     "Rock 'n' Roll",
