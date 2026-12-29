@@ -147,3 +147,60 @@ export const concertsToRemember = createServerFn({ method: "GET" })
       );
     return { concerts };
   });
+
+export type HomeConcert = Pick<
+  ConcertRow,
+  "slug" | "festival_page" | "title" | "artist_name" | "event_date" | "end_date" | "start_time" | "organiser" | "venue" | "city" | "country"
+>;
+
+const HOME_CONCERTS = 4;
+const HOME_CONCERT_DAYS = 60;
+
+// The next concerts per language for the front page, from the same countries as the reminder.
+// All five lists are sent, because "/" can switch to the reader's stored language after loading.
+// Jam sessions come back every week, so they are left to the concert page.
+export const fetchHomeConcerts = createServerFn({ method: "GET" }).handler(
+  async (): Promise<Record<ArtistLocale, HomeConcert[]> | null> => {
+    try {
+      const today = localNow().date;
+      const until = addDays(today, HOME_CONCERT_DAYS);
+      const { results } = await getDB()
+        .prepare(
+          "SELECT * FROM concerts WHERE status = 'published' AND event_date <= ? AND COALESCE(end_date, event_date) >= ?",
+        )
+        .bind(until, addDays(today, -1))
+        .all<ConcertRow>();
+      const upcoming = [...withListings(results ?? []), ...festivalRows()]
+        .filter((c) => c.event_type !== "jam" && !!c.event_date && c.event_date <= until && !isPast(c))
+        .sort(
+          (a, b) =>
+            a.event_date!.localeCompare(b.event_date!) ||
+            Number(!a.artist_slug) - Number(!b.artist_slug) ||
+            (a.start_time ?? "99").localeCompare(b.start_time ?? "99"),
+        );
+      const next = (countries: string[]): HomeConcert[] =>
+        upcoming
+          .filter((c) => countries.includes(c.country ?? ""))
+          .slice(0, HOME_CONCERTS)
+          .map((c) => ({
+            slug: c.slug,
+            festival_page: c.festival_page ?? null,
+            title: c.title,
+            artist_name: c.artist_name,
+            event_date: c.event_date,
+            end_date: c.end_date,
+            start_time: c.start_time ?? null,
+            organiser: c.organiser ?? null,
+            venue: c.venue,
+            city: c.city,
+            country: c.country,
+          }));
+      return Object.fromEntries(
+        SUPPORTED_LOCALES.map((l) => [l, next(REMINDER_COUNTRIES[l])]),
+      ) as Record<ArtistLocale, HomeConcert[]>;
+    } catch (e) {
+      console.error("fetchHomeConcerts failed", e);
+      return null;
+    }
+  },
+);

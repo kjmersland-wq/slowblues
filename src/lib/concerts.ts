@@ -177,7 +177,11 @@ export function countryLabel(country: string, lang: Lang): string {
 }
 
 /** "Oslo Bluesklubb, YNG Bar & Social, Oslo", without saying the same name twice. */
-export function placeLine(c: ConcertRow, lang: Lang, withCountry = false): string {
+export function placeLine(
+  c: Pick<ConcertRow, "organiser" | "venue" | "city" | "country">,
+  lang: Lang,
+  withCountry = false,
+): string {
   const parts = [
     c.organiser,
     c.venue,
