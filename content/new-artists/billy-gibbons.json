@@ -572,7 +572,7 @@
             "instrument": "Trommer"
           }
         ],
-        "youtube_id": ""
+        "youtube_id": "xKtgvc06H10"
       },
       {
         "year": 2018,
@@ -580,7 +580,7 @@
         "label": "Concord",
         "notes": "Rett til røttene, med låter av Muddy Waters og Bo Diddley. Start her.",
         "musicians": [],
-        "youtube_id": ""
+        "youtube_id": "yqzUsATxom4"
       },
       {
         "year": 2021,
@@ -597,7 +597,7 @@
             "instrument": "Vokal"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "thJrQIKWghQ",
         "producer": "Billy Gibbons, Matt Sorum, Mike Fiorentino, Chad Shlosser",
         "studio": "California desert"
       }
@@ -675,7 +675,7 @@
             "instrument": "Drums"
           }
         ],
-        "youtube_id": ""
+        "youtube_id": "xKtgvc06H10"
       },
       {
         "year": 2018,
@@ -683,7 +683,7 @@
         "label": "Concord",
         "notes": "Straight to the roots, with songs by Muddy Waters and Bo Diddley. Start here.",
         "musicians": [],
-        "youtube_id": ""
+        "youtube_id": "yqzUsATxom4"
       },
       {
         "year": 2021,
@@ -700,7 +700,7 @@
             "instrument": "Vocals"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "thJrQIKWghQ",
         "producer": "Billy Gibbons, Matt Sorum, Mike Fiorentino, Chad Shlosser",
         "studio": "California desert"
       }
@@ -778,7 +778,7 @@
             "instrument": "Trummor"
           }
         ],
-        "youtube_id": ""
+        "youtube_id": "xKtgvc06H10"
       },
       {
         "year": 2018,
@@ -786,7 +786,7 @@
         "label": "Concord",
         "notes": "Rakt på rötterna, med låtar av Muddy Waters och Bo Diddley. Börja här.",
         "musicians": [],
-        "youtube_id": ""
+        "youtube_id": "yqzUsATxom4"
       },
       {
         "year": 2021,
@@ -803,7 +803,7 @@
             "instrument": "Sång"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "thJrQIKWghQ",
         "producer": "Billy Gibbons, Matt Sorum, Mike Fiorentino, Chad Shlosser",
         "studio": "California desert"
       }
@@ -881,7 +881,7 @@
             "instrument": "Schlagzeug"
           }
         ],
-        "youtube_id": ""
+        "youtube_id": "xKtgvc06H10"
       },
       {
         "year": 2018,
@@ -889,7 +889,7 @@
         "label": "Concord",
         "notes": "Direkt an die Wurzeln, mit Songs von Muddy Waters und Bo Diddley. Hier anfangen.",
         "musicians": [],
-        "youtube_id": ""
+        "youtube_id": "yqzUsATxom4"
       },
       {
         "year": 2021,
@@ -906,7 +906,7 @@
             "instrument": "Gesang"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "thJrQIKWghQ",
         "producer": "Billy Gibbons, Matt Sorum, Mike Fiorentino, Chad Shlosser",
         "studio": "California desert"
       }
@@ -984,7 +984,7 @@
             "instrument": "Perkusja"
           }
         ],
-        "youtube_id": ""
+        "youtube_id": "xKtgvc06H10"
       },
       {
         "year": 2018,
@@ -992,7 +992,7 @@
         "label": "Concord",
         "notes": "Prosto do korzeni, z utworami Muddy’ego Watersa i Bo Diddleya. Zacznij od niej.",
         "musicians": [],
-        "youtube_id": ""
+        "youtube_id": "yqzUsATxom4"
       },
       {
         "year": 2021,
@@ -1009,14 +1009,51 @@
             "instrument": "Śpiew"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "thJrQIKWghQ",
         "producer": "Billy Gibbons, Matt Sorum, Mike Fiorentino, Chad Shlosser",
         "studio": "California desert"
       }
     ]
   },
-  "videos": [],
-  "key_recordings": [],
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Billy F Gibbons - West Coast Junkie",
+      "youtube_id": "thJrQIKWghQ",
+      "channel": "BillyGibbonsVEVO"
+    },
+    {
+      "kind": "more",
+      "title": "Billy F Gibbons - My Lucky Card",
+      "youtube_id": "miPo8hyR8g4",
+      "channel": "BillyGibbonsVEVO"
+    },
+    {
+      "kind": "more",
+      "title": "Billy Gibbons: Treat Her Right (Official Music Video)",
+      "youtube_id": "xKtgvc06H10",
+      "channel": "Billy F Gibbons"
+    },
+    {
+      "kind": "more",
+      "title": "Billy F Gibbons: \"Missin' Yo' Kissin'\" from \"The Big Bad Blues\"",
+      "youtube_id": "yqzUsATxom4",
+      "channel": "Billy F Gibbons"
+    },
+    {
+      "kind": "more",
+      "title": "Billy F Gibbons - Desert High",
+      "youtube_id": "7gvdgiZWg18",
+      "channel": "BillyGibbonsVEVO"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Billy F Gibbons - West Coast Junkie  (Official Audio)",
+      "youtube_id": "Y4tfr5IqC9Q",
+      "channel": "Billy F Gibbons"
+    }
+  ],
   "article_references": [
     {
       "title": "Billy Gibbons, Wikipedia",

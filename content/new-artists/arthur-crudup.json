@@ -415,7 +415,7 @@
             "instrument": "Trommer"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "LtHW8wpDjkg",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -425,7 +425,7 @@
         "label": "RCA Victor",
         "notes": "Også denne tok Elvis med seg videre.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "L5AemmD_gRY",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -490,7 +490,7 @@
             "instrument": "Drums"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "LtHW8wpDjkg",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -500,7 +500,7 @@
         "label": "RCA Victor",
         "notes": "Elvis picked up this one too.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "L5AemmD_gRY",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -565,7 +565,7 @@
             "instrument": "Trummor"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "LtHW8wpDjkg",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -575,7 +575,7 @@
         "label": "RCA Victor",
         "notes": "Även den här tog Elvis vidare.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "L5AemmD_gRY",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -640,7 +640,7 @@
             "instrument": "Schlagzeug"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "LtHW8wpDjkg",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -650,7 +650,7 @@
         "label": "RCA Victor",
         "notes": "Auch diesen nahm Elvis mit.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "L5AemmD_gRY",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -715,7 +715,7 @@
             "instrument": "Perkusja"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "LtHW8wpDjkg",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -725,7 +725,7 @@
         "label": "RCA Victor",
         "notes": "Tę też zabrał ze sobą Elvis.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "L5AemmD_gRY",
         "producer": "Lester Melrose",
         "studio": "Chicago"
       },
@@ -765,8 +765,44 @@
       }
     ]
   },
-  "videos": [],
-  "key_recordings": [],
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Arthur Crudup - That's All Right (Official Audio)",
+      "youtube_id": "LtHW8wpDjkg",
+      "channel": "ArthurCrudupVEVO"
+    },
+    {
+      "kind": "more",
+      "title": "Arthur Crudup - My Baby Left Me (Official Audio)",
+      "youtube_id": "L5AemmD_gRY",
+      "channel": "ArthurCrudupVEVO"
+    },
+    {
+      "kind": "more",
+      "title": "Arthur “Big Boy” Crudup • Interview / “That’s All Right Mama” • 1972 [Reelin' In The Years Archive]",
+      "youtube_id": "qwI2awOGHyg",
+      "channel": "ReelinInTheYears66"
+    },
+    {
+      "kind": "more",
+      "title": "Arthur 'Big Boy' Crudup - My Baby Left Me - 1972",
+      "youtube_id": "LjWdS2rw8p8",
+      "channel": "Bob Hardy"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "That's All Right Mama",
+      "youtube_id": "rs2eYCPxEfc",
+      "channel": "ARTHUR \"BIG BOY\" CRUDUP - Topic"
+    },
+    {
+      "title": "My Baby Left Me (Remastered 2003)",
+      "youtube_id": "EYabL7aWA24",
+      "channel": "Arthur \"Big Boy\" Crudup - Topic"
+    }
+  ],
   "article_references": [
     {
       "title": "Arthur Crudup, Wikipedia",

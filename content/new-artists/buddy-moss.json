@@ -389,7 +389,7 @@
             "instrument": "Gitar"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "8XBNyJyIWq0",
         "studio": "New York"
       },
       {
@@ -398,7 +398,7 @@
         "label": "ARC",
         "notes": "Alene med gitaren. Låta ble siden kjent som «Hey Lawdy Mama».",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "M0FeZzHW_Fs",
         "studio": "New York"
       },
       {
@@ -461,7 +461,7 @@
             "instrument": "Guitar"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "8XBNyJyIWq0",
         "studio": "New York"
       },
       {
@@ -470,7 +470,7 @@
         "label": "ARC",
         "notes": "Alone with his guitar. The song later became known as \"Hey Lawdy Mama\".",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "M0FeZzHW_Fs",
         "studio": "New York"
       },
       {
@@ -533,7 +533,7 @@
             "instrument": "Gitarr"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "8XBNyJyIWq0",
         "studio": "New York"
       },
       {
@@ -542,7 +542,7 @@
         "label": "ARC",
         "notes": "Ensam med gitarren. Låten blev sedan känd som \"Hey Lawdy Mama\".",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "M0FeZzHW_Fs",
         "studio": "New York"
       },
       {
@@ -605,7 +605,7 @@
             "instrument": "Gitarre"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "8XBNyJyIWq0",
         "studio": "New York"
       },
       {
@@ -614,7 +614,7 @@
         "label": "ARC",
         "notes": "Allein mit der Gitarre. Der Song wurde später als „Hey Lawdy Mama“ bekannt.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "M0FeZzHW_Fs",
         "studio": "New York"
       },
       {
@@ -677,7 +677,7 @@
             "instrument": "Gitara"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "8XBNyJyIWq0",
         "studio": "New York"
       },
       {
@@ -686,7 +686,7 @@
         "label": "ARC",
         "notes": "Sam z gitarą. Utwór stał się później znany jako „Hey Lawdy Mama”.",
         "musicians": [],
-        "youtube_id": "",
+        "youtube_id": "M0FeZzHW_Fs",
         "studio": "New York"
       },
       {
@@ -716,8 +716,41 @@
       }
     ]
   },
-  "videos": [],
-  "key_recordings": [],
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Oh Lordy Mama",
+      "youtube_id": "M0FeZzHW_Fs",
+      "channel": "Buddy Moss - Topic"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Bye Bye Mama",
+      "youtube_id": "8XBNyJyIWq0",
+      "channel": "Buddy Moss - Topic"
+    },
+    {
+      "title": "Hard Road Blues (1933)",
+      "youtube_id": "Vxxx9QYyeng",
+      "channel": "Buddy Moss - Topic"
+    },
+    {
+      "title": "Travelin' Blues",
+      "youtube_id": "x-KEd2YK3jI",
+      "channel": "Buddy Moss - Topic"
+    },
+    {
+      "title": "B & O Blues",
+      "youtube_id": "qH0ASqoA5nM",
+      "channel": "Buddy Moss - Topic"
+    },
+    {
+      "title": "Oh Lordy Mama No. 2",
+      "youtube_id": "NXqG6vsa62c",
+      "channel": "Buddy Moss - Topic"
+    }
+  ],
   "article_references": [
     {
       "title": "Buddy Moss, Wikipedia",

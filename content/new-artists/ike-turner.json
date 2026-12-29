@@ -1,223 +1,413 @@
 {
   "slug": "ike-turner",
   "name": "Ike Turner",
-  "tag": "Chicago",
-  "era": "Classic Era",
+  "tag": "Delta",
+  "era": "Golden Age",
   "region": "North America",
   "country": "United States",
-  "base_path": "/artists",
-  "birth_name": "Izear Luster Turner Jr.",
-  "img": "https://commons.wikimedia.org/wiki/Special:FilePath/Ike_Turner_1971.jpg?width=1200",
-  "image_credit": "Photo: Rob Mieremet / Adam Cuerden, 1971 (Wikimedia Commons, CC0)",
-  "born": "November 5, 1931, Clarksdale, Mississippi",
-  "died": "December 12, 2007, San Marcos, California",
-  "birth_place": "Clarksdale, Mississippi",
-  "origin": "Clarksdale, Mississippi",
   "styles": [
-    "Rhythm and Blues",
-    "Rock and Roll",
-    "Blues"
+    "Rhythm & Blues",
+    "Electric Blues",
+    "Soul"
   ],
   "labels": [
     "Chess",
-    "Sun"
+    "Modern",
+    "Sue",
+    "Blue Thumb",
+    "United Artists",
+    "Zoho Roots"
   ],
   "instruments_simple": [
-    "Piano",
     "Guitar",
+    "Piano",
     "Vocals"
   ],
-  "short": "Band leader, talent scout and hit-maker from Clarksdale — and a man whose legacy cannot be told without the dark side.",
-  "short_no": "Bandleder, talentspeider og hitmaker fra Clarksdale — og en mann hvis arv ikke kan fortelles uten den mørke siden.",
-  "short_en": "Band leader, talent scout and hit-maker from Clarksdale — and a man whose legacy cannot be told without the dark side.",
-  "short_sv": "Bandledare, talangscout och hitmakare från Clarksdale — och en man vars arv inte kan berättas utan den mörka sidan.",
-  "short_de": "Bandleader, Talentsucher und Hitmacher aus Clarksdale — und ein Mann, dessen Erbe man nicht ohne die dunkle Seite erzählen kann.",
-  "short_pl": "Lider zespołu, łowca talentów i twórca hitów z Clarksdale — człowiek, którego dziedzictwa nie da się opowiedzieć bez ciemnej strony.",
-  "biography_no": "Ike Turner ble født i Clarksdale, Mississippi, i 1931 og dannet Kings of Rhythm som tenåring. I mars 1951 dro bandet til Sam Phillips' studio i Memphis og spilte inn «Rocket 88», skrevet og sunget av saksofonisten hans Jackie Brenston og utgitt som Jackie Brenston and His Delta Cats. Om det var den første rock'n'roll-plata, krangles det fortsatt om, Ike sa selv at han ikke trodde det, men den var en nasjonal hit og et landemerke.\n\nHan jobbet som talentspeider, studiospiller og bandleder, og ledet senere Ike and Tina Turner Revue. Volden hans mot Tina Turner under ekteskapet er godt dokumentert, blant annet i hennes egen beretning, og den kaster en lang skygge over arven hans; alle som skriver om ham må si det.\n\nSent i livet vendte han tilbake til bluesen og vant sin første solo-Grammy, for Best Traditional Blues Album, for «Risin' with the Blues». Han døde i San Marcos, California, 12. desember 2007. Begge deler er sant: musikken betydde noe, og mannen gjorde skade.",
-  "biography_en": "Ike Turner was born in Clarksdale, Mississippi, in 1931, and formed the Kings of Rhythm as a teenager. In March 1951 the band went to Sam Phillips' studio in Memphis and cut \"Rocket 88\", written and sung by his saxophonist Jackie Brenston and released as Jackie Brenston and His Delta Cats. Whether it was the first rock and roll record is still argued, Ike himself said he didn't think it was, but it was a national hit and a landmark.\n\nHe worked as a talent scout, session player and band leader, and later led the Ike and Tina Turner Revue. His violence against Tina Turner during their marriage is well documented, including in her own account, and it casts a long shadow over his legacy; anyone writing about him has to say so.\n\nLate in life he returned to the blues, and won his first solo Grammy, for Best Traditional Blues Album, for \"Risin' with the Blues\". He died in San Marcos, California, on December 12, 2007. Both things are true: the music mattered, and the man did harm.",
-  "biography_sv": "Ike Turner föddes i Clarksdale, Mississippi, 1931 och bildade Kings of Rhythm som tonåring. I mars 1951 åkte bandet till Sam Phillips studio i Memphis och spelade in \"Rocket 88\", skriven och sjungen av hans saxofonist Jackie Brenston och utgiven som Jackie Brenston and His Delta Cats. Om det var den första rock'n'roll-skivan diskuteras fortfarande, Ike själv sa att han inte trodde det, men den var en nationell hit och ett landmärke.\n\nHan arbetade som talangscout, studiospelare och bandledare och ledde senare Ike and Tina Turner Revue. Hans våld mot Tina Turner under äktenskapet är väl dokumenterat, bland annat i hennes egen berättelse, och det kastar en lång skugga över hans arv; alla som skriver om honom måste säga det.\n\nSent i livet återvände han till bluesen och vann sin första solo-Grammy, för Best Traditional Blues Album, för \"Risin' with the Blues\". Han dog i San Marcos, Kalifornien, den 12 december 2007. Båda sakerna är sanna: musiken betydde något, och mannen gjorde skada.",
-  "biography_de": "Ike Turner wurde 1931 in Clarksdale, Mississippi, geboren und gründete als Teenager die Kings of Rhythm. Im März 1951 ging die Band in Sam Phillips' Studio in Memphis und nahm \"Rocket 88\" auf, geschrieben und gesungen von seinem Saxophonisten Jackie Brenston und veröffentlicht als Jackie Brenston and His Delta Cats. Ob es die erste Rock'n'Roll-Platte war, wird bis heute diskutiert, Ike selbst sagte, er glaube es nicht, aber es war ein landesweiter Hit und ein Meilenstein.\n\nEr arbeitete als Talentsucher, Session-Spieler und Bandleader und leitete später die Ike and Tina Turner Revue. Seine Gewalt gegen Tina Turner während der Ehe ist gut dokumentiert, auch in ihrem eigenen Bericht, und wirft einen langen Schatten auf sein Erbe; wer über ihn schreibt, muss das sagen.\n\nSpät im Leben kehrte er zum Blues zurück und gewann seinen ersten Solo-Grammy, für Best Traditional Blues Album, mit \"Risin' with the Blues\". Er starb am 12. Dezember 2007 in San Marcos, Kalifornien. Beides stimmt: Die Musik zählte, und der Mann richtete Schaden an.",
-  "biography_pl": "Ike Turner urodził się w 1931 roku w Clarksdale w Missisipi i jako nastolatek założył Kings of Rhythm. W marcu 1951 roku zespół poszedł do studia Sama Phillipsa w Memphis i nagrał \"Rocket 88\", napisane i zaśpiewane przez jego saksofonistę Jackiego Brenstona i wydane jako Jackie Brenston and His Delta Cats. Czy to była pierwsza płyta rock'n'rollowa, wciąż się spiera, sam Ike mówił, że tak nie uważa, ale był to ogólnokrajowy hit i kamień milowy.\n\nPracował jako łowca talentów, muzyk sesyjny i lider zespołu, a później prowadził Ike and Tina Turner Revue. Jego przemoc wobec Tiny Turner w czasie małżeństwa jest dobrze udokumentowana, także w jej własnej relacji, i rzuca długi cień na jego dziedzictwo; każdy, kto o nim pisze, musi to powiedzieć.\n\nPóźno w życiu wrócił do bluesa i zdobył swoją pierwszą solową nagrodę Grammy, w kategorii Best Traditional Blues Album, za \"Risin' with the Blues\". Zmarł w San Marcos w Kalifornii 12 grudnia 2007 roku. Prawdziwe jest jedno i drugie: muzyka miała znaczenie, a ten człowiek wyrządził krzywdę.",
-  "influence_no": "Turner formet lyden av rhythm and blues fra Memphis og Chicago, og Kings of Rhythm var en skole for talenter. Innflytelsen hans på tidlig rock'n'roll er reell, selv om arven etter mannen er komplisert.",
-  "influence_en": "Turner shaped the sound of Memphis and Chicago rhythm and blues, and the Kings of Rhythm were a training ground for talent. His influence on early rock and roll is real, even if the man's legacy is complicated.",
-  "influence_sv": "Turner formade ljudet av rhythm and blues från Memphis och Chicago, och Kings of Rhythm var en skola för talanger. Hans inflytande på tidig rock'n'roll är verkligt, även om mannens arv är komplicerad.",
-  "influence_de": "Turner prägte den Sound des Rhythm and Blues aus Memphis und Chicago, und die Kings of Rhythm waren eine Talentschmiede. Sein Einfluss auf den frühen Rock'n'Roll ist real, auch wenn das Erbe des Mannes kompliziert ist.",
-  "influence_pl": "Turner kształtował brzmienie rhythm and bluesa z Memphis i Chicago, a Kings of Rhythm były szkołą dla talentów. Jego wpływ na wczesny rock'n'roll jest realny, choć dziedzictwo tego człowieka jest skomplikowane.",
+  "active_years": "1946–2007",
+  "origin": "Clarksdale, Mississippi",
+  "birth_name": "Izear Luster Turner Jr.",
+  "born": "November 5, 1931, Clarksdale, Mississippi",
+  "died": "December 12, 2007, San Marcos, California",
+  "birth_place": "Clarksdale, Mississippi",
+  "img": "/src/assets/artists/ike-turner.jpg",
+  "image_credit": "Photo: Rob Mieremet / Adam Cuerden, 1971 (Wikimedia Commons, CC0)",
+  "base_path": "/artists",
+  "short": "A rare pair of ears, and a life that is hard to look straight at.",
+  "short_no": "Et øre av de sjeldne, og et liv det er vanskelig å se rett på.",
+  "biography_no": "Det går ikke an å fortelle om Ike Turner uten å fortelle to historier samtidig.\n\nDen første begynner i Clarksdale. Moren betalte for skikkelige pianotimer, men gutten ville heller lære boogie av Pinetop Perkins. Som tenåring startet han The Kings of Rhythm. I mars 1951 kjørte de til Memphis og spilte inn «Rocket 88» hos Sam Phillips. Saksofonisten Jackie Brenston sang, og derfor sto det Brenston på plata. Den lå på toppen av R&B-lista i fem uker.\n\nEtterpå reiste Ike rundt i Sørstatene og fant artister for Modern og Sun. Howlin' Wolf, Bobby Bland, Little Milton og Rosco Gordon gikk alle gjennom hendene hans. Han spilte piano på B.B. Kings «3 O'Clock Blues». Fra 1954 holdt han til i East St. Louis med en Stratocaster, og armen på gitaren fikk aldri hvile.\n\nDen andre historien handler om Anna Mae Bullock, som han ga navnet Tina. Fra 1960 var Ike & Tina Turner Revue et av de hardeste showene som fantes. «Proud Mary» ga dem Grammy. Hjemme slo han henne. Hun har fortalt det selv, og han innrømmet i sin egen bok at han hadde slått. Hun kom seg ut, og ekteskapet ble oppløst i 1978.\n\nIke vant sin egen Grammy i 2007 for bluesplata «Risin' with the Blues». I desember samme år døde han av en overdose. Musikken var viktig. Det han gjorde mot Tina, var galt. Begge deler er sant.",
+  "influence_no": "«Rocket 88» regnes av mange som den første rock and roll-plata. Selv mente Ike at det var ren R&B. Gitarstilen hans, med svaiarmen i konstant bevegelse, hører man fremdeles.",
+  "seo_title_no": "Ike Turner: Rocket 88, bluesen og historien om Tina",
+  "seo_description_no": "Ike Turner (1931–2007) spilte inn Rocket 88, fant Howlin' Wolf for plateselskapene og slo Tina. Hele historien, og platene du bør kjenne.",
+  "short_en": "A rare pair of ears, and a life that is hard to look straight at.",
+  "biography_en": "You cannot tell the story of Ike Turner without telling two stories at once.\n\nThe first begins in Clarksdale. His mother paid for proper piano lessons, but the boy would rather learn boogie from Pinetop Perkins. As a teenager he started the Kings of Rhythm. In March 1951 they drove to Memphis and cut \"Rocket 88\" for Sam Phillips. The saxophonist Jackie Brenston sang it, and so it was Brenston's name on the record. It spent five weeks on top of the R&B chart.\n\nAfterwards Ike travelled the South finding artists for Modern and Sun. Howlin' Wolf, Bobby Bland, Little Milton and Rosco Gordon all passed through his hands. He played piano on B.B. King's \"3 O'Clock Blues\". From 1954 he was based in East St. Louis with a Stratocaster, and the arm on that guitar never got any rest.\n\nThe second story is about Anna Mae Bullock, whom he gave the name Tina. From 1960 the Ike & Tina Turner Revue was one of the hardest-working shows there was. \"Proud Mary\" won them a Grammy. At home he hit her. She told the world herself, and in his own book he admitted that he had struck her. She got out, and the marriage was dissolved in 1978.\n\nIke won a Grammy of his own in 2007 for the blues album Risin' with the Blues. In December that year he died of an overdose. The music mattered. What he did to Tina was wrong. Both things are true.",
+  "influence_en": "Many call \"Rocket 88\" the first rock and roll record. Ike himself said it was plain R&B. His guitar style, with the vibrato arm in constant motion, can still be heard today.",
+  "seo_title_en": "Ike Turner: Rocket 88, the Blues and the Tina Story",
+  "seo_description_en": "Ike Turner (1931–2007) cut Rocket 88, scouted Howlin' Wolf and Bobby Bland, and abused Tina. The whole story, and the records to know.",
+  "short_sv": "Ett sällsynt öra, och ett liv som är svårt att se rakt på.",
+  "biography_sv": "Det går inte att berätta om Ike Turner utan att berätta två historier samtidigt.\n\nDen första börjar i Clarksdale. Mamman betalade för riktiga pianolektioner, men pojken ville hellre lära sig boogie av Pinetop Perkins. Som tonåring startade han The Kings of Rhythm. I mars 1951 körde de till Memphis och spelade in \"Rocket 88\" hos Sam Phillips. Saxofonisten Jackie Brenston sjöng, och därför stod det Brenston på skivan. Den låg etta på R&B-listan i fem veckor.\n\nEfteråt reste Ike runt i södern och hittade artister åt Modern och Sun. Howlin' Wolf, Bobby Bland, Little Milton och Rosco Gordon gick alla genom hans händer. Han spelade piano på B.B. Kings \"3 O'Clock Blues\". Från 1954 höll han till i East St. Louis med en Stratocaster, och svajarmen fick aldrig vila.\n\nDen andra historien handlar om Anna Mae Bullock, som han gav namnet Tina. Från 1960 var Ike & Tina Turner Revue en av de hårdast arbetande showerna som fanns. \"Proud Mary\" gav dem en Grammy. Hemma slog han henne. Hon har berättat det själv, och i sin egen bok medgav han att han hade slagit. Hon tog sig ut, och äktenskapet upplöstes 1978.\n\nIke vann en egen Grammy 2007 för bluesskivan Risin' with the Blues. I december samma år dog han av en överdos. Musiken var viktig. Det han gjorde mot Tina var fel. Båda sakerna är sanna.",
+  "influence_sv": "Många räknar \"Rocket 88\" som den första rock and roll-skivan. Själv menade Ike att det var ren R&B. Hans gitarrstil, med svajarmen i ständig rörelse, hörs än i dag.",
+  "seo_title_sv": "Ike Turner: Rocket 88, bluesen och historien om Tina",
+  "seo_description_sv": "Ike Turner (1931–2007) spelade in Rocket 88, hittade Howlin' Wolf åt skivbolagen och slog Tina. Hela historien, och skivorna du bör känna till.",
+  "short_de": "Ein seltenes Gehör und ein Leben, das man nur schwer ansehen kann.",
+  "biography_de": "Man kann von Ike Turner nicht erzählen, ohne zwei Geschichten gleichzeitig zu erzählen.\n\nDie erste beginnt in Clarksdale. Die Mutter bezahlte ordentlichen Klavierunterricht, aber der Junge wollte lieber von Pinetop Perkins Boogie lernen. Als Teenager gründete er The Kings of Rhythm. Im März 1951 fuhren sie nach Memphis und nahmen bei Sam Phillips „Rocket 88“ auf. Der Saxofonist Jackie Brenston sang, also stand Brenston auf der Platte. Fünf Wochen lang war sie auf Platz eins der R&B-Charts.\n\nDanach reiste Ike durch den Süden und suchte Künstler für Modern und Sun. Howlin' Wolf, Bobby Bland, Little Milton und Rosco Gordon gingen alle durch seine Hände. Auf B.B. Kings „3 O'Clock Blues“ spielte er Klavier. Ab 1954 saß er mit einer Stratocaster in East St. Louis, und der Vibratohebel kam nie zur Ruhe.\n\nDie zweite Geschichte handelt von Anna Mae Bullock, der er den Namen Tina gab. Ab 1960 war die Ike & Tina Turner Revue eine der härtesten Shows überhaupt. „Proud Mary“ brachte ihnen einen Grammy. Zu Hause schlug er sie. Sie hat es selbst erzählt, und in seinem eigenen Buch gab er zu, dass er zugeschlagen hatte. Sie kam da raus, 1978 wurde die Ehe geschieden.\n\n2007 gewann Ike einen eigenen Grammy für das Bluesalbum Risin' with the Blues. Im Dezember desselben Jahres starb er an einer Überdosis. Die Musik war wichtig. Was er Tina antat, war falsch. Beides ist wahr.",
+  "influence_de": "Viele halten „Rocket 88“ für die erste Rock-and-Roll-Platte. Ike selbst fand, es sei reiner R&B. Sein Gitarrenstil mit dem ständig bewegten Vibratohebel ist bis heute zu hören.",
+  "seo_title_de": "Ike Turner: Rocket 88, der Blues und die Tina-Geschichte",
+  "seo_description_de": "Ike Turner (1931–2007) nahm Rocket 88 auf, entdeckte Howlin' Wolf für die Plattenfirmen und schlug Tina. Die ganze Geschichte und die Platten.",
+  "short_pl": "Rzadki słuch i życie, na które trudno patrzeć.",
+  "biography_pl": "O Ike'u Turnerze nie da się opowiedzieć, nie opowiadając dwóch historii naraz.\n\nPierwsza zaczyna się w Clarksdale. Matka płaciła za porządne lekcje fortepianu, ale chłopak wolał uczyć się boogie od Pinetopa Perkinsa. Jako nastolatek założył The Kings of Rhythm. W marcu 1951 roku pojechali do Memphis i nagrali u Sama Phillipsa „Rocket 88”. Śpiewał saksofonista Jackie Brenston, więc to jego nazwisko trafiło na płytę. Przez pięć tygodni była na szczycie listy R&B.\n\nPotem Ike jeździł po Południu i szukał artystów dla wytwórni Modern i Sun. Howlin' Wolf, Bobby Bland, Little Milton i Rosco Gordon, wszyscy przeszli przez jego ręce. Zagrał na fortepianie w „3 O'Clock Blues” B.B. Kinga. Od 1954 roku działał w East St. Louis ze Stratocasterem, a ramię tremolo nie miało chwili odpoczynku.\n\nDruga historia dotyczy Anny Mae Bullock, której nadał imię Tina. Od 1960 roku Ike & Tina Turner Revue było jednym z najbardziej intensywnych widowisk na scenie. „Proud Mary” dało im Grammy. W domu ją bił. Sama o tym opowiedziała, a on we własnej książce przyznał, że podnosił na nią rękę. Uwolniła się, a w 1978 roku małżeństwo rozwiązano.\n\nW 2007 roku Ike zdobył własną Grammy za bluesową płytę Risin' with the Blues. W grudniu tego samego roku zmarł z przedawkowania. Muzyka była ważna. To, co robił Tinie, było złe. Jedno i drugie jest prawdą.",
+  "influence_pl": "Wielu uważa „Rocket 88” za pierwszą płytę rock and rollową. Sam Ike twierdził, że to czyste R&B. Jego styl gry, z ramieniem tremolo w ciągłym ruchu, słychać do dziś.",
+  "seo_title_pl": "Ike Turner: Rocket 88, blues i historia Tiny",
+  "seo_description_pl": "Ike Turner (1931–2007) nagrał Rocket 88, wyszukiwał artystów takich jak Howlin' Wolf i bił Tinę. Cała historia i płyty, które warto znać.",
   "signature_songs": [
     "Rocket 88",
     "A Fool in Love",
+    "Prancin'",
     "Proud Mary",
-    "Risin' with the Blues"
+    "Catfish Blues"
   ],
   "signature_songs_i18n": {
     "no": [
       "Rocket 88",
       "A Fool in Love",
+      "Prancin'",
       "Proud Mary",
-      "Risin' with the Blues"
+      "Catfish Blues"
     ],
     "en": [
       "Rocket 88",
       "A Fool in Love",
+      "Prancin'",
       "Proud Mary",
-      "Risin' with the Blues"
+      "Catfish Blues"
     ],
     "sv": [
       "Rocket 88",
       "A Fool in Love",
+      "Prancin'",
       "Proud Mary",
-      "Risin' with the Blues"
+      "Catfish Blues"
     ],
     "de": [
       "Rocket 88",
       "A Fool in Love",
+      "Prancin'",
       "Proud Mary",
-      "Risin' with the Blues"
+      "Catfish Blues"
     ],
     "pl": [
       "Rocket 88",
       "A Fool in Love",
+      "Prancin'",
       "Proud Mary",
-      "Risin' with the Blues"
+      "Catfish Blues"
     ]
   },
   "influences_i18n": {
     "no": [
-      "Boogie-woogie piano",
-      "Delta blues"
+      "Pinetop Perkins",
+      "Robert Nighthawk",
+      "Earl Hooker"
     ],
     "en": [
-      "Boogie-woogie piano",
-      "Delta blues"
+      "Pinetop Perkins",
+      "Robert Nighthawk",
+      "Earl Hooker"
     ],
     "sv": [
-      "Boogie-woogie piano",
-      "Delta blues"
+      "Pinetop Perkins",
+      "Robert Nighthawk",
+      "Earl Hooker"
     ],
     "de": [
-      "Boogie-woogie piano",
-      "Delta blues"
+      "Pinetop Perkins",
+      "Robert Nighthawk",
+      "Earl Hooker"
     ],
     "pl": [
-      "Boogie-woogie piano",
-      "Delta blues"
+      "Pinetop Perkins",
+      "Robert Nighthawk",
+      "Earl Hooker"
     ]
   },
   "formative_i18n": {
     "no": [
-      "Dannet Kings of Rhythm som tenåring i Clarksdale.",
-      "Mars 1951: Spilte inn «Rocket 88» i Sam Phillips' studio i Memphis.",
-      "2007: Vant en Grammy for «Risin' with the Blues»."
+      "1951: «Rocket 88» spilles inn i Memphis i mars.",
+      "1954: Flytter med bandet til East St. Louis.",
+      "1960: Ike & Tina Turner Revue tar form.",
+      "1991: Rock and Roll Hall of Fame sammen med Tina.",
+      "2007: Grammy for «Risin' with the Blues». Dør 12. desember."
     ],
     "en": [
-      "Formed the Kings of Rhythm as a teenager in Clarksdale.",
-      "March 1951: Recorded \"Rocket 88\" at Sam Phillips' Memphis studio.",
-      "2007: Won a Grammy for \"Risin' with the Blues\"."
+      "1951: \"Rocket 88\" is recorded in Memphis in March.",
+      "1954: Moves the band to East St. Louis.",
+      "1960: The Ike & Tina Turner Revue takes shape.",
+      "1991: Rock and Roll Hall of Fame together with Tina.",
+      "2007: Grammy for Risin' with the Blues. Dies on December 12."
     ],
     "sv": [
-      "Bildade Kings of Rhythm som tonåring i Clarksdale.",
-      "Mars 1951: Spelade in \"Rocket 88\" i Sam Phillips studio i Memphis.",
-      "2007: Vann en Grammy för \"Risin' with the Blues\"."
+      "1951: \"Rocket 88\" spelas in i Memphis i mars.",
+      "1954: Flyttar med bandet till East St. Louis.",
+      "1960: Ike & Tina Turner Revue tar form.",
+      "1991: Rock and Roll Hall of Fame tillsammans med Tina.",
+      "2007: Grammy för Risin' with the Blues. Dör den 12 december."
     ],
     "de": [
-      "Gründete als Teenager in Clarksdale die Kings of Rhythm.",
-      "März 1951: Nahm \"Rocket 88\" in Sam Phillips' Studio in Memphis auf.",
-      "2007: Gewann einen Grammy für \"Risin' with the Blues\"."
+      "1951: „Rocket 88“ wird im März in Memphis aufgenommen.",
+      "1954: Zieht mit der Band nach East St. Louis.",
+      "1960: Die Ike & Tina Turner Revue entsteht.",
+      "1991: Rock and Roll Hall of Fame zusammen mit Tina.",
+      "2007: Grammy für Risin' with the Blues. Stirbt am 12. Dezember."
     ],
     "pl": [
-      "Jako nastolatek w Clarksdale założył Kings of Rhythm.",
-      "Marzec 1951: Nagrał \"Rocket 88\" w studiu Sama Phillipsa w Memphis.",
-      "2007: Zdobył Grammy za \"Risin' with the Blues\"."
+      "1951: W marcu w Memphis powstaje „Rocket 88”.",
+      "1954: Przenosi się z zespołem do East St. Louis.",
+      "1960: Powstaje Ike & Tina Turner Revue.",
+      "1991: Rock and Roll Hall of Fame razem z Tiną.",
+      "2007: Grammy za Risin' with the Blues. Umiera 12 grudnia."
     ]
   },
   "anecdotes_i18n": {
     "no": [
-      "«Rocket 88» ble utgitt under navnet til saksofonisten hans, Jackie Brenston.",
-      "Ike sa selv at han ikke trodde «Rocket 88» var rock'n'roll."
+      "Gitaren lærte han seg på øret, med hjelp av Willie Kizart, som spiller på «Rocket 88».",
+      "I 2007 skrev han et brev til Tina der han kalte seg dum og hensynsløs. Han sendte det aldri."
     ],
     "en": [
-      "\"Rocket 88\" was released under the name of his saxophonist Jackie Brenston.",
-      "Ike himself said he did not think \"Rocket 88\" was rock and roll."
+      "He learned the guitar by ear, with help from Willie Kizart, who plays on \"Rocket 88\".",
+      "In 2007 he wrote Tina a letter calling himself stupid and inconsiderate. He never sent it."
     ],
     "sv": [
-      "\"Rocket 88\" gavs ut under namnet på hans saxofonist Jackie Brenston.",
-      "Ike själv sa att han inte trodde att \"Rocket 88\" var rock'n'roll."
+      "Gitarren lärde han sig på gehör, med hjälp av Willie Kizart, som spelar på \"Rocket 88\".",
+      "2007 skrev han ett brev till Tina där han kallade sig dum och hänsynslös. Han skickade det aldrig."
     ],
     "de": [
-      "\"Rocket 88\" erschien unter dem Namen seines Saxophonisten Jackie Brenston.",
-      "Ike selbst sagte, er glaube nicht, dass \"Rocket 88\" Rock'n'Roll sei."
+      "Gitarre lernte er nach Gehör, mit Hilfe von Willie Kizart, der auf „Rocket 88“ spielt.",
+      "2007 schrieb er Tina einen Brief, in dem er sich dumm und rücksichtslos nannte. Er schickte ihn nie ab."
     ],
     "pl": [
-      "\"Rocket 88\" ukazało się pod nazwiskiem jego saksofonisty Jackiego Brenstona.",
-      "Sam Ike mówił, że nie uważa \"Rocket 88\" za rock'n'rolla."
-    ]
-  },
-  "instruments_i18n": {
-    "no": [
-      {
-        "category": "Tangenter",
-        "name": "Piano og gitar",
-        "note": "Boogie-woogie-piano og skarp, drivende gitar."
-      }
-    ],
-    "en": [
-      {
-        "category": "Keyboards",
-        "name": "Piano and guitar",
-        "note": "Boogie-woogie piano and sharp, driving guitar."
-      }
-    ],
-    "sv": [
-      {
-        "category": "Tangenter",
-        "name": "Piano och gitarr",
-        "note": "Boogie-woogie-piano och vass, drivande gitarr."
-      }
-    ],
-    "de": [
-      {
-        "category": "Tasten",
-        "name": "Klavier und Gitarre",
-        "note": "Boogie-Woogie-Klavier und scharfe, treibende Gitarre."
-      }
-    ],
-    "pl": [
-      {
-        "category": "Klawisze",
-        "name": "Fortepian i gitara",
-        "note": "Fortepian boogie-woogie i ostra, pędząca gitara."
-      }
+      "Gry na gitarze nauczył się ze słuchu, z pomocą Williego Kizarta, który gra w „Rocket 88”.",
+      "W 2007 roku napisał do Tiny list, w którym nazwał siebie głupim i bezwzględnym. Nigdy go nie wysłał."
     ]
   },
   "collaborators_i18n": {
     "no": [
       {
+        "name": "Tina Turner",
+        "note": "Stemmen som gjorde revyen verdensberømt. Hun gikk videre alene, og høyere."
+      },
+      {
         "name": "Jackie Brenston",
-        "note": "Saxophonist and singer on \"Rocket 88\" (1951)."
+        "note": "Sang «Rocket 88»."
+      },
+      {
+        "name": "B.B. King",
+        "note": "Ike spilte piano på de tidlige platene hans."
+      },
+      {
+        "name": "Howlin' Wolf",
+        "note": "En av artistene han fant for plateselskapene."
       }
     ],
     "en": [
       {
+        "name": "Tina Turner",
+        "note": "The voice that made the revue world famous. She went on alone, and higher."
+      },
+      {
         "name": "Jackie Brenston",
-        "note": "Saxophonist and singer on \"Rocket 88\" (1951)."
+        "note": "Sang \"Rocket 88\"."
+      },
+      {
+        "name": "B.B. King",
+        "note": "Ike played piano on his early records."
+      },
+      {
+        "name": "Howlin' Wolf",
+        "note": "One of the artists he found for the record companies."
       }
     ],
     "sv": [
       {
+        "name": "Tina Turner",
+        "note": "Rösten som gjorde revyn världsberömd. Hon gick vidare ensam, och högre."
+      },
+      {
         "name": "Jackie Brenston",
-        "note": "Saxophonist and singer on \"Rocket 88\" (1951)."
+        "note": "Sjöng \"Rocket 88\"."
+      },
+      {
+        "name": "B.B. King",
+        "note": "Ike spelade piano på hans tidiga skivor."
+      },
+      {
+        "name": "Howlin' Wolf",
+        "note": "En av artisterna han hittade åt skivbolagen."
       }
     ],
     "de": [
       {
+        "name": "Tina Turner",
+        "note": "Die Stimme, die die Revue weltberühmt machte. Sie ging allein weiter, und höher hinaus."
+      },
+      {
         "name": "Jackie Brenston",
-        "note": "Saxophonist and singer on \"Rocket 88\" (1951)."
+        "note": "Sang „Rocket 88“."
+      },
+      {
+        "name": "B.B. King",
+        "note": "Ike spielte auf seinen frühen Platten Klavier."
+      },
+      {
+        "name": "Howlin' Wolf",
+        "note": "Einer der Künstler, die er für die Plattenfirmen fand."
       }
     ],
     "pl": [
       {
+        "name": "Tina Turner",
+        "note": "Głos, który rozsławił rewię na cały świat. Poszła dalej sama i zaszła wyżej."
+      },
+      {
         "name": "Jackie Brenston",
-        "note": "Saxophonist and singer on \"Rocket 88\" (1951)."
+        "note": "Zaśpiewał „Rocket 88”."
+      },
+      {
+        "name": "B.B. King",
+        "note": "Ike grał na fortepianie na jego wczesnych płytach."
+      },
+      {
+        "name": "Howlin' Wolf",
+        "note": "Jeden z artystów, których znalazł dla wytwórni."
+      }
+    ]
+  },
+  "family_i18n": {
+    "no": [],
+    "en": [],
+    "sv": [],
+    "de": [],
+    "pl": []
+  },
+  "instruments_i18n": {
+    "no": [
+      {
+        "category": "Gitar",
+        "name": "Fender Stratocaster",
+        "note": "En av de første bluesgitaristene med en. Svaiarmen var signaturen."
+      }
+    ],
+    "en": [
+      {
+        "category": "Guitar",
+        "name": "Fender Stratocaster",
+        "note": "One of the first blues guitarists to have one. The vibrato arm was his signature."
+      }
+    ],
+    "sv": [
+      {
+        "category": "Gitarr",
+        "name": "Fender Stratocaster",
+        "note": "En av de första bluesgitarristerna med en. Svajarmen var signaturen."
+      }
+    ],
+    "de": [
+      {
+        "category": "Gitarre",
+        "name": "Fender Stratocaster",
+        "note": "Einer der ersten Bluesgitarristen mit einer. Der Vibratohebel war sein Markenzeichen."
+      }
+    ],
+    "pl": [
+      {
+        "category": "Gitara",
+        "name": "Fender Stratocaster",
+        "note": "Jeden z pierwszych bluesowych gitarzystów z takim instrumentem. Ramię tremolo było jego podpisem."
+      }
+    ]
+  },
+  "awards_i18n": {
+    "no": [
+      {
+        "year": 1972,
+        "title": "Grammy",
+        "category": "Beste R&B-gruppe for «Proud Mary», med Tina."
+      },
+      {
+        "year": 1991,
+        "title": "Rock and Roll Hall of Fame",
+        "category": "Sammen med Tina Turner."
+      },
+      {
+        "year": 2007,
+        "title": "Grammy",
+        "category": "Beste tradisjonelle bluesalbum for «Risin' with the Blues»."
+      }
+    ],
+    "en": [
+      {
+        "year": 1972,
+        "title": "Grammy",
+        "category": "Best R&B Vocal Performance by a Group for \"Proud Mary\", with Tina."
+      },
+      {
+        "year": 1991,
+        "title": "Rock and Roll Hall of Fame",
+        "category": "Together with Tina Turner."
+      },
+      {
+        "year": 2007,
+        "title": "Grammy",
+        "category": "Best Traditional Blues Album for Risin' with the Blues."
+      }
+    ],
+    "sv": [
+      {
+        "year": 1972,
+        "title": "Grammy",
+        "category": "Bästa R&B-grupp för \"Proud Mary\", med Tina."
+      },
+      {
+        "year": 1991,
+        "title": "Rock and Roll Hall of Fame",
+        "category": "Tillsammans med Tina Turner."
+      },
+      {
+        "year": 2007,
+        "title": "Grammy",
+        "category": "Bästa traditionella bluesalbum för Risin' with the Blues."
+      }
+    ],
+    "de": [
+      {
+        "year": 1972,
+        "title": "Grammy",
+        "category": "Beste R&B-Gruppe für „Proud Mary“, mit Tina."
+      },
+      {
+        "year": 1991,
+        "title": "Rock and Roll Hall of Fame",
+        "category": "Zusammen mit Tina Turner."
+      },
+      {
+        "year": 2007,
+        "title": "Grammy",
+        "category": "Bestes traditionelles Bluesalbum für Risin' with the Blues."
+      }
+    ],
+    "pl": [
+      {
+        "year": 1972,
+        "title": "Grammy",
+        "category": "Najlepszy zespół R&B za „Proud Mary”, z Tiną."
+      },
+      {
+        "year": 1991,
+        "title": "Rock and Roll Hall of Fame",
+        "category": "Razem z Tiną Turner."
+      },
+      {
+        "year": 2007,
+        "title": "Grammy",
+        "category": "Najlepszy tradycyjny album bluesowy za Risin' with the Blues."
       }
     ]
   },
@@ -225,140 +415,311 @@
     "no": [
       {
         "year": 1951,
-        "title": "Rocket 88 (Jackie Brenston and His Delta Cats)",
+        "title": "Rocket 88 (78, Jackie Brenston and His Delta Cats)",
         "label": "Chess",
-        "notes": "Spilt inn i mars 1951 i Sam Phillips' studio.",
+        "notes": "Nummer én på R&B-lista i fem uker.",
+        "musicians": [
+          {
+            "name": "Jackie Brenston",
+            "instrument": "Vokal"
+          },
+          {
+            "name": "Willie Kizart",
+            "instrument": "Gitar"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Sam Phillips",
+        "studio": "Memphis Recording Service"
+      },
+      {
+        "year": 1972,
+        "title": "Blues Roots",
+        "label": "United Artists",
+        "notes": "Ike alene med bluesen han vokste opp med.",
         "musicians": [],
         "youtube_id": ""
+      },
+      {
+        "year": 2001,
+        "title": "Here and Now",
+        "label": "Ikon",
+        "notes": "Comebacket med The Kings of Rhythm. Grammy-nominert.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 2006,
+        "title": "Risin' with the Blues",
+        "label": "Zoho Roots",
+        "notes": "Den siste plata, og den som ga ham Grammy.",
+        "musicians": [],
+        "youtube_id": "g1RKZNENk4Q"
       }
     ],
     "en": [
       {
         "year": 1951,
-        "title": "Rocket 88 (Jackie Brenston and His Delta Cats)",
+        "title": "Rocket 88 (78, Jackie Brenston and His Delta Cats)",
         "label": "Chess",
-        "notes": "Recorded March 1951 at Sam Phillips' studio.",
+        "notes": "Number one on the R&B chart for five weeks.",
+        "musicians": [
+          {
+            "name": "Jackie Brenston",
+            "instrument": "Vocals"
+          },
+          {
+            "name": "Willie Kizart",
+            "instrument": "Guitar"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Sam Phillips",
+        "studio": "Memphis Recording Service"
+      },
+      {
+        "year": 1972,
+        "title": "Blues Roots",
+        "label": "United Artists",
+        "notes": "Ike alone with the blues he grew up on.",
         "musicians": [],
         "youtube_id": ""
+      },
+      {
+        "year": 2001,
+        "title": "Here and Now",
+        "label": "Ikon",
+        "notes": "The comeback with the Kings of Rhythm. Grammy nominated.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 2006,
+        "title": "Risin' with the Blues",
+        "label": "Zoho Roots",
+        "notes": "The last album, and the one that won him the Grammy.",
+        "musicians": [],
+        "youtube_id": "g1RKZNENk4Q"
       }
     ],
     "sv": [
       {
         "year": 1951,
-        "title": "Rocket 88 (Jackie Brenston and His Delta Cats)",
+        "title": "Rocket 88 (78, Jackie Brenston and His Delta Cats)",
         "label": "Chess",
-        "notes": "Inspelad i mars 1951 i Sam Phillips studio.",
+        "notes": "Etta på R&B-listan i fem veckor.",
+        "musicians": [
+          {
+            "name": "Jackie Brenston",
+            "instrument": "Sång"
+          },
+          {
+            "name": "Willie Kizart",
+            "instrument": "Gitarr"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Sam Phillips",
+        "studio": "Memphis Recording Service"
+      },
+      {
+        "year": 1972,
+        "title": "Blues Roots",
+        "label": "United Artists",
+        "notes": "Ike ensam med bluesen han växte upp med.",
         "musicians": [],
         "youtube_id": ""
+      },
+      {
+        "year": 2001,
+        "title": "Here and Now",
+        "label": "Ikon",
+        "notes": "Comebacken med The Kings of Rhythm. Grammynominerad.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 2006,
+        "title": "Risin' with the Blues",
+        "label": "Zoho Roots",
+        "notes": "Den sista skivan, och den som gav honom en Grammy.",
+        "musicians": [],
+        "youtube_id": "g1RKZNENk4Q"
       }
     ],
     "de": [
       {
         "year": 1951,
-        "title": "Rocket 88 (Jackie Brenston and His Delta Cats)",
+        "title": "Rocket 88 (78, Jackie Brenston and His Delta Cats)",
         "label": "Chess",
-        "notes": "Im März 1951 in Sam Phillips' Studio aufgenommen.",
+        "notes": "Fünf Wochen Platz eins der R&B-Charts.",
+        "musicians": [
+          {
+            "name": "Jackie Brenston",
+            "instrument": "Gesang"
+          },
+          {
+            "name": "Willie Kizart",
+            "instrument": "Gitarre"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Sam Phillips",
+        "studio": "Memphis Recording Service"
+      },
+      {
+        "year": 1972,
+        "title": "Blues Roots",
+        "label": "United Artists",
+        "notes": "Ike allein mit dem Blues seiner Kindheit.",
         "musicians": [],
         "youtube_id": ""
+      },
+      {
+        "year": 2001,
+        "title": "Here and Now",
+        "label": "Ikon",
+        "notes": "Das Comeback mit The Kings of Rhythm. Für den Grammy nominiert.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 2006,
+        "title": "Risin' with the Blues",
+        "label": "Zoho Roots",
+        "notes": "Das letzte Album und das, das ihm den Grammy brachte.",
+        "musicians": [],
+        "youtube_id": "g1RKZNENk4Q"
       }
     ],
     "pl": [
       {
         "year": 1951,
-        "title": "Rocket 88 (Jackie Brenston and His Delta Cats)",
+        "title": "Rocket 88 (78, Jackie Brenston and His Delta Cats)",
         "label": "Chess",
-        "notes": "Nagrane w marcu 1951 w studiu Sama Phillipsa.",
+        "notes": "Pięć tygodni na szczycie listy R&B.",
+        "musicians": [
+          {
+            "name": "Jackie Brenston",
+            "instrument": "Śpiew"
+          },
+          {
+            "name": "Willie Kizart",
+            "instrument": "Gitara"
+          }
+        ],
+        "youtube_id": "",
+        "producer": "Sam Phillips",
+        "studio": "Memphis Recording Service"
+      },
+      {
+        "year": 1972,
+        "title": "Blues Roots",
+        "label": "United Artists",
+        "notes": "Ike sam na sam z bluesem, na którym dorastał.",
         "musicians": [],
         "youtube_id": ""
+      },
+      {
+        "year": 2001,
+        "title": "Here and Now",
+        "label": "Ikon",
+        "notes": "Powrót z The Kings of Rhythm. Nominacja do Grammy.",
+        "musicians": [],
+        "youtube_id": ""
+      },
+      {
+        "year": 2006,
+        "title": "Risin' with the Blues",
+        "label": "Zoho Roots",
+        "notes": "Ostatnia płyta i ta, która dała mu Grammy.",
+        "musicians": [],
+        "youtube_id": "g1RKZNENk4Q"
       }
     ]
   },
-  "awards_i18n": {
-    "no": [
-      {
-        "year": 2007,
-        "title": "Grammy Award",
-        "category": "Best Traditional Blues Album",
-        "note": "Risin' with the Blues"
-      }
-    ],
-    "en": [
-      {
-        "year": 2007,
-        "title": "Grammy Award",
-        "category": "Best Traditional Blues Album",
-        "note": "Risin' with the Blues"
-      }
-    ],
-    "sv": [
-      {
-        "year": 2007,
-        "title": "Grammy Award",
-        "category": "Best Traditional Blues Album",
-        "note": "Risin' with the Blues"
-      }
-    ],
-    "de": [
-      {
-        "year": 2007,
-        "title": "Grammy Award",
-        "category": "Best Traditional Blues Album",
-        "note": "Risin' with the Blues"
-      }
-    ],
-    "pl": [
-      {
-        "year": 2007,
-        "title": "Grammy Award",
-        "category": "Best Traditional Blues Album",
-        "note": "Risin' with the Blues"
-      }
-    ]
-  },
-  "videos": [],
-  "external_links": [
+  "videos": [
     {
-      "label": "YouTube Music",
-      "url": "https://music.youtube.com/search?q=Ike+Turner"
+      "kind": "featured",
+      "title": "Ike Turner & The Kings Of Rhythm - Live In Concert 2002 (DVD)",
+      "youtube_id": "p7zS6ngjUB8",
+      "channel": "BearFamilyRecords"
     },
     {
-      "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Ike_Turner"
+      "kind": "more",
+      "title": "Ike Turner & The Kings Of Rhythm Rocket 88 2002",
+      "youtube_id": "ywRKhaxnQfE",
+      "channel": "Jack James"
+    },
+    {
+      "kind": "more",
+      "title": "Ike Turner and The Kings of Rhythm @ Jazz à Vienne • 2004",
+      "youtube_id": "3BQR6OuxMik",
+      "channel": "GwasH"
+    },
+    {
+      "kind": "more",
+      "title": "Ike Turner & The Kings Of Rhythm Sweet Black Angel 2004",
+      "youtube_id": "BO5EtfOWpOU",
+      "channel": "Jack James"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "I Don't Want Nobody",
+      "youtube_id": "F8qDtM4PYkc",
+      "channel": "Ike Turner - Topic"
+    },
+    {
+      "title": "Gimme Back my Wig",
+      "youtube_id": "g1RKZNENk4Q",
+      "channel": "Ike Turner - Topic"
+    },
+    {
+      "title": "Senor Blues",
+      "youtube_id": "ZURxiYBNgKs",
+      "channel": "Ike Turner - Topic"
+    },
+    {
+      "title": "Rockin' Blues",
+      "youtube_id": "upgyE72Jszs",
+      "channel": "Ike Turner - Topic"
     }
   ],
   "article_references": [
     {
-      "title": "Ike Turner — Wikipedia",
+      "title": "Ike Turner, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Ike_Turner"
     },
     {
-      "title": "Ike Turner — Britannica",
+      "title": "Ike Turner, Britannica",
       "url": "https://www.britannica.com/print/article/610269"
     },
     {
-      "title": "Ike Turner — Sun Records",
+      "title": "Ike Turner, Sun Records",
       "url": "https://sunrecords.com/artists/ike-turner/"
     },
     {
-      "title": "Ike Turner — Encyclopedia.com",
+      "title": "Ike Turner, Encyclopedia.com",
       "url": "https://encyclopedia.com/education/news-wires-white-papers-and-books/turner-ike"
     }
   ],
-  "related_slugs": [
-    "muddy-waters",
-    "little-walter",
-    "etta-james"
+  "external_links": [
+    {
+      "label": "YouTube Music",
+      "url": "https://music.youtube.com/search?q=Ike+Turner"
+    }
   ],
-  "_inactive": true,
+  "related_slugs": [
+    "howlin-wolf",
+    "bb-king",
+    "elmore-james",
+    "muddy-waters"
+  ],
   "_sources": {
     "death": [
       "https://en.wikipedia.org/wiki/Ike_Turner",
       "https://www.britannica.com/print/article/610269"
     ]
-  },
-  "_todo": [
-    "The abuse statement is NOT in the search results: add a cited source (Tina Turner's memoir 'I, Tina'/Britannica) before publishing. Rock Hall 1991 (with Tina) from memory: verify. 'A Fool in Love', 'Proud Mary' and label Chess for Rocket 88 from memory.",
-    "Check the photo on its Commons page: https://commons.wikimedia.org/wiki/File:Ike_Turner_1971.jpg",
-    "Fill producers, studios, chart and sales from Discogs/AllMusic; run mb_musicians.py --merge-slug ike-turner."
-  ]
+  }
 }

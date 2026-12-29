@@ -310,7 +310,7 @@
             "instrument": "Saksofon"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "xObTsgz1bik",
         "studio": "Dallas"
       },
       {
@@ -358,7 +358,7 @@
             "instrument": "Saxophone"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "xObTsgz1bik",
         "studio": "Dallas"
       },
       {
@@ -406,7 +406,7 @@
             "instrument": "Saxofon"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "xObTsgz1bik",
         "studio": "Dallas"
       },
       {
@@ -454,7 +454,7 @@
             "instrument": "Saxofon"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "xObTsgz1bik",
         "studio": "Dallas"
       },
       {
@@ -502,7 +502,7 @@
             "instrument": "Saksofon"
           }
         ],
-        "youtube_id": "",
+        "youtube_id": "xObTsgz1bik",
         "studio": "Dallas"
       },
       {
@@ -535,8 +535,43 @@
       }
     ]
   },
-  "videos": [],
-  "key_recordings": [],
+  "videos": [
+    {
+      "kind": "featured",
+      "title": "Confessin' the Blues (Remastered)",
+      "youtube_id": "xObTsgz1bik",
+      "channel": "Walter Brown - Topic"
+    },
+    {
+      "kind": "more",
+      "title": "Walter Brown with The Jay McShann Band - Confessin' the Blues",
+      "youtube_id": "39D8tJh4DKQ",
+      "channel": "Ab Borburgh"
+    },
+    {
+      "kind": "more",
+      "title": "Jay McShann-Hootie Blues (Walter Brown) Decca Records-78",
+      "youtube_id": "tGHJ7fFUqgI",
+      "channel": "RPMmanToledo Ohio"
+    }
+  ],
+  "key_recordings": [
+    {
+      "title": "Hootie Blues (Remastered)",
+      "youtube_id": "4sx3Snyad9Q",
+      "channel": "Walter Brown - Topic"
+    },
+    {
+      "title": "New Confessin' the Blues (Remastered)",
+      "youtube_id": "EoMkH6WSNdA",
+      "channel": "Walter Brown - Topic"
+    },
+    {
+      "title": "Lonely Boy Blues feat. Walter Brown",
+      "youtube_id": "6YALIobhfSg",
+      "channel": "Jay McShann & His Orchestra - Topic"
+    }
+  ],
   "article_references": [
     {
       "title": "Walter Brown (singer), Wikipedia",
