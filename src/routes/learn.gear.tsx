@@ -1,9 +1,13 @@
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useI18n, tr } from "@/i18n";
+import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { ExternalLink, Share2, Music, Guitar, Mic, Speaker, Drum } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { artistDetailPath } from "@/lib/locale";
+import { hasGearGuide } from "@/data/gearGuides/load";
+import { GEAR_LABEL } from "@/lib/guidesLabel";
+import { artistDetailPath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { PAGE_SEO, breadcrumbs, pageHead } from "@/lib/pageSeo";
 
 export const Route = createFileRoute("/learn/gear")({
   // This route doubles as a layout for /learn/gear/$id (GearRoute below
@@ -15,54 +19,41 @@ export const Route = createFileRoute("/learn/gear")({
   head: ({ match, matches }) => {
     const isLeaf = matches[matches.length - 1]?.routeId === match.routeId;
     if (!isLeaf) return {};
-    return {
-      meta: [
-        { title: "Blues Gear & Brands — Fender, Gibson, Hohner & More | SlowBlues" },
-        { name: "description", content: "The instruments, amplifiers, harmonicas and microphones that built the blues sound. Fender, Gibson, Marshall, Hohner, Shure — history, key models and the blues musicians who played them." },
-        { property: "og:title", content: "Blues Gear & Brands | SlowBlues" },
-        { property: "og:description", content: "The tools that shaped the blues sound — guitars, amps, harmonicas, mics." },
-        { property: "og:url", content: "https://www.slow-blues.com/learn/gear" },
-      ],
-      links: [{ rel: "canonical", href: "https://www.slow-blues.com/learn/gear" }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "@id": "https://www.slow-blues.com/learn/gear#brands",
-            name: "Blues Gear Brands",
-            url: "https://www.slow-blues.com/learn/gear",
-            itemListElement: BRANDS.map((b, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              item: {
-                "@type": "Brand",
-                "@id": `https://www.slow-blues.com/learn/gear#${b.id}`,
-                name: b.name,
-                url: b.url,
-                description: b.editorial.en.slice(0, 240),
-                ...(b.founder ? { founder: { "@type": "Person", name: b.founder.name } } : {}),
-              },
-            })),
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://www.slow-blues.com/" },
-              { "@type": "ListItem", position: 2, name: "Gear", item: "https://www.slow-blues.com/learn/gear" },
-            ],
-          }),
-        },
-      ],
-    };
+    return gearHead("en");
   },
   component: GearRoute,
 });
+
+/** Head for /learn/gear and its /no, /sv, /de and /pl versions. */
+export function gearHead(locale: ArtistLocale) {
+  const url = `https://www.slow-blues.com${localizedPath("/learn/gear", locale)}`;
+  const brands = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#brands`,
+    name: PAGE_SEO["/learn/gear"].text[locale].title,
+    url,
+    itemListElement: BRANDS.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Brand",
+        "@id": `${url}#${b.id}`,
+        name: b.name,
+        url: b.url,
+        description: b.editorial[locale].slice(0, 240),
+        ...(b.founder ? { founder: { "@type": "Person", name: b.founder.name } } : {}),
+      },
+    })),
+  };
+  return {
+    ...pageHead("/learn/gear", locale),
+    scripts: [brands, breadcrumbs(locale, { name: GEAR_LABEL[locale], path: localizedPath("/learn/gear", locale)! })].map((data) => ({
+      type: "application/ld+json",
+      children: JSON.stringify(data),
+    })),
+  };
+}
 
 type Cat = "guitars" | "amps" | "harmonicas" | "drums" | "mics";
 
@@ -74,7 +65,7 @@ type Founder = {
   credit?: string; // e.g. "Wikimedia Commons"
   creditUrl?: string;
 };
-type L10n = { no: string; en: string; sv: string; de: string; pl?: string };
+type L10n = { no: string; en: string; sv: string; de: string; pl: string };
 type Brand = {
   id: string;
   cat: Cat;
@@ -94,7 +85,7 @@ const wmPage = (file: string) =>
   `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`;
 
 
-const sameFounded = (s: string): L10n => ({ no: s, en: s, sv: s, de: s });
+const sameFounded = (s: string): L10n => ({ no: s, en: s, sv: s, de: s, pl: s });
 
 const BRANDS: Brand[] = [
   {
@@ -107,6 +98,7 @@ const BRANDS: Brand[] = [
       no: "Leo Fender kunne ikke spille gitar. Det er den store ironien. Han bygde instrumenter ved å lytte til musikere — hva de trengte, hva som gjorde vondt i hendene, hva som forsvant i miksen på en støyende scene. Telecasteren var den første masseproduserte elektriske solid-body-gitaren. Bluesmusikerne tok den i bruk umiddelbart. Albert Collins la den aldri fra seg.",
       sv: "Leo Fender kunde inte spela gitarr. Det är den stora ironin. Han byggde sina instrument genom att lyssna på musiker — vad de behövde, vad som gjorde ont i händerna, vad som försvann i mixen på en stökig scen. Telecastern var den första massproducerade solid-body-elgitarren. Bluesmusikerna tog upp den omedelbart. Albert Collins lade aldrig ifrån sig sin.",
       de: "Leo Fender konnte nicht Gitarre spielen. Das ist die große Ironie. Er baute seine Instrumente, indem er den Musikern zuhörte — was sie brauchten, was ihren Händen wehtat, was auf einer lauten Bühne im Mix unterging. Die Telecaster war die erste in Serie gefertigte E-Gitarre mit Solidbody. Bluesmusiker griffen sofort zu. Albert Collins legte seine nie wieder aus der Hand.",
+      pl: "Leo Fender nie umiał grać na gitarze. I w tym cała ironia. Budował instrumenty, słuchając muzyków: czego im trzeba, co rani im palce, co ginie w zgiełku na głośnej scenie. Telecaster był pierwszą gitarą elektryczną typu solid body produkowaną seryjnie. Bluesmani wzięli go do ręki od razu. Albert Collins już nigdy go nie odłożył.",
     },
     url: "https://www.fender.com",
     ytQuery: "Fender Telecaster blues history",
@@ -129,6 +121,7 @@ const BRANDS: Brand[] = [
       no: "BB King kalte sin Gibson «Lucille» etter ei dame hvis navn forårsaket et barslagsmål og en brann. Han løp tilbake inn i den brennende bygningen for å redde gitaren. Etter det het hver eneste Gibson ES-355 han eide Lucille. Det er bluesens forhold til en Gibson — det er ikke bare et instrument, det er en partner.",
       sv: "BB King kallade sin Gibson «Lucille» efter en kvinna vars namn orsakade ett barslagsmål och en brand. Han sprang tillbaka in i den brinnande byggnaden för att rädda gitarren. Efter det hette varje Gibson ES-355 han ägde Lucille. Det är bluesens förhållande till en Gibson — det är inte bara ett instrument, det är en partner.",
       de: "B.B. King nannte seine Gibson \u201ELucille\u201C \u2014 nach einer Frau, deren Name eine Kneipenschl\u00E4gerei und einen Brand ausl\u00F6ste. Er rannte zur\u00FCck ins brennende Geb\u00E4ude, um die Gitarre zu retten. Danach hie\u00DF jede Gibson ES-355, die er besa\u00DF, Lucille. So ist die Beziehung des Blues zu einer Gibson \u2014 sie ist kein Instrument, sondern ein Partner.",
+      pl: "BB King nazwał swojego Gibsona „Lucille” po kobiecie, o którą wybuchła bójka w barze, a od bójki pożar. Wbiegł z powrotem do płonącego budynku, żeby uratować gitarę. Odtąd każda jego Lucille była Gibsonem, a każdy Gibson nosił to imię. Tak blues kocha Gibsona. To nie jest zwykły instrument. To ktoś, z kim się żyje.",
     },
     url: "https://www.gibson.com",
     ytQuery: "Gibson ES-335 blues",
@@ -150,6 +143,7 @@ const BRANDS: Brand[] = [
       no: "Før forsterkeren fantes Martin. Robert Johnson spilte en Gibson L-1, ja — men den akustiske Martin definerte Delta-lyden for en hel generasjon bluesmusikere som ikke hadde råd til strøm og ikke trengte det.",
       sv: "Före förstärkaren fanns Martin. Robert Johnson spelade en Gibson L-1, ja — men den akustiska Martin definierade Delta-ljudet för en hel generation bluesmusiker som inte hade råd med el och inte behövde det.",
       de: "Vor dem Verstärker gab es die Martin. Robert Johnson spielte zwar eine Gibson L-1 — aber die akustische Martin prägte den Delta-Sound für eine ganze Generation von Bluesmusikern, die sich Strom nicht leisten konnten und ihn auch nicht brauchten.",
+      pl: "Zanim pojawił się wzmacniacz, był Martin. Robert Johnson grał na Gibsonie L-1, zgoda. Ale to akustyczny Martin nadał brzmienie Delcie dla całego pokolenia bluesmanów, których nie było stać na prąd i którzy go nie potrzebowali.",
     },
     url: "https://www.martinguitar.com",
     ytQuery: "Martin acoustic blues Delta",
@@ -168,6 +162,7 @@ const BRANDS: Brand[] = [
       no: "Før forsterkningen kom: trengte du å høres over en støyende sal, spilte du en National. Metallresonatoren ble lyden av Delta — den metalliske, klingende sustainen du hører på opptakene til Son House og Bukka White. Slidegitar og en National. Ingenting høyere. Ingenting mer desperat.",
       sv: "Före förstärkningen: behövde du höras över en stökig sal spelade du en National. Metallresonatorn blev ljudet av Delta — den metalliska, klingande sustainen du hör på Son Houses och Bukka Whites inspelningar. Slidegitarr och en National. Ingenting starkare. Ingenting mer desperat.",
       de: "Vor der Verstärkung galt: Wer in einem lauten Raum gehört werden wollte, spielte eine National. Der Metallresonator wurde zum Klang des Delta — dieses metallische, klingende Sustain, das man auf den Aufnahmen von Son House und Bukka White hört. Slide-Gitarre und eine National. Nichts war lauter. Nichts klang verzweifelter.",
+      pl: "Zanim przyszły wzmacniacze, na głośnej sali można było przebić się tylko z Nationalem w rękach. Metalowy rezonator stał się głosem Delty. To ten blaszany, dzwoniący ton, który słychać na nagraniach Son House'a i Bukki White'a. Slide i National. Nic nie grało głośniej. Nic nie brzmiało bardziej rozpaczliwie.",
     },
     url: "https://www.nationalguitars.com",
     ytQuery: "National resonator guitar blues",
@@ -187,6 +182,7 @@ const BRANDS: Brand[] = [
       no: "Tweed Fender Bassman ble opprinnelig designet for bassgitar. Ingen brukte den til bass. Blues- og rockegitarister forsto umiddelbart hva en lett overdrevet Bassman kunne gjøre. Den ble grunnsteinen i Chicago-lyden — og inspirasjonen til den første Marshall-forsterkeren.",
       sv: "Tweed Fender Bassman designades ursprungligen för basgitarr. Ingen använde den till bas. Blues- och rockgitarrister förstod genast vad en lätt överstyrd Bassman kunde göra. Den blev grunden i Chicago-ljudet — och inspirationen till den första Marshall-förstärkaren.",
       de: "Der Tweed Fender Bassman war ursprünglich für den E-Bass gedacht. Niemand benutzte ihn dafür. Blues- und Rockgitarristen verstanden sofort, was ein leicht angezerrter Bassman leisten konnte. Er wurde zum Fundament des Chicago-Sounds — und zur Vorlage für den ersten Marshall-Verstärker.",
+      pl: "Tweedowy Fender Bassman powstał z myślą o gitarze basowej. Do basu prawie nikt go nie używał. Gitarzyści bluesowi i rockowi od razu zrozumieli, co potrafi lekko przesterowany Bassman. Na nim stanęło brzmienie Chicago i na nim wzorował się pierwszy Marshall.",
     },
     url: "https://www.fender.com/amps",
     ytQuery: "Fender tweed Bassman blues tone",
@@ -205,6 +201,7 @@ const BRANDS: Brand[] = [
       no: "Jim Marshall var en trommelærer som drev en musikkbutikk i Hanwell, London. Kundene hans — unge britiske gitarister som hadde hørt på amerikanske blues-plater — ba stadig om høyere amerikanske forsterkere. Marshall bygde dem noe bedre. JTM45 var direkte inspirert av Fender Bassman. Eric Clapton koblet en Les Paul inn i en i 1966 og lagde Beano-platen. Den lyden forandret alt.",
       sv: "Jim Marshall var en trumlärare som drev en musikaffär i Hanwell, London. Hans kunder — unga brittiska gitarrister som hade lyssnat på amerikanska bluesskivor — frågade ständigt efter starkare amerikanska förstärkare. Marshall byggde något bättre åt dem. JTM45 var direkt inspirerad av Fender Bassman. Eric Clapton kopplade in en Les Paul i en 1966 och spelade in Beano-plattan. Det ljudet förändrade allt.",
       de: "Jim Marshall war Schlagzeuglehrer und führte einen Musikladen in Hanwell, London. Seine Kunden — junge britische Gitarristen, die amerikanische Blues-Platten gehört hatten — fragten ständig nach lauteren amerikanischen Verstärkern. Marshall baute ihnen etwas Besseres. Der JTM45 war direkt vom Fender Bassman inspiriert. Eric Clapton schloss 1966 eine Les Paul daran an und nahm das Beano-Album auf. Dieser Klang veränderte alles.",
+      pl: "Jim Marshall uczył gry na perkusji i prowadził sklep muzyczny w Hanwell w Londynie. Klienci, młodzi brytyjscy gitarzyści zasłuchani w amerykańskim bluesie, wciąż prosili o głośniejsze amerykańskie wzmacniacze. Marshall zbudował im coś lepszego. JTM45 wyrósł wprost z Fendera Bassmana. W 1966 roku Eric Clapton podłączył Les Paula do Marshalla i nagrał płytę z „Beano”. To brzmienie zmieniło wszystko.",
     },
     url: "https://www.marshall.com/",
     ytQuery: "Marshall Bluesbreaker Eric Clapton John Mayall",
@@ -224,6 +221,7 @@ const BRANDS: Brand[] = [
       no: "AC30 var det britiske bluesboomet i en boks — lys, klingende, og i stand til å snerre når den ble presset. John Mayall og den første Fleetwood Mac-generasjonen lente seg på den.",
       sv: "AC30 var den brittiska bluesboomen i lådform — ljus, klingande, och kapabel till ett morrande när den pressades. John Mayall och den första Fleetwood Mac-generationen litade på den.",
       de: "Der AC30 war der britische Blues-Boom in Box-Form — hell, glockenklar und in der Lage zu knurren, wenn man ihn aufdrehte. John Mayall und die erste Fleetwood-Mac-Generation verließen sich auf ihn.",
+      pl: "AC30 to brytyjski boom bluesowy zamknięty w skrzynce: jasny, dzwoniący, a gdy go przycisnąć, potrafi warknąć. Polegał na nim John Mayall i pierwsze pokolenie Fleetwood Mac.",
     },
     url: "https://www.voxamps.com",
     ytQuery: "Vox AC30 blues British",
@@ -231,14 +229,15 @@ const BRANDS: Brand[] = [
   },
   {
     id: "dumble", cat: "amps", name: "Dumble",
-    founded: { no: "Håndbygd · Alexander Dumble · California", en: "Hand-built · Alexander Dumble · California", sv: "Handbyggd · Alexander Dumble · California", de: "Handgebaut · Alexander Dumble · Kalifornien" },
+    founded: { no: "Håndbygd · Alexander Dumble · California", en: "Hand-built · Alexander Dumble · California", sv: "Handbyggd · Alexander Dumble · California", de: "Handgebaut · Alexander Dumble · Kalifornien", pl: "Ręczna robota · Alexander Dumble · Kalifornia" },
     founder: { name: "Howard Alexander Dumble", years: "1944–2022" },
     models: ["Overdrive Special", "Steel String Singer"],
     editorial: {
-      en: "Howard Alexander Dumble builds amplifiers one at a time, by hand, in secret. He doesn't advertise. He doesn't have a website. He chooses his customers personally. Stevie Ray Vaughan had one. That should tell you everything.",
-      no: "Howard Alexander Dumble bygger forsterkere én om gangen, for hånd, i hemmelighet. Han annonserer ikke. Han har ingen nettside. Han velger kundene sine selv. Stevie Ray Vaughan hadde en. Det burde fortelle deg alt.",
-      sv: "Howard Alexander Dumble bygger förstärkare en i taget, för hand, i hemlighet. Han annonserar inte. Han har ingen webbplats. Han väljer sina kunder personligen. Stevie Ray Vaughan hade en. Det borde säga dig allt.",
-      de: "Howard Alexander Dumble baut Verstärker einzeln, von Hand, im Verborgenen. Er wirbt nicht. Er hat keine Website. Er wählt seine Kunden persönlich aus. Stevie Ray Vaughan hatte einen. Das sollte alles sagen.",
+      en: "Howard Alexander Dumble built amplifiers one at a time, by hand, in secret. He didn't advertise. He didn't have a website. He chose his customers personally. Stevie Ray Vaughan had one. That should tell you everything.",
+      no: "Howard Alexander Dumble bygde forsterkere én om gangen, for hånd, i hemmelighet. Han annonserte ikke. Han hadde ingen nettside. Han valgte kundene sine selv. Stevie Ray Vaughan hadde en. Det burde fortelle deg alt.",
+      sv: "Howard Alexander Dumble byggde förstärkare en i taget, för hand, i hemlighet. Han annonserade inte. Han hade ingen webbplats. Han valde sina kunder personligen. Stevie Ray Vaughan hade en. Det borde säga dig allt.",
+      de: "Howard Alexander Dumble baute Verstärker einzeln, von Hand, im Verborgenen. Er machte keine Werbung. Er hatte keine Website. Er suchte sich seine Kunden selbst aus. Stevie Ray Vaughan hatte einen. Das sollte alles sagen.",
+      pl: "Howard Alexander Dumble budował wzmacniacze pojedynczo, ręcznie i w tajemnicy. Nie reklamował się. Nie miał strony internetowej. Klientów wybierał sam. Stevie Ray Vaughan miał jego wzmacniacz. To chyba mówi wszystko.",
     },
     url: "https://en.wikipedia.org/wiki/Dumble_Amplifiers",
     ytQuery: "Dumble amp Stevie Ray Vaughan",
@@ -248,14 +247,15 @@ const BRANDS: Brand[] = [
   },
   {
     id: "hohner", cat: "harmonicas", name: "Hohner",
-    founded: { no: "1857 · Matthias Hohner · Trossingen, Tyskland", en: "1857 · Matthias Hohner · Trossingen, Germany", sv: "1857 · Matthias Hohner · Trossingen, Tyskland", de: "1857 · Matthias Hohner · Trossingen, Deutschland" },
+    founded: { no: "1857 · Matthias Hohner · Trossingen, Tyskland", en: "1857 · Matthias Hohner · Trossingen, Germany", sv: "1857 · Matthias Hohner · Trossingen, Tyskland", de: "1857 · Matthias Hohner · Trossingen, Deutschland", pl: "1857 · Matthias Hohner · Trossingen, Niemcy" },
     founder: { name: "Matthias Hohner", years: "1833–1902" },
     models: ["Marine Band (1896)", "Special 20", "Chromonica", "Blues Harp"],
     editorial: {
-      en: "A Marine Band harmonica costs around 50 dollars. Little Walter put one through a PA system in the 1950s and invented amplified blues harp. He cupped a bullet microphone in his hands with the harmonica and created a sound nobody had heard before — part saxophone, part guitar, entirely blues. Fifty dollars. Changed music forever.",
-      no: "Et Marine Band-munnspill koster rundt 50 dollar. Little Walter kjørte ett gjennom et PA-anlegg på 1950-tallet og oppfant forsterket bluesharp. Han kuppet en bullet-mikrofon sammen med munnspillet og skapte en lyd ingen hadde hørt før — halvt saksofon, halvt gitar, helt blues. Femti dollar. Forandret musikken for alltid.",
-      sv: "Ett Marine Band-munspel kostar runt 50 dollar. Little Walter körde ett genom en PA-anläggning på 1950-talet och uppfann förstärkt bluesharpa. Han kupade en bullet-mikrofon tillsammans med munspelet och skapade ett ljud ingen hade hört tidigare — halvt saxofon, halvt gitarr, helt blues. Femtio dollar. Förändrade musiken för alltid.",
-      de: "Eine Marine-Band-Mundharmonika kostet rund 50 Dollar. Little Walter jagte sie in den 1950ern durch eine PA-Anlage und erfand damit die verstärkte Blues-Harp. Er hielt ein Bullet-Mikrofon zusammen mit der Mundharmonika in den Händen und schuf einen Klang, den niemand zuvor gehört hatte — halb Saxofon, halb Gitarre, ganz Blues. Fünfzig Dollar. Veränderten die Musik für immer.",
+      en: "A Marine Band is a small thing that fits in a shirt pocket. Little Walter put one through a PA system in the 1950s and invented amplified blues harp. He cupped a bullet microphone in his hands with the harmonica and created a sound nobody had heard before — part saxophone, part guitar, entirely blues. A thing from a shirt pocket. It changed music forever.",
+      no: "Et Marine Band er en liten ting som får plass i brystlomma. Little Walter kjørte ett gjennom et PA-anlegg på 1950-tallet og oppfant forsterket bluesharp. Han kuppet en bullet-mikrofon sammen med munnspillet og skapte en lyd ingen hadde hørt før — halvt saksofon, halvt gitar, helt blues. En ting fra brystlomma. Den forandret musikken for alltid.",
+      sv: "Ett Marine Band är en liten sak som får plats i bröstfickan. Little Walter körde ett genom en PA-anläggning på 1950-talet och uppfann förstärkt bluesharpa. Han kupade en bullet-mikrofon tillsammans med munspelet och skapade ett ljud ingen hade hört tidigare — halvt saxofon, halvt gitarr, helt blues. En sak ur bröstfickan. Den förändrade musiken för alltid.",
+      de: "Eine Marine Band ist ein kleines Ding, das in die Brusttasche passt. Little Walter jagte sie in den 1950ern durch eine PA-Anlage und erfand damit die verstärkte Blues-Harp. Er hielt ein Bullet-Mikrofon zusammen mit der Mundharmonika in den Händen und schuf einen Klang, den niemand zuvor gehört hatte — halb Saxofon, halb Gitarre, ganz Blues. Ein Ding aus der Brusttasche. Es veränderte die Musik für immer.",
+      pl: "Harmonijka Marine Band to drobiazg, który mieści się w kieszeni koszuli. W latach pięćdziesiątych Little Walter puścił ją przez nagłośnienie i pokazał światu, czym jest wzmocniona bluesowa harmonijka. Zamknął w dłoniach mikrofon razem z harmonijką i wydobył dźwięk, jakiego nikt wcześniej nie słyszał: trochę saksofon, trochę gitara, a cały blues. Drobiazg z kieszeni koszuli. Muzyka już nigdy nie była taka sama.",
     },
     url: "https://www.hohner.com",
     ytQuery: "Hohner Marine Band blues",
@@ -269,14 +269,15 @@ const BRANDS: Brand[] = [
   },
   {
     id: "lee-oskar", cat: "harmonicas", name: "Lee Oskar",
-    founded: { no: "1983 · Lee Oskar · Danmark / USA", en: "1983 · Lee Oskar · Denmark / USA", sv: "1983 · Lee Oskar · Danmark / USA", de: "1983 · Lee Oskar · Dänemark / USA" },
-    founder: { name: "Lee Oskar", years: "b. 1948", image: wm("Lee Oskar 1976 press photo.png"), credit: "Wikimedia Commons", creditUrl: wmPage("Lee Oskar 1976 press photo.png") },
+    founded: { no: "1983 · Lee Oskar · Danmark / USA", en: "1983 · Lee Oskar · Denmark / USA", sv: "1983 · Lee Oskar · Danmark / USA", de: "1983 · Lee Oskar · Dänemark / USA", pl: "1983 · Lee Oskar · Dania / USA" },
+    founder: { name: "Lee Oskar", years: "1948–", image: wm("Lee Oskar 1976 press photo.png"), credit: "Wikimedia Commons", creditUrl: wmPage("Lee Oskar 1976 press photo.png") },
     models: ["Major Diatonic", "Melody Maker", "Natural Minor"],
     editorial: {
       en: "Durable, airtight construction. A favourite of professional touring blues harp players who can't afford a leaky reed plate on night three of a tour.",
       no: "Solid og lufttett konstruksjon. En favoritt blant profesjonelle turnerende bluesharpspillere som ikke har råd til en lekk reedplate på natt tre av en turné.",
       sv: "Robust och lufttät konstruktion. En favorit bland professionella turnerande bluesharpaspelare som inte har råd med en läckande tonplatta på natt tre av en turné.",
       de: "Robust und luftdicht gebaut. Ein Favorit professioneller Touring-Harp-Spieler, die sich am dritten Tourabend keine undichte Stimmplatte leisten können.",
+      pl: "Solidna, szczelna robota. Ulubiona harmonijka zawodowców w trasie, których nie stać na nieszczelną płytkę stroikową trzeciego wieczoru.",
     },
     url: "https://www.leeoskar.com",
     ytQuery: "Lee Oskar harmonica blues",
@@ -292,6 +293,7 @@ const BRANDS: Brand[] = [
       no: "Chicago-bluesens rytmeseksjon gikk på Ludwig-trommer. Fred Below, Francis Clay, Sam Lay — mennene som låste grooven for Muddy Waters, Little Walter og Howlin' Wolf, spilte Ludwig. Bluesrytme er ikke dekorasjon. Det er fundamentet. Disse trommene var fundamentet.",
       sv: "Chicago-bluesens rytmsektion gick på Ludwig-trummor. Fred Below, Francis Clay, Sam Lay — männen som låste grooven för Muddy Waters, Little Walter och Howlin' Wolf spelade Ludwig. Bluesrytm är inte dekoration. Den är fundamentet. Dessa trummor var fundamentet.",
       de: "Die Rhythmusgruppe des Chicago-Blues lief auf Ludwig-Drums. Fred Below, Francis Clay, Sam Lay — die Männer, die den Groove für Muddy Waters, Little Walter und Howlin' Wolf festnagelten, spielten Ludwig. Blues-Rhythmus ist keine Dekoration. Er ist das Fundament. Diese Drums waren das Fundament.",
+      pl: "Sekcja rytmiczna chicagowskiego bluesa jechała na bębnach Ludwiga. Fred Below, Francis Clay, Sam Lay, ludzie, którzy trzymali groove u Muddy'ego Watersa, Little Waltera i Howlin' Wolfa, grali na Ludwigach. Rytm w bluesie to nie ozdoba. To fundament. A te bębny były fundamentem.",
     },
     url: "https://www.ludwig-drums.com",
     ytQuery: "Chicago blues drums Ludwig",
@@ -310,6 +312,7 @@ const BRANDS: Brand[] = [
       no: "Gretsch bar jazz-blues-overgangstiden. Charlie Watts brakte berømt deres følelse inn i Rolling Stones — og Stones brakte bluesen ut i verden.",
       sv: "Gretsch bar jazz-blues-övergångstiden. Charlie Watts förde berömt in deras känsla i Rolling Stones — och Stones förde bluesen ut i världen.",
       de: "Gretsch prägte die Jazz-Blues-Übergangszeit. Charlie Watts trug ihr Feeling bekanntlich in die Rolling Stones — und die Stones brachten den Blues in die Welt.",
+      pl: "Gretsch niósł czasy, gdy jazz i blues wchodziły sobie w drogę. Charlie Watts wniósł ten feeling do Rolling Stones, a Stonesi wynieśli bluesa w świat.",
     },
     url: "https://www.gretschdrums.com",
     ytQuery: "Gretsch drums blues",
@@ -325,6 +328,7 @@ const BRANDS: Brand[] = [
       no: "Shure Green Bullet ble designet i 1949 som en dispatcher-mikrofon for lastebilselskaper. Bluesmunnspillerne stjal den. Den begrensede frekvensresponsen — den kutter diskanten og mellomtonen brutalt — viste seg å være akkurat det forsterket bluesharp trengte. Den «feile» mikrofonen til det «feile» formålet ble en av de mest ikoniske lydene i blues. Veldig blues, det.",
       sv: "Shure Green Bullet designades 1949 som en dispatcher-mikrofon för åkerier. Bluesmunspelarna snodde den. Dess begränsade frekvensgång — den skär brutalt i diskant och mellanregister — visade sig vara precis vad förstärkt bluesharpa behövde. Den «fel» mikrofonen för det «fel» ändamålet blev ett av bluesens mest ikoniska ljud. Mycket blues, det.",
       de: "Das Shure Green Bullet wurde 1949 als Dispatcher-Mikrofon f\u00FCr Speditionen entworfen. Blues-Mundharmonikaspieler klauten es. Sein begrenzter Frequenzgang \u2014 er beschneidet H\u00F6hen und Mitten brutal \u2014 erwies sich als genau das, was die verst\u00E4rkte Blues-Harp brauchte. Das \u201Efalsche\u201C Mikrofon f\u00FCr den \u201Efalschen\u201C Zweck wurde zu einem der ikonischsten Sounds des Blues. Sehr Blues.",
+      pl: "Shure Green Bullet powstał w 1949 roku jako mikrofon dla dyspozytorów w firmach przewozowych. Bluesowi harmonijkarze go podkradli. Wąskie pasmo, które bezlitośnie ucina górę, okazało się dokładnie tym, czego potrzebowała wzmocniona harmonijka. „Zły” mikrofon do „złego” celu dał jedno z najbardziej rozpoznawalnych brzmień w bluesie. Bardzo to bluesowe.",
     },
     url: "https://www.shure.com",
     ytQuery: "Shure Green Bullet blues harmonica",
@@ -344,6 +348,7 @@ const BRANDS: Brand[] = [
       no: "Den opprinnelige bluesharp-mikrofonen, før Green Bullet engang fantes. Et krystallelement med en sprø, mellomtone-tung stemme som tidlige Chicago-munnspillere kjørte rett inn i en liten rørforsterker — og historien skjedde.",
       sv: "Den ursprungliga bluesharpa-mikrofonen, innan Green Bullet ens fanns. Ett kristallelement med en spröd, mellanregister-tung röst som tidiga Chicago-munspelare körde rakt in i en liten rörförstärkare — och historien hände.",
       de: "Das ursprüngliche Blues-Harp-Mikrofon, lange bevor es das Green Bullet gab. Ein Kristallelement mit einer spröden, mittenbetonten Stimme, das frühe Chicagoer Harp-Spieler direkt in einen kleinen Röhrenamp jagten — und so schrieb sich Geschichte.",
+      pl: "Pierwszy mikrofon bluesowych harmonijkarzy, zanim Green Bullet w ogóle istniał. Kryształowa wkładka o kruchym głosie z mocnym środkiem, którą pierwsi harmonijkarze z Chicago wpinali prosto w mały wzmacniacz lampowy. Reszta to historia.",
     },
     url: "https://en.wikipedia.org/wiki/Astatic_Corporation",
     ytQuery: "Astatic JT-30 blues harmonica",
@@ -370,7 +375,7 @@ function GearRoute() {
   return <GearPage />;
 }
 
-function GearPage() {
+export function GearPage() {
   const { lang } = useI18n();
   const [cat, setCat] = useState<Cat | "all">("all");
 
@@ -390,6 +395,7 @@ function GearPage() {
       de: "Blues ist nicht nur Gefühl — es geht um das richtige Instrument in den richtigen Händen im richtigen Moment. Eine Telecaster durch einen Tweed-Fender-Amp. Eine Marine Band in A. Ein richtig gehaltenes Shure 520DX. Das sind die Werkzeuge, die die Musik schufen.",
     }),
   };
+  useReadersTitle(hero.title);
 
   return (
     <PageShell>
@@ -479,32 +485,40 @@ function BrandCard({ brand, lang }: { brand: Brand; lang: ReturnType<typeof useI
     >
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
         <div className="flex items-center gap-4">
-          {brand.founder && <FounderAvatar founder={brand.founder} />}
+          {brand.founder && <FounderAvatar founder={brand.founder} lang={lang} />}
           <div>
             <h2 className="font-display text-3xl sm:text-4xl text-gold">{brand.name}</h2>
             <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mt-2">{tr(lang, brand.founded)}</p>
             {brand.founder && (
               <p className="text-[11px] text-muted-foreground/80 mt-1">
                 {tr(lang, { no: "Grunnlegger", en: "Founder", pl: "Założyciel", sv: "Grundare", de: "Gründer" })}:{" "}
-                <Link to="/learn/gear/$id" params={{ id: brand.id }} className="text-gold hover:underline">
+                <Link to={localizedPath(`/learn/gear/${brand.id}`, lang) as any} className="text-gold hover:underline">
                   {brand.founder.name}
                 </Link>
                 {brand.founder.years ? ` (${brand.founder.years})` : ""}
               </p>
             )}
             <Link
-              to="/learn/gear/$id"
-              params={{ id: brand.id }}
+              to={localizedPath(`/learn/gear/${brand.id}`, lang) as any}
               className="inline-block mt-2 text-[11px] uppercase tracking-[0.18em] text-gold hover:underline"
             >
               {tr(lang, { no: "Les hele historien →", en: "Read the full story →", pl: "Przeczytaj całą historię →", sv: "Läs hela historien →", de: "Die ganze Geschichte →" })}
             </Link>
+            {hasGearGuide(brand.id) && (
+              <Link
+                to={localizedPath(`/learn/gear/${brand.id}`, lang) as any}
+                hash="gear"
+                className="ml-5 inline-block mt-2 text-[11px] uppercase tracking-[0.18em] text-gold hover:underline"
+              >
+                {tr(lang, { no: "Kjøpsguide →", en: "Buyer's guide →", pl: "Poradnik zakupowy →", sv: "Köpguide →", de: "Kaufberatung →" })}
+              </Link>
+            )}
           </div>
         </div>
         <button
           onClick={share}
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-gold transition px-3 py-1.5 rounded-full border border-border"
-          aria-label="Share"
+          aria-label={tr(lang, { no: "Del", en: "Share", pl: "Udostępnij", sv: "Dela", de: "Teilen" })}
         >
           <Share2 className="size-3.5" /> {tr(lang, { no: "Del", en: "Share", pl: "Udostępnij", sv: "Dela", de: "Teilen" })}
         </button>
@@ -594,7 +608,7 @@ function HeroIllustration() {
   );
 }
 
-function FounderAvatar({ founder }: { founder: Founder }) {
+function FounderAvatar({ founder, lang }: { founder: Founder; lang: ReturnType<typeof useI18n>["lang"] }) {
   const initials = founder.name
     .split(/\s+/)
     .filter(Boolean)
@@ -608,7 +622,7 @@ function FounderAvatar({ founder }: { founder: Founder }) {
         href={founder.creditUrl || "#"}
         target="_blank"
         rel="noopener noreferrer"
-        title={`${founder.name}${founder.credit ? ` — Photo: ${founder.credit}` : ""}`}
+        title={`${founder.name}${founder.credit ? ` — ${tr(lang, { no: "Foto", en: "Photo", pl: "Zdjęcie", sv: "Foto", de: "Foto" })}: ${founder.credit}` : ""}`}
         className="block shrink-0"
       >
         <img

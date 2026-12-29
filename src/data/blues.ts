@@ -395,12 +395,12 @@ export const FESTIVALS: Festival[] = [
 ];
 
 export const RADIO_SHOWS = [
-  { time: "00–06", show: "Slow Night Blues", host: "Deep cuts from the Delta" },
-  { time: "06–10", show: "Morning Boogie", host: "Wake-up shuffle and harmonica" },
-  { time: "10–14", show: "Chess Records Hour", host: "Muddy, Wolf, Sonny Boy, Walter" },
-  { time: "14–18", show: "Modern Voices", host: "New releases and live sessions" },
-  { time: "18–22", show: "Juke Joint Friday", host: "Saturday-night sized energy" },
-  { time: "22–00", show: "Late Mood", host: "Slow blues, soul-blues, gospel" },
+  { time: "00–06", show: "Slow Night Blues", host: { no: "Dype spor fra Deltaet", en: "Deep cuts from the Delta", sv: "Djupa spår från Deltat", de: "Vergessene Perlen aus dem Delta", pl: "Głębokie numery z Delty" } },
+  { time: "06–10", show: "Morning Boogie", host: { no: "Shuffle og munnspill til kaffen", en: "Wake-up shuffle and harmonica", sv: "Shuffle och munspel till kaffet", de: "Shuffle und Harp zum Kaffee", pl: "Shuffle i harmonijka do kawy" } },
+  { time: "10–14", show: "Chess Records Hour", host: { no: "Muddy, Wolf, Sonny Boy, Walter", en: "Muddy, Wolf, Sonny Boy, Walter", sv: "Muddy, Wolf, Sonny Boy, Walter", de: "Muddy, Wolf, Sonny Boy, Walter", pl: "Muddy, Wolf, Sonny Boy, Walter" } },
+  { time: "14–18", show: "Modern Voices", host: { no: "Nye plater og liveopptak", en: "New releases and live sessions", sv: "Nya skivor och livesessioner", de: "Neue Platten und Live-Sessions", pl: "Nowe płyty i sesje na żywo" } },
+  { time: "18–22", show: "Juke Joint Friday", host: { no: "Lørdagskveld midt i uka", en: "Saturday-night sized energy", sv: "Lördagskväll mitt i veckan", de: "Samstagabend mitten in der Woche", pl: "Sobotni wieczór w środku tygodnia" } },
+  { time: "22–00", show: "Late Mood", host: { no: "Slow blues, soulblues, gospel", en: "Slow blues, soul-blues, gospel", sv: "Slow blues, soulblues, gospel", de: "Slow Blues, Soul Blues, Gospel", pl: "Slow blues, soul blues, gospel" } },
 ];
 
 export const BLOG_POSTS = [
@@ -490,20 +490,20 @@ export const WORLD_PINS: WorldPin[] = [
   { name: "Bluesklubben Stavanger", lat: 58.970, lng: 5.733, type: "Stavanger — Folken & Hall Toll", category: "club", url: "https://www.facebook.com/StavangerBluesClub/" },
   { name: "LaagenDelta Bluesklubb", lat: 61.115, lng: 10.466, type: "Lillehammer — long-running club (est. 1978)", category: "club", url: "https://www.facebook.com/LaagendeltaBluesklubb/" },
   { name: "Sandnes Bluesklubb", lat: 58.852, lng: 5.736, type: "Sandnes — Jæren blues hub", category: "club", url: "https://www.sandnesbluesklubb.no/" },
-  { name: "Bjørgvin Bluesklubb", lat: 60.393, lng: 5.327, type: "Bergen — vestlandets blueshjerte, konserter på Madam Felle", category: "club", url: "https://www.bjorgvinblues.no/" },
+  { name: "Bjørgvin Bluesklubb", lat: 60.393, lng: 5.327, type: "Bergen — the blues heart of western Norway, gigs at Madam Felle", category: "club", url: "https://www.bjorgvinblues.no/" },
 
   // ===== Nordic =====
   { name: "Mosebacke Etablissement", lat: 59.319, lng: 18.075, type: "Stockholm — blues & jazz on Södermalm", category: "club", url: "https://www.sodrateatern.com/" },
   { name: "Stampen", lat: 59.325, lng: 18.071, type: "Stockholm — Gamla Stan blues & jazz", category: "club", url: "https://www.stampen.se/" },
   { name: "Nefertiti", lat: 57.704, lng: 11.967, type: "Gothenburg — jazz & blues legend", category: "club", url: "https://www.nefertiti.se/" },
-  { name: "Malmö Copenhagen Blues Connexion", lat: 55.605, lng: 13.000, type: "Malmö — Öresund-regionens bluesförening", category: "club", url: "https://www.malmoblues.com/" },
+  { name: "Malmö Copenhagen Blues Connexion", lat: 55.605, lng: 13.000, type: "Malmö — the blues society of the Öresund region", category: "club", url: "https://www.malmoblues.com/" },
   { name: "Mojo Blues Bar", lat: 55.677, lng: 12.580, type: "Copenhagen — Denmark's oldest blues bar (1981)", category: "club", url: "https://mojo.dk/" },
   { name: "La Fontaine", lat: 55.677, lng: 12.581, type: "Copenhagen — late-night jazz & blues", category: "club", url: "https://lafontaine.dk/" },
   { name: "Storyville", lat: 60.169, lng: 24.937, type: "Helsinki — jazz & blues club", category: "club", url: "https://www.storyville.fi/" },
   { name: "Dillon", lat: 64.146, lng: -21.940, type: "Reykjavík — blues & rock bar", category: "club", url: "https://www.dillon.is/" },
 
   // ===== Europe =====
-  { name: "Knuckleheads Saloon — n/a", lat: 53.348, lng: -6.260, type: "Dublin — JJ Smyth's heritage venue", category: "club", url: "https://www.jjsmyths.com/" },
+  { name: "JJ Smyth's", lat: 53.348, lng: -6.260, type: "Dublin — heritage blues venue", category: "club", url: "https://www.jjsmyths.com/" },
   { name: "The Blues Kitchen Manchester", lat: 53.478, lng: -2.251, type: "Manchester — live blues, soul & funk on Quay Street", category: "club", url: "https://theblueskitchen.com/manchester/" },
   { name: "Half Moon Putney", lat: 51.460, lng: -0.213, type: "London — historic blues stage", category: "club", url: "https://www.halfmoon.co.uk/" },
   { name: "Eel Pie Club", lat: 51.447, lng: -0.331, type: "Twickenham — British blues heritage", category: "club", url: "https://www.eelpieclub.com/" },

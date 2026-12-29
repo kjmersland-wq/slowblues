@@ -1,14 +1,17 @@
+import { withListings } from "@/lib/concertListings.server";
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
 import { SUPPORTED_LOCALES, advertisePath, artistDetailPath, artistsListPath, localizedPath, type ArtistLocale } from "@/lib/locale";
 import { PAGE_SEO } from "@/lib/pageSeo";
 import { REVIEW_LANGUAGE_COLUMNS, reviewLocales } from "@/lib/reviewLocales";
+import { withReviewTranslations } from "@/lib/reviewTranslations.server";
 import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { GUIDES } from "@/data/guides";
+import { LEARN_GUIDES } from "@/data/learnGuides";
 import { FESTIVAL_PAGES } from "@/data/festivalPages";
 import { MONTH_SLUGS } from "@/lib/birthdays";
 import { FOUNDERS } from "@/data/gearFounders";
@@ -84,6 +87,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           urls.push(buildUrl({ path: p, changefreq: "monthly", priority: "0.6" }));
         }
 
+        // Guides under /learn/instruments and /learn/play
+        for (const { path } of Object.values(LEARN_GUIDES)) {
+          for (const loc of SUPPORTED_LOCALES) {
+            urls.push(buildUrl({ path: localizedPath(path, loc)!, changefreq: "monthly", priority: "0.8", alternates: alternatesFor(path, SUPPORTED_LOCALES) }));
+          }
+        }
+
         const quizCycles = await listPublishedCycles({ data: { limit: 24 } });
 
         // Static, single-locale pages
@@ -93,11 +103,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { p: "/worldmap", cf: "monthly", pr: "0.6" },
           { p: "/radio", cf: "weekly", pr: "0.6" },
           { p: "/gallery", cf: "monthly", pr: "0.6" },
-          { p: "/instruments", cf: "monthly", pr: "0.6" },
           { p: "/watch", cf: "weekly", pr: "0.6" },
           { p: "/listen", cf: "weekly", pr: "0.6" },
           { p: "/compare", cf: "monthly", pr: "0.5" },
-          { p: "/learn/gear", cf: "monthly", pr: "0.7" },
           { p: "/concerts", cf: "weekly", pr: "0.7" },
           { p: "/about", cf: "monthly", pr: "0.6" },
           { p: "/about/blues-organisations", cf: "monthly", pr: "0.5" },
@@ -138,7 +146,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
 
         // Pages with the same content in all five languages
-        for (const p of [...Object.keys(PAGE_SEO), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`)]) {
+        for (const p of [...Object.keys(PAGE_SEO), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`), ...Object.keys(FOUNDERS).map((id) => `/learn/gear/${id}`)]) {
           for (const loc of SUPPORTED_LOCALES) {
             urls.push(buildUrl({ path: localizedPath(p, loc)!, changefreq: "weekly", priority: "0.7", alternates: alternatesFor(p, SUPPORTED_LOCALES) }));
           }
@@ -196,23 +204,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           }
         }
 
-
-        // Gear founder profiles
-        for (const id of Object.keys(FOUNDERS)) {
-          urls.push(
-            buildUrl({
-              path: `/learn/gear/${id}`,
-              changefreq: "monthly",
-              priority: "0.5",
-            }),
-          );
-        }
-
         // Reviews
         for (const r of reviews ?? []) {
           if (!r.slug) continue;
           const lastmod = r.updated_at ? new Date(r.updated_at).toISOString().slice(0, 10) : undefined;
-          const locales = reviewLocales(r);
+          const locales = reviewLocales(withReviewTranslations(r));
           for (const loc of locales) {
             urls.push(
               buildUrl({
@@ -227,9 +223,9 @@ export const Route = createFileRoute("/sitemap.xml")({
         }
 
         // Concerts
-        for (const c of concerts ?? []) {
+        for (const c of withListings<SlugRow>(concerts ?? [])) {
           if (!c.slug) continue;
-          const lastmod = c.updated_at ? new Date(c.updated_at).toISOString().slice(0, 10) : undefined;
+          const lastmod = "updated_at" in c && c.updated_at ? new Date(c.updated_at).toISOString().slice(0, 10) : undefined;
           urls.push(
             buildUrl({
               path: `/concerts/${c.slug}`,

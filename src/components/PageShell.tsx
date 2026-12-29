@@ -1,23 +1,31 @@
 import { ReactNode } from "react";
+import { AffiliateDisclosure } from "@/components/gear/AffiliateDisclosure";
 import { SafeImage } from "@/components/SafeImage";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { MerchCta } from "./MerchCta";
+import { useReadersTitle } from "@/i18n/useReadersTitle";
 
 export function PageShell({
   children,
   hideHeader,
   hideMerchCta,
+  shopLinks,
 }: {
   children: ReactNode;
   hideHeader?: boolean;
   /** Opt out of the shared merch CTA banner — legal pages, login, admin only. */
   hideMerchCta?: boolean;
+  /** The page links to a shop: show the affiliate disclosure at the top. */
+  shopLinks?: boolean;
 }) {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
       {!hideHeader && <SiteHeader />}
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        {shopLinks && <AffiliateDisclosure />}
+        {children}
+      </main>
       {!hideMerchCta && <MerchCta />}
       <SiteFooter />
     </div>
@@ -25,6 +33,7 @@ export function PageShell({
 }
 
 export function PageHero({ eyebrow, title, lead, img }: { eyebrow: string; title: string; lead: string; img?: string }) {
+  useReadersTitle(title);
   return (
     <section className="relative overflow-hidden border-b border-border">
       {img && (

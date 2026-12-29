@@ -9,6 +9,7 @@ import {
   artistDetailPath, artistsListPath,
   SUPPORTED_LOCALES, localeLabel, type ArtistLocale,
 } from "@/lib/locale";
+import { localizeCredit, localizeEra, localizeGenres, localizePlace, localizeRegion } from "@/lib/artistTerms";
 
 const T = {
   no: { search: "Søk artister…", all: "Alle", region: "Region", country: "Land", genre: "Sjanger", era: "Epoke", language: "Språk", showing: "av", artists: "artister", noMatch: "Ingen artister matcher filteret.", clear: "Nullstill" },
@@ -17,6 +18,9 @@ const T = {
   de: { search: "Künstler suchen…", all: "Alle", region: "Region", country: "Land", genre: "Genre", era: "Epoche", language: "Sprache", showing: "von", artists: "Künstlern", noMatch: "Keine Künstler entsprechen dem Filter.", clear: "Zurücksetzen" },
   pl: { search: "Szukaj artystów…", all: "Wszyscy", region: "Region", country: "Kraj", genre: "Gatunek", era: "Epoka", language: "Język", showing: "z", artists: "artystów", noMatch: "Żaden artysta nie pasuje do filtra.", clear: "Wyczyść" },
 } as const;
+
+const photoCredit = (credit: string | null | undefined, locale: ArtistLocale) =>
+  localizeCredit(`Photo: ${(credit ?? "Wikimedia Commons").replace(/^(?:photo|foto):\s*/i, "")}`, locale);
 
 export function ArtistListView({ locale, initial }: { locale: ArtistLocale; initial?: ArtistRecord[] | null }) {
   const lang = locale as Lang;
@@ -28,29 +32,43 @@ export function ArtistListView({ locale, initial }: { locale: ArtistLocale; init
   const [era, setEra] = useState("all");
   const [q, setQ] = useState("");
 
+  // The filters work on the translated terms, so "Akustisk Rock" and "Acoustic Rock" are one choice.
+  const artists = useMemo(
+    () =>
+      (data ?? []).map((artist) => ({
+        artist,
+        region: artist.region ? localizeRegion(artist.region, locale) : null,
+        country: artist.country ? localizePlace(artist.country, locale) : null,
+        era: artist.era ? localizeEra(artist.era, locale) : null,
+        genres: localizeGenres(artist.styles ?? [], locale),
+      })),
+    [data, locale],
+  );
+
   const facets = useMemo(() => {
+    const byName = new Intl.Collator(locale).compare;
     const regions = new Set<string>(), countries = new Set<string>(), genres = new Set<string>(), eras = new Set<string>();
-    for (const a of data ?? []) {
+    for (const a of artists) {
       if (a.region) regions.add(a.region);
       if (a.country) countries.add(a.country);
-      (a.styles ?? []).forEach((s) => genres.add(s));
+      a.genres.forEach((s) => genres.add(s));
       if (a.era) eras.add(a.era);
     }
     return {
-      regions: [...regions].sort(),
-      countries: [...countries].sort(),
-      genres: [...genres].sort(),
-      eras: [...eras].sort(),
+      regions: [...regions].sort(byName),
+      countries: [...countries].sort(byName),
+      genres: [...genres].sort(byName),
+      eras: [...eras].sort(byName),
     };
-  }, [data]);
+  }, [artists, locale]);
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return (data ?? []).filter((a) => {
-      if (region !== "all" && a.region !== region) return false;
-      if (country !== "all" && a.country !== country) return false;
-      if (era !== "all" && a.era !== era) return false;
-      if (genre !== "all" && !(a.styles ?? []).includes(genre)) return false;
+    return artists.filter(({ artist: a, ...facet }) => {
+      if (region !== "all" && facet.region !== region) return false;
+      if (country !== "all" && facet.country !== country) return false;
+      if (era !== "all" && facet.era !== era) return false;
+      if (genre !== "all" && !facet.genres.includes(genre)) return false;
       if (!term) return true;
       return (
         a.name.toLowerCase().includes(term) ||
@@ -59,10 +77,11 @@ export function ArtistListView({ locale, initial }: { locale: ArtistLocale; init
         (a.country ?? "").toLowerCase().includes(term) ||
         (a.region ?? "").toLowerCase().includes(term) ||
         (a.styles ?? []).some((s) => s.toLowerCase().includes(term)) ||
+        [facet.region, facet.country, ...facet.genres].some((s) => s?.toLowerCase().includes(term)) ||
         (a.instruments_simple ?? []).some((s) => s.toLowerCase().includes(term))
       );
     });
-  }, [data, region, country, era, genre, q]);
+  }, [artists, region, country, era, genre, q]);
 
   const hasFilter = region !== "all" || country !== "all" || era !== "all" || genre !== "all" || q.length > 0;
 
@@ -118,7 +137,7 @@ export function ArtistListView({ locale, initial }: { locale: ArtistLocale; init
       {data && <p className="text-xs text-muted-foreground mb-4">{filtered.length} {t.showing} {data.length} {t.artists}</p>}
 
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        {filtered.map((a) => {
+        {filtered.map(({ artist: a, ...facet }) => {
           const img = resolveArtistImage(a.img, "card");
           const short = pickLang(a, lang, "short") ?? a.short;
           return (
@@ -129,8 +148,8 @@ export function ArtistListView({ locale, initial }: { locale: ArtistLocale; init
                     <SafeImage src={img} alt="" thumb className="absolute inset-0 size-full object-cover blur-xl scale-110 opacity-40" loading="lazy" />
                     <SafeImage src={img} alt={a.name} thumb loading="lazy" className="relative size-full object-contain group-hover:scale-[1.03] transition duration-700" />
                     <span
-                      title={`Photo: ${a.image_credit ?? "Wikimedia Commons"}`}
-                      aria-label={`Photo: ${a.image_credit ?? "Wikimedia Commons"}`}
+                      title={photoCredit(a.image_credit, locale)}
+                      aria-label={photoCredit(a.image_credit, locale)}
                       className="absolute bottom-1.5 right-1.5 size-5 rounded-full bg-black/60 text-gold text-[11px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition"
                     >
                       i
@@ -141,7 +160,7 @@ export function ArtistListView({ locale, initial }: { locale: ArtistLocale; init
                 )}
               </div>
               <div className="p-4">
-                <div className="text-[10px] tracking-[0.25em] text-gold uppercase mb-1">{a.country ?? a.region}{a.era && ` · ${a.era}`}</div>
+                <div className="text-[10px] tracking-[0.25em] text-gold uppercase mb-1">{facet.country ?? facet.region}{facet.era && ` · ${facet.era}`}</div>
                 <h3 className="font-display text-xl mb-1">{a.name}</h3>
                 {short && <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">{short}</p>}
               </div>

@@ -41,7 +41,7 @@ def read(path: str) -> list[dict]:
             raise SystemExit(f"{path}:{n}: ends before it starts")
         if row["start_time"] and not re.fullmatch(r"[0-2]\d:[0-5]\d", row["start_time"]):
             raise SystemExit(f"{path}:{n}: bad time {row['start_time']}")
-        if row["ticket_status"] not in ("", "free", "sold_out", "door"):
+        if row["ticket_status"] not in ("", "free", "sold_out", "door", "cancelled"):
             raise SystemExit(f"{path}:{n}: bad ticket status {row['ticket_status']}")
         for key in ("ticket_url", "source_url"):
             if row[key] and not re.match(r"https?://", row[key]):

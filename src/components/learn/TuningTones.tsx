@@ -10,47 +10,35 @@ const STRINGS: { name: string; freq: number }[] = [
   { name: "e", freq: 329.63 },
 ];
 
-/**
- * Six reference tones (Web Audio oscillators, no audio file) for tuning by
- * ear. Press and hold, or tap to sustain ~2s.
- */
+const SECONDS = 2.5;
+
+/** Six reference tones (Web Audio oscillators, no audio file) for tuning by ear. Tap a string to hear it. */
 export function TuningTones({ label }: { label: string }) {
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
-  const nodeRef = useRef<{ osc: OscillatorNode; gain: GainNode } | null>(null);
-
-  function getCtx(): AudioContext {
-    if (!ctxRef.current) ctxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
-    return ctxRef.current;
-  }
-
-  function stopTone() {
-    const ctx = ctxRef.current;
-    const node = nodeRef.current;
-    if (ctx && node) {
-      const now = ctx.currentTime;
-      node.gain.gain.cancelScheduledValues(now);
-      node.gain.gain.setValueAtTime(node.gain.gain.value, now);
-      node.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
-      node.osc.stop(now + 0.09);
-    }
-    nodeRef.current = null;
-    setPlayingIndex(null);
-  }
+  const oscRef = useRef<OscillatorNode | null>(null);
 
   function playTone(i: number) {
-    stopTone();
-    const ctx = getCtx();
+    oscRef.current?.stop();
+    if (!ctxRef.current) ctxRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+    const ctx = ctxRef.current;
     if (ctx.state === "suspended") void ctx.resume();
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = "sine";
+    // Triangle, not sine: phone speakers cannot play the 82 Hz fundamental of the low E.
+    osc.type = "triangle";
     osc.frequency.value = STRINGS[i].freq;
-    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.03);
+    const now = ctx.currentTime;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.25, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + SECONDS);
     osc.connect(gain).connect(ctx.destination);
+    osc.onended = () => {
+      if (oscRef.current === osc) setPlayingIndex(null);
+    };
     osc.start();
-    nodeRef.current = { osc, gain };
+    osc.stop(now + SECONDS);
+    oscRef.current = osc;
     setPlayingIndex(i);
   }
 
@@ -62,11 +50,7 @@ export function TuningTones({ label }: { label: string }) {
           <button
             key={s.name + i}
             type="button"
-            onMouseDown={() => playTone(i)}
-            onMouseUp={stopTone}
-            onMouseLeave={() => playingIndex === i && stopTone()}
-            onTouchStart={(e) => { e.preventDefault(); playTone(i); }}
-            onTouchEnd={stopTone}
+            onClick={() => playTone(i)}
             className={`rounded-md border px-2 py-3 text-center font-display text-lg transition-colors ${
               playingIndex === i ? "border-gold bg-gold/20 text-gold" : "border-border text-foreground hover:border-gold/40"
             }`}

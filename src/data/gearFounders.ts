@@ -1,5 +1,5 @@
 // Founder profiles for /learn/gear/$id pages.
-// Personal-tone editorial in NO/EN/SV/DE — same voice as the gear page.
+// Personal-tone editorial in NO/EN/SV/DE/PL, same voice as the gear page.
 
 export type L10n = { no: string; en: string; sv: string; de: string; pl?: string };
 export type L10nList = { no: string[]; en: string[]; sv: string[]; de: string[]; pl?: string[] };
@@ -10,7 +10,7 @@ export type FounderProfile = {
   brandId: string;
   name: string;
   years?: string;
-  birthplace?: string;
+  birthplace?: string | L10n;
   image?: string;
   imageCredit?: string;
   imageCreditUrl?: string;
@@ -40,12 +40,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The radio repairman who reshaped electric guitar",
       sv: "Radioreparatören som ritade om elgitarren",
       de: "Der Radioreparateur, der die E-Gitarre neu erfand",
+      pl: "Radiowiec, który wymyślił gitarę elektryczną na nowo",
     },
     lede: {
       no: "Han kunne ikke spille en akkord. Likevel bygde han instrumentet som hele bluesen begynte å snakke gjennom.",
       en: "He couldn't play a single chord. Yet he built the instrument the whole blues conversation began to flow through.",
       sv: "Han kunde inte en enda ackord. Ändå byggde han instrumentet som hela bluesen började tala genom.",
       de: "Er konnte keinen einzigen Akkord spielen. Trotzdem baute er das Instrument, durch das der ganze Blues zu sprechen begann.",
+      pl: "Nie umiał złapać ani jednego akordu. A jednak zbudował instrument, przez który cały blues zaczął mówić.",
     },
     bio: {
       no: [
@@ -63,6 +65,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Clarence Leo Fender wuchs auf einer Zitrusfarm bei Anaheim auf. Als Teenager verlor er das Augenlicht auf einem Auge — angeblich der Grund, warum er selbst nie Gitarre spielte. Er verliebte sich stattdessen in Elektronik. Er reparierte Radios, baute PA-Anlagen für Farmtreffen und eröffnete 1938 in Fullerton Fender's Radio Service.",
         "Als er anfing, Gitarren zu bauen, tat er es mit dem Blick eines Ingenieurs. Keine aufwendige Schreinerei. Verschraubte Hälse, serientaugliche Teile, Pickups, die etwas aushielten. Die Telecaster (1950) war die erste E-Gitarre mit Solidbody, die jemand in Serie baute. Vier Jahre später kam die Stratocaster. Die Bluesleute musste man nicht überreden.",
+      ],
+      pl: [
+        "Clarence Leo Fender wyrósł na farmie cytrusów pod Anaheim. Jako nastolatek stracił wzrok w jednym oku i podobno dlatego sam nigdy nie grał na gitarze. Zakochał się za to w elektronice. Naprawiał radia, budował nagłośnienie na zebrania farmerów, a w 1938 roku otworzył w Fullerton Fender's Radio Service.",
+        "Do gitar podszedł okiem inżyniera. Żadnej misternej stolarki. Gryf na śrubach, części do seryjnej produkcji, przetworniki, które zniosą solidne lanie. Telecaster (1950) był pierwszą gitarą elektryczną typu solid body, którą ktoś budował na dużą skalę. Cztery lata później przyszedł Stratocaster. Bluesmanów nie trzeba było namawiać.",
       ],
     },
     anecdotes: {
@@ -85,6 +91,11 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Er testete jeden Prototyp, indem er Kunden im Laden darauf spielen ließ — und notierte, worüber sie sich beschwerten. Jede Beschwerde wurde zu einer Anpassung.",
         "Er verkaufte Fender 1965 für 13 Millionen Dollar an CBS, weil er glaubte, er sei todkrank. War er nicht. Er lebte noch 26 Jahre und gründete Music Man und später G&L — immer auf der Suche nach dem perfekten Hals.",
         "Albert Collins nannte seine Telecaster „The Master of the Telecaster“. Der Titel blieb hängen.",
+      ],
+      pl: [
+        "Każdy prototyp dawał do ogrania klientom w sklepie i zapisywał, na co narzekają. Z każdej skargi robiła się poprawka.",
+        "W 1965 roku sprzedał Fendera firmie CBS za 13 milionów dolarów, bo był przekonany, że umiera. Nie umierał. Przeżył jeszcze 26 lat, założył Music Man, a potem G&L, i wciąż szukał gryfu idealnego.",
+        "Albert Collins mówił o swoim Telecasterze „The Master of the Telecaster”. Przydomek się przyjął.",
       ],
     },
     links: [
@@ -167,12 +178,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The shoemaker who carved blues' heart instrument",
       sv: "Skomakaren som täljde bluesens hjärtinstrument",
       de: "Der Schuhmacher, der das Herzinstrument des Blues schnitzte",
+      pl: "Szewc, który wyrzeźbił serce bluesowej gitary",
     },
     lede: {
       no: "Orville snekret mandoliner på fritiden. Hundre år senere er navnet hans graveret i kroppen til hver eneste BB King-platå.",
       en: "Orville carved mandolins in his spare time. A hundred years later his name is etched into the body of every BB King record ever cut.",
       sv: "Orville täljde mandoliner på fritiden. Hundra år senare är hans namn inristat i kroppen på varje BB King-skiva som spelats in.",
       de: "Orville schnitzte in seiner Freizeit Mandolinen. Hundert Jahre später ist sein Name in den Korpus jeder B.B.-King-Platte eingraviert.",
+      pl: "Orville po godzinach rzeźbił mandoliny. Sto lat później jego nazwisko widnieje na gitarze, z którą kojarzy się każda płyta BB Kinga.",
     },
     bio: {
       no: [
@@ -190,6 +203,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Orville Gibson arbeitete als Schuhmacher und Restaurantgehilfe in Kalamazoo, Michigan, während er nachts in einer kleinen Werkstatt Mandolinen und Gitarren schnitzte. Seine Innovation — Decke und Boden aus massivem Holz herauszuschnitzen, statt dünne Platten zu biegen — war für die Zeit radikal. Sie gab dem Instrument mehr Volumen und einen eigenen Klang.",
         "1902 gründete er die Gibson Mandolin-Guitar Mfg. Co. Er war nur kurz dabei, dann ließ die Gesundheit nach. Die Firma machte ohne ihn weiter, aber sein Prinzip — geschnitzte Decke, größerer Klang — wurde das Fundament für die ES-150 (1936), die erste bedeutende E-Gitarre, und später ES-335 und Les Paul.",
+      ],
+      pl: [
+        "Orville Gibson pracował w Kalamazoo w Michigan jako szewc i sprzedawca w restauracji, a nocami w małym warsztacie rzeźbił mandoliny i gitary. Zamiast wyginać cienkie płyty, rzeźbił wierzch i spód z litego drewna. Na tamte czasy to była rewolucja. Instrument grał głośniej i miał własny głos.",
+        "W 1902 roku powstała Gibson Mandolin-Guitar Mfg. Co. On sam był przy niej krótko, potem zawiodło zdrowie. Firma poszła dalej bez niego, ale jego zasada została: rzeźbiony wierzch, większy głos. Na niej stanęła ES-150 (1936), pierwsza ważna gitara elektryczna, a później ES-335 i Les Paul.",
       ],
     },
     anecdotes: {
@@ -209,6 +226,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "B.B. King taufte seine Gitarre Lucille nach einer Kneipenschlägerei 1949: Zwei Männer stritten um eine Frau namens Lucille, ein Petroleumofen kippte um, der Saal brannte. B.B. lief zurück, um seine Gibson zu retten. Jede Gibson, die er danach besaß, hieß Lucille.",
         "Die Les Paul ist nach Les Paul selbst benannt, dem Jazzgitarristen, der Gibson überredete, eine Solidbody zu bauen, nachdem Fender es schon getan hatte. 1952 vorgestellt, 1960 eingestellt, 1968 wiederbelebt, als Eric Clapton und Peter Green sie unausweichlich machten.",
       ],
+      pl: [
+        "BB King nazwał gitarę Lucille po bójce z 1949 roku. Dwóch mężczyzn biło się o kobietę o tym imieniu, przewrócił się piecyk na naftę i sala stanęła w ogniu. BB wbiegł z powrotem, żeby ratować swojego Gibsona. Odtąd każdy jego Gibson nosił imię Lucille.",
+        "Les Paul nosi nazwisko Lesa Paula, jazzowego gitarzysty, który namawiał Gibsona na gitarę typu solid body, a posłuchano go dopiero wtedy, gdy Fender już taką miał. Premiera w 1952, koniec w 1960, a w 1968 zmartwychwstanie, bo Eric Clapton i Peter Green sprawili, że nie dało się bez niej żyć.",
+      ],
     },
     links: [
       { label: "Orville Gibson (Wikipedia)", url: "https://en.wikipedia.org/wiki/Orville_Gibson" },
@@ -219,7 +240,7 @@ export const FOUNDERS: Record<string, FounderProfile> = {
     brandId: "martin",
     name: "C. F. Martin Sr.",
     years: "1796–1873",
-    birthplace: "Markneukirchen, Sachsen / Saxony",
+    birthplace: { no: "Markneukirchen, Sachsen", en: "Markneukirchen, Saxony", sv: "Markneukirchen, Sachsen", de: "Markneukirchen, Sachsen", pl: "Markneukirchen, Saksonia" },
     image: wm("Christian Frederick Martin.jpg"),
     imageCredit: "Wikimedia Commons",
     imageCreditUrl: wmPage("Christian Frederick Martin.jpg"),
@@ -228,12 +249,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The German cabinetmaker who became the Delta's quiet foundation",
       sv: "Den tyske möbelsnickaren som blev Deltats tysta fundament",
       de: "Der deutsche Tischler, der zum stillen Fundament des Delta wurde",
+      pl: "Niemiecki stolarz, na którym cicho stanęła Delta",
     },
     lede: {
       no: "Han flyktet fra en gildekrangel i Sachsen. På et tak i Pennsylvania snekret han instrumentet bluesen lærte å hviske med.",
       en: "He fled a guild dispute in Saxony. In a Pennsylvania workshop he built the instrument the blues learned to whisper with.",
       sv: "Han flydde en skråtvist i Sachsen. På en verkstad i Pennsylvania byggde han instrumentet bluesen lärde sig att viska med.",
       de: "Er floh aus einem Zunftstreit in Sachsen. In einer Werkstatt in Pennsylvania baute er das Instrument, mit dem der Blues flüstern lernte.",
+      pl: "Uciekł z Saksonii przed kłótnią cechów. W warsztacie w Pensylwanii zbudował instrument, na którym blues nauczył się szeptać.",
     },
     bio: {
       no: [
@@ -251,6 +274,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Christian Frederick Martin lernte den Gitarrenbau in Wien. In Deutschland hatte ihn die Tischlerzunft an der Kehle — sie argumentierte, Gitarrenbauer hätten kein Recht, Gitarren zu bauen. Er gab auf und segelte 1833 nach New York, zog bald weiter nach Nazareth, Pennsylvania.",
         "Dort entstand Martin Guitars. X-Bracing — die Kreuzleisten unter der Decke — war Martins Erfindung und ist immer noch der Grund, warum eine akustische Martin so klingt, wie sie klingt: offen, ausgewogen, mit einem Bass, der trägt ohne zu dominieren. Robert Johnson, Lightnin' Hopkins, Mississippi John Hurt — sie alle spielten kleine Martins in 00- und 000-Größe.",
+      ],
+      pl: [
+        "Christian Frederick Martin uczył się budować gitary w Wiedniu. Po powrocie do Niemiec cech stolarzy trzymał go za gardło, bo uważał, że lutnicy od gitar nie mają prawa ich robić. Machnął ręką i w 1833 roku popłynął do Nowego Jorku, a niedługo potem przeniósł się do Nazareth w Pensylwanii.",
+        "Tam narodziły się gitary Martin. Ożebrowanie X, skrzyżowane listwy pod wierzchem, to jego zasługa i to przez nie akustyczny Martin brzmi tak, jak brzmi: otwarcie, równo, z basem, który niesie, ale się nie rozpycha. Robert Johnson, Lightnin' Hopkins, Mississippi John Hurt: wszyscy grali na małych Martinach w rozmiarach 00 i 000.",
       ],
     },
     anecdotes: {
@@ -270,6 +297,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Die Firma ist in der sechsten Generation noch immer in Familienbesitz. Kaum eine andere Gitarrenmarke der Welt kann das sagen.",
         "Eric Claptons Unplugged 1992 wurde auf einer Martin 000-42 gespielt. Danach verkaufte Martin so viele Kopien, dass um die Nachfrage herum ein neues Modell entstand.",
       ],
+      pl: [
+        "Firma wciąż jest w rękach rodziny, od sześciu pokoleń. Mało która marka gitar na świecie może to o sobie powiedzieć.",
+        "Unplugged Erica Claptona z 1992 roku zagrał Martin 000-42. Potem tyle osób chciało taki sam, że Martin musiał zbudować pod ten popyt nowy model.",
+      ],
     },
     links: [
       { label: "Martin Guitar — History", url: "https://www.martinguitar.com/history/" },
@@ -281,18 +312,20 @@ export const FOUNDERS: Record<string, FounderProfile> = {
     brandId: "national",
     name: "John Dopyera",
     years: "1893–1988",
-    birthplace: "Trnava, Slovakia",
+    birthplace: { no: "Trnava, Slovakia", en: "Trnava, Slovakia", sv: "Trnava, Slovakien", de: "Trnava, Slowakei", pl: "Trnawa, Słowacja" },
     title: {
       no: "Slovakeren som bygde gitaren høyere enn et helt orkester",
       en: "The Slovak who built a guitar louder than a whole orchestra",
       sv: "Slovaken som byggde gitarren starkare än en hel orkester",
       de: "Der Slowake, der eine Gitarre lauter als ein ganzes Orchester baute",
+      pl: "Słowak, który zbudował gitarę głośniejszą od orkiestry",
     },
     lede: {
       no: "Han fikk en umulig bestilling: en gitar som kunne overdøve et big band. Han løste det med en aluminiumskon.",
       en: "He was handed an impossible commission: a guitar loud enough to cut through a big band. He solved it with an aluminium cone.",
       sv: "Han fick en omöjlig beställning: en gitarr som kunde överrösta ett storband. Han löste det med en aluminiumkon.",
       de: "Er bekam einen unmöglichen Auftrag: eine Gitarre, die sich gegen eine Bigband durchsetzt. Er löste es mit einem Aluminiumkonus.",
+      pl: "Dostał zadanie nie do wykonania: gitarę, która przebije się przez big band. Rozwiązał je aluminiowym stożkiem.",
     },
     bio: {
       no: [
@@ -311,6 +344,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "John Dopyera (gesprochen do-PYAIR-uh) wanderte aus der Slowakei nach Los Angeles aus und eröffnete eine Geigenwerkstatt. In den 1920ern bekam er den Auftrag, der sein Leben veränderte: Der Vaudeville-Gitarrist George Beauchamp wollte eine Gitarre, die sich gegen ein ganzes Jazzorchester durchsetzt — Verstärkung gab es noch nicht.",
         "John und seine Brüder entwickelten die Resonator-Gitarre: Aluminiumkonusse im Korpus, die die Saitenschwingungen mechanisch verstärkten. 1927 wurde die National String Instrument Corporation gegründet. Nach einem Streit mit Beauchamp brach er aus und gründete Dobro — der Name ein Wortspiel auf slowakisch „Bruder“ und englisch „good“.",
       ],
+      pl: [
+        "John Dopyera wyemigrował ze Słowacji do Los Angeles i otworzył warsztat skrzypcowy. W latach dwudziestych przyszło zamówienie, które odmieniło mu życie: George Beauchamp, gitarzysta z wodewilu, chciał gitary, którą będzie słychać na tle całej orkiestry jazzowej. O wzmacniaczu nikt wtedy jeszcze nie mógł marzyć.",
+        "John z braćmi opracował gitarę rezofoniczną: aluminiowe stożki w pudle, które mechanicznie wzmacniały struny. W 1927 roku powstała National String Instrument Corporation. Potem pokłócił się z Beauchampem, odszedł i założył Dobro. Nazwa to skrót od „Dopyera Brothers”, a po słowacku znaczy po prostu „dobro”.",
+      ],
     },
     anecdotes: {
       no: [
@@ -328,6 +365,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Son House spielte bei den Paramount-Sessions 1930 eine National Style O. Die Gitarre — gebraucht gekauft — wurde nie wieder gefunden.",
         "Bukka White benutzte den Korpus als Perkussion und schlug die Metallplatte, während er Slide spielte. Kein Pickup hat diesen Klang seither reproduziert.",
+      ],
+      pl: [
+        "Na sesji dla Paramountu w 1930 roku Son House grał na Nationalu Style O. Tej gitary, kupionej z drugiej ręki, nigdy nie odnaleziono.",
+        "Bukka White używał pudła jak bębna i grając slide, uderzał w metalową blachę. Żaden przetwornik tego brzmienia nie powtórzył.",
       ],
     },
     links: [
@@ -349,12 +390,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The Hanwell drum teacher who gave British blues its roar",
       sv: "Trumläraren från Hanwell som gav brittisk blues sitt rytande",
       de: "Der Schlagzeuglehrer aus Hanwell, der dem britischen Blues sein Brüllen gab",
+      pl: "Nauczyciel perkusji z Hanwell, od którego brytyjski blues zaczął ryczeć",
     },
     lede: {
       no: "Han var sanger. Han var trommelærer. Han åpnet en butikk. Da kundene ba om en høyere amerikansk forsterker, bygde han noe britisk i stedet.",
       en: "He was a singer. He was a drum teacher. He opened a shop. When his customers asked for a louder American amp, he built something British instead.",
       sv: "Han var sångare. Han var trumlärare. Han öppnade en butik. När hans kunder bad om en starkare amerikansk förstärkare byggde han något brittiskt istället.",
       de: "Er war Sänger. Er war Schlagzeuglehrer. Er eröffnete einen Laden. Als seine Kunden nach einem lauteren amerikanischen Verstärker fragten, baute er stattdessen etwas Britisches.",
+      pl: "Śpiewał. Uczył gry na perkusji. Otworzył sklep. A gdy klienci prosili o głośniejszy amerykański wzmacniacz, zbudował im coś brytyjskiego.",
     },
     bio: {
       no: [
@@ -372,6 +415,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Jim Marshall wuchs in Tuberkulose-Behandlung auf — er verbrachte einen Großteil seiner Kindheit in einem starren Korsett. Als junger Mann sang er mit Tanzbands, verdiente gut damit, und nutzte das Geld, um 1960 in Hanwell im Westen Londons einen Musikladen zu eröffnen.",
         "Schlagzeug war das Hauptgeschäft, aber die Gitarristen, die hereinkamen — darunter junge Männer namens Pete Townshend und Ritchie Blackmore — beklagten sich, die amerikanischen Verstärker seien zu teuer und nicht laut genug. Marshall tat sich mit dem Techniker Ken Bran zusammen und baute 1962 den JTM45. Er war offensichtlich vom Fender Bassman inspiriert, hatte aber britische KT66-Röhren und ein neues Preamp-Design, das ihm ein anderes Temperament gab: heller, böser, kompromissloser.",
+      ],
+      pl: [
+        "Jim Marshall dorastał z gruźlicą kości i większą część dzieciństwa spędził w sztywnym gorsecie. Jako młody chłopak śpiewał w orkiestrach tanecznych, dobrze na tym zarabiał i za te pieniądze w 1960 roku otworzył sklep muzyczny w Hanwell, w zachodnim Londynie.",
+        "Handlował głównie perkusjami, ale gitarzyści, którzy tam zaglądali, a wśród nich niejaki Pete Townshend i Ritchie Blackmore, narzekali, że amerykańskie wzmacniacze są za drogie i za ciche. Marshall dogadał się z inżynierem Kenem Branem i w 1962 roku zbudowali JTM45. Wzór był jasny, Fender Bassman, ale brytyjskie lampy KT66 i nowy przedwzmacniacz dały mu inny charakter: jaśniejszy, bardziej zły, mniej skłonny do ustępstw.",
       ],
     },
     anecdotes: {
@@ -391,6 +438,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Als Eric Clapton 1966 Blues Breakers with Eric Clapton (das Beano-Album) aufnahm, benutzte er einen voll aufgedrehten Marshall 1962 Combo und eine geliehene Les Paul. Der Klang wurde zum Standard des britischen Blues und gab dem Modell seinen ewigen Spitznamen: Bluesbreaker.",
         "Die Initialen JTM stehen für Jim und Terry Marshall — sein Sohn. Die Familie blieb bis zu Jims Tod 2012 im Unternehmen aktiv.",
       ],
+      pl: [
+        "Kiedy w 1966 roku Eric Clapton nagrywał Blues Breakers with Eric Clapton (płytę z „Beano”), grał przez combo Marshall 1962 rozkręcone na cały regulator, z pożyczonym Les Paulem. To brzmienie stało się wzorem brytyjskiego bluesa, a model już na zawsze dostał przydomek Bluesbreaker.",
+        "JTM to Jim i Terry Marshall, ojciec i syn. Rodzina trzymała się firmy aż do śmierci Jima w 2012 roku.",
+      ],
     },
     links: [
       { label: "Jim Marshall (Wikipedia)", url: "https://en.wikipedia.org/wiki/Jim_Marshall_(businessman)" },
@@ -407,12 +458,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The accordion man who gave the sixties their chime",
       sv: "Dragspelsmannen som gav 60-talet sin chime",
       de: "Der Akkordeon-Mann, der den Sechzigern ihren Chime gab",
+      pl: "Akordeonista, od którego lata sześćdziesiąte zaczęły dzwonić",
     },
     lede: {
       no: "Tom Jennings ville bygge orgler. Det han bygde i stedet ble lyden av britisk pop og britisk blues.",
       en: "Tom Jennings wanted to build organs. What he built instead became the sound of British pop and British blues.",
       sv: "Tom Jennings ville bygga orglar. Det han byggde istället blev ljudet av brittisk pop och brittisk blues.",
       de: "Tom Jennings wollte Orgeln bauen. Was er stattdessen baute, wurde der Klang britischer Pop- und Bluesmusik.",
+      pl: "Tom Jennings chciał budować organy. To, co zbudował zamiast nich, stało się brzmieniem brytyjskiego popu i brytyjskiego bluesa.",
     },
     bio: {
       no: [
@@ -430,6 +483,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Tom Jennings führte Jennings Musical Industries (JMI) in Dartford und verkaufte Akkordeons und elektronische Orgeln. Als Ende der 50er Rock und R&B in den Laden kamen, beauftragte er den Techniker Dick Denney mit dem Bau eines Gitarrenverstärkers. Das Ergebnis war 1958 der AC15 — und kurz danach der AC30, ein größerer Zweikanal-Combo mit vier 12-Zoll-Lautsprechern und EL84-Röhren, mit einem ganz eigenen Charakter: hell, glockig, voller Höhen.",
         "Der AC30 prägte die Gitarre der Shadows, dann die der Beatles, dann den ganzen British Blues Boom. Er lebte in einem anderen Raum als Fender und Marshall — weniger Tweed, mehr Chor.",
+      ],
+      pl: [
+        "Tom Jennings prowadził w Dartford firmę Jennings Musical Industries (JMI) i sprzedawał akordeony oraz organy elektroniczne. Pod koniec lat pięćdziesiątych do sklepu weszły rock i R&B, więc poprosił inżyniera Dicka Denneya o wzmacniacz do gitary. W 1958 roku powstał AC15, a zaraz po nim AC30: większe, dwukanałowe combo na lampach EL84, z własnym charakterem, jasne, dzwoniące, pełne góry.",
+        "Przez AC30 zagrali The Shadows, potem Beatlesi, a potem cały brytyjski boom bluesowy. Mieszkał w innym pokoju niż Fender i Marshall. Mniej tweedu, więcej chóru.",
       ],
     },
     anecdotes: {
@@ -449,6 +506,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Brian May stapelte zwei AC30 in Reihe und machte ihn zur Signaturstimme von Queen — aber es war der junge John Mayall, der zuerst bewies, dass ein AC30 auch Blues singen kann.",
         "JMI ging 1968 pleite. Der Name Vox wechselte seither mehrfach den Besitzer, aber die AC30-Schaltung hat die meisten überlebt — sie wird noch gebaut.",
       ],
+      pl: [
+        "Brian May łączył kilka AC30 i zrobił z nich głos Queen, ale to młody John Mayall jako pierwszy pokazał, że AC30 umie śpiewać bluesa.",
+        "JMI zbankrutowało w 1968 roku. Nazwa Vox kilka razy zmieniała właściciela, ale układ AC30 przeżył większość z nich i buduje się go do dziś.",
+      ],
     },
     links: [
       { label: "Vox Amplification", url: "https://www.voxamps.com" },
@@ -466,12 +527,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The man who hand-built the dream — and vetted the customer first",
       sv: "Mannen som handbyggde drömmen — och granskade kunden först",
       de: "Der Mann, der den Traum von Hand baute — und den Kunden zuerst prüfte",
+      pl: "Człowiek, który budował marzenia ręcznie, a klienta najpierw sprawdzał",
     },
     lede: {
       no: "Han bygde færre forsterkere på et liv enn Fender bygger på en dag. Hver eneste én er nå mytisk.",
       en: "He built fewer amps in a lifetime than Fender builds in a day. Every one of them is now mythical.",
       sv: "Han byggde färre förstärkare under ett liv än Fender bygger på en dag. Var och en av dem är nu mytisk.",
       de: "Er baute in einem ganzen Leben weniger Verstärker als Fender an einem Tag. Jeder von ihnen ist heute Legende.",
+      pl: "Przez całe życie zbudował mniej wzmacniaczy, niż Fender buduje w jeden dzień. Każdy z nich to dziś legenda.",
     },
     bio: {
       no: [
@@ -489,6 +552,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Alexander „Howard“ Dumble begann in den 1960ern in Kalifornien Fender-Verstärker zu modifizieren. Er freundete sich mit Carlos Santana an, dann mit Robben Ford, Larry Carlton, Stevie Ray Vaughan — Gitarristen, die mehr wollten als Fabrikstandard. Dumble baute, was sie wünschten, ein Cabinet nach dem anderen, signiert, nummeriert, geliefert mit einem Vertrag, der den Weiterverkauf ohne seine Zustimmung untersagte.",
         "Er machte nie einen Katalog. Er hatte keine Website. Er beantwortete nicht immer E-Mails. Schätzungsweise 300 Verstärker entstanden in seiner gesamten Laufbahn. Ein Dumble Overdrive Special wird heute für 100.000 Dollar und mehr gehandelt.",
+      ],
+      pl: [
+        "Howard Alexander Dumble zaczynał w Kalifornii lat sześćdziesiątych od przerabiania Fenderów. Zaprzyjaźnił się z Carlosem Santaną, potem z Robbenem Fordem, Larrym Carltonem i Steviem Rayem Vaughanem, z gitarzystami, którym fabryka nie wystarczała. Dumble budował im to, o co prosili, skrzynka po skrzynce, z podpisem, numerem i umową, że bez jego zgody nie wolno ich odsprzedać.",
+        "Katalogu nigdy nie zrobił. Strony internetowej nie miał. Na maile nie zawsze odpisywał. Szacuje się, że przez całe życie zbudował około 300 wzmacniaczy. Za Dumble Overdrive Special płaci się dziś od 100 000 dolarów w górę.",
       ],
     },
     anecdotes: {
@@ -508,6 +575,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Jeder Dumble war innen in Epoxidharz vergossen, damit andere Techniker die Schaltung nicht analysieren konnten. Trotzdem haben Leute ihn kopiert — es gibt eine ganze Untergrundindustrie an Dumble-Klonen.",
         "Der Steel String Singer Head von Stevie Ray Vaughan hängt noch irgendwo an einer Hard-Rock-Cafe-Wand. Der Originalschaltplan wurde nie veröffentlicht.",
       ],
+      pl: [
+        "Wnętrzności swoich wzmacniaczy zalewał żywicą epoksydową, żeby nikt nie podejrzał układu. I tak go kopiowano. Wokół klonów Dumble'a wyrósł cały podziemny przemysł.",
+        "Steel String Singer Steviego Raya Vaughana wisi podobno do dziś na ścianie któregoś Hard Rock Cafe. Oryginalnego schematu nigdy nie opublikowano.",
+      ],
     },
     links: [
       { label: "Alexander Dumble (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dumble_Amplifiers" },
@@ -524,12 +595,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The clockmaker who put a harmonica in every bluesman's pocket",
       sv: "Urmakaren som la ett munspel i fickan på varenda bluesman",
       de: "Der Uhrmacher, der jedem Bluesmann eine Mundharmonika in die Tasche steckte",
+      pl: "Zegarmistrz, który włożył harmonijkę do kieszeni każdego bluesmana",
     },
     lede: {
       no: "I 1857 satt han hjemme på kjøkkenet i Trossingen og loddet sammen seks munnspill. Ti år senere eksporterte han over én million i året.",
       en: "In 1857 he sat at his kitchen table in Trossingen and soldered together six harmonicas. Ten years later he was exporting over a million a year.",
       sv: "1857 satt han vid sitt kökbord i Trossingen och lödde ihop sex munspel. Tio år senare exporterade han över en miljon om året.",
       de: "1857 saß er an seinem Küchentisch in Trossingen und lötete sechs Mundharmonikas zusammen. Zehn Jahre später exportierte er über eine Million im Jahr.",
+      pl: "W 1857 roku usiadł przy kuchennym stole w Trossingen i zaczął składać harmonijki. Ze stołu wyrosła fabryka, która wysyłała je za ocean milionami.",
     },
     bio: {
       no: [
@@ -547,6 +620,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Matthias Hohner war von Beruf Uhrmacher. Er kaufte einem Nachbarn eine Mundharmonika ab, zerlegte sie, verstand wie sie funktionierte, und fing an, eigene zu bauen. Er war nicht der erste Mundharmonika-Hersteller in Deutschland, aber er war derjenige, der Export verstand — besonders in die USA.",
         "Die Marine Band erschien 1896 und ist bis heute die meistgespielte Bluesharp der Welt. Wenn Little Walter, Sonny Boy Williamson II, Big Walter Horton oder Junior Wells ein Instrument griffen, griffen sie zu einer Marine Band. Deutsche Handwerker bauten den Klang von Chicago. Eine Geschichte, die außerhalb der Bluesszene kaum jemand bedenkt.",
+      ],
+      pl: [
+        "Matthias Hohner był z zawodu zegarmistrzem. Kupił harmonijkę od sąsiada, rozebrał ją, rozgryzł, jak działa, i zaczął robić własne. Nie był w Niemczech pierwszy, ale to on zrozumiał, co znaczy eksport, przede wszystkim do Stanów Zjednoczonych.",
+        "Marine Band pojawiła się w 1896 roku i do dziś jest bluesową harmonijką, po którą sięga się najczęściej. Kiedy Little Walter, Sonny Boy Williamson II, Big Walter Horton i Junior Wells brali instrument do ręki, była to Marine Band. Brzmienie Chicago zbudowali niemieccy rzemieślnicy. Poza bluesem mało kto o tym myśli.",
       ],
     },
     anecdotes: {
@@ -566,6 +643,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Trossingen, Hohners Heimatstadt, hat noch immer ein Mundharmonika- und Akkordeon-Museum und eine Hochschule. Ein Teil der Stadt lebt bis heute vom Instrument.",
         "Präsident Lincoln soll Mundharmonika gespielt haben — Hohner schickte ihm eine, und er soll geantwortet haben, sie sei „der einzige vernünftige Luxus, den sich ein Mensch gönnen kann“.",
       ],
+      pl: [
+        "W Trossingen, rodzinnym mieście Hohnera, do dziś działa muzeum harmonijki i akordeonu oraz szkoła muzyczna. Część miasta wciąż żyje z tego instrumentu.",
+        "Podobno na harmonijce grał sam prezydent Lincoln. Hohner miał mu jedną posłać, a on miał odpisać, że to „jedyny rozsądny luksus, na jaki człowiek może sobie pozwolić”.",
+      ],
     },
     links: [
       { label: "Hohner — About", url: "https://www.hohner.de/en/company" },
@@ -576,7 +657,7 @@ export const FOUNDERS: Record<string, FounderProfile> = {
     brandId: "lee-oskar",
     name: "Lee Oskar",
     years: "b. 1948",
-    birthplace: "København, Danmark",
+    birthplace: { no: "København", en: "Copenhagen", sv: "Köpenhamn", de: "Kopenhagen", pl: "Kopenhaga" },
     image: wm("Lee Oskar 1976 press photo.png"),
     imageCredit: "Wikimedia Commons",
     imageCreditUrl: wmPage("Lee Oskar 1976 press photo.png"),
@@ -638,18 +719,20 @@ export const FOUNDERS: Record<string, FounderProfile> = {
     brandId: "ludwig",
     name: "William F. Ludwig Sr.",
     years: "1879–1973",
-    birthplace: "Nenderoth, Tyskland / Germany",
+    birthplace: { no: "Nenderoth, Tyskland", en: "Nenderoth, Germany", sv: "Nenderoth, Tyskland", de: "Nenderoth, Deutschland", pl: "Nenderoth, Niemcy" },
     title: {
       no: "Tyskeren i Chicago som banket grunnmuren under elektrisk blues",
       en: "The German in Chicago who hammered the foundation under electric blues",
       sv: "Tysken i Chicago som hamrade fundamentet under elektrisk blues",
       de: "Der Deutsche in Chicago, der das Fundament unter den elektrischen Blues hämmerte",
+      pl: "Niemiec z Chicago, który wybił fundament pod elektrycznego bluesa",
     },
     lede: {
       no: "Han var trommeslager først, fabrikkeier etterpå. Det er grunnen til at trommene hans faktisk fungerte for trommeslagere.",
       en: "He was a drummer first, a factory owner second. That's why his drums actually worked for drummers.",
       sv: "Han var trumslagare först, fabriksägare sedan. Det är därför hans trummor faktiskt fungerade för trumslagare.",
       de: "Er war erst Schlagzeuger, dann Fabrikbesitzer. Deshalb funktionierten seine Drums tatsächlich für Schlagzeuger.",
+      pl: "Najpierw był perkusistą, dopiero potem fabrykantem. Dlatego jego bębny naprawdę służyły perkusistom.",
     },
     bio: {
       no: [
@@ -667,6 +750,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "William F. Ludwig kam als Kind in die USA, wuchs in Chicago auf und arbeitete als Vaudeville- und Theaterschlagzeuger. Mit seinem Bruder Theobald gründete er 1909 Ludwig & Ludwig. Die zentrale Innovation: ein Bassdrum-Pedalsystem, das tatsächlich schnell genug für Ragtime war.",
         "Als Chess Records in den 1950ern in Chicago elektrischen Blues aufnahm, saß die Rhythmusgruppe — Fred Below, Francis Clay, Sam Lay — hinter Ludwig-Drums. Die Black-Beauty-Snare wurde zum Standardklang für Sessionarbeit im ganzen Mittleren Westen.",
+      ],
+      pl: [
+        "William F. Ludwig przyjechał do Stanów jako dziecko, dorastał w Chicago i grał na perkusji w wodewilu i teatrach. W 1909 roku razem z bratem Theobaldem założył Ludwig & Ludwig. Ich najważniejszy pomysł to pedał do bębna basowego, który wreszcie nadążał za ragtime'em.",
+        "Kiedy w latach pięćdziesiątych Chess Records zaczęło w Chicago nagrywać elektrycznego bluesa, sekcja rytmiczna, czyli Fred Below, Francis Clay i Sam Lay, siedziała za bębnami Ludwiga. Werbel Black Beauty stał się wzorcem w studiach całego Środkowego Zachodu.",
       ],
     },
     anecdotes: {
@@ -686,6 +773,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Ringo Starr klebte das Ludwig-Logo zur Ed-Sullivan-Sendung 1964 vorn auf seine Bassdrum. Über Nacht explodierten die Verkäufe.",
         "Die Familie verlor während der Depression die Kontrolle über die Firma, kaufte sie 1955 zurück und behielt sie bis 1981.",
       ],
+      pl: [
+        "W 1964 roku Ringo Starr wystąpił u Eda Sullivana z logo Ludwiga na bębnie basowym. Sprzedaż wystrzeliła z dnia na dzień.",
+        "W czasie wielkiego kryzysu rodzina straciła firmę, w 1955 roku odkupiła ją i trzymała do 1981.",
+      ],
     },
     links: [
       { label: "Ludwig Drums", url: "https://www.ludwig-drums.com" },
@@ -697,7 +788,7 @@ export const FOUNDERS: Record<string, FounderProfile> = {
     brandId: "gretsch",
     name: "Friedrich Gretsch",
     years: "1856–1895",
-    birthplace: "Mannheim, Tyskland / Germany",
+    birthplace: { no: "Mannheim, Tyskland", en: "Mannheim, Germany", sv: "Mannheim, Tyskland", de: "Mannheim, Deutschland", pl: "Mannheim, Niemcy" },
     image: wm("Friedrich W. Gretsch.jpg"),
     imageCredit: "Wikimedia Commons",
     imageCreditUrl: wmPage("Friedrich W. Gretsch.jpg"),
@@ -706,12 +797,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The Brooklyn immigrant who laid the ground for That Great Gretsch Sound",
       sv: "Brooklyn-immigranten som lade grunden till That Great Gretsch Sound",
       de: "Der Brooklyn-Einwanderer, der den Grundstein für That Great Gretsch Sound legte",
+      pl: "Imigrant z Brooklynu, od którego zaczęło się That Great Gretsch Sound",
     },
     lede: {
       no: "Han døde 39 år gammel og rakk knapt se hva sønnen skulle gjøre ut av verkstedet hans.",
       en: "He died at 39, barely living to see what his son would make of the workshop.",
       sv: "Han dog 39 år gammal och hann knappt se vad hans son skulle göra av verkstaden.",
       de: "Er starb mit 39 Jahren und erlebte kaum, was sein Sohn aus der Werkstatt machen würde.",
+      pl: "Zmarł, mając 39 lat. Nie zobaczył, co syn zrobił z jego warsztatu.",
     },
     bio: {
       no: [
@@ -729,6 +822,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Friedrich Gretsch zog in den 1870ern aus Deutschland nach Brooklyn und eröffnete 1883 eine kleine Werkstatt für Banjos, Trommeln und Tamburine. Als er starb, war sein Sohn Fred Sr. fünfzehn und übernahm.",
         "Der Sohn, später der Enkel, baute Gretsch zu einer ernstzunehmenden Instrumentenmanufaktur aus — erst bekannt für Drums (Broadkaster), dann für Gitarren (White Falcon, 6120). Charlie Watts spielte Gretsch bei den Rolling Stones; die Stones trugen den Chicago-Blues in die Welt. Der Kreis schließt sich dort.",
+      ],
+      pl: [
+        "Friedrich Gretsch przyjechał z Niemiec na Brooklyn w latach siedemdziesiątych XIX wieku, a w 1883 roku otworzył mały warsztat, w którym robił banja, bębny i tamburyny. Kiedy zmarł, syn Fred senior miał piętnaście lat i przejął interes.",
+        "Syn, a potem wnuk zrobili z Gretscha poważną firmę. Najpierw zasłynęły bębny (Broadkaster), potem gitary (White Falcon, 6120). Charlie Watts grał na bębnach Gretscha w Rolling Stones, a Stonesi zawieźli bluesa z Chicago w resztę świata. I tak koło się zamyka.",
       ],
     },
     anecdotes: {
@@ -748,6 +845,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Gretsch und Ludwig stritten Jahrzehnte um den Namen Broadkaster — auch Fender wollte ihn und nannte seine erste Gitarre schließlich lieber Telecaster.",
         "Die Familie führte das Unternehmen vier Generationen lang, bis sie 2002 an Fender verkaufte — auf Lizenzbasis, sodass die Familie weiterhin das Design lenkt.",
       ],
+      pl: [
+        "O nazwę Broadkaster poszło też z Fenderem. Chciał tak nazwać swoją pierwszą gitarę, ale Gretsch był szybszy, więc gitara została Telecasterem.",
+        "Rodzina prowadziła firmę przez cztery pokolenia. W 2002 roku produkcję i sprzedaż gitar przejął na licencji Fender, a rodzina wciąż ma głos w sprawie tego, jak wyglądają.",
+      ],
     },
     links: [
       { label: "Gretsch Drums", url: "https://www.gretschdrums.com" },
@@ -765,12 +866,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The man who built the microphone the blues crowd stole from truck dispatchers",
       sv: "Mannen som byggde mikrofonen bluesfolket snodde från åkerinas dispatchers",
       de: "Der Mann, der das Mikrofon baute, das die Blues-Leute den Speditions-Dispatchern klauten",
+      pl: "Człowiek od mikrofonu, który bluesmani podkradli dyspozytorom ciężarówek",
     },
     lede: {
       no: "Han var radiokomponentselger fra Chicago. Han bygde mikrofoner som varte i 70 år. Bluesharpspillerne fant fram favoritten i en helt annen bransje.",
       en: "He was a radio parts wholesaler from Chicago. He built microphones that lasted 70 years. The harp players found their favourite hidden in another industry entirely.",
       sv: "Han var en radiodelsgrossist från Chicago. Han byggde mikrofoner som höll i 70 år. Munspelarna hittade sin favorit gömd i en helt annan bransch.",
       de: "Er war Großhändler für Radioteile in Chicago. Er baute Mikrofone, die 70 Jahre hielten. Die Harp-Spieler fanden ihren Favoriten in einer ganz anderen Branche.",
+      pl: "Handlował w Chicago częściami do radia. Potem budował mikrofony, które przetrwały 70 lat. A harmonijkarze swój ulubiony znaleźli w zupełnie innej branży.",
     },
     bio: {
       no: [
@@ -788,6 +891,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Sidney Shure gründete 1925 in Chicago die Shure Radio Company mit einem Katalog für Radio-Ersatzteile. Als die Depression einsetzte, schwenkte er um und baute eigene Mikrofone. Das Unidyne (1939) — das erste echte gerichtete Tauchspulen-Mikrofon mit einer Kapsel — war revolutionär: Man konnte nah am Mikro stehen, ohne Rückkopplung.",
         "Das 55SH „Elvis-Mikrofon“, SM57, SM58 und 520DX „Green Bullet“ entstanden alle bei Shure. Das Green Bullet wurde für Spediteure entworfen — zweiweg Funk. Die Chicagoer Harp-Spieler entdeckten es in den 50ern und 60ern eher zufällig. Der begrenzte Frequenzgang — für klare Sprache eigentlich ein Problem — war perfekt für eine umschlossene Mundharmonika direkt in einen kleinen Röhrenverstärker.",
+      ],
+      pl: [
+        "Sidney Shure założył Shure Radio Company w Chicago w 1925 roku i zaczął od katalogu części do radia. Gdy przyszedł kryzys, przerzucił się na własne mikrofony. Unidyne (1939), pierwszy kierunkowy mikrofon dynamiczny z jedną wkładką, to był przełom: można było stanąć blisko, a nic nie sprzęgało.",
+        "55SH, czyli „mikrofon Elvisa”, SM57, SM58 i 520DX „Green Bullet” wyszły z tego samego laboratorium. Green Bullet powstał dla dyspozytorów ciężarówek, do łączności radiowej. Harmonijkarze z Chicago trafili na niego przypadkiem w latach pięćdziesiątych i sześćdziesiątych. Wąskie pasmo, które mowie szkodziło, było jak stworzone dla harmonijki w zamkniętych dłoniach i małego wzmacniacza lampowego.",
       ],
     },
     anecdotes: {
@@ -807,6 +914,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Das SM58 wird seit 1966 ohne Unterbrechung gebaut. Es kostet inflationsbereinigt heute noch ungefähr dasselbe wie damals.",
         "Little Walter spielte hauptsächlich ein Astatic, aber zum Symbol der verstärkten Blues-Harp wurde das Green Bullet. Beides sind Chicago-Geschichten.",
       ],
+      pl: [
+        "SM58 produkuje się bez przerwy od 1966 roku. Jeśli doliczyć inflację, kosztuje mniej więcej tyle co wtedy.",
+        "Little Walter grał głównie przez Astatica, ale symbolem wzmocnionej harmonijki został Green Bullet. Obie historie są z Chicago.",
+      ],
     },
     links: [
       { label: "Shure", url: "https://www.shure.com" },
@@ -824,12 +935,14 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       en: "The original blues harp element before the Green Bullet existed",
       sv: "Det ursprungliga bluesharpa-elementet innan Green Bullet fanns",
       de: "Das ursprüngliche Blues-Harp-Element, bevor es das Green Bullet gab",
+      pl: "Pierwsza bluesowa wkładka do harmonijki, zanim pojawił się Green Bullet",
     },
     lede: {
       no: "Astatic var ikke en mann — det var et selskap. Men JT-30-mikrofonen deres ble fundamentet for Chicagos forsterkete munnspillsound.",
       en: "Astatic was not one man — it was a company. But its JT-30 microphone became the foundation of Chicago's amplified harmonica sound.",
       sv: "Astatic var inte en man — det var ett företag. Men deras JT-30-mikrofon blev grunden för Chicagos förstärkta munspelsljud.",
       de: "Astatic war kein einzelner Mann — es war eine Firma. Aber ihr Mikrofon JT-30 wurde zum Fundament des verstärkten Mundharmonika-Sounds aus Chicago.",
+      pl: "Astatic to nie był jeden człowiek, tylko firma. Ale na jej mikrofonie JT-30 stanęło brzmienie wzmocnionej harmonijki z Chicago.",
     },
     bio: {
       no: [
@@ -847,6 +960,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
       de: [
         "Die Astatic Corporation wurde 1933 in Conneaut, Ohio, von einem kleinen Team gegründet, das sich auf Kristallmikrofone konzentrierte — vor allem für Radio und Diktat. Das JT-30 kam Ende der 1930er heraus und war billig, robust und empfindlich gebaut.",
         "Frühe Chicagoer Bluesmusiker griffen es auf, bevor es das Shure Green Bullet überhaupt gab. Das Kristallelement lieferte einen spröden, mittenbetonten Klang, der direkt in einen kleinen Röhrenverstärker passte. Big Walter Horton und Sonny Boy Williamson II spielten durch JT-30, lange bevor das gängige Praxis wurde.",
+      ],
+      pl: [
+        "Astatic Corporation powstała w 1933 roku w Conneaut w Ohio. Założyła ją niewielka grupa ludzi, która postawiła na mikrofony krystaliczne, głównie do radia i dyktowania. JT-30 wszedł na rynek pod koniec lat trzydziestych i miał być tani, mocny i czuły.",
+        "Pierwsi bluesmani z Chicago wzięli go do ręki, zanim Green Bullet w ogóle istniał. Kryształ dawał kruche brzmienie z mocnym środkiem, w sam raz do małego wzmacniacza lampowego. Big Walter Horton i Sonny Boy Williamson II grali przez JT-30 na długo przed tym, zanim zaczęli tak grać wszyscy.",
       ],
     },
     anecdotes: {
@@ -866,6 +983,10 @@ export const FOUNDERS: Record<string, FounderProfile> = {
         "Das Kristallelement ist empfindlich — es bricht, wenn man das Mikro fallen lässt oder es auf einer Sommertour zu heiß wird. Deshalb haben viele JT-30 heute Ersatzkapseln moderner Hersteller wie Hohner und Shure.",
         "Astatic wurde mehrfach gekauft und weiterverkauft; die Marke gibt es noch, aber nicht mehr die ursprüngliche Firma.",
       ],
+      pl: [
+        "Kryształ jest kruchy. Pęka, gdy mikrofon upadnie albo gdy na letniej trasie zrobi się za gorąco. Dlatego w wielu JT-30 siedzi dziś zamienna wkładka innej firmy.",
+        "Astatic kilka razy przechodził z rąk do rąk. Marka wciąż jest na rynku, ale to już nie ta sama firma.",
+      ],
     },
     links: [
       { label: "Astatic Microphones (Wikipedia)", url: "https://en.wikipedia.org/wiki/Astatic_Corporation" },
@@ -880,8 +1001,8 @@ FOUNDERS["fender-amps"] = { ...FOUNDERS.fender, brandId: "fender-amps" };
 FOUNDERS["lee-oskar"] = {
   brandId: "lee-oskar",
   name: "Lee Oskar",
-  years: "f. 1948",
-  birthplace: "København, Danmark",
+  years: "1948–",
+  birthplace: { no: "København", en: "Copenhagen", sv: "Köpenhamn", de: "Kopenhagen", pl: "Kopenhaga" },
   image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lee%20Oskar%201976%20press%20photo.png?width=640",
   imageCredit: "Wikimedia Commons",
   imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Lee%20Oskar%201976%20press%20photo.png",
@@ -890,12 +1011,14 @@ FOUNDERS["lee-oskar"] = {
     en: "The Dane who built the harmonica for people who live off it",
     sv: "Dansken som byggde munspelet för dem som lever på det",
     de: "Der Däne, der die Mundharmonika für Berufsspieler baute",
+    pl: "Duńczyk, który zbudował harmonijkę dla ludzi, którzy z niej żyją",
   },
   lede: {
     no: "Han kom til USA med et munnspill i lomma og endte i bandet War. Så bygde han instrumentet han selv ville hatt da han startet.",
     en: "He arrived in the US with a harmonica in his pocket and ended up in the band War. Then he built the instrument he wished he'd had when he started.",
     sv: "Han kom till USA med ett munspel i fickan och hamnade i bandet War. Sedan byggde han instrumentet han önskade att han haft från början.",
     de: "Er kam mit einer Mundharmonika in der Tasche in die USA und landete in der Band War. Dann baute er das Instrument, das er sich am Anfang gewünscht hätte.",
+    pl: "Przyjechał do Stanów z harmonijką w kieszeni i trafił do zespołu War. Potem zbudował instrument, o jakim marzył, gdy zaczynał.",
   },
   bio: {
     no: [
@@ -914,6 +1037,10 @@ FOUNDERS["lee-oskar"] = {
       "Lee Oskar Levitin wurde 1948 in Kopenhagen geboren. Als Jugendlicher reiste er mit kaum mehr als einer Mundharmonika in die USA. In den 1970ern landete er bei der Funk-/Rockband War — die Harp-Soli in 'Low Rider' und 'Why Can't We Be Friends?' sind seine.",
       "1983 schloss er sich mit dem japanischen Hersteller Tombo zusammen und gründete Lee Oskar Harmonicas. Die Idee war einfach: eine Mundharmonika bauen, die eine ganze Tour übersteht, bei der man einzelne Stimmplatten tauschen kann, statt das ganze Instrument wegzuwerfen.",
     ],
+    pl: [
+      "Lee Oskar Levitin urodził się w Kopenhadze w 1948 roku. Jako nastolatek ruszył do Stanów i poza harmonijką niewiele miał przy sobie. W latach siedemdziesiątych grał w funkowo-rockowym zespole War. To jego harmonijkę słychać w „Low Rider” i „Why Can't We Be Friends?”.",
+      "W 1983 roku razem z japońską firmą Tombo wypuścił harmonijki Lee Oskar. Pomysł był prosty: instrument, który przetrwa całą trasę i w którym wymienia się same płytki stroikowe, zamiast wyrzucać całość.",
+    ],
   },
   anecdotes: {
     no: [
@@ -931,6 +1058,10 @@ FOUNDERS["lee-oskar"] = {
     de: [
       "Das berühmte Solo in 'Low Rider' spielte er angeblich in einem Take ein, ohne zu wissen, dass das Band lief.",
       "Das Lee-Oskar-System — Major Diatonic, Natural Minor, Harmonic Minor und Melody Maker in einer Familie — machte es Bluesspielern leichter, Moll- und Dur-Stücke zu spielen, ohne mitten im Song die Technik zu wechseln.",
+    ],
+    pl: [
+      "Słynną zagrywkę z „Low Rider” nagrał podobno za jednym razem i nie wiedział, że taśma już się kręci.",
+      "System Lee Oskar to Major Diatonic, Natural Minor, Harmonic Minor i Melody Maker w jednej rodzinie. Dzięki niemu bluesmani mogą grać i w molu, i w durze, bez zmiany techniki w połowie numeru.",
     ],
   },
   links: [

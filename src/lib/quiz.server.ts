@@ -58,7 +58,7 @@ export function formatCycleRange(cycleNumber: number, locale: string = "en"): st
   const endMs = startMs + (CYCLE_LENGTH_DAYS - 1) * MS_PER_DAY;
   const fmt = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" });
   const year = new Date(endMs).getUTCFullYear();
-  return `${fmt.format(new Date(startMs))} – ${fmt.format(new Date(endMs))}, ${year}`;
+  return `${fmt.format(new Date(startMs))} – ${fmt.format(new Date(endMs))}${locale === "en" ? "," : ""} ${year}`;
 }
 
 type CycleQuestionsRow = { snapshot_json: string; difficulty: QuizDifficulty; position: number };

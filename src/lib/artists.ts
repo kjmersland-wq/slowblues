@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { createServerFn } from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
 import { parseArtistRow } from "@/integrations/d1/artistRow";
+import { SEARCHED_ARTISTS } from "@/data/searchedArtists";
+import { SUPPORTED_LOCALES } from "@/lib/locale";
 
 export type FamilyEntry = { relation: string; name: string; note?: string };
 export type InstrumentEntry = { category: "Gitar" | "Vokal" | "Annet" | string; name: string; years?: string; note?: string };
@@ -263,6 +265,35 @@ export const fetchVoiceArtists = createServerFn({ method: "GET" }).handler(async
   const rows = (results ?? []) as VoiceRow[];
   // keep the editorial order, drop any slug that is missing from the DB
   return VOICE_SLUGS.map((slug) => rows.find((r) => r.slug === slug)).filter((r): r is VoiceRow => !!r);
+});
+
+// Homepage "names people look for". All five lists are sent, because "/" can switch to the
+// reader's stored language after loading. A database error leaves the section out instead of
+// taking the front page down.
+export type SearchedCard = { slug: string; name: string; img: string | null; image_credit: string | null; short: string | null };
+export type SearchedArtists = Record<Lang, { cards: SearchedCard[]; more: { slug: string; name: string }[] }>;
+export const fetchSearchedArtists = createServerFn({ method: "GET" }).handler(async (): Promise<SearchedArtists | null> => {
+  try {
+    const slugs = [...new Set(SUPPORTED_LOCALES.flatMap((l) => [...SEARCHED_ARTISTS[l].cards, ...SEARCHED_ARTISTS[l].more]))];
+    const { results } = await getDB()
+      .prepare(`SELECT slug, name, img, image_credit, short_en, short_no, short_sv, short_de, short_pl FROM artists WHERE slug IN (${slugs.map(() => "?").join(",")})`)
+      .bind(...slugs)
+      .all<Omit<SearchedCard, "short"> & Record<`short_${Lang}`, string | null>>();
+    const bySlug = new Map(results.map((r) => [r.slug, r]));
+    const pick = (list: string[]) => list.map((slug) => bySlug.get(slug)).filter((r) => r !== undefined);
+    return Object.fromEntries(
+      SUPPORTED_LOCALES.map((l) => [
+        l,
+        {
+          cards: pick(SEARCHED_ARTISTS[l].cards).map((r) => ({ slug: r.slug, name: r.name, img: r.img, image_credit: r.image_credit, short: r[`short_${l}`] })),
+          more: pick(SEARCHED_ARTISTS[l].more).map((r) => ({ slug: r.slug, name: r.name })),
+        },
+      ]),
+    ) as SearchedArtists;
+  } catch (e) {
+    console.error("fetchSearchedArtists failed", e);
+    return null;
+  }
 });
 
 export const fetchArtists = createServerFn({ method: "GET" }).handler(async () => {

@@ -21,6 +21,8 @@
 // a slot simply omits that field, and the page renders no section for it
 // at all — never an empty box.
 
+import type { FigureId } from "@/components/learn/GuideFigure";
+
 export type LearnLang = "en" | "no" | "sv" | "de" | "pl";
 export type LangText = Record<LearnLang, string>;
 
@@ -59,6 +61,8 @@ export type Lesson = {
   nextTip: LangText;
   artistSlug: string;
   illustration: Illustration;
+  /** Drawings of the technique itself, shown under the steps. */
+  figures?: FigureId[];
 };
 
 const GUITAR_BACKING = (): Media => ({
@@ -216,11 +220,11 @@ export const TRACKS: Track[] = [
     id: "guitar",
     title: { en: "Guitar", no: "Gitar", sv: "Gitarr", de: "Gitarre", pl: "Gitara" },
     intro: {
-      en: "Five short lessons from first hold to your first shuffle and your first taste of slide.",
-      no: "Fem korte leksjoner fra første grep til din første shuffle og din første smak av slide.",
-      sv: "Fem korta lektioner från första greppet till din första shuffle och din första smak av slide.",
-      de: "Fünf kurze Lektionen vom ersten Griff bis zu deinem ersten Shuffle und deinem ersten Slide-Geschmack.",
-      pl: "Pięć krótkich lekcji od pierwszego chwytu po twój pierwszy shuffle i pierwszy smak slide'a.",
+      en: "Eleven short lessons, from your first hold to a blues phrase of your own.",
+      no: "Elleve korte leksjoner, fra første grep til din egen bluesfrase.",
+      sv: "Elva korta lektioner, från första greppet till din egen bluesfras.",
+      de: "Elf kurze Lektionen, vom ersten Griff bis zu deiner eigenen Blues-Phrase.",
+      pl: "Jedenaście krótkich lekcji, od pierwszego chwytu po twoją własną bluesową frazę.",
     },
     lessons: [
       EARS_GUITAR,
@@ -427,6 +431,7 @@ export const TRACKS: Track[] = [
           pl: "Cały katalog Stevie'ego Raya Vaughana żyje tym samym kołysaniem — jego profil to następny krok.",
         },
         artistSlug: "stevie-ray-vaughan",
+        figures: ["shuffle"],
         illustration: {
           kind: "chord",
           chords: [{ chord: "E", label: { en: "E chord", no: "E-akkord", sv: "E-ackord", de: "E-Akkord", pl: "Akord E" } }],
@@ -476,6 +481,7 @@ export const TRACKS: Track[] = [
           pl: "To przeciąganie i puszczanie jest obecne wszędzie w chicagowskim brzmieniu Muddy'ego Watersa — warto ponownie zajrzeć na jego profil.",
         },
         artistSlug: "muddy-waters",
+        figures: ["palm-mute"],
         illustration: { kind: "none" },
       },
       {
@@ -529,6 +535,7 @@ export const TRACKS: Track[] = [
           pl: "Elmore James zbudował na tym brzmieniu całą swoją karierę — jego profil zawiera tę historię.",
         },
         artistSlug: "elmore-james",
+        figures: ["slide"],
         illustration: { kind: "none" },
       },
       {
@@ -575,6 +582,7 @@ export const TRACKS: Track[] = [
           pl: "Ta mała sztuczka hammer-and-pull to podstawy Delta blues — profil Roberta Johnsona to miejsce, gdzie ta historia się zaczyna.",
         },
         artistSlug: "robert-johnson",
+        figures: ["hammer"],
         illustration: { kind: "none" },
       },
       {
@@ -628,6 +636,7 @@ export const TRACKS: Track[] = [
           pl: "B.B. King to jedna droga do tego brzmienia. Albert King to inna — cały jego styl mocno opiera się właśnie na tym ruchu.",
         },
         artistSlug: "bb-king",
+        figures: ["guitar-bend", "vibrato"],
         illustration: { kind: "none" },
       },
       {
@@ -650,11 +659,11 @@ export const TRACKS: Track[] = [
           pl: "Czy potrafisz zagrać wszystkie pięć dźwięków w górę i w dół, nie zatrzymując się, by spojrzeć na palce?",
         },
         steps: {
-          en: "On the low E string, play frets 0, 3, 5, 7 and 8, then come back down the same way. That's it — that's the minor pentatonic \"blues box\" in E, the five-note set that almost every blues solo you've ever heard draws from. Don't worry about names or numbers yet. Just play those five frets up and down, slowly, until your fingers know where they live without you looking. Once that's comfortable, try landing on fret 3 and just staying there a moment before moving on — that's already a phrase, not just a scale.",
-          no: "På lave E-streng, spill bånd 0, 3, 5, 7 og 8, kom så tilbake samme vei. Det er alt — det er den mollpentatone «blues-boksen» i E, de fem tonene nesten hvert eneste bluessolo du har hørt henter fra. Ikke bry deg om navn eller tall ennå. Bare spill de fem båndene opp og ned, sakte, til fingrene kjenner dem uten at du ser. Når det sitter, prøv å lande på bånd 3 og bare bli der et øyeblikk før du går videre — det er allerede en frase, ikke bare en skala.",
-          sv: "På låga E-strängen, spela band 0, 3, 5, 7 och 8, kom sedan tillbaka samma väg. Det är allt — det är den mollpentatona \"blues-lådan\" i E, de fem tonerna nästan varje bluessolo du hört hämtar från. Bry dig inte om namn eller nummer än. Spela bara de fem banden upp och ner, långsamt, tills fingrarna känner dem utan att du tittar. När det känns bekvämt, testa att landa på band 3 och bara stanna där ett ögonblick innan du går vidare — det är redan en fras, inte bara en skala.",
-          de: "Auf der tiefen E-Saite spiel Bund 0, 3, 5, 7 und 8, dann geh denselben Weg zurück. Das ist alles — das ist die Moll-Pentatonik-„Blues-Box“ in E, die fünf Töne, aus denen fast jedes Blues-Solo schöpft, das du je gehört hast. Kümmere dich noch nicht um Namen oder Zahlen. Spiel einfach diese fünf Bünde rauf und runter, langsam, bis deine Finger wissen, wo sie liegen, ohne hinzusehen. Fühlt sich das bequem an, probier auf Bund 3 zu landen und dort kurz zu bleiben, bevor du weitermachst — das ist bereits eine Phrase, keine bloße Tonleiter.",
-          pl: "Na niskiej strunie E zagraj progi 0, 3, 5, 7 i 8, a potem wróć tą samą drogą. To wszystko — to jest molowa pentatonika, „bluesowe pudełko” w E, pięć dźwięków, z których czerpie niemal każde bluesowe solo, jakie kiedykolwiek słyszałeś. Nie przejmuj się jeszcze nazwami ani numerami. Po prostu graj te pięć progów w górę i w dół, powoli, aż palce będą je znać bez patrzenia. Gdy poczujesz się swobodnie, spróbuj wylądować na progu 3 i zostać tam chwilę, zanim pójdziesz dalej — to już fraza, nie tylko skala.",
+          en: "On the low E string, play frets 0, 3, 5, 7 and 10, then come back down the same way. That's it — that's the minor pentatonic \"blues box\" in E, the five-note set that almost every blues solo you've ever heard draws from. Don't worry about names or numbers yet. Just play those five frets up and down, slowly, until your fingers know where they live without you looking. Once that's comfortable, try landing on fret 3 and just staying there a moment before moving on — that's already a phrase, not just a scale.",
+          no: "På lave E-streng, spill bånd 0, 3, 5, 7 og 10, kom så tilbake samme vei. Det er alt — det er den mollpentatone «blues-boksen» i E, de fem tonene nesten hvert eneste bluessolo du har hørt henter fra. Ikke bry deg om navn eller tall ennå. Bare spill de fem båndene opp og ned, sakte, til fingrene kjenner dem uten at du ser. Når det sitter, prøv å lande på bånd 3 og bare bli der et øyeblikk før du går videre — det er allerede en frase, ikke bare en skala.",
+          sv: "På låga E-strängen, spela band 0, 3, 5, 7 och 10, kom sedan tillbaka samma väg. Det är allt — det är den mollpentatona \"blues-lådan\" i E, de fem tonerna nästan varje bluessolo du hört hämtar från. Bry dig inte om namn eller nummer än. Spela bara de fem banden upp och ner, långsamt, tills fingrarna känner dem utan att du tittar. När det känns bekvämt, testa att landa på band 3 och bara stanna där ett ögonblick innan du går vidare — det är redan en fras, inte bara en skala.",
+          de: "Auf der tiefen E-Saite spiel Bund 0, 3, 5, 7 und 10, dann geh denselben Weg zurück. Das ist alles — das ist die Moll-Pentatonik-„Blues-Box“ in E, die fünf Töne, aus denen fast jedes Blues-Solo schöpft, das du je gehört hast. Kümmere dich noch nicht um Namen oder Zahlen. Spiel einfach diese fünf Bünde rauf und runter, langsam, bis deine Finger wissen, wo sie liegen, ohne hinzusehen. Fühlt sich das bequem an, probier auf Bund 3 zu landen und dort kurz zu bleiben, bevor du weitermachst — das ist bereits eine Phrase, keine bloße Tonleiter.",
+          pl: "Na niskiej strunie E zagraj progi 0, 3, 5, 7 i 10, a potem wróć tą samą drogą. To wszystko — to jest molowa pentatonika, „bluesowe pudełko” w E, pięć dźwięków, z których czerpie niemal każde bluesowe solo, jakie kiedykolwiek słyszałeś. Nie przejmuj się jeszcze nazwami ani numerami. Po prostu graj te pięć progów w górę i w dół, powoli, aż palce będą je znać bez patrzenia. Gdy poczujesz się swobodnie, spróbuj wylądować na progu 3 i zostać tam chwilę, zanim pójdziesz dalej — to już fraza, nie tylko skala.",
         },
         listen: { videoId: "i0hVIrQm0KM", credit: "Stevie Ray Vaughan", caption: {
           en: "Stevie Ray Vaughan again — \"Pride and Joy\". Almost everything he plays here comes from this same small handful of notes.",
@@ -770,11 +779,11 @@ export const TRACKS: Track[] = [
     id: "harmonica",
     title: { en: "Harmonica", no: "Munnspill", sv: "Munspel", de: "Mundharmonika", pl: "Harmonijka" },
     intro: {
-      en: "Five short lessons from first seal to your first bend, all on one A harp.",
-      no: "Fem korte leksjoner fra første forsegling til din første bend, alt på ett A-munnspill.",
-      sv: "Fem korta lektioner från första försegling till din första bend, allt på ett A-munspel.",
-      de: "Fünf kurze Lektionen vom ersten Dichtsitz bis zu deinem ersten Bend, alles auf einer A-Harp.",
-      pl: "Pięć krótkich lekcji od pierwszej szczelności ust po pierwszy bend, wszystko na harmonijce A.",
+      en: "Ten short lessons, from your first seal to a blues phrase of your own, all on one A harp.",
+      no: "Ti korte leksjoner, fra første forsegling til din egen bluesfrase, alt på ett A-munnspill.",
+      sv: "Tio korta lektioner, från första försegling till din egen bluesfras, allt på ett A-munspel.",
+      de: "Zehn kurze Lektionen, vom ersten Dichtsitz bis zu deiner eigenen Blues-Phrase, alles auf einer A-Harp.",
+      pl: "Dziesięć krótkich lekcji, od pierwszej szczelności ust po twoją własną bluesową frazę, wszystko na harmonijce A.",
     },
     lessons: [
       EARS_HARMONICA,
@@ -911,7 +920,7 @@ export const TRACKS: Track[] = [
       {
         id: "harmonica-4",
         phase: PHASE_RHYTHM,
-        title: { en: "One 12-Bar Riff", no: "Én 12-takters riff", sv: "En 12-takters riff", de: "Ein 12-Takt-Riff", pl: "Jeden riff na 12 taktów" },
+        title: { en: "One 12-Bar Riff", no: "Ett riff på 12 takter", sv: "Ett 12-takters riff", de: "Ein 12-Takt-Riff", pl: "Jeden riff na 12 taktów" },
         badge: { en: "Riff", no: "Riff", sv: "Riff", de: "Riff", pl: "Riff" },
         goal: {
           en: "Play one small, repeatable riff you can carry across a full 12-bar.",
@@ -1113,7 +1122,7 @@ export const TRACKS: Track[] = [
       {
         id: "harmonica-tone",
         phase: PHASE_TECHNIQUE,
-        title: { en: "Tone, Attack & Hand Effects", no: "Klang, angrep og håndeffekter", sv: "Klang, anslag och handeffekter", de: "Klang, Attack & Handeffekte", pl: "Barwa, atak i efekty ręką" },
+        title: { en: "Tone, Attack & Hand Effects", no: "Klang, anslag og håndeffekter", sv: "Klang, anslag och handeffekter", de: "Klang, Attack & Handeffekte", pl: "Barwa, atak i efekty ręką" },
         badge: { en: "Tone", no: "Klang", sv: "Klang", de: "Klang", pl: "Barwa" },
         goal: {
           en: "Shape the sound after you've already played the note — with your hands and how hard you start each note.",
@@ -1131,7 +1140,7 @@ export const TRACKS: Track[] = [
         },
         steps: {
           en: "Cup both hands loosely around the back of the harmonica, leaving a small gap, then open and close that gap while you play a held note on hole 4 draw — that opening and closing is the classic harmonica \"wah-wah,\" entirely in your hands, no pedal involved. Separately, try starting a note two ways: soft and gradual, then short and percussive, almost like a cough into the harp. That second attack is how blues harp punches through a band without ever getting louder in volume — it's sharper, not louder.",
-          no: "Kupp begge hendene løst rundt baksiden av munnspillet, la det være et lite gap, åpne og lukk så det gapet mens du spiller en holdt tone på drag hull 4 — den åpningen og lukkingen er den klassiske munnspill-«wah-wah»-en, helt i hendene dine, ingen pedal involvert. Prøv separat å starte en tone på to måter: mykt og gradvis, så kort og perkussivt, nesten som en hoste inn i spillet. Det andre angrepet er hvordan bluesmunnspill punkterer gjennom et band uten noen gang å bli høyere i volum — det er skarpere, ikke høyere.",
+          no: "Kupp begge hendene løst rundt baksiden av munnspillet, la det være et lite gap, åpne og lukk så det gapet mens du spiller en holdt tone på drag hull 4 — den åpningen og lukkingen er den klassiske munnspill-«wah-wah»-en, helt i hendene dine, ingen pedal involvert. Prøv separat å starte en tone på to måter: mykt og gradvis, så kort og perkussivt, nesten som en hoste inn i spillet. Det andre anslaget er slik bluesmunnspill skjærer gjennom et band uten noen gang å bli høyere i volum — det er skarpere, ikke høyere.",
           sv: "Kupa båda händerna löst runt baksidan av munspelet, lämna ett litet gap, öppna och stäng sedan det gapet medan du spelar en hållen ton på drag hål 4 — den öppningen och stängningen är den klassiska munspels-\"wah-wah\":n, helt i dina händer, ingen pedal inblandad. Testa separat att starta en ton på två sätt: mjukt och gradvis, sedan kort och perkussivt, nästan som en hosta in i spelet. Det andra anslaget är hur bluesmunspel punkterar genom ett band utan att någonsin bli högre i volym — det är skarpare, inte högre.",
           de: "Wölbe beide Hände locker um die Rückseite der Mundharmonika, lass eine kleine Lücke, öffne und schließe diese Lücke, während du einen gehaltenen Ton auf Loch 4 ziehen spielst — dieses Öffnen und Schließen ist das klassische Mundharmonika-„Wah-wah“, komplett in deinen Händen, kein Pedal nötig. Probier separat, einen Ton auf zwei Arten zu starten: sanft und allmählich, dann kurz und perkussiv, fast wie ein Husten in die Harp. Dieser zweite Angriff ist, wie Blues-Harp sich durch eine Band durchsetzt, ohne je lauter zu werden — schärfer, nicht lauter.",
           pl: "Ułóż obie dłonie luźno wokół tyłu harmonijki, zostawiając mały prześwit, a potem otwieraj i zamykaj ten prześwit, grając trzymany dźwięk na otworze 4 (wdech) — to otwieranie i zamykanie to klasyczne harmonijkowe „wah-wah”, całe w twoich dłoniach, bez żadnego efektu. Osobno spróbuj zaczynać dźwięk na dwa sposoby: miękko i stopniowo, a potem krótko i perkusyjnie, niemal jak kaszlnięcie w harmonijkę. Ten drugi atak to sposób, w jaki bluesowa harmonijka przebija się przez zespół, wcale nie grając głośniej — jest ostrzejsza, nie głośniejsza.",

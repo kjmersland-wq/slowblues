@@ -3,9 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, ExternalLink, CircleCheck } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
+import { learnGuidePath } from "@/data/learnGuides";
 import { artistDetailPath } from "@/lib/locale";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { ChordDiagram } from "@/components/learn/ChordDiagram";
+import { GuideFigure } from "@/components/learn/GuideFigure";
 import { HarpMap } from "@/components/learn/HarpMap";
 import { getTrack, type Media, type Illustration, type LearnLang } from "@/data/learnPlay";
 import { CourseFeedbackWidget } from "@/components/learn/CourseFeedbackWidget";
@@ -160,6 +162,11 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
               {tr(lang, { en: "Do this", no: "Gjør dette", sv: "Gör detta", de: "Mach das", pl: "Zrób to" })}
             </div>
             <p className="text-muted-foreground leading-relaxed">{lesson.steps[lang] ?? lesson.steps.en}</p>
+            {lesson.figures?.map((id) => (
+              <div key={id} className="mt-4">
+                <GuideFigure id={id} locale={lang} />
+              </div>
+            ))}
             {lesson.successTest && (
               <div className="mt-3 pt-3 border-t border-border/60">
                 <div className="text-[11px] uppercase tracking-widest text-muted-foreground/70 mb-1">
@@ -227,6 +234,18 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
             </button>
           )}
         </div>
+
+        <p className="mt-8 text-sm text-muted-foreground text-center">
+          <Link to={learnGuidePath("first-12-weeks", lang) as any} className="text-gold hover:underline">
+            {tr(lang, { en: "A plan for your first 12 weeks", no: "En plan for dine første 12 uker", sv: "En plan för dina första 12 veckor", de: "Ein Plan für deine ersten 12 Wochen", pl: "Plan na pierwsze 12 tygodni" })}
+          </Link>
+          {" · "}
+          <Link to={learnGuidePath(trackId === "guitar" ? "best-blues-guitar-for-beginners" : "how-to-choose-a-blues-harmonica", lang) as any} className="text-gold hover:underline">
+            {trackId === "guitar"
+              ? tr(lang, { en: "Which guitar should I buy?", no: "Hvilken gitar bør jeg kjøpe?", sv: "Vilken gitarr ska jag köpa?", de: "Welche Gitarre soll ich kaufen?", pl: "Jaką gitarę kupić?" })
+              : tr(lang, { en: "Which harmonica should I buy?", no: "Hvilket munnspill bør jeg kjøpe?", sv: "Vilket munspel ska jag köpa?", de: "Welche Mundharmonika soll ich kaufen?", pl: "Jaką harmonijkę kupić?" })}
+          </Link>
+        </p>
 
         <CourseFeedbackWidget instrument={trackId} lessonId={lesson.id} />
       </section>

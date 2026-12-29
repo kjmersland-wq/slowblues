@@ -13,7 +13,7 @@ import appCss from "../styles.css?url";
 import interLatin from "@/assets/fonts/inter-latin.woff2?url";
 import playfairLatin from "@/assets/fonts/playfair-latin.woff2?url";
 import { I18nProvider, useI18n, tr, routeLangFromPath } from "@/i18n";
-import { PUBLISHER } from "@/lib/publisher";
+import { PUBLISHER, publisherPostalAddress } from "@/lib/publisher";
 import { CAPTURE_INSTALL_PROMPT } from "@/lib/homeScreen";
 import { HomeScreenManifest } from "@/components/HomeScreenManifest";
 
@@ -108,8 +108,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": "https://www.slow-blues.com/#organization",
               name: "SlowBlues",
               url: "https://www.slow-blues.com",
+              logo: "https://www.slow-blues.com/icons/icon-512.png",
               founder: { "@id": "https://www.slow-blues.com/#publisher" },
-              address: { "@type": "PostalAddress", addressCountry: PUBLISHER.countryCode },
+              address: publisherPostalAddress(),
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "editorial",
@@ -124,14 +125,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: PUBLISHER.name,
               email: PUBLISHER.email,
               url: "https://www.slow-blues.com/about",
-              address: { "@type": "PostalAddress", addressCountry: PUBLISHER.countryCode },
+              address: publisherPostalAddress(),
             },
             {
               "@type": "WebSite",
               "@id": "https://www.slow-blues.com/#website",
               url: "https://www.slow-blues.com",
               name: "SlowBlues",
-              description: "Redaksjonelt blues-arkiv med artistprofiler, historikk, anmeldelser og festivaler.",
+              description: "An editorial blues archive with artist profiles, history, reviews and festivals.",
               publisher: { "@id": "https://www.slow-blues.com/#publisher" },
               potentialAction: {
                 "@type": "SearchAction",
@@ -169,7 +170,20 @@ function RootShell({ children }: { children: React.ReactNode }) {
   const htmlLang = routeLangFromPath(location.pathname) ?? "en";
   return (
     <html lang={htmlLang}>
-      <head><HeadContent /></head>
+      <head>
+        <HeadContent />
+        {/* KM Marketing Hub (mmpboard.com). Kept here and not in head().scripts: the router re-inserts
+            those after client-side navigation, which runs the tracker again and double-counts.
+            data-storage="none" keeps it from storing a visitor ID in the browser, which /cookies and
+            /privacy promise we don't do. The feedback delete link has a secret token in its path. */}
+        <script
+          defer
+          src="https://www.mmpboard.com/t.js"
+          data-site="mmp_114b2d53b3df4674d57e8b7a"
+          data-storage="none"
+          data-exclude="/admin,/login,/learn/play/feedback/delete"
+        />
+      </head>
       <body>
         <I18nProvider>
           <HomeScreenManifest />

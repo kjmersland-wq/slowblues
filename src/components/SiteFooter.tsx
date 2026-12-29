@@ -6,7 +6,7 @@ import { SHOP_ENABLED } from "@/lib/shop";
 import { BookOpen, ExternalLink, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
 import { ExploreStrip } from "@/components/ExploreStrip";
-import { PUBLISHER } from "@/lib/publisher";
+import { PUBLISHER, publisherAddress } from "@/lib/publisher";
 import { AddToHomeScreen } from "@/components/AddToHomeScreen";
 
 export function SiteFooter() {
@@ -31,16 +31,17 @@ export function SiteFooter() {
     ...(SUPPORT_PAGE_ENABLED ? [{ to: "/support", label: t.nav.support }] : []),
   ];
 
-  const legal: { to: any; label: string }[] = [
+  const legal: { to: any; hash?: string; label: string }[] = [
     { to: "/about", label: t.footer.aboutLink },
     { to: "/contact", label: t.nav.contact },
+    { to: "/contact", hash: "impressum", label: tr(lang, { no: "Utgiver / impressum", en: "Legal notice (Impressum)", sv: "Utgivare / impressum", de: "Impressum", pl: "Nota prawna (Impressum)" }) },
     { to: "/privacy", label: privacyLabel },
     { to: "/terms", label: termsLabel },
-    { to: "/gdpr", label: "GDPR & Data Protection" },
-    { to: "/cookies", label: "Cookie Policy" },
-    { to: "/disclaimer", label: "Disclaimer" },
-    { to: "/accessibility", label: "Accessibility Statement" },
-    { to: "/copyright", label: "Copyright Notice" },
+    { to: "/gdpr", label: tr(lang, { no: "GDPR og personvern", en: "GDPR & Data Protection", sv: "GDPR och dataskydd", de: "DSGVO und Datenschutz", pl: "RODO i ochrona danych" }) },
+    { to: "/cookies", label: tr(lang, { no: "Informasjonskapsler", en: "Cookie Policy", sv: "Kakor (cookies)", de: "Cookie-Richtlinie", pl: "Polityka cookies" }) },
+    { to: "/disclaimer", label: tr(lang, { no: "Ansvarsfraskrivelse", en: "Disclaimer", sv: "Ansvarsfriskrivning", de: "Haftungsausschluss", pl: "Zastrzeżenia prawne" }) },
+    { to: "/accessibility", label: tr(lang, { no: "Tilgjengelighetserklæring", en: "Accessibility Statement", sv: "Tillgänglighetsredogörelse", de: "Erklärung zur Barrierefreiheit", pl: "Deklaracja dostępności" }) },
+    { to: "/copyright", label: tr(lang, { no: "Opphavsrett", en: "Copyright Notice", sv: "Upphovsrätt", de: "Urheberrechtshinweis", pl: "Prawa autorskie" }) },
   ];
 
   const archives = [
@@ -54,7 +55,7 @@ export function SiteFooter() {
 
   return (
     <footer className="mt-24 border-t border-border bg-gradient-to-b from-background to-card/40" aria-labelledby="site-footer-heading">
-      <h2 id="site-footer-heading" className="sr-only">Footer</h2>
+      <h2 id="site-footer-heading" className="sr-only">{tr(lang, { no: "Bunntekst", en: "Footer", sv: "Sidfot", de: "Fußzeile", pl: "Stopka" })}</h2>
 
       <div className="max-w-7xl mx-auto px-6 py-16 grid lg:grid-cols-4 md:grid-cols-2 gap-10">
         <div>
@@ -70,6 +71,7 @@ export function SiteFooter() {
             </div>
             <div itemProp="name" className="font-medium text-foreground/90">{PUBLISHER.name}</div>
             <div>{t.footer.editorInCharge} <span>{PUBLISHER.editor}</span></div>
+            {publisherAddress(lang).map((line) => <div key={line}>{line}</div>)}
             <div className="flex items-center gap-1.5 pt-1">
               <Mail className="size-3.5 text-gold" aria-hidden="true" />
               <span>{supportLabel}:</span>
@@ -92,7 +94,7 @@ export function SiteFooter() {
           <h3 className="font-display text-lg mb-4">{t.footer.legalHeading}</h3>
           <ul className="space-y-1.5 text-sm">
             {legal.map((l) => (
-              <li key={l.to}><Link to={(localizedPath(l.to, lang) ?? l.to) as any} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
+              <li key={l.label}><Link to={(localizedPath(l.to, lang) ?? l.to) as any} hash={l.hash} className="text-muted-foreground hover:text-gold transition focus:outline-none focus-visible:text-gold focus-visible:underline">{l.label}</Link></li>
             ))}
           </ul>
           <Link

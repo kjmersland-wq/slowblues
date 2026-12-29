@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Guitar, Wind } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr, type Lang } from "@/i18n";
+import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText } from "@/data/learnGuides";
 import { artistDetailPath } from "@/lib/locale";
 import { CourseFeedbackWidget } from "@/components/learn/CourseFeedbackWidget";
 
@@ -140,6 +141,35 @@ function LearnPlayIndex() {
               })}
             </p>
           </Link>
+        </div>
+
+        <div className="mt-16 pt-10 border-t border-border">
+          <h2 className="font-display text-3xl text-center mb-3">
+            {tr(lang, {
+              en: "A plan, a jam and a band",
+              no: "En plan, en jam og et band",
+              sv: "En plan, ett jam och ett band",
+              de: "Ein Plan, eine Jam und eine Band",
+              pl: "Plan, jam i zespół",
+            })}
+          </h2>
+          <p className="text-center text-muted-foreground mb-8 max-w-xl mx-auto">
+            {tr(lang, {
+              en: "The guides that go with the courses, whether you are 12 or 80.",
+              no: "Guidene som hører til kursene, enten du er 12 eller 80.",
+              sv: "Guiderna som hör till kurserna, vare sig du är 12 eller 80.",
+              de: "Die Ratgeber zu den Kursen, ob du 12 bist oder 80.",
+              pl: "Przewodniki do kursów, czy masz 12 lat, czy 80.",
+            })}
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {LEARN_GUIDE_IDS.filter((id) => LEARN_GUIDES[id].group === "play" || id === "instruments").map((id) => (
+              <Link key={id} to={learnGuidePath(id, lang) as any} className="block bg-card/60 border border-border rounded-xl p-5 hover:border-gold/60 transition">
+                <h3 className="font-display text-xl mb-1.5">{learnGuideText(id, lang).title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{learnGuideText(id, lang).description}</p>
+              </Link>
+            ))}
+          </div>
         </div>
 
         <div className="mt-16 pt-10 border-t border-border">

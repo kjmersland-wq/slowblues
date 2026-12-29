@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { ExternalLink, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
-import { useI18n } from "@/i18n";
+import { useI18n, tr, type Lang } from "@/i18n";
 import { WORLD_PINS, type WorldPin, type WorldPinCategory } from "@/data/blues";
+import { WORLD_PIN_TEXT } from "@/data/worldPinText";
 import { IMG } from "@/data/images";
 
 const WORLDMAP_URL = "https://www.slow-blues.com/worldmap";
@@ -70,21 +71,21 @@ export const Route = createFileRoute("/worldmap")({
 });
 
 type CategoryMeta = {
-  label: string;
+  label: Record<Lang, string>;
   color: string; // hsl/oklch token
   dot: string; // tailwind bg class
 };
 
 const CATEGORY_META: Record<WorldPinCategory, CategoryMeta> = {
-  cradle: { label: "Cradle / Scene", color: "#e0a458", dot: "bg-[#e0a458]" },
-  club: { label: "Clubs", color: "#e94f37", dot: "bg-[#e94f37]" },
-  festival: { label: "Festivals", color: "#f5d76e", dot: "bg-[#f5d76e]" },
-  museum: { label: "Museums", color: "#9b59b6", dot: "bg-[#9b59b6]" },
-  grave: { label: "Gravesites", color: "#cfd2cd", dot: "bg-[#cfd2cd]" },
-  label: { label: "Labels", color: "#3aaed8", dot: "bg-[#3aaed8]" },
-  studio: { label: "Studios", color: "#5cbdb9", dot: "bg-[#5cbdb9]" },
-  radio: { label: "Radio", color: "#2dd4a8", dot: "bg-[#2dd4a8]" },
-  pilgrimage: { label: "Pilgrimage", color: "#d4842a", dot: "bg-[#d4842a]" },
+  cradle: { label: { no: "Vugger og miljøer", en: "Cradle / Scene", sv: "Vaggor och scener", de: "Wiegen und Szenen", pl: "Kolebki i sceny" }, color: "#e0a458", dot: "bg-[#e0a458]" },
+  club: { label: { no: "Klubber", en: "Clubs", sv: "Klubbar", de: "Clubs", pl: "Kluby" }, color: "#e94f37", dot: "bg-[#e94f37]" },
+  festival: { label: { no: "Festivaler", en: "Festivals", sv: "Festivaler", de: "Festivals", pl: "Festiwale" }, color: "#f5d76e", dot: "bg-[#f5d76e]" },
+  museum: { label: { no: "Museer", en: "Museums", sv: "Museer", de: "Museen", pl: "Muzea" }, color: "#9b59b6", dot: "bg-[#9b59b6]" },
+  grave: { label: { no: "Graver", en: "Gravesites", sv: "Gravar", de: "Gräber", pl: "Groby" }, color: "#cfd2cd", dot: "bg-[#cfd2cd]" },
+  label: { label: { no: "Plateselskaper", en: "Labels", sv: "Skivbolag", de: "Labels", pl: "Wytwórnie" }, color: "#3aaed8", dot: "bg-[#3aaed8]" },
+  studio: { label: { no: "Studioer", en: "Studios", sv: "Studior", de: "Studios", pl: "Studia" }, color: "#5cbdb9", dot: "bg-[#5cbdb9]" },
+  radio: { label: { no: "Radio", en: "Radio", sv: "Radio", de: "Radio", pl: "Radio" }, color: "#2dd4a8", dot: "bg-[#2dd4a8]" },
+  pilgrimage: { label: { no: "Pilegrimsmål", en: "Pilgrimage", sv: "Pilgrimsmål", de: "Pilgerorte", pl: "Miejsca pielgrzymek" }, color: "#d4842a", dot: "bg-[#d4842a]" },
 };
 
 const CATEGORY_ORDER: WorldPinCategory[] = [
@@ -100,7 +101,8 @@ const CATEGORY_ORDER: WorldPinCategory[] = [
 ];
 
 function WorldMapPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const pinText = (p: WorldPin) => (lang === "en" ? p.type : (WORLD_PIN_TEXT[p.type]?.[lang] ?? p.type));
   const [active, setActive] = useState<Set<WorldPinCategory>>(
     () => new Set(CATEGORY_ORDER),
   );
@@ -195,7 +197,7 @@ function WorldMapPage() {
             onClick={() => setActive(new Set(CATEGORY_ORDER))}
             className="text-xs uppercase tracking-[0.15em] px-3 py-1.5 rounded-full border border-border hover:border-gold text-muted-foreground hover:text-gold transition"
           >
-            All ({WORLD_PINS.length})
+            {tr(lang, { no: "Alle", en: "All", sv: "Alla", de: "Alle", pl: "Wszystkie" })} ({WORLD_PINS.length})
           </button>
           {CATEGORY_ORDER.map((c) => {
             const meta = CATEGORY_META[c];
@@ -211,7 +213,7 @@ function WorldMapPage() {
                   className="size-2.5 rounded-full"
                   style={{ backgroundColor: meta.color }}
                 />
-                {meta.label} <span className="opacity-60">({count})</span>
+                {meta.label[lang]} <span className="opacity-60">({count})</span>
               </button>
             );
           })}
@@ -224,7 +226,7 @@ function WorldMapPage() {
             <button
               type="button"
               onClick={() => zoomBy(1.5)}
-              aria-label="Zoom in"
+              aria-label={tr(lang, { no: "Zoom inn", en: "Zoom in", sv: "Zooma in", de: "Vergrößern", pl: "Powiększ" })}
               className="size-8 grid place-items-center hover:text-gold transition"
             >
               <ZoomIn className="size-4" />
@@ -232,7 +234,7 @@ function WorldMapPage() {
             <button
               type="button"
               onClick={() => zoomBy(1 / 1.5)}
-              aria-label="Zoom out"
+              aria-label={tr(lang, { no: "Zoom ut", en: "Zoom out", sv: "Zooma ut", de: "Verkleinern", pl: "Pomniejsz" })}
               className="size-8 grid place-items-center hover:text-gold transition"
             >
               <ZoomOut className="size-4" />
@@ -240,7 +242,7 @@ function WorldMapPage() {
             <button
               type="button"
               onClick={reset}
-              aria-label="Reset zoom"
+              aria-label={tr(lang, { no: "Tilbakestill zoom", en: "Reset zoom", sv: "Återställ zoom", de: "Zoom zurücksetzen", pl: "Resetuj powiększenie" })}
               className="size-8 grid place-items-center hover:text-gold transition"
             >
               <RotateCcw className="size-4" />
@@ -269,7 +271,7 @@ function WorldMapPage() {
             >
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Equirectangular_projection_SW.jpg/1280px-Equirectangular_projection_SW.jpg"
-                alt="World map"
+                alt={tr(lang, { no: "Verdenskart", en: "World map", sv: "Världskarta", de: "Weltkarte", pl: "Mapa świata" })}
                 className="absolute inset-0 size-full object-cover opacity-25 pointer-events-none"
                 draggable={false}
               />
@@ -287,12 +289,12 @@ function WorldMapPage() {
                     />
                     <div className="hidden group-hover:block absolute left-1/2 -translate-x-1/2 mt-2 z-10 whitespace-nowrap bg-card/95 backdrop-blur border border-border rounded-md px-3 py-1.5 text-xs shadow-lg">
                       <div className="font-display text-gold">{p.name}</div>
-                      <div className="text-muted-foreground">{p.type}</div>
+                      <div className="text-muted-foreground">{pinText(p)}</div>
                       <div
                         className="text-[10px] uppercase tracking-wider mt-0.5"
                         style={{ color: meta.color }}
                       >
-                        {meta.label}
+                        {meta.label[lang]}
                       </div>
                     </div>
                   </>
@@ -327,7 +329,14 @@ function WorldMapPage() {
             </div>
           </div>
           <p className="absolute bottom-2 right-3 text-[10px] text-muted-foreground z-10 bg-background/60 backdrop-blur px-2 py-0.5 rounded">
-            Scroll / pinch to zoom · drag to pan · {visible.length} places
+            {tr(lang, {
+              no: "Rull eller knip for å zoome · dra for å flytte",
+              en: "Scroll / pinch to zoom · drag to pan",
+              sv: "Rulla eller nyp för att zooma · dra för att flytta",
+              de: "Scrollen oder ziehen zum Zoomen · schieben zum Bewegen",
+              pl: "Przewiń lub rozsuń palce, by przybliżyć · przeciągnij, by przesunąć",
+            })}{" "}
+            · {visible.length} {tr(lang, { no: "steder", en: "places", sv: "platser", de: "Orte", pl: "miejsc" })}
           </p>
         </div>
 
@@ -346,7 +355,7 @@ function WorldMapPage() {
                     style={{ backgroundColor: meta.color }}
                   />
                   <h2 className="font-display text-2xl text-foreground">
-                    {meta.label}
+                    {meta.label[lang]}
                   </h2>
                   <span className="text-xs text-muted-foreground">
                     ({items.length})
@@ -377,7 +386,7 @@ function WorldMapPage() {
                           )}
                         </div>
                         <div className="text-sm text-muted-foreground mt-1">
-                          {p.type}
+                          {pinText(p)}
                         </div>
                         <div className="text-[11px] text-muted-foreground/70 mt-2 font-mono">
                           {p.lat.toFixed(2)}°, {p.lng.toFixed(2)}°

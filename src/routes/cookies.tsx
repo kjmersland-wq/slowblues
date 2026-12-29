@@ -6,9 +6,9 @@ export const Route = createFileRoute("/cookies")({
   component: CookiesPage,
   head: () => ({ meta: [
     { title: "Cookie Policy — SlowBlues" },
-    { name: "description", content: "Slik bruker Slow-Blues.com informasjonskapsler og lokal lagring. Vi bruker ingen markedsførings- eller sporingscookies." },
+    { name: "description", content: "How Slow-Blues.com uses cookies and local storage. We use no marketing or tracking cookies." },
     { property: "og:title", content: "Cookie Policy — SlowBlues" },
-    { property: "og:description", content: "Cookie-policy for Slow-Blues.com." },
+    { property: "og:description", content: "How Slow-Blues.com uses cookies." },
     { property: "og:url", content: "https://www.slow-blues.com/cookies" },
   ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/cookies" }] }),
 });
@@ -18,7 +18,7 @@ function CookiesPage() {
   return (
     <LegalPage
       eyebrow="Cookies"
-      title="Cookie Policy"
+      title={tr(lang, { no: "Informasjonskapsler", en: "Cookie Policy", sv: "Kakor (cookies)", de: "Cookie-Richtlinie", pl: "Polityka cookies" })}
       lead={tr(lang, {
         no: "Vi bruker informasjonskapsler kun til strengt nødvendig drift og dine egne preferanser.",
         en: "We use cookies only for strictly necessary operation and your own preferences.",

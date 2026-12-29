@@ -1,10 +1,10 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { useI18n, type Lang } from "@/i18n";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
 import { BORN_LABEL } from "@/lib/birthdaySeo";
-import { GUIDES_LABEL } from "@/lib/guidesLabel";
+import { GEAR_BRANDS_LABEL, GEAR_HISTORY_LABEL, GUIDES_LABEL, INSTRUMENT_GUIDES_LABEL } from "@/lib/guidesLabel";
 import { homePath, localizedPath } from "@/lib/locale";
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
@@ -48,7 +48,8 @@ export function SiteHeader() {
     if (target && target !== location.pathname) void navigate({ to: target as any });
   };
 
-  type Item = { to: string; label: string };
+  // `heading` starts a named part of the menu, above the item that carries it.
+  type Item = { to: string; label: string; heading?: string };
   const groups: { key: string; label: string; items: Item[] }[] = [
     { key: "artists", label: t.nav.artists, items: [
       { to: "/artists", label: t.nav.artists },
@@ -60,9 +61,10 @@ export function SiteHeader() {
       { to: "/styles", label: t.nav.styles },
       { to: "/compare", label: t.nav.compareStyles },
       { to: "/guides", label: GUIDES_LABEL[lang] },
-      { to: "/instruments", label: t.nav.instruments },
-      { to: "/learn/gear", label: t.nav.gear },
       { to: "/learn/play", label: t.nav.learnPlay },
+      { to: "/learn/instruments", label: INSTRUMENT_GUIDES_LABEL[lang], heading: t.nav.instruments },
+      { to: "/instruments", label: GEAR_HISTORY_LABEL[lang] },
+      { to: "/learn/gear", label: GEAR_BRANDS_LABEL[lang] },
     ]},
     { key: "experience", label: t.nav.experience, items: [
       { to: "/listen", label: t.nav.listen },
@@ -110,9 +112,14 @@ export function SiteHeader() {
               <div className={`absolute left-0 top-full pt-2 min-w-[200px] ${menu === g.key ? "" : "hidden"}`}>
                 <div className="bg-card border border-border rounded-md py-2 shadow-xl">
                   {g.items.map((it) => (
-                    <Link key={it.to} to={(localizedPath(it.to, lang) ?? it.to) as any} className="block px-4 py-2 text-sm hover:bg-gold/10 hover:text-gold transition">
-                      {it.label}
-                    </Link>
+                    <Fragment key={it.to}>
+                      {it.heading && (
+                        <div className="mt-2 border-t border-border px-4 pt-3 pb-1 text-[10px] uppercase tracking-[0.18em] text-gold/70">{it.heading}</div>
+                      )}
+                      <Link to={(localizedPath(it.to, lang) ?? it.to) as any} className="block px-4 py-2 text-sm hover:bg-gold/10 hover:text-gold transition">
+                        {it.label}
+                      </Link>
+                    </Fragment>
                   ))}
                 </div>
               </div>
@@ -188,9 +195,14 @@ export function SiteHeader() {
                   <div className="text-[10px] uppercase tracking-[0.18em] text-gold/70 mb-1.5">{g.label}</div>
                   <div className="flex flex-col">
                     {g.items.map((it) => (
-                      <Link key={it.to} to={(localizedPath(it.to, lang) ?? it.to) as any} onClick={() => setOpen(false)} className="py-1.5 hover:text-gold">
-                        {it.label}
-                      </Link>
+                      <Fragment key={it.to}>
+                        {it.heading && (
+                          <div className="mt-2 mb-0.5 text-[10px] uppercase tracking-[0.18em] text-gold/70">{it.heading}</div>
+                        )}
+                        <Link to={(localizedPath(it.to, lang) ?? it.to) as any} onClick={() => setOpen(false)} className="py-1.5 hover:text-gold">
+                          {it.label}
+                        </Link>
+                      </Fragment>
                     ))}
                   </div>
                 </div>

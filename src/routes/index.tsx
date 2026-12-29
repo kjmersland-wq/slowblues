@@ -3,8 +3,7 @@ import { SafeImage } from "@/components/SafeImage";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { TickerItem } from "@/lib/newsfeed.functions";
-import { fetchArtistStats, fetchVoiceArtists, type ArtistStats, type VoiceRow } from "@/lib/artists";
-import { hasPublishedQuizCycle } from "@/lib/quiz.server";
+import type { VoiceRow } from "@/lib/artists";
 import { resolveArtistImage } from "@/lib/artistImageMap";
 
 import {
@@ -17,10 +16,15 @@ import { MerchCta } from "@/components/MerchCta";
 import { ConcertReminder } from "@/components/ConcertReminder";
 import { PosterTicker } from "@/components/PosterTicker";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
+import { HomeNewToBlues } from "@/components/HomeNewToBlues";
+import { HomeBluesNow } from "@/components/HomeBluesNow";
+import { HomeLearnToPlay } from "@/components/HomeLearnToPlay";
+import { HomeSearchedArtists } from "@/components/HomeSearchedArtists";
 import { LegalChangeNotice } from "@/components/LegalChangeNotice";
 import { IMG } from "@/data/images";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { artistDetailPath, artistsListPath, localizedPath } from "@/lib/locale";
+import { loadHome, type HomeData } from "@/lib/homeLoader";
 import { homeHead } from "@/lib/homeSeo";
 import { SHOP_ENABLED } from "@/lib/shop";
 import heroJukeImg from "@/assets/hero-juke.webp";
@@ -40,7 +44,7 @@ export const Route = createFileRoute("/")({
     const stats = Route.useLoaderData();
     return <Home stats={stats} />;
   },
-  loader: async () => ({ ...(await fetchArtistStats()), voices: await fetchVoiceArtists(), hasQuiz: await hasPublishedQuizCycle() }),
+  loader: () => loadHome(),
   // The artist count is live from the database; it is omitted if the loader failed.
   head: ({ loaderData }) => {
     const { meta, links } = homeHead("en", loaderData?.artistCount);
@@ -72,6 +76,7 @@ function getHeroSlides(lang: Lang) {
         de: "«Der Blues ist die Wurzel, die anderen Musikarten sind die Früchte.»",
       }),
       attr: "— Willie Dixon",
+      attrSlug: "willie-dixon",
       body: tr(lang, {
         no: "Tre inn i Chicago. Historien, pionerene og lyden som la grunnlaget for rock, jazz og alt som kom etter.",
         en: "Step into Chicago. The history, pioneers and sound that laid the foundation for rock, jazz and everything that came after.", pl: "Wkrocz do Chicago. Historia, pionierzy i brzmienie, które stworzyły podwaliny rocka, jazzu i wszystkiego, co nadeszło później.",
@@ -118,6 +123,7 @@ function getHeroSlides(lang: Lang) {
         de: "«Gitarre spielen ist, als würde man die Wahrheit sagen.»",
       }),
       attr: "— B.B. King",
+      attrSlug: "bb-king",
       body: "",
       showButtons: false,
     },
@@ -266,14 +272,12 @@ function getVoices(lang: Lang, rows: VoiceRow[]) {
   ].filter((v) => v.name);
 }
 
-type HomeStats = ArtistStats & { voices: VoiceRow[]; hasQuiz: boolean };
-
 // Exported so $locale.index.tsx (the real /no, /sv, /de, /pl homepage
 // documents) can render the exact same page -- only the loader call site
 // and the URL differ; the language itself already comes from routing
 // (routeLangFromPath resolves /no, /sv, /de, /pl before I18nProvider ever
 // renders a child), not from a prop, so there's no forceLang to thread.
-export function Home({ stats }: { stats: HomeStats }) {
+export function Home({ stats }: { stats: HomeData }) {
   const { lang } = useI18n();
   const heroSlides = useMemo(() => getHeroSlides(lang), [lang]);
   const [slide, setSlide] = useState(0);
@@ -313,12 +317,12 @@ export function Home({ stats }: { stats: HomeStats }) {
         <button
           onClick={() => setSlide((s) => (s - 1 + heroSlides.length) % heroSlides.length)}
           className="absolute left-4 top-1/2 -translate-y-1/2 z-20 size-10 rounded-full bg-background/40 backdrop-blur border border-border hover:border-gold transition flex items-center justify-center"
-          aria-label="Previous slide"
+          aria-label={tr(lang, { no: "Forrige bilde", en: "Previous slide", sv: "Föregående bild", de: "Vorheriges Bild", pl: "Poprzedni slajd" })}
         ><ChevronLeft className="size-5" /></button>
         <button
           onClick={() => setSlide((s) => (s + 1) % heroSlides.length)}
           className="absolute right-4 top-1/2 -translate-y-1/2 z-20 size-10 rounded-full bg-background/40 backdrop-blur border border-border hover:border-gold transition flex items-center justify-center"
-          aria-label="Next slide"
+          aria-label={tr(lang, { no: "Neste bilde", en: "Next slide", sv: "Nästa bild", de: "Nächstes Bild", pl: "Następny slajd" })}
         ><ChevronRight className="size-5" /></button>
         <div className="absolute bottom-6 right-8 z-20 flex gap-2">
           {heroSlides.map((_, i) => (
@@ -326,7 +330,7 @@ export function Home({ stats }: { stats: HomeStats }) {
               key={i}
               onClick={() => setSlide(i)}
               className={`h-1.5 rounded-full transition-all ${i === slide ? "w-8 bg-gold" : "w-4 bg-foreground/30"}`}
-              aria-label={`Slide ${i + 1}`}
+              aria-label={`${tr(lang, { no: "Bilde", en: "Slide", sv: "Bild", de: "Bild", pl: "Slajd" })} ${i + 1}`}
             />
           ))}
         </div>
@@ -337,10 +341,14 @@ export function Home({ stats }: { stats: HomeStats }) {
       <HomeFilmSection />
       <Join hasQuiz={stats.hasQuiz} />
       <ThreeNames />
+      <HomeNewToBlues />
       {SHOP_ENABLED && <MerchDrop />}
       <Timeline />
       <Voices voices={stats.voices} />
+      {stats.searched && <HomeSearchedArtists artists={stats.searched[lang]} />}
+      <HomeBluesNow reviews={stats.reviews} concerts={stats.concerts?.[lang] ?? []} />
       <DeltaVsChicago />
+      <HomeLearnToPlay />
       <MerchCta />
       <SiteFooter />
       <ConcertReminder />
@@ -350,7 +358,7 @@ export function Home({ stats }: { stats: HomeStats }) {
 
 /* ───────── components ───────── */
 
-function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, body, showButtons, tribute, credit, active, load, isPrimary, lang, stats }: any) {
+function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, attrSlug, body, showButtons, tribute, credit, active, load, isPrimary, lang, stats }: any) {
   const HeadingTag: any = isPrimary ? "h1" : "h2";
   const tributeJsx = (
     <>
@@ -404,7 +412,14 @@ function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, body, showBu
         {quote && (
           <p className="mt-8 italic text-lg md:text-xl text-foreground/85 font-display">{quote}</p>
         )}
-        {attr && <p className="mt-2 text-sm text-muted-foreground">{attr}</p>}
+        {attr && (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {/* The other slides stay in the page, invisible: keep their link out of the tab order. */}
+            <Link to={artistDetailPath(lang, attrSlug) as any} tabIndex={active ? undefined : -1} className="hover:text-gold transition">
+              {attr}
+            </Link>
+          </p>
+        )}
         {body && <p className="mt-6 max-w-2xl mx-auto text-foreground/75 leading-relaxed">{body}</p>}
         {showButtons && (
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -844,6 +859,18 @@ function DeltaVsChicago() {
             de: "«Als wir in Chicago ankamen und einsteckten, wurde der Blues lauter — und die Welt begann zuzuhören.»",
           })}
         />
+      </div>
+      <div className="text-center mt-12">
+        <Link to={localizedPath("/guides/delta-blues-vs-chicago-blues", lang) as any} className="inline-flex items-center gap-2 text-gold hover:gap-3 transition-all">
+          {tr(lang, {
+            no: "Les hele sammenligningen av delta blues og Chicago blues",
+            en: "Read the full comparison of Delta blues and Chicago blues",
+            sv: "Läs hela jämförelsen av delta blues och Chicago blues",
+            de: "Den ganzen Vergleich von Delta Blues und Chicago Blues lesen",
+            pl: "Przeczytaj całe porównanie Delta blues i Chicago blues",
+          })}{" "}
+          <ArrowRight className="size-4 shrink-0" />
+        </Link>
       </div>
     </section>
   );

@@ -5,16 +5,16 @@ import { IMG } from "@/data/images";
 import { Building2, Mail, MessageSquare, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { submitContactMessage } from "@/lib/contact.functions";
-import { PUBLISHER } from "@/lib/publisher";
+import { PUBLISHER, publisherAddress } from "@/lib/publisher";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Kontakt — SlowBlues" },
-      { name: "description", content: "Send melding via vårt sikre, GDPR-kompatible kontaktskjema. Tips, korrigeringer, samarbeid — alt går via skjemaet." },
-      { property: "og:title", content: "Kontakt — SlowBlues" },
-      { property: "og:description", content: "Send melding via vårt sikre kontaktskjema." },
+      { title: "Contact — SlowBlues" },
+      { name: "description", content: "Send a message through our secure, GDPR-compliant contact form. Tips, corrections, partnerships: it all goes through the form." },
+      { property: "og:title", content: "Contact — SlowBlues" },
+      { property: "og:description", content: "Send a message through our secure contact form." },
       { property: "og:url", content: "https://www.slow-blues.com/contact" },
     ],
     links: [{ rel: "canonical", href: "https://www.slow-blues.com/contact" }],
@@ -144,10 +144,11 @@ function ContactPage() {
           className="space-y-5 text-sm"
           aria-label={tr(lang, { no: "Utgiverinformasjon", en: "Publisher information", sv: "Utgivarinformation", de: "Herausgeberinformationen", pl: "Informacje o wydawcy" })}
         >
-          <div>
-            <div className="flex items-center gap-2 text-gold mb-1"><Building2 className="size-4" aria-hidden="true" /> <span className="font-display text-base">{t.footer.publisher}</span></div>
+          <div id="impressum" className="scroll-mt-24">
+            <div className="flex items-center gap-2 text-gold mb-1"><Building2 className="size-4" aria-hidden="true" /> <h2 className="font-display text-base">{tr(lang, { no: "Utgiver / impressum", en: "Legal notice (Impressum)", sv: "Utgivare / impressum", de: "Impressum", pl: "Nota prawna (Impressum)" })}</h2></div>
             <p className="text-foreground/85">{PUBLISHER.name}</p>
-            <p className="text-muted-foreground">{tr(lang, PUBLISHER.country)}</p>
+            {publisherAddress(lang).map((line) => <p key={line} className="text-muted-foreground">{line}</p>)}
+            {PUBLISHER.vatId && <p className="text-muted-foreground">{tr(lang, { no: "MVA-nummer", en: "VAT number", sv: "Momsnummer", de: "USt-IdNr.", pl: "NIP" })}: {PUBLISHER.vatId}</p>}
             <p className="text-muted-foreground">{t.footer.editorInCharge} {PUBLISHER.editor}</p>
           </div>
           <div>

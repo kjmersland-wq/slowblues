@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /login
+Disallow: /go/
 
 Sitemap: https://www.slow-blues.com/sitemap.xml
