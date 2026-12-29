@@ -1,0 +1,3 @@
+[
+ "UPDATE artists SET img='/src/assets/artists/blind-blake.jpg', image_credit='Photo: photographer unrecorded, Paramount Records publicity photo, 1927 (public domain)' WHERE slug='blind-blake' AND img IS NULL AND image_credit IS NULL"
+]
