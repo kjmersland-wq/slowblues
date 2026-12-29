@@ -1,0 +1,4 @@
+[
+ "UPDATE artists SET img='/src/assets/artists/mamie-smith.jpg', image_credit='Photo: from the Crazy Blues sheet music, 1920 (Wikimedia Commons, public domain)' WHERE slug='mamie-smith' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/little-bob.jpg', image_credit='Photo: S. Déniel, Brest 2005 (Wikimedia Commons, CC BY-SA 2.5)' WHERE slug='little-bob' AND img IS NULL AND image_credit IS NULL"
+]
