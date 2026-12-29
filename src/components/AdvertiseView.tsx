@@ -10,7 +10,8 @@ import { SHOP_ENABLED } from "@/lib/shop";
 
 const OFFER_ICONS = [Mail, Sparkles, Tag, Mic, ShoppingBag, MapPin];
 
-export function AdvertiseView() {
+/** `artistCount` is the live count from the artists table; the number is left out when it is missing. */
+export function AdvertiseView({ artistCount }: { artistCount?: number }) {
   const { t, lang } = useI18n();
   const a = t.pages.advertise;
   const partners = activePartners();
@@ -47,7 +48,7 @@ export function AdvertiseView() {
           {a.audience.map((line, i) => (
             <li key={i} className="border border-gold/20 rounded-xl p-5 bg-card/40 text-foreground/85 leading-relaxed">
               <Globe className="size-5 text-gold mb-2" />
-              {line}
+              {line.replace("{artists}", artistCount ? `${artistCount}+ ` : "")}
             </li>
           ))}
         </ul>

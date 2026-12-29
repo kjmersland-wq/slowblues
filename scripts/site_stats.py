@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Count the real number of artists and keep hardcoded copy in sync.
+"""Count the real number of artists for public/data/stats.json.
 
-The homepage badge already counts live from D1 (src/lib/artists.ts). This
-script covers the places that are hardcoded text (currently "360+ artist
-profiles" in src/i18n/dict.ts and src/routes/support.tsx) and writes
-public/data/stats.json for anything static.
+Every count on the site itself is live from the database (fetchArtistStats in
+src/lib/artists.ts). The text check below only catches a number that someone
+hardcodes again in src/i18n/dict.ts or src/routes/support.tsx.
 
     python scripts/site_stats.py              # dry-run: show the count and the text changes
     python scripts/site_stats.py --write      # apply the text changes + write stats.json
