@@ -10,12 +10,12 @@ const [file, flag] = process.argv.slice(2);
 const db = createClient({ url: process.env.TURSO_DATABASE_URL, authToken: process.env.TURSO_AUTH_TOKEN });
 const statements = JSON.parse(readFileSync(file, "utf8"));
 
-const bad = statements.filter((s) => !/^((INSERT INTO|UPDATE) (artists|youtube_videos|quiz_questions|concerts) |ALTER TABLE concerts ADD COLUMN )/.test(s));
+const bad = statements.filter((s) => !/^((INSERT INTO|UPDATE) (artists|youtube_videos|quiz_questions|concerts) |UPDATE blues_reviews |ALTER TABLE concerts ADD COLUMN )/.test(s));
 if (bad.length) throw new Error(`Refusing: ${bad.length} statement(s) are not INSERT/UPDATE (or a new concerts column) on the expected tables`);
 
 async function counts() {
   const out = {};
-  for (const t of ["artists", "youtube_videos", "quiz_questions", "concerts"]) {
+  for (const t of ["artists", "youtube_videos", "quiz_questions", "concerts", "blues_reviews"]) {
     out[t] = Number((await db.execute(`SELECT COUNT(*) AS n FROM ${t}`)).rows[0].n);
   }
   return out;
