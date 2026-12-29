@@ -1,0 +1,4 @@
+[
+ "UPDATE artists SET img='/src/assets/artists/marco-pandolfi-mauro-ferrarese.jpg', image_credit='Photo: Stefano Galli, 2014 (Mauro Ferrarese, Marco Pandolfi)' WHERE slug='marco-pandolfi' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/marco-pandolfi-mauro-ferrarese.jpg', image_credit='Photo: Stefano Galli, 2014 (Mauro Ferrarese, Marco Pandolfi)' WHERE slug='mauro-ferrarese' AND img IS NULL AND image_credit IS NULL"
+]
