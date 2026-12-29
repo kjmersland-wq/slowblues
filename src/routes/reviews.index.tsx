@@ -24,10 +24,12 @@ export type Review = {
   title_no: string | null;
   title_sv: string | null;
   title_de: string | null;
+  title_pl?: string | null;
   verdict_en: string | null;
   verdict_no: string | null;
   verdict_sv: string | null;
   verdict_de: string | null;
+  verdict_pl?: string | null;
   score_songwriting: number | null;
   score_instrumentation: number | null;
   score_production: number | null;
@@ -36,6 +38,7 @@ export type Review = {
   has_no: number;
   has_sv: number;
   has_de: number;
+  has_pl?: number;
 };
 
 export async function loadReviews() {
@@ -90,9 +93,9 @@ export function ReviewsPage({ reviews }: { reviews: Review[] }) {
   const { t, lang } = useI18n();
 
   const pickTitle = (r: Review) =>
-    (lang === "de" && r.title_de) || (lang === "no" && r.title_no) || (lang === "sv" && r.title_sv) || r.title_en || r.album_title;
+    r[`title_${lang}`] || r.title_en || r.album_title;
   const pickVerdict = (r: Review) =>
-    (lang === "de" && r.verdict_de) || (lang === "no" && r.verdict_no) || (lang === "sv" && r.verdict_sv) || r.verdict_en || "";
+    r[`verdict_${lang}`] || r.verdict_en || "";
 
   return (
     <PageShell>

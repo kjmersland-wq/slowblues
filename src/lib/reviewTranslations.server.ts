@@ -1,7 +1,8 @@
 import translations from "@/data/reviewTranslations.json";
 
 // Review texts published from the repository. They only fill columns that are
-// empty in blues_reviews, so a text saved in the admin always wins.
+// empty in blues_reviews, so a text saved in the admin always wins. Polish has no
+// columns there, so its texts are added next to the English ones.
 const TRANSLATIONS = translations as Record<string, Record<string, string>>;
 
 export function withReviewTranslations<T extends object>(row: T): T {
@@ -10,10 +11,10 @@ export function withReviewTranslations<T extends object>(row: T): T {
   if (!texts) return row;
   const out = { ...r };
   for (const [column, text] of Object.entries(texts)) {
-    if (column in r && !r[column]) out[column] = text;
+    const field = column.slice(0, column.lastIndexOf("_"));
+    if (`${field}_en` in r && !r[column]) out[column] = text;
     // Lists select has_xx instead of the full body.
-    const has = column.replace(/^body_/, "has_");
-    if (has !== column && has in r) out[has] = 1;
+    if (field === "body" && "has_no" in r) out[column.replace("body_", "has_")] = 1;
   }
   return out as T;
 }
