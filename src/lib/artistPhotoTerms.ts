@@ -3,8 +3,8 @@
  * Magazine asked that theirs keeps its original composition, and Pete Dovgan's carry a
  * signature that a crop would cut off. Stefano Galli's shows two artists, so a crop could
  * lose one of them. Kraków Street Band and Onus Blues are group photos the bands sent
- * for use at an adjusted size, with everyone in the frame. Frank Get sent his too, and
- * Two Timer's is from their press kit. The free photos added 30.12.2026 link to the page that
+ * for use at an adjusted size, with everyone in the frame. Frank Get and Vibe Brothers
+ * Band sent theirs too, and Two Timer's is from their press kit. The free photos added 30.12.2026 link to the page that
  * states their licence. The profile shows the photo whole, and
  * `shareImage` is the whole photo padded to the 1200x630 that social networks would
  * otherwise crop to.
@@ -96,6 +96,11 @@ const TERMS: Record<string, PhotoTerms> = {
     whole: true,
     shareImage: "/images/share/two-timer-photo.jpg",
     creditUrl: "https://twotimer.pl",
+  },
+  "vibe-brothers-band": {
+    whole: true,
+    shareImage: "/images/share/vibe-brothers-band-photo.jpg",
+    creditUrl: "https://www.youtube.com/@vibebrothersband",
   },
 };
 

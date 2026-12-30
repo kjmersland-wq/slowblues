@@ -1,0 +1,3 @@
+[
+ "UPDATE artists SET img='/src/assets/artists/vibe-brothers-band.jpg', image_credit='Foto: Maciej Zakrzewski' WHERE slug='vibe-brothers-band' AND img IS NULL AND image_credit IS NULL"
+]
