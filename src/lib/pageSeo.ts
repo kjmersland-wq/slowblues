@@ -88,6 +88,46 @@ export const PAGE_SEO = {
       pl: { title: "Sprzęt bluesowy i marki: Fender, Gibson, Hohner — SlowBlues", description: "Gitary, wzmacniacze, harmonijki, bębny i mikrofony, które stoją za bluesem. Ludzie, którzy je zbudowali, i na co patrzeć, gdy chcesz mieć własne." },
     },
   },
+  "/concerts": {
+    image: IMG.crowd,
+    text: {
+      en: { title: "Concerts & Festivals — Live Blues | SlowBlues", description: "Upcoming blues concerts, tours and festivals from clubs, theatres and festival fields around the world — curated by SlowBlues." },
+      no: { title: "Blueskonserter i Norge og Europa — SlowBlues", description: "Kommende blueskonserter, bluesjammer og festivaler på klubber, puber og konserthus, med dato, sted og kart. Finn neste konsert nær deg." },
+      sv: { title: "Blueskonserter i Sverige och Europa — SlowBlues", description: "Kommande blueskonserter, bluesjam och festivaler på klubbar, pubar och konserthus, med datum, plats och karta. Hitta nästa konsert nära dig." },
+      de: { title: "Blueskonzerte in Deutschland und Europa — SlowBlues", description: "Kommende Blueskonzerte, Bluesjams und Festivals in Clubs, Kneipen und Konzerthäusern, mit Datum, Ort und Karte. Finde das nächste Konzert in deiner Nähe." },
+      pl: { title: "Koncerty bluesowe w Polsce i Europie — SlowBlues", description: "Nadchodzące koncerty bluesowe, jam session i festiwale w klubach, pubach i salach koncertowych, z datą, miejscem i mapą. Znajdź koncert blisko siebie." },
+    },
+  },
+  "/radio": {
+    image: IMG.microphone,
+    text: {
+      en: { title: "Blues Radio — Stations & Shows | SlowBlues", description: "Blues radio and shows from Norway, the Nordics and the rest of the world — live streams, weekly programmes and playlists." },
+      no: { title: "Bluesradio: stasjoner og programmer — SlowBlues", description: "Bluesradio fra Norge, Norden og resten av verden: direktestrømmer, ukentlige programmer og spillelister, med lenke rett til lytting." },
+      sv: { title: "Bluesradio: stationer och program — SlowBlues", description: "Bluesradio från Norge, Norden och resten av världen: direktströmmar, veckoprogram och spellistor, med länk direkt till lyssning." },
+      de: { title: "Blues-Radio: Sender und Sendungen — SlowBlues", description: "Blues-Radio aus Norwegen, Nordeuropa und aller Welt: Livestreams, wöchentliche Sendungen und Playlists, mit direktem Link zum Hören." },
+      pl: { title: "Radio bluesowe: stacje i audycje — SlowBlues", description: "Radio bluesowe z Norwegii, krajów nordyckich i całego świata: transmisje na żywo, cotygodniowe audycje i playlisty z linkiem do słuchania." },
+    },
+  },
+  "/quiz": {
+    image: IMG.vinyl,
+    text: {
+      en: { title: "Blues Quiz: How Well Do You Know the Blues? — SlowBlues", description: "A new blues quiz every 10 days, with multiple-choice and audio rounds, straight from the SlowBlues archive." },
+      no: { title: "Bluesquiz: hvor godt kan du bluesen? — SlowBlues", description: "Ny bluesquiz hver tiende dag, med flervalg og lydspørsmål rett fra SlowBlues-arkivet. Test deg selv." },
+      sv: { title: "Bluesquiz: hur bra kan du bluesen? — SlowBlues", description: "Nytt bluesquiz var tionde dag, med flervalsfrågor och ljudfrågor direkt från SlowBlues-arkivet. Testa dig själv." },
+      de: { title: "Blues-Quiz: Wie gut kennst du den Blues? — SlowBlues", description: "Alle zehn Tage ein neues Blues-Quiz, mit Multiple-Choice- und Hörfragen direkt aus dem SlowBlues-Archiv. Teste dich selbst." },
+      pl: { title: "Quiz bluesowy: jak dobrze znasz bluesa? — SlowBlues", description: "Co dziesięć dni nowy quiz bluesowy: pytania wielokrotnego wyboru i zagadki dźwiękowe prosto z archiwum SlowBlues. Sprawdź się." },
+    },
+  },
+  "/about": {
+    image: IMG.vinyl,
+    text: {
+      en: { title: "About SlowBlues — An Independent Blues Archive", description: "Slow-Blues.com is an editorial archive of the blues: artist profiles, reviews and history. Published and edited by Kjell Mersland." },
+      no: { title: "Om SlowBlues — et uavhengig bluesarkiv", description: "Slow-Blues.com er et redaksjonelt bluesarkiv med artistprofiler, anmeldelser og historie. Utgitt og redigert av Kjell Mersland." },
+      sv: { title: "Om SlowBlues — ett oberoende bluesarkiv", description: "Slow-Blues.com är ett redaktionellt bluesarkiv med artistprofiler, recensioner och historia. Utgivet och redigerat av Kjell Mersland." },
+      de: { title: "Über SlowBlues — ein unabhängiges Bluesarchiv", description: "Slow-Blues.com ist ein redaktionelles Bluesarchiv mit Künstlerporträts, Rezensionen und Geschichte. Herausgegeben und redigiert von Kjell Mersland." },
+      pl: { title: "O SlowBlues — niezależne archiwum bluesa", description: "Slow-Blues.com to redakcyjne archiwum bluesa: sylwetki artystów, recenzje i historia. Wydawca i redaktor: Kjell Mersland." },
+    },
+  },
 } satisfies Record<string, { image: string; text: Record<ArtistLocale, PageText> }>;
 
 export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {

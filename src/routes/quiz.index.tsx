@@ -12,31 +12,23 @@ import {
 } from "@/lib/quiz.server";
 import { getAllTimeLeaderboard, addToLeaderboard, type LeaderboardEntry } from "@/data/quizQuestions";
 import { useI18n, tr, type Lang } from "@/i18n";
-import { artistDetailPath, artistsListPath } from "@/lib/locale";
+import { artistDetailPath, artistsListPath, type ArtistLocale } from "@/lib/locale";
+import { pageHead } from "@/lib/pageSeo";
+
+type QuizData = Awaited<ReturnType<typeof getPublishedCycle>>;
+
+export const loadQuiz = () => getPublishedCycle({ data: {} });
+
+export function quizHead(locale: ArtistLocale, data: QuizData | undefined) {
+  const head = pageHead("/quiz", locale);
+  // Nothing published yet -- don't send crawlers to an empty page.
+  return data?.meta ? head : { ...head, meta: [...head.meta, { name: "robots", content: "noindex" }] };
+}
 
 export const Route = createFileRoute("/quiz/")({
-  component: QuizPage,
-  loader: async () => getPublishedCycle({ data: {} }),
-  head: ({ loaderData }) => {
-    const cycle = loaderData?.meta?.cycleNumber ?? getCycleNumber();
-    const key = loaderData?.meta?.cycleKey ?? `C-${String(cycle).padStart(3, "0")}`;
-    const published = !!loaderData?.meta;
-    const base = [
-      { title: published ? `Blues Quiz · ${key} — SlowBlues` : "Blues Quiz — SlowBlues" },
-      {
-        name: "description",
-        content: published
-          ? `A new blues quiz every 10 days. Cycle ${key} (${formatCycleRange(cycle)}) — multiple-choice and audio rounds, straight from the SlowBlues archive.`
-          : "A new blues quiz every 10 days, built from the SlowBlues archive. The next round is being lined up.",
-      },
-      { property: "og:title", content: published ? `Blues Quiz · ${key} — SlowBlues` : "Blues Quiz — SlowBlues" },
-      { property: "og:image", content: IMG.vinyl },
-      { property: "og:url", content: "https://www.slow-blues.com/quiz" },
-    ];
-    const links = [{ rel: "canonical", href: "https://www.slow-blues.com/quiz" }];
-    // Nothing published yet -- don't send crawlers to an empty page.
-    return { meta: published ? base : [...base, { name: "robots", content: "noindex" }], links };
-  },
+  component: () => <QuizPage data={Route.useLoaderData()} />,
+  loader: loadQuiz,
+  head: ({ loaderData }) => quizHead("en", loaderData),
 });
 
 type FlatQuestion = QuizQuestionSnapshot;
@@ -54,10 +46,9 @@ const COMING_SOON: Record<Lang, string> = {
   pl: "Kolejna runda już się szykuje. Zajrzyj ponownie za kilka dni.",
 };
 
-function QuizPage() {
+export function QuizPage({ data }: { data: QuizData }) {
   const { lang } = useI18n();
   const localeStr = lang === "no" ? "nb-NO" : lang === "sv" ? "sv-SE" : lang === "de" ? "de-DE" : lang === "pl" ? "pl-PL" : "en";
-  const data = Route.useLoaderData();
 
   const cycle = data?.meta?.cycleNumber ?? getCycleNumber();
   const cycleKey = data?.meta?.cycleKey ?? `C-${String(cycle).padStart(3, "0")}`;

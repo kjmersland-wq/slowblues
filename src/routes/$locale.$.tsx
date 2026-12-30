@@ -1,9 +1,9 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { isLocale } from "@/lib/locale";
 
-// Pages with one URL for all five languages. /no/concerts and the like used to
+// Pages with one URL for all five languages. /no/contact and the like used to
 // be a 404; they now go to the page itself, in the language of the address.
-const SINGLE_URL_PAGES = /^(?:about|about\/blues-organisations|accessibility|compare|concerts(?:\/[^/]+)?|contact|cookies|copyright|disclaimer|gallery|gdpr|guestbook|learn\/play(?:\/(?:guitar|harmonica))?|listen|privacy|quiz|quiz\/archive|radio|search|terms|updates|watch|worldmap)$/;
+const SINGLE_URL_PAGES = /^(?:about\/blues-organisations|accessibility|compare|concerts\/[^/]+|contact|cookies|copyright|disclaimer|gallery|gdpr|guestbook|learn\/play(?:\/(?:guitar|harmonica))?|listen|privacy|quiz\/archive|search|terms|updates|watch|worldmap)$/;
 
 export const Route = createFileRoute("/$locale/$")({
   beforeLoad: ({ params }) => {

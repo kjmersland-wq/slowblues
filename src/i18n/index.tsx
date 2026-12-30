@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { useLocation } from "@tanstack/react-router";
+import { localizedPath } from "@/lib/locale";
 import { dict, type Lang, type Dict } from "./dict";
 
 type Ctx = {
@@ -12,7 +13,7 @@ const I18nContext = createContext<Ctx | null>(null);
 
 const VALID: Lang[] = ["no", "en", "sv", "de", "pl"];
 
-// /no/concerts redirects to /concerts?lang=no (routes/$locale.$.tsx). Applied once,
+// /no/contact redirects to /contact?lang=no (routes/$locale.$.tsx). Applied once,
 // so the language menu still works while the parameter is in the address bar.
 let langParamRead = false;
 
@@ -67,7 +68,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     // homepage would silently render in Swedish instead of its own "en"
     // default. Ambiguous routes must always resolve the same way regardless
     // of navigation history, matching the initial SSR-safe state above.
-    const nextLang = routeLang ?? readStoredLang() ?? "en";
+    // The exception is a page with one address for all languages (a single
+    // concert, say): it has no language of its own, so it keeps the reader's.
+    const nextLang = routeLang ?? readStoredLang() ?? (localizedPath(location.pathname, "en") === null ? lang : "en");
     if (nextLang !== lang) {
       setLangState(nextLang);
     }

@@ -20,7 +20,7 @@ export function artistDetailPath(locale: ArtistLocale, slug: string): string {
 
 // English at the unprefixed URL (artists are Norwegian there), with the other
 // four languages under /no, /sv, /de, /pl.
-const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week", "/instruments", "/learn/gear"];
+const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week", "/instruments", "/learn/gear", "/concerts", "/radio", "/quiz", "/about"];
 
 function englishDefaultPath(locale: ArtistLocale, path: string): string {
   if (locale === "en") return path;

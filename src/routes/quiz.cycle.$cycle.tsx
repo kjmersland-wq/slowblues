@@ -14,7 +14,7 @@ import {
   type QuizDifficulty,
 } from "@/lib/quiz.server";
 import { useI18n, tr } from "@/i18n";
-import { artistDetailPath } from "@/lib/locale";
+import { artistDetailPath, localizedPath } from "@/lib/locale";
 
 export const Route = createFileRoute("/quiz/cycle/$cycle")({
   component: CyclePage,
@@ -126,7 +126,7 @@ function CyclePage() {
             </span>
           )}
           {!isCurrent && (
-            <Link to="/quiz" className="ml-auto text-xs text-muted-foreground hover:text-gold">
+            <Link to={localizedPath("/quiz", lang) as any} className="ml-auto text-xs text-muted-foreground hover:text-gold">
               {tr(lang, { no: "Spill aktuell syklus →", en: "Play current cycle →", pl: "Odtwórz bieżący cykl →", sv: "Spela aktuell period →", de: "Aktuellen Zyklus spielen →" })}
             </Link>
           )}

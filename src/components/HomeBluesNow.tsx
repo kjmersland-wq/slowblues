@@ -76,7 +76,7 @@ export function HomeBluesNow({ reviews, concerts }: { reviews: HomeReview[]; con
                 </Link>
               ))}
             </div>
-            <Link to="/concerts" className={ALL}>
+            <Link to={localizedPath("/concerts", lang) as any} className={ALL}>
               {tr(lang, { no: "Alle konserter", en: "All concerts", sv: "Alla konserter", de: "Alle Konzerte", pl: "Wszystkie koncerty" })} <ArrowRight className="size-4" />
             </Link>
           </div>
