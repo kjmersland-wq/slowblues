@@ -181,7 +181,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
           src="https://www.mmpboard.com/t.js"
           data-site="mmp_114b2d53b3df4674d57e8b7a"
           data-storage="none"
-          data-exclude="/admin,/login,/learn/play/feedback/delete"
+          data-exclude="/admin,/login,/concerts/manage,/learn/play/feedback/delete"
         />
       </head>
       <body>

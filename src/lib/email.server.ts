@@ -41,6 +41,14 @@ async function sendGmail(message: MailMessage): Promise<void> {
   });
 }
 
+/** A short text email from Slow-Blues. False when email is not set up here. */
+export async function sendPlainEmail(input: { to: string; subject: string; text: string }): Promise<boolean> {
+  const user = process.env.GMAIL_USER;
+  if (!user || !process.env.GMAIL_APP_PASSWORD) return false;
+  await sendGmail({ from: { name: "Slow-Blues", email: user }, to: { email: input.to }, subject: input.subject, text: input.text });
+  return true;
+}
+
 type ContactEmailInput = { name: string; email: string; message: string; subject: string };
 
 export async function sendContactEmail(input: ContactEmailInput): Promise<void> {
