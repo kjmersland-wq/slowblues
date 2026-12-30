@@ -98,6 +98,16 @@ export const PAGE_SEO = {
       pl: { title: "Koncerty bluesowe w Polsce i Europie — SlowBlues", description: "Nadchodzące koncerty bluesowe, jam session i festiwale w klubach, pubach i salach koncertowych, z datą, miejscem i mapą. Znajdź koncert blisko siebie." },
     },
   },
+  "/concerts/submit": {
+    image: IMG.crowd,
+    text: {
+      en: { title: "Submit a Blues Concert or Festival — SlowBlues", description: "Bands, clubs and festivals can list their blues concerts on SlowBlues for free. Fill in the date and place, confirm by email, and it goes on the site." },
+      no: { title: "Send inn blueskonsert eller festival — SlowBlues", description: "Band, klubber og festivaler kan legge ut blueskonsertene sine gratis på SlowBlues. Fyll inn dato og sted, bekreft på e-post, så er den på siden." },
+      sv: { title: "Skicka in blueskonsert eller festival — SlowBlues", description: "Band, klubbar och festivaler kan lägga ut sina blueskonserter gratis på SlowBlues. Fyll i datum och plats, bekräfta via e-post, så är den på sidan." },
+      de: { title: "Blueskonzert oder Festival eintragen — SlowBlues", description: "Bands, Clubs und Festivals können ihre Blueskonzerte kostenlos bei SlowBlues eintragen. Datum und Ort ausfüllen, per E-Mail bestätigen, fertig." },
+      pl: { title: "Zgłoś koncert lub festiwal bluesowy — SlowBlues", description: "Zespoły, kluby i festiwale mogą bezpłatnie dodać swoje koncerty bluesowe na SlowBlues. Podaj datę i miejsce, potwierdź e-mailem i gotowe." },
+    },
+  },
   "/radio": {
     image: IMG.microphone,
     text: {

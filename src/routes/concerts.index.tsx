@@ -89,7 +89,7 @@ export function ConcertsList({ concerts }: { concerts: Concerts }) {
         <h1 className="font-display text-4xl md:text-5xl mb-3 gold-gradient-text">
           {heading}
         </h1>
-        <p className="text-foreground/70 mb-10">
+        <p className="text-foreground/70 mb-5">
           {tr(lang, {
             no: "Live blues og bluesjammer på klubber, puber, konserthus og festivaler.",
             en: "Live blues and blues jams at clubs, pubs, concert halls and festivals.",
@@ -97,6 +97,11 @@ export function ConcertsList({ concerts }: { concerts: Concerts }) {
             de: "Live-Blues und Bluesjams in Clubs, Kneipen, Konzerthäusern und auf Festivals.",
             pl: "Blues na żywo i jam session w klubach, pubach, salach koncertowych i na festiwalach.",
           })}
+        </p>
+        <p className="mb-10">
+          <a href={localizedPath("/concerts/submit", lang)!} className="inline-block px-4 py-2 rounded-md border border-gold/60 text-gold text-sm hover:bg-gold/10">
+            {tr(lang, { no: "Send inn en konsert", en: "Submit a concert", sv: "Skicka in en konsert", de: "Konzert eintragen", pl: "Zgłoś koncert" })}
+          </a>
         </p>
 
         {concerts.length === 0 ? (

@@ -68,6 +68,18 @@ export function FestivalsPage() {
             {tr(lang, { no: "Prøv gitar eller munnspill fra bunnen av", en: "Try guitar or harmonica from scratch", sv: "Prova gitarr eller munspel från grunden", de: "Probier Gitarre oder Mundharmonika von Grund auf", pl: "Spróbuj gitary lub harmonijki od podstaw" })}
           </Link>
         </p>
+        <p className="text-center text-sm text-muted-foreground mb-8">
+          {tr(lang, {
+            no: "Lager du festival selv? ",
+            en: "Do you run a festival yourself? ",
+            sv: "Ordnar du själv en festival? ",
+            de: "Machst du selbst ein Festival? ",
+            pl: "Organizujesz własny festiwal? ",
+          })}
+          <a href={localizedPath("/concerts/submit", lang)!} className="text-gold hover:underline font-medium">
+            {tr(lang, { no: "Send den inn til konsertlisten", en: "Submit it to the concert list", sv: "Skicka in den till konsertlistan", de: "Trag es in die Konzertliste ein", pl: "Zgłoś go do listy koncertów" })}
+          </a>
+        </p>
         <div className="space-y-3">
           {FESTIVALS.map((f) => {
             const className = `block bg-card/60 border border-border rounded-lg p-5 transition ${f.slug ? "group hover:border-gold/60" : ""}`;

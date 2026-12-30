@@ -65,6 +65,16 @@ function GdprPage() {
             })}
           </li>
           <li>
+            <strong>{tr(lang, { no: "Innsendte konserter", en: "Submitted concerts", sv: "Inskickade konserter", de: "Eingetragene Konzerte", pl: "Zgłoszone koncerty" })}:</strong>{" "}
+            {tr(lang, {
+              no: "navnet ditt, e-postadressen din og en eventuell melding til redaktøren. Dette vises aldri på siden.",
+              en: "your name, your email address and any message to the editor. These are never shown on the site.",
+              sv: "ditt namn, din e-postadress och ett eventuellt meddelande till redaktören. Detta visas aldrig på sidan.",
+              de: "Ihr Name, Ihre E-Mail-Adresse und eine mögliche Nachricht an den Redakteur. Diese werden nie auf der Seite gezeigt.",
+              pl: "Twoje imię i nazwisko, adres e-mail oraz ewentualna wiadomość do redaktora. Nigdy nie pokazujemy ich na stronie.",
+            })}
+          </li>
+          <li>
             <strong>{tr(lang, { no: "Nyhetsbrev", en: "Newsletter", sv: "Nyhetsbrev", de: "Newsletter", pl: "Newsletter" })}:</strong>{" "}
             {tr(lang, {
               no: "e-postadressen din, og hvilke kategorier du har valgt.",
@@ -149,6 +159,13 @@ function GdprPage() {
             sv: "Kontaktmeddelanden: raderas senast 12 månader efter senaste korrespondensen.",
             de: "Kontaktnachrichten: werden spätestens 12 Monate nach der letzten Korrespondenz gelöscht.",
             pl: "Wiadomości kontaktowe: usuwane najpóźniej 12 miesięcy po ostatniej korespondencji.",
+          })}</li>
+          <li>{tr(lang, {
+            no: "Innsendte konserter: navn, e-post og melding slettes 30 dager etter arrangementet, og etter sju dager hvis innsendingen aldri blir bekreftet.",
+            en: "Submitted concerts: name, email and message are deleted 30 days after the event, and after seven days if the submission is never confirmed.",
+            sv: "Inskickade konserter: namn, e-post och meddelande raderas 30 dagar efter evenemanget, och efter sju dagar om det aldrig bekräftas.",
+            de: "Eingetragene Konzerte: Name, E-Mail und Nachricht werden 30 Tage nach der Veranstaltung gelöscht, und nach sieben Tagen, wenn der Eintrag nie bestätigt wird.",
+            pl: "Zgłoszone koncerty: imię i nazwisko, e-mail i wiadomość są usuwane 30 dni po wydarzeniu, a po siedmiu dniach, jeśli zgłoszenie nie zostanie potwierdzone.",
           })}</li>
           <li>{tr(lang, {
             no: "Nyhetsbrev: lagres til du melder deg av.",
