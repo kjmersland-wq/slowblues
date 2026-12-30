@@ -13,7 +13,7 @@ import type { GearId, MakerId, ShopCountry } from "./gearLinks";
  * approved when Gear4music has accepted you there, for example ["GB", "NO", "SE"].
  */
 export const AWIN: { publisherId: string; approved: ShopCountry[]; programmes: Partial<Record<ShopCountry, string>> } = {
-  publisherId: "",
+  publisherId: "3206046",
   approved: [],
   // The programme numbers, from Awin's own pages on 29 December 2026.
   programmes: { GB: "1117", DE: "27578", BE: "27580", ES: "27584", IT: "27590", NL: "27592", PL: "27598", DK: "27600", NO: "27602", SE: "27606" },
