@@ -1,0 +1,3 @@
+[
+"UPDATE artists SET img='/src/assets/artists/danny-gatton.jpg', image_credit='Photo: Alan Strauber' WHERE slug='danny-gatton' AND img IS NULL AND image_credit IS NULL"
+]
