@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { firstFittingTitle } from "@/lib/seoText";
 import { Calendar, ExternalLink, MapPin } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { FESTIVALS, type Festival } from "@/data/blues";
@@ -26,7 +27,9 @@ export function festivalHead(slug: string, locale: ArtistLocale) {
   const f = findFestival(slug);
   if (!f) return { meta: [{ title: "SlowBlues" }] };
   const dated = hasUpcomingDates(f);
-  const title = dated ? `${f.name}, ${festivalWhen(f, locale)}` : `${f.name}, ${f.city}`;
+  const place = f.name.includes(f.city.split(",")[0]) ? f.name : `${f.name}, ${f.city}`;
+  const info = tr(locale, { no: "dato og info", en: "Dates and Info", sv: "datum och info", de: "Termin und Infos", pl: "termin i informacje" });
+  const title = dated ? `${f.name}, ${festivalWhen(f, locale)}` : firstFittingTitle(`${place}: ${info} — SlowBlues`, `${place}: ${info}`, `${f.name}: ${info}`);
   const url = `https://www.slow-blues.com${festivalPath(slug, locale)}`;
   const crumbs = breadcrumbs(
     locale,
@@ -45,7 +48,7 @@ export function festivalHead(slug: string, locale: ArtistLocale) {
     location: { "@type": "Place", name: f.city, address: { "@type": "PostalAddress", addressLocality: f.city, addressCountry: f.country.split(" ")[1] } },
   };
   return {
-    ...localizedHead({ path: `/festivals/${slug}`, locale, title: `${title} — SlowBlues`, description: f.text[locale][0], image: f.image, type: "article" }),
+    ...localizedHead({ path: `/festivals/${slug}`, locale, title: dated ? `${title} — SlowBlues` : title, description: f.text[locale][0], image: f.image, type: "article" }),
     // Google rejects events without a start date, so festivals get markup only once dates are announced.
     scripts: [...(dated ? [festival] : []), crumbs].map((data) => ({ type: "application/ld+json", children: JSON.stringify(data) })),
   };

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { localizedPath } from "@/lib/locale";
 import { useState } from "react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { deleteCourseFeedbackByToken } from "@/lib/courseFeedback.functions";
@@ -58,7 +59,7 @@ function DeleteFeedbackPage() {
         {state === "error" && (
           <p className="text-destructive">{tr(lang, { en: "Something went wrong — please try again.", no: "Noe gikk galt — prøv igjen.", sv: "Något gick fel — försök igen.", de: "Etwas ist schiefgelaufen — bitte versuch es erneut.", pl: "Coś poszło nie tak — spróbuj ponownie." })}</p>
         )}
-        <Link to="/learn/play" className="mt-8 inline-block text-sm text-muted-foreground hover:text-gold">
+        <Link to={localizedPath("/learn/play", lang) as any} className="mt-8 inline-block text-sm text-muted-foreground hover:text-gold">
           {tr(lang, { en: "Back to Learn to Play", no: "Tilbake til Spill blues", sv: "Tillbaka till Spela blues", de: "Zurück zu Blues spielen", pl: "Powrót do Graj bluesa" })}
         </Link>
       </section>

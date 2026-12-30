@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/pageSeo";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -11,16 +12,7 @@ import { useI18n, tr, type Lang } from "@/i18n";
 
 export const Route = createFileRoute("/watch")({
   component: WatchPage,
-  head: () => ({
-    meta: [
-      { title: "Watch the Blues — SlowBlues" },
-      { name: "description", content: "Live performances, interviews and rare footage — the blues on film, curated from YouTube." },
-      { property: "og:title", content: "Watch the Blues — SlowBlues" },
-      { property: "og:image", content: IMG.microphone },
-      { property: "og:url", content: "https://www.slow-blues.com/watch" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/watch" }],
-  }),
+  head: () => pageHead("/watch", "en"),
 });
 
 type Preset = { q: string; label: string };
@@ -114,7 +106,7 @@ const ACOUSTIC: Record<Lang, string> = { no: "akustisk", en: "acoustic", sv: "ak
 const presetLabel = (label: string, lang: Lang) =>
   label.replace(/ interview$/, ` ${INTERVIEW[lang]}`).replace(/ doc$/, ` ${DOCUMENTARY[lang]}`).replace(/ acoustic$/, ` ${ACOUSTIC[lang]}`);
 
-function WatchPage() {
+export function WatchPage() {
   const { lang } = useI18n();
   const search = useServerFn(searchYouTube);
   const [query, setQuery] = useState<string>("Slow blues live performance");

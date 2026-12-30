@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/pageSeo";
 import { AudioWaveform, Drum, Guitar, Piano, Wind, type LucideIcon } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId } from "@/data/learnGuides";
-import { artistDetailPath } from "@/lib/locale";
+import { artistDetailPath, localizedPath } from "@/lib/locale";
 import { CourseFeedbackWidget } from "@/components/learn/CourseFeedbackWidget";
 
 // Two real, sourced quotes — a third (harmonica-as-voice, from Little
@@ -111,19 +112,10 @@ const EXTRA_GUIDES: LearnGuideId[] = ["instruments", "blues-band-stage-setup"];
 
 export const Route = createFileRoute("/learn/play/")({
   component: LearnPlayIndex,
-  head: () => ({
-    meta: [
-      { title: "Learn to Play Blues: Guitar, Harmonica, Bass, Drums & Piano | SlowBlues" },
-      { name: "description", content: "Free, honest beginner lessons in blues guitar, harmonica, bass, drums, piano and organ, from your first sound to a shuffle and a slow blues of your own. No theory overload." },
-      { property: "og:title", content: "Learn to Play Blues | SlowBlues" },
-      { property: "og:url", content: "https://www.slow-blues.com/learn/play" },
-      { property: "og:description", content: "Guitar, harmonica, bass, drums or keys: from zero to your first real blues, one short lesson at a time." },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/learn/play" }],
-  }),
+  head: () => pageHead("/learn/play", "en"),
 });
 
-function LearnPlayIndex() {
+export function LearnPlayIndex() {
   const { lang } = useI18n();
   return (
     <PageShell>
@@ -156,7 +148,7 @@ function LearnPlayIndex() {
         </p>
 
         <div className="grid sm:grid-cols-2 gap-6">
-          <Link to="/learn/play/guitar" className="group bg-card/60 border border-border rounded-xl p-8 text-center hover:border-gold/60 transition">
+          <Link to={localizedPath("/learn/play/guitar", lang) as any} className="group bg-card/60 border border-border rounded-xl p-8 text-center hover:border-gold/60 transition">
             <div className="mx-auto size-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-5 group-hover:bg-gold/20 transition">
               <Guitar className="size-6 text-gold" />
             </div>
@@ -171,7 +163,7 @@ function LearnPlayIndex() {
               })}
             </p>
           </Link>
-          <Link to="/learn/play/harmonica" className="group bg-card/60 border border-border rounded-xl p-8 text-center hover:border-gold/60 transition">
+          <Link to={localizedPath("/learn/play/harmonica", lang) as any} className="group bg-card/60 border border-border rounded-xl p-8 text-center hover:border-gold/60 transition">
             <div className="mx-auto size-14 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center mb-5 group-hover:bg-gold/20 transition">
               <Wind className="size-6 text-gold" />
             </div>

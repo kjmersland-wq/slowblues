@@ -20,7 +20,7 @@ export function artistDetailPath(locale: ArtistLocale, slug: string): string {
 
 // English at the unprefixed URL (artists are Norwegian there), with the other
 // four languages under /no, /sv, /de, /pl.
-const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week", "/instruments", "/learn/gear", "/concerts", "/concerts/submit", "/radio", "/quiz", "/about"];
+const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week", "/instruments", "/learn/gear", "/concerts", "/concerts/submit", "/radio", "/quiz", "/about", "/about/blues-organisations", "/learn/play", "/listen", "/watch", "/worldmap", "/gallery", "/compare"];
 
 function englishDefaultPath(locale: ArtistLocale, path: string): string {
   if (locale === "en") return path;
@@ -35,9 +35,8 @@ export function advertisePath(locale: ArtistLocale): string {
   return englishDefaultPath(locale, "/about/advertise");
 }
 
-// The guides and the brand pages under /learn. The two courses (/learn/play/guitar and /harmonica)
-// are left out: they have one URL for all five languages.
-const LEARN_PATH = /^\/learn\/(?:instruments(?:\/[^/]+)?|gear\/[^/]+|play\/(?!(?:guitar|harmonica|feedback)$)[^/]+)$/;
+// The guides, the courses and the brand pages under /learn. /learn/play/feedback is not a page of its own.
+const LEARN_PATH = /^\/learn\/(?:instruments(?:\/[^/]+)?|gear\/[^/]+|play\/(?!feedback$)[^/]+)$/;
 
 /**
  * Maps any URL of a page that exists in all five languages to the same page in

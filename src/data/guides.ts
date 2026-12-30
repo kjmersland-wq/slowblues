@@ -3,6 +3,8 @@ import { IMG } from "./images";
 
 export type GuideText = {
   title: string;
+  /** Shorter title for search results, where the heading is too long. */
+  seoTitle?: string;
   description: string;
   lead: string;
   sections: { heading: string; body: string }[];
@@ -560,6 +562,7 @@ export const GUIDES: Guide[] = [
     text: {
       en: {
         title: "B.B. King vs Albert King vs Freddie King: The Three Kings Compared",
+        seoTitle: "B.B. King vs Albert King vs Freddie King Compared",
         description: "Three Kings, no relation. How B.B., Albert and Freddie King differ in guitar, touch and sound, and which recording to begin with.",
         lead: "They shared a surname and nothing else by blood. But between them, B.B., Albert and Freddie King laid down most of what an electric blues guitarist still practises.",
         sections: [
@@ -579,6 +582,7 @@ export const GUIDES: Guide[] = [
       },
       no: {
         title: "B.B. King, Albert King og Freddie King: de tre kongene sammenlignet",
+        seoTitle: "B.B. King, Albert King og Freddie King sammenlignet",
         description: "Tre konger som ikke var i slekt. Slik skiller B.B., Albert og Freddie King seg i gitar, anslag og lyd, og her er opptakene å begynne med.",
         lead: "De delte etternavn, men ikke blod. Til sammen la B.B., Albert og Freddie King likevel grunnen for det meste en elektrisk bluesgitarist fortsatt øver på.",
         sections: [
@@ -598,6 +602,7 @@ export const GUIDES: Guide[] = [
       },
       sv: {
         title: "B.B. King, Albert King och Freddie King: de tre kungarna jämförda",
+        seoTitle: "B.B. King, Albert King och Freddie King jämförda",
         description: "Tre kungar som inte var släkt. Så skiljer sig B.B., Albert och Freddie King åt i gitarr, anslag och ljud, och här är inspelningarna att börja med.",
         lead: "De delade efternamn men inte blod. Tillsammans lade B.B., Albert och Freddie King ändå grunden för det mesta som en elektrisk bluesgitarrist fortfarande övar på.",
         sections: [
@@ -617,6 +622,7 @@ export const GUIDES: Guide[] = [
       },
       de: {
         title: "B.B. King, Albert King und Freddie King: die drei Kings im Vergleich",
+        seoTitle: "B.B. King, Albert King und Freddie King im Vergleich",
         description: "Drei Kings, nicht verwandt. Wie sich B.B., Albert und Freddie King in Gitarre, Anschlag und Klang unterscheiden und womit man anfängt.",
         lead: "Sie teilten den Nachnamen, aber kein Blut. Und doch haben B.B., Albert und Freddie King gemeinsam das meiste von dem gelegt, was elektrische Bluesgitarristen bis heute üben.",
         sections: [
@@ -636,6 +642,7 @@ export const GUIDES: Guide[] = [
       },
       pl: {
         title: "B.B. King, Albert King i Freddie King: porównanie trzech królów",
+        seoTitle: "B.B. King, Albert King i Freddie King: porównanie",
         description: "Trzech Kingów, którzy nie byli rodziną. Czym różnią się B.B., Albert i Freddie King: gitara, atak, brzmienie i nagrania na początek.",
         lead: "Łączyło ich nazwisko, nie krew. A jednak to B.B., Albert i Freddie King wspólnie stworzyli większość tego, co gitarzysta elektrycznego bluesa ćwiczy do dziś.",
         sections: [

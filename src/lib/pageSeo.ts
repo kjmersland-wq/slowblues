@@ -1,5 +1,9 @@
 import { IMG } from "@/data/images";
+import { dict } from "@/i18n/dict";
+import { BORN_LABEL } from "@/lib/birthdaySeo";
+import { COURSE_LABEL, GEAR_LABEL, GUIDES_LABEL, PLAY_LABEL } from "@/lib/guidesLabel";
 import { OG_LOCALE, SUPPORTED_LOCALES, homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { fitDescription, fitTitle } from "@/lib/seoText";
 
 const SITE = "https://www.slow-blues.com";
 
@@ -138,21 +142,158 @@ export const PAGE_SEO = {
       pl: { title: "O SlowBlues — niezależne archiwum bluesa", description: "Slow-Blues.com to redakcyjne archiwum bluesa: sylwetki artystów, recenzje i historia. Wydawca i redaktor: Kjell Mersland." },
     },
   },
+  "/learn/play": {
+    image: IMG.guitar,
+    text: {
+      en: { title: "Learn to Play Blues: Free Beginner Lessons — SlowBlues", description: "Free beginner lessons in blues guitar, harmonica, bass, drums, piano and organ. From your first sound to a shuffle and a slow blues of your own." },
+      no: { title: "Lær å spille blues: gratis leksjoner — SlowBlues", description: "Gratis leksjoner i bluesgitar, munnspill, bass, trommer, piano og orgel for nybegynnere. Fra første lyd til din egen shuffle og slow blues." },
+      sv: { title: "Lär dig spela blues: gratis lektioner — SlowBlues", description: "Gratis lektioner i bluesgitarr, munspel, bas, trummor, piano och orgel för nybörjare. Från första ljudet till din egen shuffle och slow blues." },
+      de: { title: "Blues spielen lernen: kostenlose Lektionen — SlowBlues", description: "Kostenlose Lektionen für Bluesgitarre, Harp, Bass, Schlagzeug, Klavier und Orgel. Vom ersten Ton bis zum eigenen Shuffle und Slow Blues." },
+      pl: { title: "Nauka gry bluesa: darmowe lekcje — SlowBlues", description: "Darmowe lekcje gitary bluesowej, harmonijki, basu, perkusji, pianina i organów. Od pierwszego dźwięku do własnego shuffle i slow bluesa." },
+    },
+  },
+  "/learn/play/guitar": {
+    image: IMG.guitar,
+    text: {
+      en: { title: "Learn Blues Guitar: Free Beginner Course — SlowBlues", description: "Play blues guitar from zero: chords, the 12-bar, shuffle rhythm, bending, vibrato and slide. Short, honest lessons, up to your first blues phrase." },
+      no: { title: "Lær bluesgitar: gratis kurs for nybegynnere — SlowBlues", description: "Spill bluesgitar helt fra null: grep, 12-bar, shuffle, bending, vibrato og slide. Korte, ærlige leksjoner fram til din første bluesfrase." },
+      sv: { title: "Lär dig bluesgitarr: gratis nybörjarkurs — SlowBlues", description: "Spela bluesgitarr från noll: ackord, 12-bar, shuffle, bending, vibrato och slide. Korta, ärliga lektioner fram till din första bluesfras." },
+      de: { title: "Bluesgitarre lernen: kostenloser Kurs — SlowBlues", description: "Bluesgitarre von null an: Akkorde, 12-Bar, Shuffle, Bending, Vibrato und Slide. Kurze, ehrliche Lektionen bis zu deiner ersten Bluesphrase." },
+      pl: { title: "Gitara bluesowa od zera: darmowy kurs — SlowBlues", description: "Gitara bluesowa od zera: akordy, 12-bar, shuffle, bending, vibrato i slide. Krótkie, szczere lekcje aż do twojej pierwszej bluesowej frazy." },
+    },
+  },
+  "/learn/play/harmonica": {
+    image: IMG.harmonica,
+    text: {
+      en: { title: "Learn Blues Harmonica: Free Beginner Course — SlowBlues", description: "Play blues harmonica from zero on an A harp: single notes, cross harp, riffs, bending, vibrato and tone. Short lessons, up to your first phrase." },
+      no: { title: "Lær bluesmunnspill: gratis kurs for nybegynnere — SlowBlues", description: "Spill blues på munnspill helt fra null, på en A-harpe: enkelttoner, cross harp, riff, bending, vibrato og tone. Korte leksjoner til første frase." },
+      sv: { title: "Lär dig bluesmunspel: gratis nybörjarkurs — SlowBlues", description: "Spela blues på munspel från noll, på ett A-munspel: enkeltoner, cross harp, riff, bending, vibrato och ton. Korta lektioner till din första fras." },
+      de: { title: "Blues-Harp lernen: kostenloser Kurs — SlowBlues", description: "Blues-Harp von null an, auf einer Harp in A: Einzeltöne, Cross Harp, Riffs, Bending, Vibrato und Ton. Kurze Lektionen bis zur ersten Phrase." },
+      pl: { title: "Harmonijka bluesowa od zera: darmowy kurs — SlowBlues", description: "Harmonijka bluesowa od zera, na harmonijce w A: pojedyncze dźwięki, cross harp, riffy, bending, vibrato i ton. Krótkie lekcje do pierwszej frazy." },
+    },
+  },
+  "/listen": {
+    image: IMG.vinyl,
+    text: {
+      en: { title: "Essential Blues Albums and Playlists — SlowBlues", description: "Where do you start with the blues? Playlists for every mood and six albums to know, from Robert Johnson and Muddy Waters to Stevie Ray Vaughan." },
+      no: { title: "Bluesplater du bør høre, og spillelister — SlowBlues", description: "Hvor begynner du med bluesen? Spillelister for enhver stemning og seks plater du bør kjenne, fra Robert Johnson og Muddy Waters til Stevie Ray Vaughan." },
+      sv: { title: "Bluesskivor du bör höra, och spellistor — SlowBlues", description: "Var börjar man med bluesen? Spellistor för varje stämning och sex skivor du bör känna till, från Robert Johnson och Muddy Waters till Stevie Ray Vaughan." },
+      de: { title: "Die besten Bluesalben und Playlists — SlowBlues", description: "Wo fängt man mit dem Blues an? Playlists für jede Stimmung und sechs Alben, die man kennen sollte, von Robert Johnson bis Stevie Ray Vaughan." },
+      pl: { title: "Najważniejsze płyty bluesowe i playlisty — SlowBlues", description: "Od czego zacząć słuchanie bluesa? Playlisty na każdy nastrój i sześć płyt, które warto znać: od Roberta Johnsona i Muddy'ego Watersa po Steviego Raya Vaughana." },
+    },
+  },
+  "/watch": {
+    image: IMG.microphone,
+    text: {
+      en: { title: "Blues Videos: Live Concerts and Rare Footage — SlowBlues", description: "Live performances, jam sessions, interviews and rare footage: the blues on film. Pick a mood or search for the artist you want to see." },
+      no: { title: "Bluesvideoer: konserter og sjeldne opptak — SlowBlues", description: "Konsertopptak, jammer, intervjuer og sjeldne klipp: bluesen på film. Velg en stemning, eller søk opp artisten du vil se." },
+      sv: { title: "Bluesvideor: konserter och sällsynta klipp — SlowBlues", description: "Konsertinspelningar, jam, intervjuer och sällsynta klipp: bluesen på film. Välj en stämning eller sök upp artisten du vill se." },
+      de: { title: "Blues-Videos: Konzerte und seltene Aufnahmen — SlowBlues", description: "Live-Auftritte, Jamsessions, Interviews und seltene Aufnahmen: der Blues im Film. Wähl eine Stimmung oder such den Künstler, den du sehen willst." },
+      pl: { title: "Blues na wideo: koncerty i rzadkie nagrania — SlowBlues", description: "Koncerty, jam session, wywiady i rzadkie nagrania: blues na filmie. Wybierz nastrój albo wyszukaj artystę, którego chcesz zobaczyć." },
+    },
+  },
+  "/worldmap": {
+    image: IMG.clarksdale,
+    text: {
+      en: { title: "Blues World Map: Clubs, Museums and Landmarks — SlowBlues", description: "Blues clubs, festivals, museums, gravesites and pilgrimages on one map, from Clarksdale to Tokyo, Warsaw to Cape Town. Plan your own blues trip." },
+      no: { title: "Blueskart: klubber, museer og historiske steder — SlowBlues", description: "Bluesklubber, festivaler, museer, gravsteder og pilegrimsmål på ett kart, fra Clarksdale til Tokyo og Warszawa til Cape Town. Planlegg din egen bluesreise." },
+      sv: { title: "Blueskarta: klubbar, museer och platser — SlowBlues", description: "Bluesklubbar, festivaler, museer, gravplatser och vallfartsorter på en karta, från Clarksdale till Tokyo och Warszawa till Kapstaden. Planera din bluesresa." },
+      de: { title: "Blues-Weltkarte: Clubs, Museen und Orte — SlowBlues", description: "Bluesclubs, Festivals, Museen, Grabstätten und Pilgerorte auf einer Karte, von Clarksdale bis Tokio, von Warschau bis Kapstadt. Plan deine Bluesreise." },
+      pl: { title: "Mapa bluesa: kluby, muzea i miejsca — SlowBlues", description: "Kluby bluesowe, festiwale, muzea, groby i miejsca pielgrzymek na jednej mapie: od Clarksdale po Tokio, od Warszawy po Kapsztad. Zaplanuj bluesową podróż." },
+    },
+  },
+  "/gallery": {
+    image: IMG.jukeJoint,
+    text: {
+      en: { title: "Historic Blues Photos: Juke Joints and Legends — SlowBlues", description: "Juke joints, crossroads and legends: historic blues photographs from the Library of Congress and Wikimedia Commons, with captions and full credits." },
+      no: { title: "Historiske bluesbilder: juke joints og legender — SlowBlues", description: "Juke joints, veikryss og legender: historiske bluesbilder fra Library of Congress og Wikimedia Commons, med bildetekster og full kreditering." },
+      sv: { title: "Historiska bluesbilder: juke joints och legender — SlowBlues", description: "Juke joints, vägkorsningar och legender: historiska bluesbilder från Library of Congress och Wikimedia Commons, med bildtexter och källor." },
+      de: { title: "Historische Bluesfotos: Juke Joints und Legenden — SlowBlues", description: "Juke Joints, Kreuzungen und Legenden: historische Bluesfotos aus der Library of Congress und von Wikimedia Commons, mit Bildtexten und Quellen." },
+      pl: { title: "Historyczne zdjęcia bluesowe: legendy i miejsca — SlowBlues", description: "Juke jointy, rozstaje i legendy: historyczne zdjęcia bluesowe z Library of Congress i Wikimedia Commons, z podpisami i źródłami." },
+    },
+  },
+  "/compare": {
+    image: IMG.amp,
+    text: {
+      en: { title: "Compare Blues Styles: Delta, Chicago, Texas — SlowBlues", description: "Put two blues styles side by side: instruments, tempo, origin and feel. Hear how Delta differs from Chicago, and Texas from British blues." },
+      no: { title: "Sammenlign bluesstiler: Delta, Chicago, Texas — SlowBlues", description: "Sett to bluesstiler side om side: instrumenter, tempo, opphav og uttrykk. Hør hva som skiller Delta fra Chicago, og Texas fra britisk blues." },
+      sv: { title: "Jämför bluesstilar: Delta, Chicago, Texas — SlowBlues", description: "Ställ två bluesstilar sida vid sida: instrument, tempo, ursprung och uttryck. Hör vad som skiljer Delta från Chicago, och Texas från brittisk blues." },
+      de: { title: "Blues-Stile vergleichen: Delta, Chicago, Texas — SlowBlues", description: "Zwei Blues-Stile nebeneinander: Instrumente, Tempo, Herkunft und Gefühl. Hör, was Delta von Chicago trennt und Texas vom British Blues." },
+      pl: { title: "Porównaj style bluesa: Delta, Chicago, Teksas — SlowBlues", description: "Zestaw dwa style bluesa obok siebie: instrumenty, tempo, pochodzenie i nastrój. Usłysz, czym Delta różni się od Chicago, a Teksas od brytyjskiego bluesa." },
+    },
+  },
+  "/about/blues-organisations": {
+    image: IMG.crowd,
+    text: {
+      en: { title: "Blues Organisations: The Clubs and Unions — SlowBlues", description: "The people who keep the blues running: Norsk Bluesunion, the Swedish Blues Association, BluesDanmark, the European Blues Union and The Blues Foundation." },
+      no: { title: "Bluesorganisasjoner: klubbene og unionene — SlowBlues", description: "Folkene som holder bluesen i gang: Norsk Bluesunion, svenske og danske bluesforbund, European Blues Union og The Blues Foundation, og hva de gjør." },
+      sv: { title: "Bluesorganisationer: klubbarna och förbunden — SlowBlues", description: "Folket som håller bluesen vid liv: de svenska, norska och danska bluesförbunden, European Blues Union och The Blues Foundation, och vad de gör." },
+      de: { title: "Blues-Organisationen: Clubs und Verbände — SlowBlues", description: "Die Menschen, die den Blues am Laufen halten: die Verbände in Norwegen, Schweden und Dänemark, die European Blues Union und die Blues Foundation." },
+      pl: { title: "Organizacje bluesowe: kluby i stowarzyszenia — SlowBlues", description: "Ludzie, dzięki którym blues żyje: związki z Norwegii, Szwecji i Danii, European Blues Union i The Blues Foundation. Kim są i co robią." },
+    },
+  },
 } satisfies Record<string, { image: string; text: Record<ArtistLocale, PageText> }>;
 
-export function pageHead(path: keyof typeof PAGE_SEO, locale: ArtistLocale) {
+type PagePath = keyof typeof PAGE_SEO;
+
+/** Short name of a page, as in the menus. */
+export function pageName(path: PagePath, locale: ArtistLocale): string {
+  const { nav, footer } = dict[locale];
+  const names: Record<PagePath, string> = {
+    "/history": nav.history,
+    "/styles": nav.styles,
+    "/festivals": nav.festivals,
+    "/reviews": nav.reviews,
+    "/guides": GUIDES_LABEL[locale],
+    "/born-this-week": BORN_LABEL[locale],
+    "/instruments": nav.instruments,
+    "/learn/gear": GEAR_LABEL[locale],
+    "/concerts": nav.concerts,
+    "/concerts/submit": { no: "Send inn en konsert", en: "Submit a concert", sv: "Skicka in en konsert", de: "Konzert eintragen", pl: "Zgłoś koncert" }[locale],
+    "/radio": nav.radio,
+    "/quiz": nav.quiz,
+    "/about": footer.aboutLink,
+    "/learn/play": PLAY_LABEL[locale],
+    "/learn/play/guitar": COURSE_LABEL[locale].guitar,
+    "/learn/play/harmonica": COURSE_LABEL[locale].harmonica,
+    "/listen": nav.listen,
+    "/watch": { no: "Bluesvideoer", en: "Blues videos", sv: "Bluesvideor", de: "Blues-Videos", pl: "Blues na wideo" }[locale],
+    "/worldmap": nav.worldmap,
+    "/gallery": nav.gallery,
+    "/compare": nav.compareStyles,
+    "/about/blues-organisations": nav.bluesOrganisations,
+  };
+  return names[path];
+}
+
+const PARENT: Partial<Record<PagePath, PagePath>> = {
+  "/concerts/submit": "/concerts",
+  "/learn/play/guitar": "/learn/play",
+  "/learn/play/harmonica": "/learn/play",
+  "/about/blues-organisations": "/about",
+};
+
+/** Title, description, canonical, hreflang and breadcrumbs. A page that sets its own `scripts` replaces the breadcrumbs. */
+export function pageHead(path: PagePath, locale: ArtistLocale) {
   const { image, text } = PAGE_SEO[path];
-  return localizedHead({ path, locale, image, ...text[locale] });
+  const parent = PARENT[path];
+  const trail = [...(parent ? [parent] : []), path].map((p) => ({ name: pageName(p, locale), path: localizedPath(p, locale)! }));
+  return {
+    ...localizedHead({ path, locale, image, ...text[locale] }),
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(breadcrumbs(locale, ...trail)) }],
+  };
 }
 
 /** Title, description, canonical and hreflang. */
-export function localizedHead({ path, locale, title, description, image, type = "website" }: PageText & {
+export function localizedHead({ path, locale, title: fullTitle, description: fullDescription, image, type = "website" }: PageText & {
   path: string;
   locale: ArtistLocale;
   image: string;
   type?: "website" | "article";
 }) {
   const url = `${SITE}${localizedPath(path, locale)}`;
+  const title = fitTitle(fullTitle);
+  const description = fitDescription(fullDescription);
   return {
     meta: [
       { title },

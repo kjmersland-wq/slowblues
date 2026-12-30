@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { localizedPath } from "@/lib/locale";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { STYLES } from "@/data/blues";
@@ -55,7 +56,7 @@ export function StylesPage() {
             de: "Willst du es selbst spielen? ",
             pl: "Chcesz zagrać to sam? ",
           })}
-          <Link to="/learn/play" className="text-gold hover:underline underline-offset-4">
+          <Link to={localizedPath("/learn/play", lang) as any} className="text-gold hover:underline underline-offset-4">
             {tr(lang, { no: "Start her.", en: "Start here.", sv: "Börja här.", de: "Hier anfangen.", pl: "Zacznij tutaj." })}
           </Link>
         </p>

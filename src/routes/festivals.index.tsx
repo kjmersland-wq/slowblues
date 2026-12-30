@@ -15,9 +15,11 @@ export const Route = createFileRoute("/festivals/")({
 
 export function festivalsHead(locale: ArtistLocale) {
   const url = `https://www.slow-blues.com${localizedPath("/festivals", locale)}`;
+  const base = pageHead("/festivals", locale);
   return {
-    ...pageHead("/festivals", locale),
+    ...base,
     scripts: [
+      ...base.scripts,
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -64,7 +66,7 @@ export function FestivalsPage() {
             de: "Willst du den Sound lieber selbst machen, statt ihn nur auf einem Festival zu hören? ",
             pl: "Wolisz sam/a tworzyć to brzmienie zamiast tylko słuchać go na festiwalu? ",
           })}
-          <Link to="/learn/play" className="text-gold hover:underline font-medium">
+          <Link to={localizedPath("/learn/play", lang) as any} className="text-gold hover:underline font-medium">
             {tr(lang, { no: "Prøv gitar eller munnspill fra bunnen av", en: "Try guitar or harmonica from scratch", sv: "Prova gitarr eller munspel från grunden", de: "Probier Gitarre oder Mundharmonika von Grund auf", pl: "Spróbuj gitary lub harmonijki od podstaw" })}
           </Link>
         </p>

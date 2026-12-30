@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { dict } from "@/i18n/dict";
+import { localizedPath, type ArtistLocale } from "@/lib/locale";
+import { PAGE_SEO, pageHead } from "@/lib/pageSeo";
 import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { ExternalLink, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
@@ -6,10 +9,6 @@ import { useI18n, tr, type Lang } from "@/i18n";
 import { WORLD_PINS, type WorldPin, type WorldPinCategory } from "@/data/blues";
 import { WORLD_PIN_TEXT } from "@/data/worldPinText";
 import { IMG } from "@/data/images";
-
-const WORLDMAP_URL = "https://www.slow-blues.com/worldmap";
-const WORLDMAP_DESCRIPTION =
-  "Clubs, festivals, gravesites, museums, radio stations and pilgrimages on the global blues map — from Clarksdale to Tokyo, Warsaw to Cape Town.";
 
 // Maps a WorldPin's category to the closest valid schema.org type for the
 // ItemList below. Kept intentionally coarse -- these are map markers, not
@@ -28,48 +27,41 @@ const PIN_SCHEMA_TYPE: Record<WorldPinCategory, string> = {
   pilgrimage: "TouristAttraction",
 };
 
+/** Description of a pin in the reader's language; the data itself is in English. */
+const pinTypeText = (p: WorldPin, lang: ArtistLocale) => (lang === "en" ? p.type : (WORLD_PIN_TEXT[p.type]?.[lang] ?? p.type));
+
+export function worldmapHead(locale: ArtistLocale) {
+  const base = pageHead("/worldmap", locale);
+  const url = `https://www.slow-blues.com${localizedPath("/worldmap", locale)}`;
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#list`,
+    name: dict[locale].nav.worldmap,
+    description: PAGE_SEO["/worldmap"].text[locale].description,
+    url,
+    numberOfItems: WORLD_PINS.length,
+    itemListElement: WORLD_PINS.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": PIN_SCHEMA_TYPE[p.category],
+        name: p.name,
+        ...(p.url ? { url: p.url } : {}),
+        description: pinTypeText(p, locale),
+        geo: { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lng },
+        ...(p.city || p.country
+          ? { address: { "@type": "PostalAddress", ...(p.city ? { addressLocality: p.city } : {}), ...(p.country ? { addressCountry: p.country } : {}) } }
+          : {}),
+      },
+    })),
+  };
+  return { ...base, scripts: [...base.scripts, { type: "application/ld+json", children: JSON.stringify(list) }] };
+}
+
 export const Route = createFileRoute("/worldmap")({
   component: WorldMapPage,
-  head: () => ({
-    meta: [
-      { title: "Blues World Map — SlowBlues" },
-      { name: "description", content: WORLDMAP_DESCRIPTION },
-      { property: "og:title", content: "Blues World Map — SlowBlues" },
-      { property: "og:description", content: WORLDMAP_DESCRIPTION },
-      { property: "og:url", content: WORLDMAP_URL },
-      { property: "og:type", content: "website" },
-      { property: "og:image", content: IMG.clarksdale },
-    ],
-    links: [{ rel: "canonical", href: WORLDMAP_URL }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          "@id": `${WORLDMAP_URL}#list`,
-          name: "Blues World Map",
-          description: WORLDMAP_DESCRIPTION,
-          url: WORLDMAP_URL,
-          numberOfItems: WORLD_PINS.length,
-          itemListElement: WORLD_PINS.map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": PIN_SCHEMA_TYPE[p.category],
-              name: p.name,
-              ...(p.url ? { url: p.url } : {}),
-              ...(p.description ? { description: p.description } : {}),
-              geo: { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lng },
-              ...(p.city || p.country
-                ? { address: { "@type": "PostalAddress", ...(p.city ? { addressLocality: p.city } : {}), ...(p.country ? { addressCountry: p.country } : {}) } }
-                : {}),
-            },
-          })),
-        }),
-      },
-    ],
-  }),
+  head: () => worldmapHead("en"),
 });
 
 type CategoryMeta = {
@@ -102,9 +94,9 @@ const CATEGORY_ORDER: WorldPinCategory[] = [
   "pilgrimage",
 ];
 
-function WorldMapPage() {
+export function WorldMapPage() {
   const { t, lang } = useI18n();
-  const pinText = (p: WorldPin) => (lang === "en" ? p.type : (WORLD_PIN_TEXT[p.type]?.[lang] ?? p.type));
+  const pinText = (p: WorldPin) => pinTypeText(p, lang);
   const [active, setActive] = useState<Set<WorldPinCategory>>(
     () => new Set(CATEGORY_ORDER),
   );

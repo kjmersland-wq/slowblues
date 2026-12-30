@@ -10,8 +10,8 @@ export const Route = createFileRoute("/guestbook")({
   // null = the database was unreachable; the page then shows its own error text.
   loader: async () => ({ entries: await fetchGuestbookEntries().catch(() => null) }),
   head: () => ({ meta: [
-    { title: "Guestbook — SlowBlues" },
-    { name: "description", content: "Tell us your blues story — who turned you on, and why it stuck." },
+    { title: "Blues Guestbook: Tell Us Your Blues Story — SlowBlues" },
+    { name: "description", content: "Tell us your blues story: who turned you on, and why it stuck. Read greetings from blues fans, musicians and photographers, and leave your own." },
     { property: "og:title", content: "Guestbook — SlowBlues" },
     { property: "og:url", content: "https://www.slow-blues.com/guestbook" },
   ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/guestbook" }] }),

@@ -296,6 +296,28 @@
 }
 @media (prefers-reduced-motion: reduce) { .poster-hang { animation: none; } }
 
+/* Rows in the concert list (components/ConcertListings.tsx). Short names, because the page repeats them
+   for several hundred concerts and Google only reads the first 2 MB. */
+@layer components {
+  .cr-row { @apply grid grid-cols-[3.5rem_1fr] md:grid-cols-[4.5rem_1fr_auto] gap-x-4 md:gap-x-6 gap-y-3 items-center py-4 border-b border-border/60; }
+  .cr-date { @apply text-center rounded-md py-2 border border-border bg-card/60; }
+  .cr-today { @apply border-gold bg-gold/10; }
+  .cr-weekday { @apply block text-[11px] uppercase text-foreground/60; }
+  .cr-day { @apply block font-display text-2xl leading-none my-0.5; }
+  .cr-month { @apply block text-[11px] uppercase text-gold; }
+  .cr-photo-link { @apply hidden sm:block shrink-0 order-last ml-auto; }
+  .cr-photo { @apply size-14 rounded-full object-cover object-top border border-gold/40; }
+  .cr-name { @apply font-display text-xl leading-snug; }
+  .cr-facts { @apply mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground/70; }
+  .cr-fact { @apply inline-flex items-start gap-1.5; }
+  .cr-icon { @apply size-3.5 mt-0.5 text-gold shrink-0; }
+  .cr-link { @apply text-gold underline underline-offset-4 decoration-gold/50 hover:decoration-gold; }
+  .cr-action { @apply col-start-2 md:col-start-3 md:justify-self-end; }
+  .cr-button { @apply inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition; }
+  .cr-buy { @apply bg-gold text-background hover:opacity-90; }
+  .cr-more { @apply border border-gold/40 text-gold hover:border-gold; }
+}
+
 /* Front-page reminder: a poster that swings in from the side of the page, or up
    from the bottom edge on a phone (components/ConcertReminder.tsx). It hangs on
    two chains from .gig-hanger; both are measured from the right edge of the page. */

@@ -88,7 +88,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
               <li key={g.slug}><Link to={guidePath(g.slug, lang) as any} className="text-gold hover:underline">{g.text[lang].title}</Link></li>
             ))}
             <li><Link to={localizedPath("/styles", lang) as any} className="text-gold hover:underline">{tr(lang, { no: "Alle bluesstilene", en: "All the blues styles", sv: "Alla bluesstilar", de: "Alle Blues-Stile", pl: "Wszystkie style bluesa" })}</Link></li>
-            <li><Link to="/learn/play" className="text-gold hover:underline">{tr(lang, { no: "Lær å spille selv", en: "Learn to play it yourself", sv: "Lär dig spela själv", de: "Selbst spielen lernen", pl: "Naucz się grać" })}</Link></li>
+            <li><Link to={localizedPath("/learn/play", lang) as any} className="text-gold hover:underline">{tr(lang, { no: "Lær å spille selv", en: "Learn to play it yourself", sv: "Lär dig spela själv", de: "Selbst spielen lernen", pl: "Naucz się grać" })}</Link></li>
           </ul>
         </nav>
 

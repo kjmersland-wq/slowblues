@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/pageSeo";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
@@ -6,13 +7,7 @@ import { ExternalLink, Youtube } from "lucide-react";
 
 export const Route = createFileRoute("/listen")({
   component: ListenPage,
-  head: () => ({ meta: [
-    { title: "Listen — Essential Blues Recordings | SlowBlues" },
-    { name: "description", content: "Playlists for every mood — classic cuts and new favourites, curated by SlowBlues." },
-    { property: "og:title", content: "Listen — Essential Blues Recordings | SlowBlues" },
-    { property: "og:image", content: IMG.vinyl },
-    { property: "og:url", content: "https://www.slow-blues.com/listen" },
-  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/listen" }] }),
+  head: () => pageHead("/listen", "en"),
 });
 
 const PLAYLISTS = [
@@ -40,7 +35,7 @@ function albumYoutubeUrl(artist: string, album: string): string {
   return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${artist} ${title} full album`)}`;
 }
 
-function ListenPage() {
+export function ListenPage() {
   const { t, lang } = useI18n();
   return (
     <PageShell>

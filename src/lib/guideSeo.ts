@@ -24,10 +24,10 @@ export function guidesHead(locale: ArtistLocale) {
 export function guideHead(slug: string, locale: ArtistLocale) {
   const guide = findGuide(slug);
   if (!guide) return { meta: [{ title: "SlowBlues" }] };
-  const { title, description } = guide.text[locale];
+  const { title, seoTitle, description } = guide.text[locale];
   const url = `${SITE}${guidePath(slug, locale)}`;
   return {
-    ...localizedHead({ path: `/guides/${slug}`, locale, title: `${title} — SlowBlues`, description, image: guide.image, type: "article" }),
+    ...localizedHead({ path: `/guides/${slug}`, locale, title: `${seoTitle ?? title} — SlowBlues`, description, image: guide.image, type: "article" }),
     scripts: [
       {
         type: "application/ld+json",

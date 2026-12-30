@@ -136,8 +136,8 @@ export function LearnGuidePage({ guide: loaded }: { guide: LoadedLearnGuide }) {
           <nav aria-labelledby="more-guides">
             <h2 id="more-guides" className="font-display text-2xl mb-3">{ui.readOn}</h2>
             <ul className="space-y-1.5 text-sm">
-              <li><Link to="/learn/play/guitar" className="text-gold hover:underline">{COURSE_LABEL[locale].guitar}</Link></li>
-              <li><Link to="/learn/play/harmonica" className="text-gold hover:underline">{COURSE_LABEL[locale].harmonica}</Link></li>
+              <li><Link to={localizedPath("/learn/play/guitar", locale) as any} className="text-gold hover:underline">{COURSE_LABEL[locale].guitar}</Link></li>
+              <li><Link to={localizedPath("/learn/play/harmonica", locale) as any} className="text-gold hover:underline">{COURSE_LABEL[locale].harmonica}</Link></li>
               {LEARN_GUIDE_IDS.filter((g) => g !== id).map((g) => (
                 <li key={g}><Link to={learnGuidePath(g, locale) as any} className="text-gold hover:underline">{learnGuideText(g, locale).title}</Link></li>
               ))}

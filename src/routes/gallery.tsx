@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/pageSeo";
 import { SafeImage } from "@/components/SafeImage";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
@@ -10,17 +11,7 @@ import { Lightbox, useLightbox, type LightboxPhoto } from "@/components/Lightbox
 
 export const Route = createFileRoute("/gallery")({
   component: GalleryPage,
-  head: () => ({
-    meta: [
-      { title: "Gallery — SlowBlues" },
-      { name: "description", content: "Historic blues photography from the Library of Congress, Wikimedia Commons and contemporary stage and gear shots — fully credited." },
-      { property: "og:title", content: "Gallery — SlowBlues" },
-      { property: "og:description", content: "Historic blues photography from the Library of Congress, Wikimedia Commons and contemporary stage and gear shots — fully credited." },
-      { property: "og:url", content: "https://www.slow-blues.com/gallery" },
-      { property: "og:image", content: IMG.jukeJoint },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/gallery" }],
-  }),
+  head: () => pageHead("/gallery", "en"),
 });
 
 const EXTRA_PHOTOS = [
@@ -36,7 +27,7 @@ const EXTRA_PHOTOS = [
   { src: IMG.maRainey, caption: { no: "Ma Rainey, rundt 1923. «Bluesens mor»", en: "Ma Rainey, c. 1923 — \"Mother of the Blues\"", sv: "Ma Rainey, omkring 1923. ”Bluesens moder”", de: "Ma Rainey, um 1923. „Mutter des Blues“", pl: "Ma Rainey, ok. 1923. „Matka bluesa”" }, source: "Wikimedia Commons · Public Domain" },
 ];
 
-function GalleryPage() {
+export function GalleryPage() {
   const { t, lang } = useI18n();
   const lb = useLightbox();
 
