@@ -3,7 +3,9 @@
  * Magazine asked that theirs keeps its original composition, and Pete Dovgan's carry a
  * signature that a crop would cut off. Stefano Galli's shows two artists, so a crop could
  * lose one of them. Kraków Street Band and Onus Blues are group photos the bands sent
- * for use at an adjusted size, with everyone in the frame. Frank Get sent his too. The profile shows the photo whole, and
+ * for use at an adjusted size, with everyone in the frame. Frank Get sent his too, and
+ * Two Timer's is from their press kit. The free photos added 30.12.2026 link to the page that
+ * states their licence. The profile shows the photo whole, and
  * `shareImage` is the whole photo padded to the 1200x630 that social networks would
  * otherwise crop to.
  */
@@ -59,6 +61,41 @@ const TERMS: Record<string, PhotoTerms> = {
     whole: true,
     shareImage: "/images/share/onus-blues-photo.jpg",
     creditUrl: "https://www.facebook.com/onusbluesband/",
+  },
+  "fiona-boyes": {
+    whole: true,
+    shareImage: "/images/share/fiona-boyes-photo.jpg",
+    creditUrl: "https://www.flickr.com/photos/bobistraveling/14113683905/",
+  },
+  "gloria-and-the-doctors": {
+    whole: true,
+    shareImage: "/images/share/gloria-and-the-doctors-photo.jpg",
+    creditUrl: "https://www.flickr.com/photos/biopresto68/28571255735/",
+  },
+  "buddy-moss": {
+    whole: true,
+    shareImage: "/images/share/buddy-moss-photo.jpg",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:BuddyMossGreeneCountyConvictCampCropped.jpg",
+  },
+  "kaleo": {
+    whole: true,
+    shareImage: "/images/share/kaleo-photo.jpg",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:20180603_N%C3%BCrnberg_Rock_im_Park_Kaleo_0118.jpg",
+  },
+  "bukka-white": {
+    whole: true,
+    shareImage: "/images/share/bukka-white-photo.jpg",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:Booker_White_1968_by_JT.jpg",
+  },
+  "siena-root": {
+    whole: true,
+    shareImage: "/images/share/siena-root-photo.jpg",
+    creditUrl: "https://commons.wikimedia.org/wiki/File:2022_Burg_Herzberg_Festival_-_Siena_Root_-_Tag_II_-_Mr._Rossi_-_IMG_9950_-_2.jpg",
+  },
+  "two-timer": {
+    whole: true,
+    shareImage: "/images/share/two-timer-photo.jpg",
+    creditUrl: "https://twotimer.pl",
   },
 };
 

@@ -1,0 +1,9 @@
+[
+ "UPDATE artists SET img='/src/assets/artists/fiona-boyes.jpg', image_credit='Photo: bobistraveling, 2014 (Flickr, CC BY 2.0)' WHERE slug='fiona-boyes' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/gloria-and-the-doctors.jpg', image_credit='Photo: Argia Sbolenfi, 2016 (Flickr, CC BY 2.0)' WHERE slug='gloria-and-the-doctors' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/buddy-moss.jpg', image_credit='Photo: Jack Delano, 1941 (Library of Congress, public domain)' WHERE slug='buddy-moss' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/kaleo.jpg', image_credit='Photo: Markus Felix, 2018 (Wikimedia Commons, CC BY-SA 4.0)' WHERE slug='kaleo' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/bukka-white.jpg', image_credit='Photo: Jeff Titon, 1968 (Wikimedia Commons, CC BY-SA 4.0)' WHERE slug='bukka-white' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/siena-root.jpg', image_credit='Photo: Mr. Rossi, 2022 (Wikimedia Commons, CC BY-SA 4.0)' WHERE slug='siena-root' AND img IS NULL AND image_credit IS NULL",
+ "UPDATE artists SET img='/src/assets/artists/two-timer.jpg', image_credit='Foto: Two Timer' WHERE slug='two-timer' AND img IS NULL AND image_credit IS NULL"
+]
