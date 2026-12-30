@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/pageSeo";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { STYLES } from "@/data/blues";
@@ -12,15 +13,10 @@ import { Music, ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/compare")({
   component: ComparePage,
-  head: () => ({ meta: [
-    { title: "Compare Blues Styles — SlowBlues" },
-    { name: "description", content: "Place two blues styles side by side and see the differences." },
-    { property: "og:title", content: "Compare Blues Styles — SlowBlues" },
-    { property: "og:url", content: "https://www.slow-blues.com/compare" },
-  ], links: [{ rel: "canonical", href: "https://www.slow-blues.com/compare" }] }),
+  head: () => pageHead("/compare", "en"),
 });
 
-function ComparePage() {
+export function ComparePage() {
   const { t, lang } = useI18n();
   const [a, setA] = useState(STYLES[0].slug);
   const [b, setB] = useState(STYLES[1].slug);

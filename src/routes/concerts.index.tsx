@@ -8,53 +8,36 @@ import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { concertPath } from "@/lib/concerts";
 import { localizedPath, type ArtistLocale } from "@/lib/locale";
 import { PAGE_SEO, pageHead } from "@/lib/pageSeo";
-import { listUpcomingConcerts } from "@/lib/concerts.functions";
+import { listConcertsForPage } from "@/lib/concerts.functions";
 
-type Concerts = Awaited<ReturnType<typeof listUpcomingConcerts>>["concerts"];
+type Concerts = Awaited<ReturnType<typeof listConcertsForPage>>["concerts"];
+
+// Each concert has its own Event data on its own page. The list only points to the next ones,
+// so that the page stays well under the 2 MB that Google reads.
+const LISTED_IN_HEAD = 100;
 
 export function concertsHead(locale: ArtistLocale, concerts: Concerts) {
-  return {
-    ...pageHead("/concerts", locale),
-    scripts: concerts.length === 0 ? [] : [{
-      type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        name: PAGE_SEO["/concerts"].text[locale].title,
-        url: `https://www.slow-blues.com${localizedPath("/concerts", locale)}`,
-        numberOfItems: concerts.length,
-        itemListElement: concerts.map((c, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          item: {
-            "@type": "Event",
-            name: c.title,
-            url: `https://www.slow-blues.com${concertPath(c, locale)}`,
-            ...(c.event_date ? { startDate: c.start_time ? `${c.event_date}T${c.start_time}` : c.event_date } : {}),
-            ...(c.end_date ? { endDate: c.end_date } : {}),
-            ...(c.venue || c.city
-              ? {
-                  location: {
-                    "@type": "Place",
-                    name: c.venue ?? c.city ?? "",
-                    ...(c.city || c.country
-                      ? { address: [c.city, c.country].filter(Boolean).join(", ") }
-                      : {}),
-                  },
-                }
-              : {}),
-            ...(c.artist_name
-              ? { performer: { "@type": "MusicGroup", name: c.artist_name } }
-              : {}),
-          },
-        })),
-      }),
-    }],
+  const base = pageHead("/concerts", locale);
+  const next = concerts.slice(0, LISTED_IN_HEAD);
+  if (next.length === 0) return base;
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: PAGE_SEO["/concerts"].text[locale].title,
+    url: `https://www.slow-blues.com${localizedPath("/concerts", locale)}`,
+    numberOfItems: next.length,
+    itemListElement: next.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.title,
+      url: `https://www.slow-blues.com${concertPath(c, locale)}`,
+    })),
   };
+  return { ...base, scripts: [...base.scripts, { type: "application/ld+json", children: JSON.stringify(list) }] };
 }
 
 export const Route = createFileRoute("/concerts/")({
-  loader: () => listUpcomingConcerts(),
+  loader: () => listConcertsForPage(),
   head: ({ loaderData }) => concertsHead("en", loaderData?.concerts ?? []),
   errorComponent: ({ error }) => {
     if (typeof console !== "undefined") console.error("concerts list load failed", error);

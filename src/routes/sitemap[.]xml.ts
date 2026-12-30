@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { getDB } from "@/integrations/d1/client";
 import { SUPPORTED_LOCALES, advertisePath, artistDetailPath, artistsListPath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { resolveArtistImage } from "@/lib/artistImageMap";
 import { PAGE_SEO } from "@/lib/pageSeo";
 import { REVIEW_LANGUAGE_COLUMNS, reviewLocales } from "@/lib/reviewLocales";
 import { withReviewTranslations } from "@/lib/reviewTranslations.server";
@@ -20,12 +21,26 @@ const BASE_URL = "https://www.slow-blues.com";
 
 type Alt = { hreflang: string; path: string };
 
+const xmlEscape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function imageUrl(src: string | null | undefined): string | null {
+  const image = resolveArtistImage(src);
+  return image?.startsWith("/") ? `${BASE_URL}${image}` : image;
+}
+
+const day = (updated: string | null | undefined) => (updated ? new Date(updated).toISOString().slice(0, 10) : undefined);
+
+/** The day the newest of the rows was changed. */
+const newest = (rows: { updated_at?: string | null }[]) => rows.map((r) => day(r.updated_at)).filter((d) => d !== undefined).sort().pop();
+
 function buildUrl(opts: {
   path: string;
   lastmod?: string;
   changefreq?: string;
   priority?: string;
   alternates?: Alt[];
+  /** Picture on the page, for Google Images. */
+  image?: string | null;
 }): string {
   const lines: string[] = [`  <url>`, `    <loc>${BASE_URL}${opts.path}</loc>`];
   if (opts.lastmod) lines.push(`    <lastmod>${opts.lastmod}</lastmod>`);
@@ -36,6 +51,7 @@ function buildUrl(opts: {
       lines.push(`    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${BASE_URL}${a.path}" />`);
     }
   }
+  if (opts.image) lines.push(`    <image:image><image:loc>${xmlEscape(opts.image)}</image:loc></image:image>`);
   lines.push(`  </url>`);
   return lines.join("\n");
 }
@@ -54,12 +70,20 @@ export const Route = createFileRoute("/sitemap.xml")({
         const db = getDB();
         type SlugRow = { slug: string; updated_at: string | null };
         const [{ results: artists }, { results: reviews }, { results: concerts }] = await Promise.all([
-          db.prepare("SELECT slug, updated_at FROM artists ORDER BY name ASC").all<SlugRow>(),
-          db.prepare(`SELECT slug, updated_at, ${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY created_at DESC`).all<SlugRow & { has_no: number; has_sv: number; has_de: number }>(),
+          db.prepare("SELECT slug, updated_at, img FROM artists ORDER BY name ASC").all<SlugRow & { img: string | null }>(),
+          db.prepare(`SELECT slug, updated_at, cover_image, ${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY created_at DESC`).all<SlugRow & { cover_image: string | null; has_no: number; has_sv: number; has_de: number }>(),
           db.prepare("SELECT slug, updated_at FROM concerts WHERE status = 'published' AND (event_date IS NULL OR COALESCE(end_date, event_date) >= date('now')) ORDER BY event_date ASC").all<SlugRow>(),
         ]);
 
         const urls: string[] = [];
+        // Lists change when one of their entries does. Pages without a known date get no lastmod.
+        const artistsChanged = newest(artists ?? []);
+        const reviewsChanged = newest(reviews ?? []);
+        const LIST_CHANGED: Record<string, string | undefined> = {
+          "/reviews": reviewsChanged,
+          "/concerts": newest(concerts ?? []),
+          "/born-this-week": artistsChanged,
+        };
 
         // Home: English lives unprefixed at "/"; the other four locales now
         // have real documents at /no, /sv, /de, /pl (see $locale.index.tsx,
@@ -73,18 +97,9 @@ export const Route = createFileRoute("/sitemap.xml")({
           { hreflang: "pl", path: "/pl" },
           { hreflang: "x-default", path: "/" },
         ];
-        urls.push(buildUrl({ path: "/", changefreq: "weekly", priority: "1.0", alternates: HOME_ALTS }));
+        urls.push(buildUrl({ path: "/", lastmod: newest([...(artists ?? []), ...(reviews ?? [])]), changefreq: "weekly", priority: "1.0", alternates: HOME_ALTS }));
         for (const p of ["/no", "/sv", "/de", "/pl"]) {
-          urls.push(buildUrl({ path: p, changefreq: "weekly", priority: "1.0", alternates: HOME_ALTS }));
-        }
-
-        // Learn to Play: guitar + harmonica beginner course. Each is a
-        // single URL that renders all 5 languages client-side (same model
-        // as the old homepage) -- no per-locale hreflang alternates exist
-        // to point at, so these get one honest entry each, same as any
-        // other single-URL static page below.
-        for (const p of ["/learn/play", "/learn/play/guitar", "/learn/play/harmonica"]) {
-          urls.push(buildUrl({ path: p, changefreq: "monthly", priority: "0.6" }));
+          urls.push(buildUrl({ path: p, lastmod: newest([...(artists ?? []), ...(reviews ?? [])]), changefreq: "weekly", priority: "1.0", alternates: HOME_ALTS }));
         }
 
         // Guides under /learn/instruments and /learn/play
@@ -100,12 +115,6 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Note: /artists is intentionally NOT listed here -- it's emitted
         // once below, with full hreflang alternates, by the artist-list loop.
         const staticPaths: Array<{ p: string; cf?: string; pr?: string }> = [
-          { p: "/worldmap", cf: "monthly", pr: "0.6" },
-          { p: "/gallery", cf: "monthly", pr: "0.6" },
-          { p: "/watch", cf: "weekly", pr: "0.6" },
-          { p: "/listen", cf: "weekly", pr: "0.6" },
-          { p: "/compare", cf: "monthly", pr: "0.5" },
-          { p: "/about/blues-organisations", cf: "monthly", pr: "0.5" },
           ...(SHOP_ENABLED ? [{ p: "/about/merch", cf: "monthly", pr: "0.5" }] : []),
           { p: "/guestbook", cf: "weekly", pr: "0.5" },
           { p: "/contact", cf: "yearly", pr: "0.4" },
@@ -145,7 +154,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const quizPublished = quizCycles.some((c) => c.cycleNumber === getCycleNumber());
         for (const p of [...Object.keys(PAGE_SEO).filter((p) => p !== "/quiz" || quizPublished), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`), ...Object.keys(FOUNDERS).map((id) => `/learn/gear/${id}`)]) {
           for (const loc of SUPPORTED_LOCALES) {
-            urls.push(buildUrl({ path: localizedPath(p, loc)!, changefreq: "weekly", priority: "0.7", alternates: alternatesFor(p, SUPPORTED_LOCALES) }));
+            urls.push(buildUrl({ path: localizedPath(p, loc)!, lastmod: LIST_CHANGED[p], changefreq: "weekly", priority: "0.7", alternates: alternatesFor(p, SUPPORTED_LOCALES) }));
           }
         }
 
@@ -172,6 +181,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           urls.push(
             buildUrl({
               path: artistsListPath(loc),
+              lastmod: artistsChanged,
               changefreq: "weekly",
               priority: "0.9",
               alternates: [
@@ -184,12 +194,14 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         // Artist detail per locale with hreflang + lastmod
         for (const a of artists ?? []) {
-          const lastmod = a.updated_at ? new Date(a.updated_at).toISOString().slice(0, 10) : undefined;
+          const lastmod = day(a.updated_at);
+          const image = imageUrl(a.img);
           for (const loc of SUPPORTED_LOCALES) {
             urls.push(
               buildUrl({
                 path: artistDetailPath(loc, a.slug),
                 lastmod,
+                image,
                 changefreq: "monthly",
                 priority: "0.7",
                 alternates: [
@@ -204,13 +216,14 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Reviews
         for (const r of reviews ?? []) {
           if (!r.slug) continue;
-          const lastmod = r.updated_at ? new Date(r.updated_at).toISOString().slice(0, 10) : undefined;
+          const lastmod = day(r.updated_at);
           const locales = reviewLocales(withReviewTranslations(r));
           for (const loc of locales) {
             urls.push(
               buildUrl({
                 path: localizedPath(`/reviews/${r.slug}`, loc)!,
                 lastmod,
+                image: imageUrl(r.cover_image),
                 changefreq: "monthly",
                 priority: "0.6",
                 alternates: locales.length > 1 ? alternatesFor(`/reviews/${r.slug}`, locales) : undefined,
@@ -222,7 +235,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Concerts
         for (const c of withListings<SlugRow>(concerts ?? [])) {
           if (!c.slug) continue;
-          const lastmod = "updated_at" in c && c.updated_at ? new Date(c.updated_at).toISOString().slice(0, 10) : undefined;
+          const lastmod = "updated_at" in c ? day(c.updated_at) : undefined;
           urls.push(
             buildUrl({
               path: `/concerts/${c.slug}`,
@@ -235,7 +248,7 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
           ...urls,
           `</urlset>`,
         ].join("\n");

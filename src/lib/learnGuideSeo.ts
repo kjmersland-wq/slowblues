@@ -1,6 +1,6 @@
 import { LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId } from "@/data/learnGuides";
 import { INSTRUMENT_GUIDES_LABEL, PLAY_LABEL } from "@/lib/guidesLabel";
-import type { ArtistLocale } from "@/lib/locale";
+import { localizedPath, type ArtistLocale } from "@/lib/locale";
 import { breadcrumbs, localizedHead } from "@/lib/pageSeo";
 
 const SITE = "https://www.slow-blues.com";
@@ -15,7 +15,7 @@ export function learnGuideHead(id: LearnGuideId, locale: ArtistLocale) {
   const own = { name: title, path: learnGuidePath(id, locale) };
   const parent =
     group === "play"
-      ? { name: PLAY_LABEL[locale], path: "/learn/play" }
+      ? { name: PLAY_LABEL[locale], path: localizedPath("/learn/play", locale)! }
       : { name: INSTRUMENT_GUIDES_LABEL[locale], path: learnGuidePath("instruments", locale) };
   return {
     ...localizedHead({ path, locale, title: `${seoTitle} | SlowBlues`, description, image, type: "article" }),

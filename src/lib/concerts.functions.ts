@@ -83,6 +83,43 @@ export const listUpcomingConcerts = createServerFn({ method: "GET" }).handler(as
   };
 });
 
+const LIST_FIELDS = [
+  "slug",
+  "title",
+  "artist_name",
+  "artist_slug",
+  "artist_img",
+  "event_type",
+  "organiser",
+  "venue",
+  "city",
+  "country",
+  "event_date",
+  "end_date",
+  "start_time",
+  "ticket_url",
+  "ticket_status",
+  "source_url",
+  "festival_page",
+] as const satisfies readonly (keyof ConcertListItem)[];
+
+/** The same concerts for /concerts, with only the filled-in fields that the list shows. The page carries several hundred. */
+export const listConcertsForPage = createServerFn({ method: "GET" }).handler(async () => {
+  const { concerts } = await listUpcomingConcerts();
+  return {
+    concerts: concerts.map(
+      (c) =>
+        Object.fromEntries(
+          LIST_FIELDS.filter(
+            (f) =>
+              c[f] != null &&
+              !(f === "source_url" && c.ticket_url && c.ticket_status !== "sold_out"),
+          ).map((f) => [f, c[f]]),
+        ) as ConcertListItem,
+    ),
+  };
+});
+
 // The front-page reminder shows concerts from the countries where the reader's
 // language is spoken, the first one before the others.
 const REMINDER_COUNTRIES: Record<ArtistLocale, string[]> = {
@@ -150,7 +187,17 @@ export const concertsToRemember = createServerFn({ method: "GET" })
 
 export type HomeConcert = Pick<
   ConcertRow,
-  "slug" | "festival_page" | "title" | "artist_name" | "event_date" | "end_date" | "start_time" | "organiser" | "venue" | "city" | "country"
+  | "slug"
+  | "festival_page"
+  | "title"
+  | "artist_name"
+  | "event_date"
+  | "end_date"
+  | "start_time"
+  | "organiser"
+  | "venue"
+  | "city"
+  | "country"
 >;
 
 const HOME_CONCERTS = 4;
@@ -171,7 +218,9 @@ export const fetchHomeConcerts = createServerFn({ method: "GET" }).handler(
         .bind(until, addDays(today, -1))
         .all<ConcertRow>();
       const upcoming = [...withListings(results ?? []), ...festivalRows()]
-        .filter((c) => c.event_type !== "jam" && !!c.event_date && c.event_date <= until && !isPast(c))
+        .filter(
+          (c) => c.event_type !== "jam" && !!c.event_date && c.event_date <= until && !isPast(c),
+        )
         .sort(
           (a, b) =>
             a.event_date!.localeCompare(b.event_date!) ||

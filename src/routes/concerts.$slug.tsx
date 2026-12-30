@@ -1,5 +1,7 @@
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
-import { fitTitle } from "@/lib/artistSeo";
+import { resolveArtistImage } from "@/lib/artistImageMap";
+import { breadcrumbs, pageName } from "@/lib/pageSeo";
+import { firstFittingTitle, fitDescription, fitTitle } from "@/lib/seoText";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
@@ -10,12 +12,15 @@ import { MerchCta } from "@/components/MerchCta";
 import { ConcertTickets } from "@/components/ConcertListings";
 import { ArrowLeft, Calendar, Clock, Play } from "lucide-react";
 import { useI18n, tr } from "@/i18n";
+import { ConcertIconSheet } from "@/components/ConcertIcons";
 import { ConcertPlace } from "@/components/ConcertPlace";
 import { formatConcertDate, formatConcertDays, isPast, jamLabel, venueAddress, type ConcertRow } from "@/lib/concerts";
 import { withListing } from "@/lib/concertListings.server";
 import { artistDetailPath, localizedPath } from "@/lib/locale";
 
 type Concert = ConcertRow & {
+  /** The artist's photo from the profile, for link previews and search when the concert has no picture. */
+  artist_img?: string | null;
   youtube_video_id?: string | null;
   description_en?: string | null;
   seo_title_en?: string | null;
@@ -30,7 +35,10 @@ const getConcert = createServerFn({ method: "GET" })
       .prepare("SELECT * FROM concerts WHERE slug = ? AND status = 'published'")
       .bind(data.slug)
       .first<Concert>();
-    return withListing(data.slug, row ?? null) as Concert | null;
+    const concert = withListing(data.slug, row ?? null) as Concert | null;
+    if (!concert?.artist_slug || concert.cover_image) return concert;
+    const artist = await db.prepare("SELECT img FROM artists WHERE slug = ?").bind(concert.artist_slug).first<{ img: string | null }>();
+    return { ...concert, artist_img: artist?.img ?? null };
   });
 
 export const Route = createFileRoute("/concerts/$slug")({
@@ -46,13 +54,31 @@ export const Route = createFileRoute("/concerts/$slug")({
     const dateLabel = c.event_date
       ? formatConcertDate(c.event_date, "en", { day: "numeric", month: "short", year: "numeric" })
       : null;
-    const fallbackTitleBase =
-      c.city && dateLabel ? `${c.artist_name ?? c.title} in ${c.city} (${dateLabel})` : c.title;
-    const title = fitTitle(c.seo_title_en ?? `${fallbackTitleBase} | SlowBlues`);
-    const desc =
-      c.seo_description_en ??
-      c.description_en?.slice(0, 160) ??
-      `Catch ${c.artist_name ?? c.title} live${c.venue ? ` at ${c.venue}` : ""}${c.city ? `, ${c.city}` : ""} — dates and tickets on SlowBlues.`;
+    const name = c.artist_name ?? c.title;
+    const withPlace = (who: string) => (c.city && dateLabel ? `${who} in ${c.city} (${dateLabel})` : who);
+    // "Blues Caravan 2027: A, B & C" is cut to "Blues Caravan 2027" when the whole bill is too long for Google.
+    const headliner = name.split(/\s+(?:feat\.|ft\.|\+|&)\s+|:\s+|,\s+/)[0];
+    const fallbackTitle = firstFittingTitle(
+      `${withPlace(c.city && dateLabel ? name : c.title)} | SlowBlues`,
+      withPlace(c.city && dateLabel ? name : c.title),
+      withPlace(headliner.length >= 6 && headliner !== name ? `${headliner} & more` : name),
+    );
+    const title = c.seo_title_en ? fitTitle(c.seo_title_en) : fallbackTitle;
+    const longDate = c.event_date
+      ? formatConcertDate(c.event_date, "en", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+      : null;
+    const place = [c.venue, c.city, c.country].filter((p, i, all) => p && all.indexOf(p) === i).join(", ");
+    const written = c.seo_description_en ?? c.description_en;
+    // The same band often plays the same club several nights, so the day is always part of the text.
+    const desc = fitDescription(
+      written
+        ? longDate && !written.includes(String(Number(c.event_date!.slice(8, 10))))
+          ? `${longDate}: ${written}`
+          : written
+        : `${c.event_type === "jam" ? `Blues jam: ${name}` : `${name} live`}${place ? ` at ${place}` : ""}${longDate ? `, ${longDate}` : ""}${c.start_time ? ` at ${c.start_time}` : ""}. Address, map and tickets on SlowBlues.`,
+    );
+    const photo = c.cover_image ?? resolveArtistImage(c.artist_img);
+    const image = photo?.startsWith("/") ? `https://www.slow-blues.com${photo}` : photo;
     // Event schema -- only asserted when we actually have a date and venue/
     // city, since schema.org Event requires startDate/location to validate.
     const eventJsonLd =
@@ -66,7 +92,7 @@ export const Route = createFileRoute("/concerts/$slug")({
             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
             eventStatus: "https://schema.org/EventScheduled",
             url: canonical,
-            ...(c.cover_image ? { image: [c.cover_image] } : {}),
+            ...(image ? { image: [image] } : {}),
             description: desc,
             location: {
               "@type": "Place",
@@ -101,12 +127,13 @@ export const Route = createFileRoute("/concerts/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:url", content: canonical },
-        ...(c.cover_image ? [{ property: "og:image", content: c.cover_image }] : []),
+        ...(image ? [{ property: "og:image", content: image }] : []),
       ],
       links: [{ rel: "canonical", href: canonical }],
-      ...(eventJsonLd
-        ? { scripts: [{ type: "application/ld+json", children: JSON.stringify(eventJsonLd) }] }
-        : {}),
+      scripts: [
+        ...(eventJsonLd ? [eventJsonLd] : []),
+        breadcrumbs("en", { name: pageName("/concerts", "en"), path: "/concerts" }, { name: c.title, path: `/concerts/${params.slug}` }),
+      ].map((data) => ({ type: "application/ld+json", children: JSON.stringify(data) })),
     };
   },
   errorComponent: ({ error }) => {
@@ -155,6 +182,7 @@ function ConcertPage() {
               ? tr(lang, { no: "Turné", en: "Tour", sv: "Turné", de: "Tournee", pl: "Trasa koncertowa" })
               : tr(lang, { no: "Konsert", en: "Concert", sv: "Konsert", de: "Konzert", pl: "Koncert" })}
         </div>
+        <ConcertIconSheet />
         <h1 className="font-display text-4xl md:text-5xl mb-4">{c.title}</h1>
         {c.artist_name && (
           <p className="text-lg text-foreground/80 mb-6">

@@ -25,6 +25,38 @@ export function loadLocalizedGearBrand(id: string, locale: string): Promise<Load
   return loadGearBrand(id, locale);
 }
 
+// Search titles for the brands without a buying guide; the headline on the page is too long for Google.
+const BRAND_TITLES: Record<string, Record<ArtistLocale, string>> = {
+  martin: {
+    en: "C. F. Martin Guitars and the Delta Blues",
+    no: "C. F. Martin: gitarene bak deltabluesen",
+    sv: "C. F. Martin: gitarrerna bakom deltabluesen",
+    de: "C. F. Martin: die Gitarren hinter dem Delta Blues",
+    pl: "C. F. Martin: gitary, na których grała Delta",
+  },
+  national: {
+    en: "National Resonator Guitars: John Dopyera's Story",
+    no: "National resonatorgitarer: historien om John Dopyera",
+    sv: "National resonatorgitarrer: historien om John Dopyera",
+    de: "National-Resonatorgitarren: John Dopyeras Geschichte",
+    pl: "Gitary rezofoniczne National: historia Johna Dopyery",
+  },
+  dumble: {
+    en: "Dumble Amps: The Story of Howard Alexander Dumble",
+    no: "Dumble-forsterkere: historien om Alexander Dumble",
+    sv: "Dumble-förstärkare: historien om Alexander Dumble",
+    de: "Dumble-Verstärker: Alexander Dumbles Geschichte",
+    pl: "Wzmacniacze Dumble: historia Alexandra Dumble'a",
+  },
+  astatic: {
+    en: "Astatic: The Blues Harp Mic Before the Green Bullet",
+    no: "Astatic: bluesharp-mikrofonen før Green Bullet",
+    sv: "Astatic: bluesharpans mikrofon före Green Bullet",
+    de: "Astatic: das Blues-Harp-Mikrofon vor dem Green Bullet",
+    pl: "Astatic: mikrofon do harmonijki sprzed Green Bulleta",
+  },
+};
+
 /** FAQ data needs the whole text and is written by FaqSection. */
 export function gearBrandHead(brand: LoadedGearBrand | undefined) {
   if (!brand) return { meta: [{ title: "SlowBlues" }] };
@@ -46,7 +78,7 @@ export function gearBrandHead(brand: LoadedGearBrand | undefined) {
     ...localizedHead({
       path,
       locale,
-      title: `${guide?.seoTitle ?? `${f.name}: ${f.title[locale] ?? f.title.en}`} | SlowBlues`,
+      title: `${guide?.seoTitle ?? BRAND_TITLES[id]?.[locale] ?? `${f.name}: ${f.title[locale] ?? f.title.en}`} | SlowBlues`,
       description: guide?.description ?? f.lede[locale] ?? f.lede.en,
       image: f.image ?? IMG.guitar,
       type: "article",

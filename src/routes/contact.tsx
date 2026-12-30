@@ -11,7 +11,7 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () => ({
     meta: [
-      { title: "Contact — SlowBlues" },
+      { title: "Contact Us: Tips, Corrections and Concerts — SlowBlues" },
       { name: "description", content: "Send a message through our secure, GDPR-compliant contact form. Tips, corrections, partnerships: it all goes through the form." },
       { property: "og:title", content: "Contact — SlowBlues" },
       { property: "og:description", content: "Send a message through our secure contact form." },

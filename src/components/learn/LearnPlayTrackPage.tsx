@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, ExternalLink, CircleCheck } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { learnGuidePath } from "@/data/learnGuides";
-import { artistDetailPath } from "@/lib/locale";
+import { artistDetailPath, localizedPath } from "@/lib/locale";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { ChordDiagram } from "@/components/learn/ChordDiagram";
 import { GuideFigure } from "@/components/learn/GuideFigure";
@@ -52,6 +52,7 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
 
   const [lessonIndex, setLessonIndex] = useState(0);
   const [done, setDone] = useState<Set<string>>(new Set());
+  const lessonTop = useRef<HTMLElement>(null);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -86,6 +87,10 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
     setDone((d) => new Set(d).add(lesson.id));
     if (lessonIndex + 1 < total) setLessonIndex((i) => i + 1);
   };
+  const openLesson = (i: number) => {
+    setLessonIndex(i);
+    lessonTop.current?.scrollIntoView({ block: "start" });
+  };
   const goPrev = () => {
     if (lessonIndex > 0) setLessonIndex((i) => i - 1);
   };
@@ -114,11 +119,11 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
         lead={track.intro[lang] ?? track.intro.en}
         img={undefined}
       />
-      <section className="max-w-2xl mx-auto px-6 py-12">
+      <section ref={lessonTop} className="max-w-2xl mx-auto px-6 py-12 scroll-mt-16">
         <div className="mb-6">
           <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
             <span>{progressLabel}</span>
-            <Link to="/learn/play" className="hover:text-gold">
+            <Link to={localizedPath("/learn/play", lang) as any} className="hover:text-gold">
               {tr(lang, { en: "Switch track", no: "Bytt spor", sv: "Byt spår", de: "Spur wechseln", pl: "Zmień ścieżkę" })}
             </Link>
           </div>
@@ -237,6 +242,27 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
             </button>
           )}
         </div>
+
+        <nav className="mt-10" aria-labelledby="all-lessons">
+          <h2 id="all-lessons" className="font-display text-xl mb-3 text-gold">
+            {tr(lang, { en: "All the lessons", no: "Alle leksjonene", sv: "Alla lektioner", de: "Alle Lektionen", pl: "Wszystkie lekcje" })}
+          </h2>
+          <ol className="rounded-lg border border-border divide-y divide-border overflow-hidden">
+            {track.lessons.map((l, i) => (
+              <li key={l.id} className="bg-card/30">
+                <button
+                  type="button"
+                  onClick={() => openLesson(i)}
+                  aria-current={i === lessonIndex ? "step" : undefined}
+                  className="w-full text-left px-4 py-3 hover:bg-gold/5 transition"
+                >
+                  <span className={`block text-sm ${i === lessonIndex ? "text-gold" : "text-foreground/90"}`}>{l.title[lang] ?? l.title.en}</span>
+                  <span className="block text-xs text-muted-foreground mt-0.5">{l.goal[lang] ?? l.goal.en}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
         {lessonGear && <LessonGearBox item={lessonGear} from={`lesson-${lesson.id}`} locale={lang} />}
 

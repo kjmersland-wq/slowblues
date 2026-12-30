@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Clock, Ticket } from "lucide-react";
+import { ConcertIcon, ConcertIconSheet } from "@/components/ConcertIcons";
 import { ConcertPlace } from "@/components/ConcertPlace";
 import { SafeImage } from "@/components/SafeImage";
 import { useI18n, tr, type Lang } from "@/i18n";
@@ -55,6 +55,7 @@ export function ConcertListings({ concerts }: { concerts: ConcertListItem[] }) {
 
   return (
     <>
+      <ConcertIconSheet />
       {countries.length > 1 && (
         <div
           role="group"
@@ -109,21 +110,15 @@ function ConcertRowItem({ c, lang }: { c: ConcertListItem; lang: Lang }) {
   const name = c.artist_name ?? c.title;
 
   return (
-    <li className="grid grid-cols-[3.5rem_1fr] md:grid-cols-[4.5rem_1fr_auto] gap-x-4 md:gap-x-6 gap-y-3 items-center py-4 border-b border-border/60">
-      <div
-        className={`text-center rounded-md py-2 border ${today ? "border-gold bg-gold/10" : "border-border bg-card/60"}`}
-      >
+    <li className="cr-row">
+      <div className={today ? "cr-date cr-today" : "cr-date"}>
         {date && (
           <time dateTime={date.slice(0, 10)}>
-            <span className="block text-[11px] uppercase text-foreground/60">
+            <span className="cr-weekday">
               {formatConcertDate(date, lang, { weekday: "short" })}
             </span>
-            <span className="block font-display text-2xl leading-none my-0.5">
-              {Number(date.slice(8, 10))}
-            </span>
-            <span className="block text-[11px] uppercase text-gold">
-              {formatConcertDate(date, lang, { month: "short" })}
-            </span>
+            <span className="cr-day">{Number(date.slice(8, 10))}</span>
+            <span className="cr-month">{formatConcertDate(date, lang, { month: "short" })}</span>
           </time>
         )}
       </div>
@@ -134,15 +129,9 @@ function ConcertRowItem({ c, lang }: { c: ConcertListItem; lang: Lang }) {
             to={artistDetailPath(lang, c.artist_slug!) as any}
             tabIndex={-1}
             aria-hidden="true"
-            className="hidden sm:block shrink-0 order-last ml-auto"
+            className="cr-photo-link"
           >
-            <SafeImage
-              src={photo}
-              alt=""
-              thumb
-              loading="lazy"
-              className="size-14 rounded-full object-cover object-top border border-gold/40"
-            />
+            <SafeImage src={photo} alt="" thumb loading="lazy" className="cr-photo" />
           </Link>
         )}
         <div className="min-w-0">
@@ -168,16 +157,16 @@ function ConcertRowItem({ c, lang }: { c: ConcertListItem; lang: Lang }) {
               )}
             </p>
           )}
-          <h3 className="font-display text-xl leading-snug">
+          <h3 className="cr-name">
             <Link to={concertPath(c, lang) as any} className="hover:text-gold transition">
               {name}
             </Link>
           </h3>
-          <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-foreground/70">
+          <div className="cr-facts">
             <ConcertPlace c={c} lang={lang} />
             {c.start_time && (
-              <span className="inline-flex items-start gap-1.5">
-                <Clock className="size-3.5 mt-0.5 text-gold shrink-0" aria-hidden="true" />
+              <span className="cr-fact">
+                <ConcertIcon id="clock" className="cr-icon" />
                 {c.start_time}
               </span>
             )}
@@ -185,7 +174,7 @@ function ConcertRowItem({ c, lang }: { c: ConcertListItem; lang: Lang }) {
           {c.artist_slug && (
             <Link
               to={artistDetailPath(lang, c.artist_slug) as any}
-              className="mt-1.5 inline-block text-sm text-gold underline underline-offset-4 decoration-gold/50 hover:decoration-gold"
+              className="cr-link mt-1.5 inline-block text-sm"
             >
               {tr(lang, {
                 no: "Les om artisten",
@@ -199,7 +188,7 @@ function ConcertRowItem({ c, lang }: { c: ConcertListItem; lang: Lang }) {
         </div>
       </div>
 
-      <div className="col-start-2 md:col-start-3 md:justify-self-end">
+      <div className="cr-action">
         <ConcertTickets c={c} lang={lang} />
       </div>
     </li>
@@ -214,8 +203,6 @@ export function ConcertTickets({
   c: Pick<ConcertListItem, "ticket_url" | "ticket_status" | "source_url" | "event_type">;
   lang: Lang;
 }) {
-  const button =
-    "inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition";
   const note =
     c.ticket_status === "sold_out"
       ? tr(lang, {
@@ -252,9 +239,9 @@ export function ConcertTickets({
           href={c.ticket_url!}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${button} bg-gold text-background hover:opacity-90`}
+          className="cr-button cr-buy"
         >
-          <Ticket className="size-4" aria-hidden="true" />
+          <ConcertIcon id="ticket" className="size-4" />
           {tr(lang, {
             no: "Billetter",
             en: "Tickets",
@@ -269,7 +256,7 @@ export function ConcertTickets({
             href={c.source_url}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${button} border border-gold/40 text-gold hover:border-gold`}
+            className="cr-button cr-more"
           >
             {c.event_type === "festival"
               ? tr(lang, {
@@ -286,7 +273,7 @@ export function ConcertTickets({
                   de: "Mehr Infos",
                   pl: "Więcej informacji",
                 })}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <ConcertIcon id="more" className="size-4" />
           </a>
         )
       )}

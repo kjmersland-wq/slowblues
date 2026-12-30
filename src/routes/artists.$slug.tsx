@@ -9,7 +9,8 @@ import { buildArtistJsonLd, buildBreadcrumb } from "@/lib/artistJsonLd";
 import { pickLang, pickLangJsonb, type Lang, type ArtistRecord } from "@/lib/artists";
 import { SUPPORTED_LOCALES, artistDetailPath, DEFAULT_LOCALE, type ArtistLocale } from "@/lib/locale";
 import { loadArtistForHead } from "@/lib/artistHead.functions";
-import { artistDescription, fallbackArtistTitle, fitTitle, redirectOldArtistUrl } from "@/lib/artistSeo";
+import { artistDescription, fallbackArtistTitle, redirectOldArtistUrl } from "@/lib/artistSeo";
+import { fitTitle } from "@/lib/seoText";
 
 export const LOCALE: Lang = DEFAULT_LOCALE;
 const SITE = "https://www.slow-blues.com";

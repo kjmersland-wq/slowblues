@@ -6,6 +6,7 @@ import { fetchPublishedReviewBySlug } from "@/lib/reviews.functions";
 import { useI18n, tr } from "@/i18n";
 import { dict } from "@/i18n/dict";
 import { OG_LOCALE, artistDetailPath, homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { firstFittingTitle, fitDescription, fitTitle } from "@/lib/seoText";
 import { reviewLocales } from "@/lib/reviewLocales";
 import { Star, ArrowLeft, Calendar, Music } from "lucide-react";
 
@@ -87,13 +88,30 @@ export function reviewHead(locale: ArtistLocale, slug: string, r: Review | undef
   if (!r) {
     return { meta: [{ title: "Review — SlowBlues" }], links: [{ rel: "canonical", href: canonical }] };
   }
-  const scoreLabel = r.total_score != null ? ` (${r.total_score.toFixed(1)})` : "";
+  const score = r.total_score != null ? ` (${r.total_score.toFixed(1)})` : "";
   const own = (field: "seo_title" | "seo_description" | "verdict" | "body") =>
     r[`${field}_${locale}`] ?? null;
   const locales = reviewLocales(r);
-  const title = own("seo_title") || `${r.artist_name} — ${r.album_title}${scoreLabel} | SlowBlues`;
-  const description =
-    own("seo_description") || own("verdict") || `${r.artist_name}'s ${r.album_title} — the verdict, on SlowBlues.`;
+  const album = `${r.artist_name} — ${r.album_title}`;
+  const word = tr(locale, { no: "anmeldelse", en: "Review", sv: "recension", de: "Rezension", pl: "recenzja" });
+  // A stored title is only used where it was written for the language; the English one was copied to all of them.
+  const stored = locale === "en" || own("seo_title") !== r.seo_title_en ? own("seo_title") : null;
+  const title = fitTitle(
+    stored && !stored.startsWith(album)
+      ? stored
+      : firstFittingTitle(`${album}: ${word}${score} | SlowBlues`, `${album}: ${word}${score}`, `${album}: ${word}`, `${r.artist_name.split(" & ")[0]} — ${r.album_title}: ${word}`),
+  );
+  const description = fitDescription(
+    own("seo_description") ||
+      own("verdict") ||
+      tr(locale, {
+        no: `Anmeldelse av ${r.album_title} med ${r.artist_name}: låtene, lyden og dommen fra SlowBlues.`,
+        en: `${r.album_title} by ${r.artist_name}, reviewed: the songs, the sound and the verdict from SlowBlues.`,
+        sv: `Recension av ${r.album_title} med ${r.artist_name}: låtarna, ljudet och domen från SlowBlues.`,
+        de: `${r.album_title} von ${r.artist_name} in der Rezension: die Songs, der Klang und das Urteil von SlowBlues.`,
+        pl: `Recenzja płyty ${r.album_title} (${r.artist_name}): utwory, brzmienie i werdykt SlowBlues.`,
+      }),
+  );
   return {
     meta: [
       { title },

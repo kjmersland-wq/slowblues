@@ -5,27 +5,27 @@ const SITE = "https://www.slow-blues.com";
 // `n` is the live artist count ("236+ "), or "" when the database is unreachable.
 const HOME_SEO: Record<ArtistLocale, { title: (n: string) => string; description: string }> = {
   en: {
-    title: (n) => `SlowBlues — The Blues Encyclopedia: ${n}Artists, History & Reviews`,
+    title: (n) => `SlowBlues — The Blues Encyclopedia: ${n}Artists & Reviews`,
     description:
       "From the Delta porch to electric Chicago: artist stories, blues history, guides, album reviews and concerts. An independent blues archive.",
   },
   no: {
-    title: (n) => `SlowBlues — Bluesleksikonet: ${n}artister, historie og anmeldelser`,
+    title: (n) => `SlowBlues — Bluesleksikonet: ${n}artister og anmeldelser`,
     description:
       "Fra verandaen i deltaet til det elektriske Chicago: artisthistorier, blueshistorie, guider, anmeldelser og konserter. Et uavhengig bluesarkiv.",
   },
   sv: {
-    title: (n) => `SlowBlues — Blueslexikonet: ${n}artister, historia och recensioner`,
+    title: (n) => `SlowBlues — Blueslexikonet: ${n}artister och recensioner`,
     description:
       "Från verandan i deltat till det elektriska Chicago: artisthistorier, blueshistoria, guider, recensioner och konserter. Ett oberoende bluesarkiv.",
   },
   de: {
-    title: (n) => `SlowBlues — Die Blues-Enzyklopädie: ${n}Künstler, Geschichte & Rezensionen`,
+    title: (n) => `SlowBlues — Die Blues-Enzyklopädie: ${n}Künstler & Alben`,
     description:
       "Von der Veranda im Delta bis ins elektrische Chicago: Künstlerporträts, Bluesgeschichte, Ratgeber, Rezensionen und Konzerte. Ein unabhängiges Archiv.",
   },
   pl: {
-    title: (n) => `SlowBlues — Encyklopedia bluesa: ${n}artystów, historia i recenzje`,
+    title: (n) => `SlowBlues — Encyklopedia bluesa: ${n}artystów i recenzje`,
     description:
       "Od werandy w Delcie po elektryczne Chicago: sylwetki artystów, historia bluesa, poradniki, recenzje i koncerty. Niezależne archiwum bluesa.",
   },
