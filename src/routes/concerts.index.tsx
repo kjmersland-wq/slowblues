@@ -6,58 +6,56 @@ import { MerchCta } from "@/components/MerchCta";
 import { useI18n, tr } from "@/i18n";
 import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { concertPath } from "@/lib/concerts";
+import { localizedPath, type ArtistLocale } from "@/lib/locale";
+import { PAGE_SEO, pageHead } from "@/lib/pageSeo";
 import { listUpcomingConcerts } from "@/lib/concerts.functions";
+
+type Concerts = Awaited<ReturnType<typeof listUpcomingConcerts>>["concerts"];
+
+export function concertsHead(locale: ArtistLocale, concerts: Concerts) {
+  return {
+    ...pageHead("/concerts", locale),
+    scripts: concerts.length === 0 ? [] : [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: PAGE_SEO["/concerts"].text[locale].title,
+        url: `https://www.slow-blues.com${localizedPath("/concerts", locale)}`,
+        numberOfItems: concerts.length,
+        itemListElement: concerts.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Event",
+            name: c.title,
+            url: `https://www.slow-blues.com${concertPath(c, locale)}`,
+            ...(c.event_date ? { startDate: c.start_time ? `${c.event_date}T${c.start_time}` : c.event_date } : {}),
+            ...(c.end_date ? { endDate: c.end_date } : {}),
+            ...(c.venue || c.city
+              ? {
+                  location: {
+                    "@type": "Place",
+                    name: c.venue ?? c.city ?? "",
+                    ...(c.city || c.country
+                      ? { address: [c.city, c.country].filter(Boolean).join(", ") }
+                      : {}),
+                  },
+                }
+              : {}),
+            ...(c.artist_name
+              ? { performer: { "@type": "MusicGroup", name: c.artist_name } }
+              : {}),
+          },
+        })),
+      }),
+    }],
+  };
+}
 
 export const Route = createFileRoute("/concerts/")({
   loader: () => listUpcomingConcerts(),
-  head: ({ loaderData }) => {
-    const concerts = loaderData?.concerts ?? [];
-    return {
-      meta: [
-        { title: "Concerts & Festivals — Live Blues | SlowBlues" },
-        { name: "description", content: "Upcoming blues concerts, tours and festivals from clubs, theatres and festival fields around the world — curated by SlowBlues." },
-        { property: "og:title", content: "Concerts & Festivals — Live Blues | SlowBlues" },
-        { property: "og:description", content: "Upcoming blues concerts, tours and festivals — curated by SlowBlues." },
-        { property: "og:url", content: "https://www.slow-blues.com/concerts" },
-      ],
-      links: [{ rel: "canonical", href: "https://www.slow-blues.com/concerts" }],
-      scripts: concerts.length === 0 ? [] : [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: "Upcoming blues concerts and festivals",
-          url: "https://www.slow-blues.com/concerts",
-          numberOfItems: concerts.length,
-          itemListElement: concerts.map((c, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": "Event",
-              name: c.title,
-              url: `https://www.slow-blues.com${concertPath(c, "en")}`,
-              ...(c.event_date ? { startDate: c.start_time ? `${c.event_date}T${c.start_time}` : c.event_date } : {}),
-              ...(c.end_date ? { endDate: c.end_date } : {}),
-              ...(c.venue || c.city
-                ? {
-                    location: {
-                      "@type": "Place",
-                      name: c.venue ?? c.city ?? "",
-                      ...(c.city || c.country
-                        ? { address: [c.city, c.country].filter(Boolean).join(", ") }
-                        : {}),
-                    },
-                  }
-                : {}),
-              ...(c.artist_name
-                ? { performer: { "@type": "MusicGroup", name: c.artist_name } }
-                : {}),
-            },
-          })),
-        }),
-      }],
-    };
-  },
+  head: ({ loaderData }) => concertsHead("en", loaderData?.concerts ?? []),
   errorComponent: ({ error }) => {
     if (typeof console !== "undefined") console.error("concerts list load failed", error);
     const { lang } = useI18n();
@@ -77,11 +75,10 @@ export const Route = createFileRoute("/concerts/")({
     const { lang } = useI18n();
     return <div className="p-10">{tr(lang, { no: "Ingen konserter ennå.", en: "No concerts yet.", sv: "Inga konserter än.", de: "Noch keine Konzerte.", pl: "Jeszcze brak koncertów." })}</div>;
   },
-  component: ConcertsList,
+  component: () => <ConcertsList concerts={Route.useLoaderData().concerts} />,
 });
 
-function ConcertsList() {
-  const { concerts } = Route.useLoaderData();
+export function ConcertsList({ concerts }: { concerts: Concerts }) {
   const { lang } = useI18n();
   const heading = tr(lang, { no: "Konserter & festivaler", en: "Concerts & Festivals", sv: "Konserter & festivaler", de: "Konzerte & Festivals", pl: "Koncerty i festiwale" });
   useReadersTitle(heading);

@@ -458,7 +458,7 @@ function HeroSlide({ img, eyebrow, title, titleAccent, quote, attr, attrSlug, bo
 // the viewer's current language client-side rather than baking a locale
 // into a cached response that every visitor shares.
 function localizeHref(href: string, lang: Lang): string {
-  if (href === "/artists") return artistsListPath(lang);
+  if (href === "/artists" || href === "/quiz") return localizedPath(href, lang)!;
   const m = href.match(/^\/artists\/([^/#?]+)/);
   if (!m) return href;
   const rest = href.slice(m[0].length);
@@ -502,7 +502,7 @@ function Join({ hasQuiz }: { hasQuiz: boolean }) {
       desc: hasQuiz
         ? tr(lang, { no: "Tror du at du kan bluesen din? Bevis det.", en: "Think you know your blues? Prove it.", pl: "Myślisz, że znasz się na bluesie? Udowodnij.", sv: "Tror du att du kan din blues? Bevisa det.", de: "Glaubst du, du kennst deinen Blues? Beweise es." })
         : tr(lang, { no: "Neste runde er på vei — kom innom igjen snart.", en: "Next round is on its way — check back soon.", pl: "Kolejna runda już w drodze — zajrzyj wkrótce.", sv: "Nästa omgång är på väg — titta förbi snart.", de: "Die nächste Runde ist unterwegs — schau bald wieder vorbei." }),
-      to: "/quiz", muted: !hasQuiz,
+      to: localizedPath("/quiz", lang)!, muted: !hasQuiz,
       cta: hasQuiz
         ? tr(lang, { no: "Ta quizen", en: "Take the quiz", pl: "Rozwiąż quiz", sv: "Ta quizet", de: "Quiz starten" })
         : tr(lang, { no: "Kommer snart", en: "Coming soon", pl: "Już wkrótce", sv: "Kommer snart", de: "Demnächst" }) },

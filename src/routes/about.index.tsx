@@ -7,6 +7,7 @@ import { useI18n, tr } from "@/i18n";
 import { fetchArtistStats } from "@/lib/artists";
 import { MigrationNotice } from "@/components/MigrationAnnouncement";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
+import { pageHead } from "@/lib/pageSeo";
 import { PUBLISHER, publisherAddress } from "@/lib/publisher";
 
 /** Closing sentence on what pays for the site, empty while donations and the shop are both off. */
@@ -24,27 +25,13 @@ const fundedBy = {
 };
 
 export const Route = createFileRoute("/about/")({
-  component: AboutPage,
+  component: () => <AboutPage artistCount={Route.useLoaderData().artistCount} />,
   loader: () => fetchArtistStats(),
-  head: ({ loaderData }) => {
-    const n = loaderData?.artistCount ? `${loaderData.artistCount}+ ` : "";
-    return {
-    meta: [
-      { title: "About SlowBlues — An Independent Blues Archive" },
-      { name: "description", content: `Slow-Blues.com is an editorial archive of the blues: ${n}artist profiles, reviews and history. Published and edited by Kjell Mersland.` },
-      { property: "og:title", content: "About SlowBlues" },
-      { property: "og:description", content: `An editorial blues archive published by Kjell Mersland: ${n}artist profiles, reviews and history.` },
-      { property: "og:url", content: "https://www.slow-blues.com/about" },
-      { property: "og:type", content: "website" },
-    ],
-    links: [{ rel: "canonical", href: "https://www.slow-blues.com/about" }],
-    };
-  },
+  head: () => pageHead("/about", "en"),
 });
 
-function AboutPage() {
+export function AboutPage({ artistCount }: { artistCount: number }) {
   const { t, lang } = useI18n();
-  const { artistCount } = Route.useLoaderData();
   // Live count from the artists table (unique artists; locales are columns, not rows).
   const n = artistCount > 0 ? String(artistCount) : "";
   return (

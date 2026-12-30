@@ -394,15 +394,6 @@ export const FESTIVALS: Festival[] = [
   { slug: "rawa-blues-festival", name: "Rawa Blues Festival", country: "🇵🇱 Poland", month: "October", city: "Katowice", url: "https://www.rawablues.com/", start: "2027-10-09", end: "2027-10-09" },
 ];
 
-export const RADIO_SHOWS = [
-  { time: "00–06", show: "Slow Night Blues", host: { no: "Dype spor fra Deltaet", en: "Deep cuts from the Delta", sv: "Djupa spår från Deltat", de: "Vergessene Perlen aus dem Delta", pl: "Głębokie numery z Delty" } },
-  { time: "06–10", show: "Morning Boogie", host: { no: "Shuffle og munnspill til kaffen", en: "Wake-up shuffle and harmonica", sv: "Shuffle och munspel till kaffet", de: "Shuffle und Harp zum Kaffee", pl: "Shuffle i harmonijka do kawy" } },
-  { time: "10–14", show: "Chess Records Hour", host: { no: "Muddy, Wolf, Sonny Boy, Walter", en: "Muddy, Wolf, Sonny Boy, Walter", sv: "Muddy, Wolf, Sonny Boy, Walter", de: "Muddy, Wolf, Sonny Boy, Walter", pl: "Muddy, Wolf, Sonny Boy, Walter" } },
-  { time: "14–18", show: "Modern Voices", host: { no: "Nye plater og liveopptak", en: "New releases and live sessions", sv: "Nya skivor och livesessioner", de: "Neue Platten und Live-Sessions", pl: "Nowe płyty i sesje na żywo" } },
-  { time: "18–22", show: "Juke Joint Friday", host: { no: "Lørdagskveld midt i uka", en: "Saturday-night sized energy", sv: "Lördagskväll mitt i veckan", de: "Samstagabend mitten in der Woche", pl: "Sobotni wieczór w środku tygodnia" } },
-  { time: "22–00", show: "Late Mood", host: { no: "Slow blues, soulblues, gospel", en: "Slow blues, soul-blues, gospel", sv: "Slow blues, soulblues, gospel", de: "Slow Blues, Soul Blues, Gospel", pl: "Slow blues, soul blues, gospel" } },
-];
-
 export const BLOG_POSTS = [
   { slug: "buddy-guy-farewell", date: "2026-04-12", title: "Buddy Guy — The Final Goodbye", excerpt: "At 89, the last giant of Chicago blues bows out with a tour that feels less like a farewell than a benediction.", img: IMG.buddyGuy },
   { slug: "delta-pilgrimage", date: "2026-03-28", title: "A Pilgrimage to Clarksdale", excerpt: "Stovall Plantation, the Crossroads sign, Red's Lounge — walking the ground that gave us the blues.", img: IMG.clarksdale },

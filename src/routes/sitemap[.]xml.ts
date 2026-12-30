@@ -101,19 +101,14 @@ export const Route = createFileRoute("/sitemap.xml")({
         // once below, with full hreflang alternates, by the artist-list loop.
         const staticPaths: Array<{ p: string; cf?: string; pr?: string }> = [
           { p: "/worldmap", cf: "monthly", pr: "0.6" },
-          { p: "/radio", cf: "weekly", pr: "0.6" },
           { p: "/gallery", cf: "monthly", pr: "0.6" },
           { p: "/watch", cf: "weekly", pr: "0.6" },
           { p: "/listen", cf: "weekly", pr: "0.6" },
           { p: "/compare", cf: "monthly", pr: "0.5" },
-          { p: "/concerts", cf: "weekly", pr: "0.7" },
-          { p: "/about", cf: "monthly", pr: "0.6" },
           { p: "/about/blues-organisations", cf: "monthly", pr: "0.5" },
           ...(SHOP_ENABLED ? [{ p: "/about/merch", cf: "monthly", pr: "0.5" }] : []),
           { p: "/guestbook", cf: "weekly", pr: "0.5" },
           { p: "/contact", cf: "yearly", pr: "0.4" },
-          // /quiz is noindex while the current cycle is unpublished
-          ...(quizCycles.some((c) => c.cycleNumber === getCycleNumber()) ? [{ p: "/quiz", cf: "weekly", pr: "0.5" }] : []),
           { p: "/quiz/archive", cf: "monthly", pr: "0.4" },
           { p: "/updates", cf: "weekly", pr: "0.4" },
           { p: "/accessibility", cf: "yearly", pr: "0.3" },
@@ -145,8 +140,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           urls.push(buildUrl({ path: p, changefreq: "monthly", priority: "0.5", alternates: SUPPORT_ALTS }));
         }
 
-        // Pages with the same content in all five languages
-        for (const p of [...Object.keys(PAGE_SEO), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`), ...Object.keys(FOUNDERS).map((id) => `/learn/gear/${id}`)]) {
+        // Pages with the same content in all five languages.
+        // /quiz is noindex while the current cycle is unpublished.
+        const quizPublished = quizCycles.some((c) => c.cycleNumber === getCycleNumber());
+        for (const p of [...Object.keys(PAGE_SEO).filter((p) => p !== "/quiz" || quizPublished), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`), ...Object.keys(FOUNDERS).map((id) => `/learn/gear/${id}`)]) {
           for (const loc of SUPPORTED_LOCALES) {
             urls.push(buildUrl({ path: localizedPath(p, loc)!, changefreq: "weekly", priority: "0.7", alternates: alternatesFor(p, SUPPORTED_LOCALES) }));
           }

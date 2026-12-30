@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { X } from "lucide-react";
+import { localizedPath } from "@/lib/locale";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { concertPath, placeLine } from "@/lib/concerts";
 import { concertsToRemember, type ReminderItem } from "@/lib/concerts.functions";
@@ -241,7 +242,7 @@ export function ConcertReminder() {
               ))}
             </div>
             {rest > 0 && (
-              <Link to="/concerts" className="gig-more">
+              <Link to={localizedPath("/concerts", lang) as any} className="gig-more">
                 {tr(lang, {
                   no: `Og ${rest} til`,
                   en: `And ${rest} more`,

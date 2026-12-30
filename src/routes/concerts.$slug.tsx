@@ -13,7 +13,7 @@ import { useI18n, tr } from "@/i18n";
 import { ConcertPlace } from "@/components/ConcertPlace";
 import { formatConcertDate, formatConcertDays, isPast, jamLabel, venueAddress, type ConcertRow } from "@/lib/concerts";
 import { withListing } from "@/lib/concertListings.server";
-import { artistDetailPath } from "@/lib/locale";
+import { artistDetailPath, localizedPath } from "@/lib/locale";
 
 type Concert = ConcertRow & {
   youtube_video_id?: string | null;
@@ -222,7 +222,7 @@ function ConcertPage() {
             <YouTubeEmbed videoId={c.youtube_video_id} title={c.title} className="!rounded-none !border-0" />
           </div>
         )}
-        <Link to="/concerts" className="mt-12 inline-flex items-center gap-2 text-gold hover:underline underline-offset-4">
+        <Link to={localizedPath("/concerts", lang) as any} className="mt-12 inline-flex items-center gap-2 text-gold hover:underline underline-offset-4">
           <ArrowLeft className="size-4" aria-hidden="true" />
           {tr(lang, { no: "Alle konserter", en: "All concerts", sv: "Alla konserter", de: "Alle Konzerte", pl: "Wszystkie koncerty" })}
         </Link>

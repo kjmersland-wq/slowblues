@@ -110,9 +110,7 @@ const no = {
     radio: {
       eyebrow: "Bluesradio",
       title: "Bluesradio",
-      lead: "Strøm 24/7. Klassikere, nyutgivelser og dypdykk – kuratert av redaksjonen.",
-      live: "Live nå",
-      schedule: "Sendeskjema",
+      lead: "Bluesprogrammer og stasjoner fra Norge, Norden og resten av verden. Finn en du liker, og skru opp.",
     },
     guestbook: {
       eyebrow: "Fellesskap",
@@ -347,9 +345,7 @@ const en: typeof no = {
     radio: {
       eyebrow: "Radio",
       title: "Blues Radio",
-      lead: "Streaming 24/7. Classics, new releases and deep dives — curated by the editors.",
-      live: "Live now",
-      schedule: "Schedule",
+      lead: "Blues shows and stations from Norway, the Nordics and the rest of the world. Find one you like and turn it up.",
     },
     guestbook: {
       eyebrow: "Community",
@@ -584,9 +580,7 @@ const de: typeof no = {
     radio: {
       eyebrow: "Radio",
       title: "Blues-Radio",
-      lead: "24/7-Stream. Klassiker, Neuerscheinungen und Tiefenanalysen – kuratiert von der Redaktion.",
-      live: "Jetzt live",
-      schedule: "Sendeplan",
+      lead: "Blues-Sendungen und Sender aus Norwegen, Nordeuropa und aller Welt. Such dir einen aus und dreh auf.",
     },
     guestbook: {
       eyebrow: "Gemeinschaft",
@@ -821,9 +815,7 @@ const sv: typeof no = {
     radio: {
       eyebrow: "Radio",
       title: "Bluesradio",
-      lead: "Strömmar dygnet runt. Klassiker, nya släpp och djupdykningar – kurerat av redaktionen.",
-      live: "Live nu",
-      schedule: "Tablå",
+      lead: "Bluesprogram och stationer från Norge, Norden och resten av världen. Hitta en du gillar och skruva upp.",
     },
     guestbook: {
       eyebrow: "Gemenskap",
@@ -1058,9 +1050,7 @@ const pl: typeof no = {
     radio: {
       eyebrow: "Radio",
       title: "Bluesowe radio",
-      lead: "Strumień 24/7. Klasyka, nowe wydawnictwa i głębokie zanurzenia — wybór redakcji.",
-      live: "Na żywo",
-      schedule: "Ramówka",
+      lead: "Audycje i stacje bluesowe z Norwegii, krajów nordyckich i całego świata. Znajdź swoją i podkręć głośność.",
     },
     guestbook: {
       eyebrow: "Społeczność",

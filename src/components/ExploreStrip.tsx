@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { HelpCircle, Radio } from "lucide-react";
+import { localizedPath } from "@/lib/locale";
 import { useI18n, tr } from "@/i18n";
 
 /** Footer strip that sends readers on to the quiz and the radio. */
@@ -19,11 +20,11 @@ export function ExploreStrip() {
           })}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link to="/quiz" className={button}>
+          <Link to={localizedPath("/quiz", lang) as any} className={button}>
             <HelpCircle className="size-4" aria-hidden="true" />
             {tr(lang, { no: "Ta bluesquizen", en: "Take the Blues Quiz", sv: "Gör bluesquizet", de: "Zum Blues-Quiz", pl: "Rozwiąż quiz bluesowy" })}
           </Link>
-          <Link to="/radio" className={button}>
+          <Link to={localizedPath("/radio", lang) as any} className={button}>
             <Radio className="size-4" aria-hidden="true" />
             {tr(lang, { no: "Hør på bluesradio", en: "Listen to Blues Radio", sv: "Lyssna på bluesradio", de: "Blues-Radio hören", pl: "Słuchaj radia bluesowego" })}
           </Link>
