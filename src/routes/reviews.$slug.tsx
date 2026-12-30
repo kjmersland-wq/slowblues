@@ -99,7 +99,7 @@ export function reviewHead(locale: ArtistLocale, slug: string, r: Review | undef
   const title = fitTitle(
     stored && !stored.startsWith(album)
       ? stored
-      : firstFittingTitle(`${album}: ${word}${score} | SlowBlues`, `${album}: ${word}${score}`, `${album}: ${word}`, album),
+      : firstFittingTitle(`${album}: ${word}${score} | SlowBlues`, `${album}: ${word}${score}`, `${album}: ${word}`, `${r.artist_name.split(" & ")[0]} — ${r.album_title}: ${word}`),
   );
   const description = fitDescription(
     own("seo_description") ||
