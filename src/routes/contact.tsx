@@ -137,7 +137,7 @@ function ContactPage() {
           </button>
           <p className="text-xs text-muted-foreground text-center">
             {tr(lang, { no: "Eller send e-post til", en: "Or email us at", sv: "Eller mejla oss på", de: "Oder schreiben Sie uns an", pl: "Lub napisz do nas:" })}{" "}
-            <a href="mailto:support@slow-blues.com" className="text-gold underline underline-offset-4 hover:text-gold/80">support@slow-blues.com</a>
+            <a href="mailto:kjmersland@gmail.com" className="text-gold underline underline-offset-4 hover:text-gold/80">kjmersland@gmail.com</a>
           </p>
         </form>
         <aside
@@ -154,18 +154,18 @@ function ContactPage() {
           <div>
             <div className="flex items-center gap-2 text-gold mb-1"><Mail className="size-4" aria-hidden="true" /> <span className="font-display text-base">{tr(lang, { no: "Support", en: "Support", sv: "Support", de: "Support", pl: "Wsparcie" })}</span></div>
             <p>
-              <a href="mailto:support@slow-blues.com" className="text-foreground/90 underline underline-offset-4 hover:text-gold">support@slow-blues.com</a>
+              <a href="mailto:kjmersland@gmail.com" className="text-foreground/90 underline underline-offset-4 hover:text-gold">kjmersland@gmail.com</a>
             </p>
           </div>
           <div>
             <div className="flex items-center gap-2 text-gold mb-1"><ShieldCheck className="size-4" aria-hidden="true" /> <span className="font-display text-base">GDPR</span></div>
             <p className="text-muted-foreground">
               {tr(lang, {
-                no: "Bruk dette skjemaet eller skriv til support@slow-blues.com. Vi deler aldri dine data med tredjeparter.",
-                en: "Use this form or write to support@slow-blues.com. We never share your data with third parties.",
-                sv: "Använd detta formulär eller skriv till support@slow-blues.com. Vi delar aldrig dina uppgifter med tredje part.",
-                de: "Nutzen Sie dieses Formular oder schreiben Sie an support@slow-blues.com. Wir geben Ihre Daten niemals an Dritte weiter.",
-                pl: "Skorzystaj z formularza lub napisz na support@slow-blues.com. Nigdy nie udostępniamy Twoich danych stronom trzecim.",
+                no: "Bruk dette skjemaet eller skriv til kjmersland@gmail.com. Vi deler aldri dine data med tredjeparter.",
+                en: "Use this form or write to kjmersland@gmail.com. We never share your data with third parties.",
+                sv: "Använd detta formulär eller skriv till kjmersland@gmail.com. Vi delar aldrig dina uppgifter med tredje part.",
+                de: "Nutzen Sie dieses Formular oder schreiben Sie an kjmersland@gmail.com. Wir geben Ihre Daten niemals an Dritte weiter.",
+                pl: "Skorzystaj z formularza lub napisz na kjmersland@gmail.com. Nigdy nie udostępniamy Twoich danych stronom trzecim.",
               })}
             </p>
           </div>
