@@ -34,6 +34,7 @@ import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as WatchRouteImport } from './routes/watch'
 import { Route as WorldmapRouteImport } from './routes/worldmap'
 import { Route as LocaleIndexRouteImport } from './routes/$locale.index'
+import { Route as LocaleSplatRouteImport } from './routes/$locale.$'
 import { Route as LocaleHistoryRouteImport } from './routes/$locale.history'
 import { Route as LocaleInstrumentsRouteImport } from './routes/$locale.instruments'
 import { Route as LocaleStylesRouteImport } from './routes/$locale.styles'
@@ -228,6 +229,11 @@ const WorldmapRoute = WorldmapRouteImport.update({
 const LocaleIndexRoute = LocaleIndexRouteImport.update({
   id: '/$locale/',
   path: '/$locale/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleSplatRoute = LocaleSplatRouteImport.update({
+  id: '/$locale/$',
+  path: '/$locale/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleHistoryRoute = LocaleHistoryRouteImport.update({
@@ -611,6 +617,7 @@ export interface FileRoutesByFullPath {
   '/updates': typeof UpdatesRoute
   '/watch': typeof WatchRoute
   '/worldmap': typeof WorldmapRoute
+  '/$locale/$': typeof LocaleSplatRoute
   '/$locale/history': typeof LocaleHistoryRoute
   '/$locale/instruments': typeof LocaleInstrumentsRoute
   '/$locale/styles': typeof LocaleStylesRoute
@@ -708,6 +715,7 @@ export interface FileRoutesByTo {
   '/updates': typeof UpdatesRoute
   '/watch': typeof WatchRoute
   '/worldmap': typeof WorldmapRoute
+  '/$locale/$': typeof LocaleSplatRoute
   '/$locale/history': typeof LocaleHistoryRoute
   '/$locale/instruments': typeof LocaleInstrumentsRoute
   '/$locale/styles': typeof LocaleStylesRoute
@@ -806,6 +814,7 @@ export interface FileRoutesById {
   '/updates': typeof UpdatesRoute
   '/watch': typeof WatchRoute
   '/worldmap': typeof WorldmapRoute
+  '/$locale/$': typeof LocaleSplatRoute
   '/$locale/history': typeof LocaleHistoryRoute
   '/$locale/instruments': typeof LocaleInstrumentsRoute
   '/$locale/styles': typeof LocaleStylesRoute
@@ -905,6 +914,7 @@ export interface FileRouteTypes {
     | '/updates'
     | '/watch'
     | '/worldmap'
+    | '/$locale/$'
     | '/$locale/history'
     | '/$locale/instruments'
     | '/$locale/styles'
@@ -1002,6 +1012,7 @@ export interface FileRouteTypes {
     | '/updates'
     | '/watch'
     | '/worldmap'
+    | '/$locale/$'
     | '/$locale/history'
     | '/$locale/instruments'
     | '/$locale/styles'
@@ -1099,6 +1110,7 @@ export interface FileRouteTypes {
     | '/updates'
     | '/watch'
     | '/worldmap'
+    | '/$locale/$'
     | '/$locale/history'
     | '/$locale/instruments'
     | '/$locale/styles'
@@ -1197,6 +1209,7 @@ export interface RootRouteChildren {
   UpdatesRoute: typeof UpdatesRoute
   WatchRoute: typeof WatchRoute
   WorldmapRoute: typeof WorldmapRoute
+  LocaleSplatRoute: typeof LocaleSplatRoute
   LocaleHistoryRoute: typeof LocaleHistoryRoute
   LocaleInstrumentsRoute: typeof LocaleInstrumentsRoute
   LocaleStylesRoute: typeof LocaleStylesRoute
@@ -1440,6 +1453,13 @@ declare module '@tanstack/react-router' {
       path: '/$locale'
       fullPath: '/$locale/'
       preLoaderRoute: typeof LocaleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/$': {
+      id: '/$locale/$'
+      path: '/$locale/$'
+      fullPath: '/$locale/$'
+      preLoaderRoute: typeof LocaleSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/history': {
@@ -2000,6 +2020,7 @@ const rootRouteChildren: RootRouteChildren = {
   UpdatesRoute: UpdatesRoute,
   WatchRoute: WatchRoute,
   WorldmapRoute: WorldmapRoute,
+  LocaleSplatRoute: LocaleSplatRoute,
   LocaleHistoryRoute: LocaleHistoryRoute,
   LocaleInstrumentsRoute: LocaleInstrumentsRoute,
   LocaleStylesRoute: LocaleStylesRoute,

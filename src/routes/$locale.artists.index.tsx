@@ -67,7 +67,7 @@ function Page() {
   const h = artistListCopy(loc, count);
   return (
     <PageShell>
-      <PageHero eyebrow="Hall of Fame" title={h.title} lead={h.lead} img={IMG.bbKing} />
+      <PageHero eyebrow={h.eyebrow} title={h.title} lead={h.lead} img={IMG.bbKing} />
       <ArtistListView locale={loc} initial={artists} />
     </PageShell>
   );

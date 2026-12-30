@@ -1,6 +1,41 @@
+import type { ArtistLocale } from "@/lib/locale";
 import type { LearnGuideId } from "./index";
 
-export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: string }[]> = {
+type Source = { name: string | Record<ArtistLocale, string>; url: string };
+
+// Our own pages, named in the reader's language. The path goes through localizedPath().
+const COURSES: Source = {
+  name: {
+    no: "De gratis SlowBlues-kursene i gitar og munnspill",
+    en: "The free SlowBlues courses in guitar and harmonica",
+    sv: "De kostnadsfria SlowBlues-kurserna i gitarr och munspel",
+    de: "Die kostenlosen SlowBlues-Kurse für Gitarre und Mundharmonika",
+    pl: "Bezpłatne kursy SlowBlues gry na gitarze i harmonijce",
+  },
+  url: "/learn/play",
+};
+const ARCHIVE: Source = {
+  name: {
+    no: "Innspillinger og artistprofiler i SlowBlues-arkivet",
+    en: "Recordings and artist profiles in the SlowBlues archive",
+    sv: "Inspelningar och artistprofiler i SlowBlues-arkivet",
+    de: "Aufnahmen und Künstlerprofile im SlowBlues-Archiv",
+    pl: "Nagrania i profile artystów w archiwum SlowBlues",
+  },
+  url: "/artists",
+};
+const HOUND_DOG_TAYLOR: Source = {
+  name: {
+    no: "Hound Dog Taylor på SlowBlues, med kilder",
+    en: "Hound Dog Taylor on SlowBlues, with sources",
+    sv: "Hound Dog Taylor på SlowBlues, med källor",
+    de: "Hound Dog Taylor auf SlowBlues, mit Quellen",
+    pl: "Hound Dog Taylor na SlowBlues, ze źródłami",
+  },
+  url: "/artists/hound-dog-taylor",
+};
+
+export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, Source[]> = {
   instruments: [
     { name: "Resonator guitar, Wikipedia", url: "https://en.wikipedia.org/wiki/Resonator_guitar" },
     {
@@ -132,22 +167,13 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
     },
   ],
   "affordable-blues-instruments": [
-    {
-      name: "Hound Dog Taylor on SlowBlues, with sources",
-      url: "https://www.slow-blues.com/en/artists/hound-dog-taylor",
-    },
+    HOUND_DOG_TAYLOR,
   ],
   "first-12-weeks": [
-    {
-      name: "The free SlowBlues courses in guitar and harmonica",
-      url: "https://www.slow-blues.com/learn/play",
-    },
+    COURSES,
   ],
   "how-to-play-slow-blues": [
-    {
-      name: "Recordings and artist profiles in the SlowBlues archive",
-      url: "https://www.slow-blues.com/en/artists",
-    },
+    ARCHIVE,
     {
       name: "How to Play the A Minor Pentatonic Scale, Fender",
       url: "https://www.fender.com/articles/scales/a-minor-pentatonic-guitar-scale",
@@ -202,19 +228,13 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, { name: string; url: stri
     },
   ],
   "playing-blues-together": [
-    {
-      name: "The free SlowBlues courses in guitar and harmonica",
-      url: "https://www.slow-blues.com/learn/play",
-    },
+    COURSES,
   ],
   "start-a-blues-band": [
     {
       name: "Little Steven's Blues School, European Blues Union",
       url: "https://europeanbluesunion.com/?p=1387",
     },
-    {
-      name: "Recordings and artist profiles in the SlowBlues archive",
-      url: "https://www.slow-blues.com/en/artists",
-    },
+    ARCHIVE,
   ],
 };

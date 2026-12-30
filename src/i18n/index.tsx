@@ -12,8 +12,17 @@ const I18nContext = createContext<Ctx | null>(null);
 
 const VALID: Lang[] = ["no", "en", "sv", "de", "pl"];
 
+// /no/concerts redirects to /concerts?lang=no (routes/$locale.$.tsx). Applied once,
+// so the language menu still works while the parameter is in the address bar.
+let langParamRead = false;
+
 function readStoredLang(): Lang | null {
   try {
+    if (!langParamRead) {
+      langParamRead = true;
+      const param = new URLSearchParams(window.location.search).get("lang") as Lang | null;
+      if (param && VALID.includes(param)) localStorage.setItem("slowblues-lang", param);
+    }
     const stored = localStorage.getItem("slowblues-lang") as Lang | null;
     return stored && VALID.includes(stored) ? stored : null;
   } catch {
