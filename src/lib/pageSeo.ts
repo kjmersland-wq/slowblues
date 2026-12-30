@@ -1,5 +1,6 @@
 import { IMG } from "@/data/images";
 import { dict } from "@/i18n/dict";
+import { BOOK_LABELS } from "@/components/books/bookLabels";
 import { BORN_LABEL } from "@/lib/birthdaySeo";
 import { COURSE_LABEL, GEAR_LABEL, GUIDES_LABEL, PLAY_LABEL } from "@/lib/guidesLabel";
 import { OG_LOCALE, SUPPORTED_LOCALES, homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
@@ -120,6 +121,16 @@ export const PAGE_SEO = {
       sv: { title: "Bluesradio: stationer och program — SlowBlues", description: "Bluesradio från Norge, Norden och resten av världen: direktströmmar, veckoprogram och spellistor, med länk direkt till lyssning." },
       de: { title: "Blues-Radio: Sender und Sendungen — SlowBlues", description: "Blues-Radio aus Norwegen, Nordeuropa und aller Welt: Livestreams, wöchentliche Sendungen und Playlists, mit direktem Link zum Hören." },
       pl: { title: "Radio bluesowe: stacje i audycje — SlowBlues", description: "Radio bluesowe z Norwegii, krajów nordyckich i całego świata: transmisje na żywo, cotygodniowe audycje i playlisty z linkiem do słuchania." },
+    },
+  },
+  "/books": {
+    image: `${SITE}/images/books/from-first-note-to-encore/share-en.jpg`,
+    text: {
+      en: { title: "Blues Books to Download: Learn, Write, Play Live — SlowBlues", description: "Blues books as PDFs you download and print yourself. Learn to play, write your own songs, find a band and get ready for your first gig." },
+      no: { title: "Bluesbøker du laster ned: lær, skriv og spill — SlowBlues", description: "Bluesbøker som PDF du laster ned og skriver ut selv. Lær å spille, skriv egne låter, finn bandet og gjør deg klar til den første konserten." },
+      sv: { title: "Bluesböcker att ladda ner: lär, skriv, spela — SlowBlues", description: "Bluesböcker som PDF att ladda ner och skriva ut själv. Lär dig spela, skriv egna låtar, hitta bandet och gör dig redo för första spelningen." },
+      de: { title: "Bluesbücher zum Herunterladen: lernen, spielen — SlowBlues", description: "Bluesbücher als PDF zum Herunterladen und Selbstausdrucken. Lern spielen, schreib eigene Songs, finde die Band und mach dich bereit für den ersten Gig." },
+      pl: { title: "Książki o bluesie do pobrania: ucz się i graj — SlowBlues", description: "Bluesowe książki w PDF do pobrania i samodzielnego wydruku. Naucz się grać, pisz własne utwory, znajdź zespół i przygotuj się na pierwszy koncert." },
     },
   },
   "/quiz": {
@@ -261,6 +272,7 @@ export function pageName(path: PagePath, locale: ArtistLocale): string {
     "/worldmap": nav.worldmap,
     "/gallery": nav.gallery,
     "/compare": nav.compareStyles,
+    "/books": BOOK_LABELS[locale].menu,
     "/about/blues-organisations": nav.bluesOrganisations,
   };
   return names[path];

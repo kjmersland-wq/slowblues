@@ -20,7 +20,7 @@ export function artistDetailPath(locale: ArtistLocale, slug: string): string {
 
 // English at the unprefixed URL (artists are Norwegian there), with the other
 // four languages under /no, /sv, /de, /pl.
-const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week", "/instruments", "/learn/gear", "/concerts", "/concerts/submit", "/radio", "/quiz", "/about", "/about/blues-organisations", "/learn/play", "/listen", "/watch", "/worldmap", "/gallery", "/compare"];
+const ENGLISH_DEFAULT_PATHS = ["/", "/support", "/about/advertise", "/history", "/styles", "/festivals", "/reviews", "/guides", "/born-this-week", "/instruments", "/learn/gear", "/concerts", "/concerts/submit", "/radio", "/quiz", "/about", "/about/blues-organisations", "/learn/play", "/listen", "/watch", "/worldmap", "/gallery", "/compare", "/books"];
 
 function englishDefaultPath(locale: ArtistLocale, path: string): string {
   if (locale === "en") return path;
@@ -44,7 +44,7 @@ const LEARN_PATH = /^\/learn\/(?:instruments(?:\/[^/]+)?|gear\/[^/]+|play\/(?!fe
  */
 export function localizedPath(pathname: string, locale: ArtistLocale): string | null {
   const path = pathname.replace(/^\/(?:no|en|sv|de|pl)(?=\/|$)/, "").replace(/\/+$/, "") || "/";
-  if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/(?:reviews|guides|festivals|born-this-week)\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
+  if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/(?:reviews|guides|books|festivals|born-this-week)\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
   if (LEARN_PATH.test(path)) return englishDefaultPath(locale, path);
   if (path === "/artists") return artistsListPath(locale);
   const detail = /^\/artists\/([^/]+)$/.exec(path);

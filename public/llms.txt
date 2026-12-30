@@ -12,6 +12,7 @@ SlowBlues is a multilingual (Norwegian, English, Swedish, German, Polish) refere
 - [Concerts](/concerts): Blues concerts and festivals.
 - [History](/history): Timeline of the blues from field hollers to today.
 - [Guides](/guides): What the blues is, where to start, the 12-bar form, and styles and players compared.
+- [Books](/books): Blues books as PDF downloads: learning to play, songwriting, forming a band and the first gig.
 - [Styles](/styles): Delta vs Chicago vs Texas vs British blues styles.
 - [Festivals](/festivals): Blues festivals in Norway, Europe and the US, with a page for each: dates, history and where it is held.
 - [Born This Week](/born-this-week): Blues artists with a birthday this week, and a page for each month of the year.

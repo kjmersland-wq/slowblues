@@ -64,6 +64,8 @@ import { Route as AdminWikidataRouteImport } from './routes/admin.wikidata'
 import { Route as ApiTickerRouteImport } from './routes/api.ticker'
 import { Route as ArtistsIndexRouteImport } from './routes/artists.index'
 import { Route as ArtistsSlugRouteImport } from './routes/artists.$slug'
+import { Route as BooksIndexRouteImport } from './routes/books.index'
+import { Route as BooksSlugRouteImport } from './routes/books.$slug'
 import { Route as BornThisWeekIndexRouteImport } from './routes/born-this-week.index'
 import { Route as BornThisWeekMonthRouteImport } from './routes/born-this-week.$month'
 import { Route as ConcertsIndexRouteImport } from './routes/concerts.index'
@@ -88,6 +90,8 @@ import { Route as LocaleAboutAdvertiseRouteImport } from './routes/$locale.about
 import { Route as LocaleAboutBluesOrganisationsRouteImport } from './routes/$locale.about.blues-organisations'
 import { Route as LocaleArtistsIndexRouteImport } from './routes/$locale.artists.index'
 import { Route as LocaleArtistsSlugRouteImport } from './routes/$locale.artists.$slug'
+import { Route as LocaleBooksIndexRouteImport } from './routes/$locale.books.index'
+import { Route as LocaleBooksSlugRouteImport } from './routes/$locale.books.$slug'
 import { Route as LocaleBornThisWeekIndexRouteImport } from './routes/$locale.born-this-week.index'
 import { Route as LocaleBornThisWeekMonthRouteImport } from './routes/$locale.born-this-week.$month'
 import { Route as LocaleConcertsIndexRouteImport } from './routes/$locale.concerts.index'
@@ -398,6 +402,16 @@ const ArtistsSlugRoute = ArtistsSlugRouteImport.update({
   path: '/artists/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BooksIndexRoute = BooksIndexRouteImport.update({
+  id: '/books/',
+  path: '/books/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksSlugRoute = BooksSlugRouteImport.update({
+  id: '/books/$slug',
+  path: '/books/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BornThisWeekIndexRoute = BornThisWeekIndexRouteImport.update({
   id: '/born-this-week/',
   path: '/born-this-week/',
@@ -517,6 +531,16 @@ const LocaleArtistsIndexRoute = LocaleArtistsIndexRouteImport.update({
 const LocaleArtistsSlugRoute = LocaleArtistsSlugRouteImport.update({
   id: '/$locale/artists/$slug',
   path: '/$locale/artists/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleBooksIndexRoute = LocaleBooksIndexRouteImport.update({
+  id: '/$locale/books/',
+  path: '/$locale/books/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleBooksSlugRoute = LocaleBooksSlugRouteImport.update({
+  id: '/$locale/books/$slug',
+  path: '/$locale/books/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocaleBornThisWeekIndexRoute = LocaleBornThisWeekIndexRouteImport.update({
@@ -748,6 +772,7 @@ export interface FileRoutesByFullPath {
   '/admin/wikidata': typeof AdminWikidataRoute
   '/api/ticker': typeof ApiTickerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/books/$slug': typeof BooksSlugRoute
   '/born-this-week/$month': typeof BornThisWeekMonthRoute
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/concerts/manage': typeof ConcertsManageRoute
@@ -765,6 +790,7 @@ export interface FileRoutesByFullPath {
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
+  '/books/': typeof BooksIndexRoute
   '/born-this-week/': typeof BornThisWeekIndexRoute
   '/concerts/': typeof ConcertsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
@@ -774,6 +800,7 @@ export interface FileRoutesByFullPath {
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/about/blues-organisations': typeof LocaleAboutBluesOrganisationsRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/books/$slug': typeof LocaleBooksSlugRoute
   '/$locale/born-this-week/$month': typeof LocaleBornThisWeekMonthRoute
   '/$locale/concerts/submit': typeof LocaleConcertsSubmitRoute
   '/$locale/festivals/$slug': typeof LocaleFestivalsSlugRoute
@@ -792,6 +819,7 @@ export interface FileRoutesByFullPath {
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/about/': typeof LocaleAboutIndexRoute
   '/$locale/artists/': typeof LocaleArtistsIndexRoute
+  '/$locale/books/': typeof LocaleBooksIndexRoute
   '/$locale/born-this-week/': typeof LocaleBornThisWeekIndexRoute
   '/$locale/concerts/': typeof LocaleConcertsIndexRoute
   '/$locale/festivals/': typeof LocaleFestivalsIndexRoute
@@ -863,6 +891,7 @@ export interface FileRoutesByTo {
   '/admin/wikidata': typeof AdminWikidataRoute
   '/api/ticker': typeof ApiTickerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/books/$slug': typeof BooksSlugRoute
   '/born-this-week/$month': typeof BornThisWeekMonthRoute
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/concerts/manage': typeof ConcertsManageRoute
@@ -880,6 +909,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutIndexRoute
   '/admin': typeof AdminIndexRoute
   '/artists': typeof ArtistsIndexRoute
+  '/books': typeof BooksIndexRoute
   '/born-this-week': typeof BornThisWeekIndexRoute
   '/concerts': typeof ConcertsIndexRoute
   '/festivals': typeof FestivalsIndexRoute
@@ -889,6 +919,7 @@ export interface FileRoutesByTo {
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/about/blues-organisations': typeof LocaleAboutBluesOrganisationsRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/books/$slug': typeof LocaleBooksSlugRoute
   '/$locale/born-this-week/$month': typeof LocaleBornThisWeekMonthRoute
   '/$locale/concerts/submit': typeof LocaleConcertsSubmitRoute
   '/$locale/festivals/$slug': typeof LocaleFestivalsSlugRoute
@@ -907,6 +938,7 @@ export interface FileRoutesByTo {
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/about': typeof LocaleAboutIndexRoute
   '/$locale/artists': typeof LocaleArtistsIndexRoute
+  '/$locale/books': typeof LocaleBooksIndexRoute
   '/$locale/born-this-week': typeof LocaleBornThisWeekIndexRoute
   '/$locale/concerts': typeof LocaleConcertsIndexRoute
   '/$locale/festivals': typeof LocaleFestivalsIndexRoute
@@ -979,6 +1011,7 @@ export interface FileRoutesById {
   '/admin/wikidata': typeof AdminWikidataRoute
   '/api/ticker': typeof ApiTickerRoute
   '/artists/$slug': typeof ArtistsSlugRoute
+  '/books/$slug': typeof BooksSlugRoute
   '/born-this-week/$month': typeof BornThisWeekMonthRoute
   '/concerts/$slug': typeof ConcertsSlugRoute
   '/concerts/manage': typeof ConcertsManageRoute
@@ -996,6 +1029,7 @@ export interface FileRoutesById {
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/artists/': typeof ArtistsIndexRoute
+  '/books/': typeof BooksIndexRoute
   '/born-this-week/': typeof BornThisWeekIndexRoute
   '/concerts/': typeof ConcertsIndexRoute
   '/festivals/': typeof FestivalsIndexRoute
@@ -1005,6 +1039,7 @@ export interface FileRoutesById {
   '/$locale/about/advertise': typeof LocaleAboutAdvertiseRoute
   '/$locale/about/blues-organisations': typeof LocaleAboutBluesOrganisationsRoute
   '/$locale/artists/$slug': typeof LocaleArtistsSlugRoute
+  '/$locale/books/$slug': typeof LocaleBooksSlugRoute
   '/$locale/born-this-week/$month': typeof LocaleBornThisWeekMonthRoute
   '/$locale/concerts/submit': typeof LocaleConcertsSubmitRoute
   '/$locale/festivals/$slug': typeof LocaleFestivalsSlugRoute
@@ -1023,6 +1058,7 @@ export interface FileRoutesById {
   '/quiz/cycle/$cycle': typeof QuizCycleCycleRoute
   '/$locale/about/': typeof LocaleAboutIndexRoute
   '/$locale/artists/': typeof LocaleArtistsIndexRoute
+  '/$locale/books/': typeof LocaleBooksIndexRoute
   '/$locale/born-this-week/': typeof LocaleBornThisWeekIndexRoute
   '/$locale/concerts/': typeof LocaleConcertsIndexRoute
   '/$locale/festivals/': typeof LocaleFestivalsIndexRoute
@@ -1096,6 +1132,7 @@ export interface FileRouteTypes {
     | '/admin/wikidata'
     | '/api/ticker'
     | '/artists/$slug'
+    | '/books/$slug'
     | '/born-this-week/$month'
     | '/concerts/$slug'
     | '/concerts/manage'
@@ -1113,6 +1150,7 @@ export interface FileRouteTypes {
     | '/about/'
     | '/admin/'
     | '/artists/'
+    | '/books/'
     | '/born-this-week/'
     | '/concerts/'
     | '/festivals/'
@@ -1122,6 +1160,7 @@ export interface FileRouteTypes {
     | '/$locale/about/advertise'
     | '/$locale/about/blues-organisations'
     | '/$locale/artists/$slug'
+    | '/$locale/books/$slug'
     | '/$locale/born-this-week/$month'
     | '/$locale/concerts/submit'
     | '/$locale/festivals/$slug'
@@ -1140,6 +1179,7 @@ export interface FileRouteTypes {
     | '/quiz/cycle/$cycle'
     | '/$locale/about/'
     | '/$locale/artists/'
+    | '/$locale/books/'
     | '/$locale/born-this-week/'
     | '/$locale/concerts/'
     | '/$locale/festivals/'
@@ -1211,6 +1251,7 @@ export interface FileRouteTypes {
     | '/admin/wikidata'
     | '/api/ticker'
     | '/artists/$slug'
+    | '/books/$slug'
     | '/born-this-week/$month'
     | '/concerts/$slug'
     | '/concerts/manage'
@@ -1228,6 +1269,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/artists'
+    | '/books'
     | '/born-this-week'
     | '/concerts'
     | '/festivals'
@@ -1237,6 +1279,7 @@ export interface FileRouteTypes {
     | '/$locale/about/advertise'
     | '/$locale/about/blues-organisations'
     | '/$locale/artists/$slug'
+    | '/$locale/books/$slug'
     | '/$locale/born-this-week/$month'
     | '/$locale/concerts/submit'
     | '/$locale/festivals/$slug'
@@ -1255,6 +1298,7 @@ export interface FileRouteTypes {
     | '/quiz/cycle/$cycle'
     | '/$locale/about'
     | '/$locale/artists'
+    | '/$locale/books'
     | '/$locale/born-this-week'
     | '/$locale/concerts'
     | '/$locale/festivals'
@@ -1326,6 +1370,7 @@ export interface FileRouteTypes {
     | '/admin/wikidata'
     | '/api/ticker'
     | '/artists/$slug'
+    | '/books/$slug'
     | '/born-this-week/$month'
     | '/concerts/$slug'
     | '/concerts/manage'
@@ -1343,6 +1388,7 @@ export interface FileRouteTypes {
     | '/about/'
     | '/admin/'
     | '/artists/'
+    | '/books/'
     | '/born-this-week/'
     | '/concerts/'
     | '/festivals/'
@@ -1352,6 +1398,7 @@ export interface FileRouteTypes {
     | '/$locale/about/advertise'
     | '/$locale/about/blues-organisations'
     | '/$locale/artists/$slug'
+    | '/$locale/books/$slug'
     | '/$locale/born-this-week/$month'
     | '/$locale/concerts/submit'
     | '/$locale/festivals/$slug'
@@ -1370,6 +1417,7 @@ export interface FileRouteTypes {
     | '/quiz/cycle/$cycle'
     | '/$locale/about/'
     | '/$locale/artists/'
+    | '/$locale/books/'
     | '/$locale/born-this-week/'
     | '/$locale/concerts/'
     | '/$locale/festivals/'
@@ -1442,6 +1490,7 @@ export interface RootRouteChildren {
   AdminWikidataRoute: typeof AdminWikidataRoute
   ApiTickerRoute: typeof ApiTickerRoute
   ArtistsSlugRoute: typeof ArtistsSlugRoute
+  BooksSlugRoute: typeof BooksSlugRoute
   BornThisWeekMonthRoute: typeof BornThisWeekMonthRoute
   ConcertsSlugRoute: typeof ConcertsSlugRoute
   ConcertsManageRoute: typeof ConcertsManageRoute
@@ -1459,6 +1508,7 @@ export interface RootRouteChildren {
   AboutIndexRoute: typeof AboutIndexRoute
   AdminIndexRoute: typeof AdminIndexRoute
   ArtistsIndexRoute: typeof ArtistsIndexRoute
+  BooksIndexRoute: typeof BooksIndexRoute
   BornThisWeekIndexRoute: typeof BornThisWeekIndexRoute
   ConcertsIndexRoute: typeof ConcertsIndexRoute
   FestivalsIndexRoute: typeof FestivalsIndexRoute
@@ -1468,6 +1518,7 @@ export interface RootRouteChildren {
   LocaleAboutAdvertiseRoute: typeof LocaleAboutAdvertiseRoute
   LocaleAboutBluesOrganisationsRoute: typeof LocaleAboutBluesOrganisationsRoute
   LocaleArtistsSlugRoute: typeof LocaleArtistsSlugRoute
+  LocaleBooksSlugRoute: typeof LocaleBooksSlugRoute
   LocaleBornThisWeekMonthRoute: typeof LocaleBornThisWeekMonthRoute
   LocaleConcertsSubmitRoute: typeof LocaleConcertsSubmitRoute
   LocaleFestivalsSlugRoute: typeof LocaleFestivalsSlugRoute
@@ -1482,6 +1533,7 @@ export interface RootRouteChildren {
   QuizCycleCycleRoute: typeof QuizCycleCycleRoute
   LocaleAboutIndexRoute: typeof LocaleAboutIndexRoute
   LocaleArtistsIndexRoute: typeof LocaleArtistsIndexRoute
+  LocaleBooksIndexRoute: typeof LocaleBooksIndexRoute
   LocaleBornThisWeekIndexRoute: typeof LocaleBornThisWeekIndexRoute
   LocaleConcertsIndexRoute: typeof LocaleConcertsIndexRoute
   LocaleFestivalsIndexRoute: typeof LocaleFestivalsIndexRoute
@@ -1888,6 +1940,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArtistsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/books/': {
+      id: '/books/'
+      path: '/books'
+      fullPath: '/books/'
+      preLoaderRoute: typeof BooksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books/$slug': {
+      id: '/books/$slug'
+      path: '/books/$slug'
+      fullPath: '/books/$slug'
+      preLoaderRoute: typeof BooksSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/born-this-week/': {
       id: '/born-this-week/'
       path: '/born-this-week'
@@ -2054,6 +2120,20 @@ declare module '@tanstack/react-router' {
       path: '/$locale/artists/$slug'
       fullPath: '/$locale/artists/$slug'
       preLoaderRoute: typeof LocaleArtistsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/books/': {
+      id: '/$locale/books/'
+      path: '/$locale/books'
+      fullPath: '/$locale/books/'
+      preLoaderRoute: typeof LocaleBooksIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/books/$slug': {
+      id: '/$locale/books/$slug'
+      path: '/$locale/books/$slug'
+      fullPath: '/$locale/books/$slug'
+      preLoaderRoute: typeof LocaleBooksSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/born-this-week/': {
@@ -2389,6 +2469,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminWikidataRoute: AdminWikidataRoute,
   ApiTickerRoute: ApiTickerRoute,
   ArtistsSlugRoute: ArtistsSlugRoute,
+  BooksSlugRoute: BooksSlugRoute,
   BornThisWeekMonthRoute: BornThisWeekMonthRoute,
   ConcertsSlugRoute: ConcertsSlugRoute,
   ConcertsManageRoute: ConcertsManageRoute,
@@ -2406,6 +2487,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutIndexRoute: AboutIndexRoute,
   AdminIndexRoute: AdminIndexRoute,
   ArtistsIndexRoute: ArtistsIndexRoute,
+  BooksIndexRoute: BooksIndexRoute,
   BornThisWeekIndexRoute: BornThisWeekIndexRoute,
   ConcertsIndexRoute: ConcertsIndexRoute,
   FestivalsIndexRoute: FestivalsIndexRoute,
@@ -2415,6 +2497,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleAboutAdvertiseRoute: LocaleAboutAdvertiseRoute,
   LocaleAboutBluesOrganisationsRoute: LocaleAboutBluesOrganisationsRoute,
   LocaleArtistsSlugRoute: LocaleArtistsSlugRoute,
+  LocaleBooksSlugRoute: LocaleBooksSlugRoute,
   LocaleBornThisWeekMonthRoute: LocaleBornThisWeekMonthRoute,
   LocaleConcertsSubmitRoute: LocaleConcertsSubmitRoute,
   LocaleFestivalsSlugRoute: LocaleFestivalsSlugRoute,
@@ -2429,6 +2512,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuizCycleCycleRoute: QuizCycleCycleRoute,
   LocaleAboutIndexRoute: LocaleAboutIndexRoute,
   LocaleArtistsIndexRoute: LocaleArtistsIndexRoute,
+  LocaleBooksIndexRoute: LocaleBooksIndexRoute,
   LocaleBornThisWeekIndexRoute: LocaleBornThisWeekIndexRoute,
   LocaleConcertsIndexRoute: LocaleConcertsIndexRoute,
   LocaleFestivalsIndexRoute: LocaleFestivalsIndexRoute,
