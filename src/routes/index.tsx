@@ -158,7 +158,7 @@ function getPioneers(lang: Lang) {
     },
     {
       img: sonHouse, icon: Mic,
-      tag: tr(lang, { no: "Predikantens blues", en: "The Preacher's Blues", pl: "The Preacher's Blues", sv: "Predikantens blues", de: "Der Blues des Predigers" }),
+      tag: tr(lang, { no: "Predikantens blues", en: "The Preacher's Blues", pl: "Blues kaznodziei", sv: "Predikantens blues", de: "Der Blues des Predigers" }),
       name: "Son House",
       slug: "son-house",
       desc: tr(lang, {

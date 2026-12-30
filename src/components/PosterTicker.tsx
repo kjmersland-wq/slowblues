@@ -50,7 +50,8 @@ const LONG_TEXT = 60;
 export function PosterTicker({ items }: { items: TickerItem[] }) {
   const { lang } = useI18n();
   const trackRef = useRef<HTMLDivElement>(null);
-  const [copies, setCopies] = useState(2);
+  // One copy in the HTML, so crawlers read each poster once; the browser adds the rest.
+  const [copies, setCopies] = useState(1);
   const [stopped, setStopped] = useState(false);
   const holdUntil = useRef(0);
   const hovering = useRef(false);

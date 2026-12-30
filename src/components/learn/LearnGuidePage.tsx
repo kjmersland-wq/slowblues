@@ -16,7 +16,7 @@ import { LEARN_GUIDE_SOURCES } from "@/data/learnGuides/sources";
 import type { Block, LearnGuideBody, Section } from "@/data/learnGuides/types";
 import { useReadersVersion } from "@/i18n/useReadersVersion";
 import { COURSE_LABEL, INSTRUMENT_GUIDES_LABEL, PLAY_LABEL } from "@/lib/guidesLabel";
-import type { ArtistLocale } from "@/lib/locale";
+import { localizedPath, type ArtistLocale } from "@/lib/locale";
 
 const UI = {
   en: {
@@ -143,7 +143,7 @@ export function LearnGuidePage({ guide: loaded }: { guide: LoadedLearnGuide }) {
             {sources.map((s, i) => (
               <span key={s.url}>
                 {i > 0 && " · "}
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold underline underline-offset-2">{s.name}</a>
+                <a href={s.url.startsWith("/") ? (localizedPath(s.url, locale) ?? s.url) : s.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold underline underline-offset-2">{typeof s.name === "string" ? s.name : s.name[locale]}</a>
               </span>
             ))}
           </footer>

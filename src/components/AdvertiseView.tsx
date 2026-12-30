@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { PageHero } from "@/components/PageShell";
-import { useI18n } from "@/i18n";
+import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
 import { activePartners, partnerDescription } from "@/data/partners";
 import { Handshake, Mail, Users, Globe, Tag, Mic, Music, ShoppingBag, MapPin, Sparkles, ShieldCheck } from "lucide-react";
@@ -26,10 +26,22 @@ export function AdvertiseView({ artistCount }: { artistCount?: number }) {
     const composed = `Partner inquiry — ${typeLabel}\nOrganisation: ${form.org || "—"}\n\n${form.message}`;
     try {
       await submitContactMessage({ data: { name: form.name, email: form.email, message: composed, lang, formType: "advertise" } });
-      toast.success("Thanks! We'll get back to you soon.");
+      toast.success(tr(lang, {
+        no: "Takk! Vi svarer deg snart.",
+        en: "Thanks! We'll get back to you soon.",
+        sv: "Tack! Vi hör av oss snart.",
+        de: "Danke! Wir melden uns bald.",
+        pl: "Dziękujemy! Wkrótce się odezwiemy.",
+      }));
       setForm({ name: "", org: "", email: "", type: "newsletter", message: "" });
     } catch {
-      toast.error("Could not send. Please try again.");
+      toast.error(tr(lang, {
+        no: "Kunne ikke sende. Prøv igjen.",
+        en: "Could not send. Please try again.",
+        sv: "Det gick inte att skicka. Försök igen.",
+        de: "Senden fehlgeschlagen. Bitte versuche es noch einmal.",
+        pl: "Nie udało się wysłać. Spróbuj ponownie.",
+      }));
     }
     setSending(false);
   }

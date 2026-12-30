@@ -112,7 +112,7 @@ function TermsPage() {
             de: "Kjell Mersland haftet nicht für indirekte Verluste oder Folgeschäden, die durch die Nutzung von slow-blues.com entstehen können. Siehe auch",
             pl: "Kjell Mersland nie ponosi odpowiedzialności za straty pośrednie ani szkody następcze wynikające z korzystania z slow-blues.com. Zobacz także",
           })}{" "}
-          <a href="/disclaimer" className="text-gold hover:underline">Disclaimer</a>.
+          <a href="/disclaimer" className="text-gold hover:underline">{tr(lang, { no: "Ansvarsfraskrivelse", en: "Disclaimer", sv: "Ansvarsfriskrivning", de: "Haftungsausschluss", pl: "Zastrzeżenia prawne" })}</a>.
         </p>
       </Section>
 
