@@ -197,6 +197,30 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "tips",
+      heading: "Dwanaście rad dla zespołu bluesowego, który się pamięta",
+      blocks: [
+        "Do żadnej z nich nie trzeba być młodym, starym ani wyjątkowo zdolnym.",
+        {
+          list: [
+            "**Grajcie ciszej.** Zespół, który umie szeptać, umie też ryknąć. Przećwiczcie jedną zwrotkę tak cicho, żeby słyszeć własne stopy.",
+            "**Niech bas i perkusja poćwiczą sami** przez pół godziny. Reszta zespołu zrobi się lepsza, nawet nie będąc na miejscu.",
+            "**Jedno solo naraz.** Pozostali robią miejsce. Masz wątpliwości? Zrób pauzę.",
+            "**Patrzcie na siebie.** Umówcie jedno spojrzenie na solo, jedno na turnaround i jedno na koniec.",
+            "**Zaczynajcie i kończcie razem.** Publiczność pamięta początek i koniec, a środek wybacza.",
+            "**Znajcie tekst i refren na pamięć.** Nuty to pomoc, a nie kryjówka.",
+            "**Nagrywajcie każdą próbę** telefonem. Posłuchajcie raz, wybierzcie jedną rzecz i poprawcie ją następnym razem.",
+            "**Zmieniajcie tempo i tonację.** Trzy shuffle w E z rzędu brzmią jak jeden długi numer.",
+            "**Znajdźcie własne brzmienie.** Nauczcie się porządnie oryginału, a potem zagrajcie go po swojemu.",
+            "**Jedna osoba prowadzi próbę,** można na zmianę. Demokracja to piękna rzecz, ale nie w środku turnaroundu.",
+            "**Przychodźcie na czas i nastrojeni.** To wygrywa z talentem częściej, niż się wydaje.",
+            "**Dbajcie o siebie nawzajem.** Zatyczki, przerwy, jedzenie i wspólny śmiech. Dlatego zespoły trwają.",
+          ],
+        },
+        "Gdy numery siedzą, czas na scenę. [Zespół bluesowy na scenie](/learn/instruments/blues-band-stage-setup) pokazuje ustawienie, kable, próbę dźwięku i sprytnych pomocników, takich jak pulpity i uchwyty na iPada.",
+      ],
+    },
+    {
       heading: "Co zwykle idzie nie tak",
       blocks: [
         {

@@ -197,6 +197,30 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "tips",
+      heading: "Zwölf Tipps für eine Bluesband, die in Erinnerung bleibt",
+      blocks: [
+        "Für keinen davon müsst ihr jung, alt oder besonders gut sein.",
+        {
+          list: [
+            "**Spielt leiser.** Eine Band, die flüstern kann, kann auch brüllen. Übt eine Strophe so leise, dass ihr eure Füße hört.",
+            "**Lasst Bass und Schlagzeug allein proben,** eine halbe Stunde lang. Der Rest der Band wird besser, ohne dabei zu sein.",
+            "**Immer nur ein Solo.** Die anderen machen Platz. Im Zweifel: Pause.",
+            "**Schaut euch an.** Einigt euch auf einen Blick fürs Solo, einen für den Turnaround und einen für den Schluss.",
+            "**Zusammen anfangen, zusammen aufhören.** Das Publikum merkt sich Anfang und Ende und verzeiht die Mitte.",
+            "**Lernt Text und Refrain auswendig.** Noten sind eine Hilfe, kein Versteck.",
+            "**Nehmt jede Probe auf,** mit dem Handy. Einmal anhören, eine Sache aussuchen, beim nächsten Mal beheben.",
+            "**Wechselt Tempo und Tonart.** Drei Shuffles in E hintereinander klingen wie ein langer Song.",
+            "**Findet euren eigenen Sound.** Lernt das Original richtig und spielt es dann als ihr selbst.",
+            "**Eine Person leitet die Probe,** gern reihum. Demokratie ist schön, aber nicht mitten im Turnaround.",
+            "**Kommt pünktlich und gestimmt.** Das schlägt Talent öfter, als man denkt.",
+            "**Passt aufeinander auf.** Ohrstöpsel, Pausen, Essen und zusammen lachen. Darum halten Bands.",
+          ],
+        },
+        "Sitzen die Songs, kommt die Bühne. [Bluesband auf der Bühne](/learn/instruments/blues-band-stage-setup) zeigt Plätze, Kabel, Soundcheck und kluge Helfer wie Notenständer und iPad-Halter.",
+      ],
+    },
+    {
       heading: "Was meistens schiefgeht",
       blocks: [
         {

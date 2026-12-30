@@ -1,5 +1,6 @@
 import type { FigureId } from "@/components/learn/GuideFigure";
 import type { GearId } from "@/data/gearLinks";
+import type { LearnPhotoId } from "@/data/learnPhotos";
 
 /**
  * Text may contain links written as [label](target). The target is a path on
@@ -13,8 +14,9 @@ export type Block =
   | { table: { columns: string[]; rows: string[][] } }
   /** Recommended gear, cheapest first: beginner, middle, better. */
   | { gear: { id: GearId; text: string }[] }
-  | { tool: "tuner" | "counter" | "harp" | "backing" }
-  | { figure: FigureId };
+  | { tool: "tuner" | "bass-tuner" | "counter" | "harp" | "backing" }
+  | { figure: FigureId }
+  | { photo: LearnPhotoId; caption: string };
 
 export type Section = { id?: string; heading: string; blocks: Block[] };
 

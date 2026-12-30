@@ -5,7 +5,8 @@ import type { ArtistLocale } from "@/lib/locale";
  * Explanatory drawings for the learning pages, in the site's own colours. All words are real
  * text, so they follow the reader's language and can be read by a screen reader.
  */
-export type FigureId = "verse" | "stage" | "slide" | "guitar-bend" | "harp-bend" | "amp" | "vibrato" | "hammer" | "shuffle" | "palm-mute" | "fingerpicking" | "turnaround" | "pentatonic";
+export type FigureId = "verse" | "stage" | "slide" | "guitar-bend" | "harp-bend" | "amp" | "vibrato" | "hammer" | "shuffle" | "palm-mute" | "fingerpicking" | "turnaround" | "pentatonic"
+  | "bass-walk" | "bass-setup" | "drum-kit" | "drum-shuffle" | "drum-slow" | "piano-shells" | "piano-boogie" | "drawbars" | "stage-plan" | "stage-wiring";
 
 const GOLD = "var(--gold)";
 const INK = "var(--foreground)";
@@ -110,6 +111,76 @@ const TEXT: Record<FigureId, Text> = {
     sv: ["Box 1 i A-moll, så som du ser halsen när gitarren ligger i knät. Den djupaste strängen är längst ner. Siffrorna är fingrarna: 1 pekfinger, 2 långfinger, 3 ringfinger, 4 lillfinger.", "5:e bandet", "A, hemma", "de andra", "blue note", "Ess"],
     de: ["Box 1 in a-Moll, so wie du den Hals siehst, wenn die Gitarre auf deinem Schoß liegt. Die tiefste Saite liegt unten. Die Zahlen sind die Finger: 1 Zeigefinger, 2 Mittelfinger, 3 Ringfinger, 4 kleiner Finger.", "5. Bund", "A, zu Hause", "die anderen", "Blue Note", "Es"],
     pl: ["Pudełko 1 w a-moll, tak jak widzisz gryf, gdy gitara leży ci na kolanach. Najniższa struna jest na dole. Liczby to palce: 1 wskazujący, 2 środkowy, 3 serdeczny, 4 mały.", "5. próg", "A, dom", "pozostałe", "blue note", "Es"],
+  },
+  "bass-walk": {
+    no: ["Walking bass over E7 i to takter. Tallene på strengene er bånd, og den dypeste strengen er nederst. Under ser du hvilken tone i skalaen du spiller. Hele figuren kan flyttes en streng opp, og da har du A7.", "takt 1", "takt 2"],
+    en: ["A walking line over E7, two bars. The numbers on the strings are frets, and the lowest string is at the bottom. Below you see which note of the scale you are playing. Move the whole shape up one string and you have A7.", "bar 1", "bar 2"],
+    sv: ["Walking bass över E7 i två takter. Siffrorna på strängarna är band, och den djupaste strängen är längst ner. Under ser du vilken ton i skalan du spelar. Flytta hela figuren en sträng upp, så har du A7.", "takt 1", "takt 2"],
+    de: ["Eine Walking-Linie über E7, zwei Takte. Die Zahlen auf den Saiten sind Bünde, die tiefste Saite liegt unten. Darunter siehst du, welche Stufe der Tonleiter du spielst. Schieb die ganze Figur eine Saite höher, und du hast A7.", "Takt 1", "Takt 2"],
+    pl: ["Linia walking na E7, dwa takty. Liczby na strunach to progi, a najniższa struna jest na dole. Pod spodem widzisz, który stopień skali grasz. Przesuń całą figurę o strunę wyżej i masz A7.", "takt 1", "takt 2"],
+  },
+  "bass-setup": {
+    no: ["Bassen fra siden, sterkt overdrevet. Mål i denne rekkefølgen: halskurven først, så strenghøyden, så mikrofonen. Tallene er Fenders utgangspunkt for en vanlig hals (radius 9,5 til 12 tommer).", "halskurve, 8. bånd", "0,3 mm", "strenghøyde, 17. bånd", "E 2,4 · G 2,0 mm", "mikrofon", "E 2,8 · G 2,0 mm"],
+    en: ["The bass from the side, heavily exaggerated. Measure in this order: neck relief first, then string height, then the pickup. The figures are Fender's starting point for a common neck (9.5 to 12 inch radius).", "relief, 8th fret", "0.3 mm", "action, 17th fret", "E 2.4 · G 2.0 mm", "pickup", "E 2.8 · G 2.0 mm"],
+    sv: ["Basen från sidan, kraftigt överdrivet. Mät i den här ordningen: halskurvan först, sedan stränghöjden, sedan micken. Siffrorna är Fenders utgångsläge för en vanlig hals (radie 9,5 till 12 tum).", "halskurva, 8:e bandet", "0,3 mm", "stränghöjd, 17:e bandet", "E 2,4 · G 2,0 mm", "mick", "E 2,8 · G 2,0 mm"],
+    de: ["Der Bass von der Seite, stark übertrieben. Miss in dieser Reihenfolge: erst die Halskrümmung, dann die Saitenlage, dann den Tonabnehmer. Die Werte sind Fenders Ausgangspunkt für einen üblichen Hals (Radius 9,5 bis 12 Zoll).", "Halskrümmung, 8. Bund", "0,3 mm", "Saitenlage, 17. Bund", "E 2,4 · G 2,0 mm", "Tonabnehmer", "E 2,8 · G 2,0 mm"],
+    pl: ["Bas z boku, mocno przesadzony. Mierz w tej kolejności: najpierw krzywizna gryfu, potem wysokość strun, na końcu przetwornik. Wartości to punkt wyjścia Fendera dla typowego gryfu (radius od 9,5 do 12 cali).", "krzywizna, 8. próg", "0,3 mm", "akcja strun, 17. próg", "E 2,4 · G 2,0 mm", "przetwornik", "E 2,8 · G 2,0 mm"],
+  },
+  "drum-kit": {
+    no: ["Et lite bluessett sett ovenfra, for høyrehendte. Du sitter nederst. Er du venstrehendt, speiler du det hele.", "Basstromme", "Skarptromme", "Hi-hat", "Tam", "Gulvtam", "Ride", "Krakk"],
+    en: ["A small blues kit from above, set up for a right-hander. You sit at the bottom. Left-handed? Mirror the whole thing.", "Bass drum", "Snare", "Hi-hat", "Tom", "Floor tom", "Ride", "Stool"],
+    sv: ["Ett litet bluesset uppifrån, för högerhänta. Du sitter längst ner. Är du vänsterhänt speglar du alltihop.", "Bastrumma", "Virvel", "Hi-hat", "Puka", "Golvpuka", "Ride", "Pall"],
+    de: ["Ein kleines Bluesset von oben, für Rechtshänder. Du sitzt unten. Linkshänder spiegeln das Ganze.", "Bassdrum", "Snare", "Hi-Hat", "Tom", "Standtom", "Ride", "Hocker"],
+    pl: ["Mały zestaw bluesowy z góry, dla praworęcznych. Siedzisz na dole. Leworęczni odbijają wszystko jak w lustrze.", "Stopa", "Werbel", "Hi-hat", "Tom", "Floor tom", "Ride", "Stołek"],
+  },
+  "drum-shuffle": {
+    no: ["Shuffle i én takt. Hvert slag er delt i tre, og cymbalen spiller den første og den tredje. Skarptromma svarer på 2 og 4. Store prikker er sterke slag.", "Ride", "Skarp", "Bass"],
+    en: ["One bar of shuffle. Every beat is split in three, and the cymbal plays the first and the third. The snare answers on 2 and 4. Big dots are strong hits.", "Ride", "Snare", "Kick"],
+    sv: ["Shuffle i en takt. Varje slag är delat i tre, och cymbalen spelar den första och den tredje. Virveln svarar på 2 och 4. Stora prickar är starka slag.", "Ride", "Virvel", "Bas"],
+    de: ["Ein Takt Shuffle. Jeder Schlag ist in drei geteilt, das Becken spielt den ersten und den dritten Teil. Die Snare antwortet auf 2 und 4. Große Punkte sind kräftige Schläge.", "Ride", "Snare", "Bass"],
+    pl: ["Jeden takt shuffle'a. Każda miara dzieli się na trzy, a talerz gra pierwszą i trzecią część. Werbel odpowiada na 2 i 4. Duże kropki to mocne uderzenia.", "Ride", "Werbel", "Stopa"],
+  },
+  "drum-slow": {
+    no: ["Slow blues i 12/8. Hi-haten spiller alle tolv, rolig som en klokke på veggen. Basstromma kommer på 1, rett før 3, og på 3.", "Hi-hat", "Skarp", "Bass"],
+    en: ["Slow blues in 12/8. The hi-hat plays all twelve, calm as a clock on the wall. The kick lands on 1, just before 3, and on 3.", "Hi-hat", "Snare", "Kick"],
+    sv: ["Slow blues i 12/8. Hi-haten spelar alla tolv, lugnt som en klocka på väggen. Bastrumman kommer på 1, strax före 3, och på 3.", "Hi-hat", "Virvel", "Bas"],
+    de: ["Slow Blues im 12/8. Die Hi-Hat spielt alle zwölf, ruhig wie eine Wanduhr. Die Bassdrum kommt auf 1, kurz vor der 3 und auf der 3.", "Hi-Hat", "Snare", "Bass"],
+    pl: ["Slow blues w 12/8. Hi-hat gra wszystkie dwanaście, spokojnie jak zegar na ścianie. Stopa wchodzi na 1, tuż przed 3 i na 3.", "Hi-hat", "Werbel", "Stopa"],
+  },
+  "piano-shells": {
+    no: ["Hele bluesen i C med to fingre i høyre hånd. Fra C7 til F7 glir begge tonene ned én tangent. Til G7 går de opp én fra C7."],
+    en: ["The whole blues in C with two fingers of the right hand. From C7 to F7 both notes slide down one key. For G7 they go up one from C7."],
+    sv: ["Hela bluesen i C med två fingrar i höger hand. Från C7 till F7 glider båda tonerna ner en tangent. Till G7 går de upp en från C7."],
+    de: ["Der ganze Blues in C mit zwei Fingern der rechten Hand. Von C7 zu F7 rutschen beide Töne eine Taste nach unten. Für G7 gehen sie von C7 aus eine Taste nach oben."],
+    pl: ["Cały blues w C dwoma palcami prawej ręki. Z C7 na F7 oba dźwięki zjeżdżają o jeden klawisz w dół. Na G7 idą o jeden w górę od C7."],
+  },
+  "piano-boogie": {
+    no: ["Venstrehånd i boogie over C7. Følg tallene fra 1 til 8, én tone på hvert slag i to takter. For F7 og G7 flytter du hele figuren."],
+    en: ["A boogie left hand over C7. Follow the numbers from 1 to 8, one note per beat for two bars. For F7 and G7, move the whole shape."],
+    sv: ["Vänsterhand i boogie över C7. Följ siffrorna från 1 till 8, en ton per slag i två takter. För F7 och G7 flyttar du hela figuren."],
+    de: ["Die linke Hand im Boogie über C7. Folge den Zahlen von 1 bis 8, ein Ton pro Schlag, zwei Takte lang. Für F7 und G7 verschiebst du die ganze Figur."],
+    pl: ["Lewa ręka boogie na C7. Idź za liczbami od 1 do 8, jeden dźwięk na miarę przez dwa takty. Na F7 i G7 przesuń całą figurę."],
+  },
+  "drawbars": {
+    no: ["De ni drawbarene på et Hammond, med innstillingen 888000000. Dra ut de tre første helt og la resten stå inne. Brune gir dybde, hvite er oktaver, svarte gir farge."],
+    en: ["The nine drawbars of a Hammond, set to 888000000. Pull the first three all the way out and leave the rest in. Brown gives depth, white is octaves, black adds colour."],
+    sv: ["De nio drawbars på en Hammond, inställda på 888000000. Dra ut de tre första helt och låt resten vara inne. Bruna ger djup, vita är oktaver, svarta ger färg."],
+    de: ["Die neun Zugriegel einer Hammond, eingestellt auf 888000000. Zieh die ersten drei ganz heraus und lass den Rest drin. Braun gibt Tiefe, Weiß sind Oktaven, Schwarz bringt Farbe."],
+    pl: ["Dziewięć drawbarów Hammonda w ustawieniu 888000000. Wyciągnij trzy pierwsze do końca, resztę zostaw schowaną. Brązowe dają głębię, białe to oktawy, czarne dodają barwy."],
+  },
+  "stage-plan": {
+    no: ["Hele bandet sett ovenfra. Bassen står ved hi-haten, monitorene peker mot sangerne, og hovedhøyttalerne står foran alle mikrofonene.", "Trommer", "Bass", "Gitar", "Tangenter", "Sang", "Munnspill", "Publikum", "forsterker", "monitor", "høyttaler", "mikser"],
+    en: ["The whole band from above. The bass stands by the hi-hat, the monitors point at the singers, and the main speakers stand in front of every microphone.", "Drums", "Bass", "Guitar", "Keys", "Vocals", "Harmonica", "Audience", "amp", "monitor", "speaker", "mixer"],
+    sv: ["Hela bandet uppifrån. Basen står vid hi-haten, monitorerna pekar mot sångarna, och huvudhögtalarna står framför alla mikrofoner.", "Trummor", "Bas", "Gitarr", "Tangenter", "Sång", "Munspel", "Publik", "förstärkare", "monitor", "högtalare", "mixer"],
+    de: ["Die ganze Band von oben. Der Bass steht an der Hi-Hat, die Monitore zeigen zum Gesang, und die Hauptlautsprecher stehen vor allen Mikrofonen.", "Schlagzeug", "Bass", "Gitarre", "Tasten", "Gesang", "Harp", "Publikum", "Verstärker", "Monitor", "Box", "Mischpult"],
+    pl: ["Cały zespół z góry. Bas stoi przy hi-hacie, odsłuchy są skierowane do śpiewających, a główne głośniki stoją przed wszystkimi mikrofonami.", "Perkusja", "Bas", "Gitara", "Klawisze", "Wokal", "Harmonijka", "Publiczność", "wzmacniacz", "odsłuch", "głośnik", "mikser"],
+  },
+  "stage-wiring": {
+    no: ["Fra instrument til høyttaler. Gull er mikrofonkabel (XLR), grått er jackkabel. Alt møtes i sceneboksen, og bassen får sin egen vei til forsterkeren.", "Sang", "Munnspill", "Gitar", "Trommer", "Tangenter", "Bass", "mikrofon", "DI-boks", "sceneboks", "mikser", "bassforsterker", "høyttalere", "monitorer"],
+    en: ["From instrument to speaker. Gold is microphone cable (XLR), grey is jack cable. Everything meets in the stage box, and the bass has its own way to the amp.", "Vocals", "Harmonica", "Guitar", "Drums", "Keys", "Bass", "microphone", "DI box", "stage box", "mixer", "bass amp", "speakers", "monitors"],
+    sv: ["Från instrument till högtalare. Guld är mikrofonkabel (XLR), grått är telekabel. Allt möts i scenboxen, och basen har en egen väg till förstärkaren.", "Sång", "Munspel", "Gitarr", "Trummor", "Tangenter", "Bas", "mikrofon", "DI-box", "scenbox", "mixer", "basförstärkare", "högtalare", "monitorer"],
+    de: ["Vom Instrument zum Lautsprecher. Gold ist Mikrofonkabel (XLR), Grau ist Klinkenkabel. Alles trifft sich in der Stagebox, und der Bass hat seinen eigenen Weg zum Verstärker.", "Gesang", "Harp", "Gitarre", "Schlagzeug", "Tasten", "Bass", "Mikrofon", "DI-Box", "Stagebox", "Mischpult", "Bassverstärker", "Lautsprecher", "Monitore"],
+    pl: ["Od instrumentu do głośnika. Złoty to kabel mikrofonowy (XLR), szary to jack. Wszystko spotyka się w stageboxie, a bas ma własną drogę do wzmacniacza.", "Wokal", "Harmonijka", "Gitara", "Perkusja", "Klawisze", "Bas", "mikrofon", "DI-box", "stagebox", "mikser", "wzm. basowy", "głośniki", "odsłuchy"],
   },
 };
 
@@ -556,6 +627,346 @@ function AmpDrawing({ words }: DrawingProps) {
   );
 }
 
+const BASS_WALK: { line: number; fret: string; step: string; note: string }[] = [
+  { line: 3, fret: "0", step: "1", note: "E" },
+  { line: 3, fret: "4", step: "3", note: "G♯" },
+  { line: 2, fret: "2", step: "5", note: "B" },
+  { line: 2, fret: "4", step: "6", note: "C♯" },
+  { line: 2, fret: "5", step: "♭7", note: "D" },
+  { line: 2, fret: "4", step: "6", note: "C♯" },
+  { line: 2, fret: "2", step: "5", note: "B" },
+  { line: 3, fret: "4", step: "3", note: "G♯" },
+];
+
+function BassWalkDrawing({ words: [first, second] }: DrawingProps) {
+  const y = (line: number) => 66 + line * 38;
+  return (
+    <Canvas height={300}>
+      <text x="184" y="30" fill={GOLD} fontFamily="Playfair Display, serif" fontSize="25">{first}</text>
+      <text x="488" y="30" fill={GOLD} fontFamily="Playfair Display, serif" fontSize="25">{second}</text>
+      {["G", "D", "A", "E"].map((name, line) => (
+        <g key={name}>
+          <text x="14" y={y(line) + 7} fill={DIM}>{name}</text>
+          <path d={`M34 ${y(line)} H634`} stroke={STEEL} strokeWidth={1.6 + line * 0.9} />
+        </g>
+      ))}
+      {[34, 336, 634].map((x) => <path key={x} d={`M${x} 66 V180`} stroke={STEEL} strokeWidth="3" />)}
+      {BASS_WALK.map(({ line, fret, step, note }, i) => {
+        const x = 72 + i * 75;
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y(line)} r="17" fill={step === "1" ? GOLD : INK} />
+            <text x={x} y={y(line) + 8} fill="var(--background)" fontSize="23" fontWeight="600">{fret}</text>
+            <text x={x} y="222" fill={DIM} fontSize="18">{(i % 4) + 1}</text>
+            <text x={x} y="254" fontWeight="600">{note}</text>
+            <text x={x} y="284" fill={GOLD}>{step}</text>
+          </g>
+        );
+      })}
+    </Canvas>
+  );
+}
+
+function BassSetupDrawing({ words: [relief, reliefMm, action, actionMm, pickup, pickupMm] }: DrawingProps) {
+  const arrow = (x: number, from: number, to: number) => <path d={`M${x} ${from} V${to}`} stroke={GOLD} strokeWidth="5" strokeLinecap="round" />;
+  return (
+    <Canvas height={340}>
+      {/* neck with a bow in it, body, nut, bridge, string */}
+      <path d="M24 176 Q220 214 420 170 L420 206 Q220 246 24 204 Z" fill={WOOD} stroke={LINE} strokeWidth="2" />
+      <path d="M400 184 H618 Q632 184 632 200 V250 Q632 262 618 262 H424 Q400 262 400 238 Z" fill={SHIRT} opacity="0.6" stroke={LINE} strokeWidth="2" />
+      {Array.from({ length: 15 }, (_, i) => {
+        const t = (i + 1) / 16;
+        const at = (a: number, b: number, c: number) => (1 - t) ** 2 * a + 2 * t * (1 - t) * b + t * t * c;
+        return <rect key={i} x={at(24, 220, 420) - 2} y={at(176, 214, 170) - 7} width="4" height="8" rx="1" fill={STEEL} />;
+      })}
+      <rect x="18" y="150" width="10" height="28" fill={INK} />
+      <rect x="592" y="138" width="22" height="46" rx="3" fill={STEEL} />
+      <path d="M22 152 L600 138" stroke={STEEL} strokeWidth="4" />
+      <rect x="470" y="162" width="56" height="24" rx="4" fill="oklch(0.14 0.01 60)" stroke={STEEL} strokeWidth="2" />
+      {arrow(196, 150, 188)}
+      {arrow(372, 146, 172)}
+      {arrow(498, 143, 160)}
+      <g fontSize="20">
+        <path d="M196 140 V62 M372 136 V276 M498 134 V62" stroke={GOLD} strokeWidth="1.5" strokeDasharray="4 6" />
+        <text x="176" y="24">{relief}</text>
+        <text x="176" y="50" fill={GOLD} fontWeight="600">{reliefMm}</text>
+        <text x="510" y="24">{pickup}</text>
+        <text x="510" y="50" fill={GOLD} fontWeight="600">{pickupMm}</text>
+        <text x="330" y="300">{action}</text>
+        <text x="330" y="326" fill={GOLD} fontWeight="600">{actionMm}</text>
+      </g>
+    </Canvas>
+  );
+}
+
+function DrumKitDrawing({ words: [kick, snare, hihat, tom, floor, ride, stool] }: DrawingProps) {
+  const drum = (x: number, y: number, r: number, name: string) => (
+    <g>
+      <circle cx={x} cy={y} r={r} fill={SHIRT} stroke={INK} strokeWidth="3" />
+      <circle cx={x} cy={y} r={r - 8} fill="oklch(0.88 0.02 85)" />
+      <text x={x} y={y + 7} fill="oklch(0.2 0.01 60)" fontSize="18" fontWeight="600">{name}</text>
+    </g>
+  );
+  const cymbal = (x: number, y: number, r: number, name: string) => (
+    <g>
+      <circle cx={x} cy={y} r={r} fill="oklch(0.74 0.12 85)" stroke={GOLD} strokeWidth="2" />
+      {[0.8, 0.6, 0.4].map((k) => <circle key={k} cx={x} cy={y} r={r * k} fill="none" stroke="oklch(0.6 0.11 80)" strokeWidth="1.5" />)}
+      <text x={x} y={y + 7} fill="oklch(0.2 0.01 60)" fontSize="19" fontWeight="600">{name}</text>
+    </g>
+  );
+  return (
+    <Canvas height={450}>
+      <rect x="56" y="8" width="528" height="434" rx="18" fill={WOOD} opacity="0.5" stroke={LINE} strokeWidth="2" />
+      <rect x="244" y="34" width="152" height="142" rx="16" fill={SHIRT} stroke={INK} strokeWidth="3" />
+      <text x="320" y="70" fontSize="19" fontWeight="600">{kick}</text>
+      <path d="M320 176 V226" stroke={STEEL} strokeWidth="10" strokeLinecap="round" />
+      {drum(270, 140, 50, tom)}
+      {drum(222, 268, 58, snare)}
+      {drum(452, 276, 70, floor)}
+      {cymbal(124, 196, 56, hihat)}
+      {cymbal(470, 126, 82, ride)}
+      <circle cx="322" cy="378" r="46" fill="oklch(0.2 0.01 60)" stroke={STEEL} strokeWidth="3" />
+      <text x="322" y="385" fontSize="19">{stool}</text>
+    </Canvas>
+  );
+}
+
+/** One bar with every beat split in three. 1 is a light hit, 2 a strong one. */
+function DrumGrid({ rows }: { rows: { name: string; hits: Record<number, 1 | 2> }[] }) {
+  const x = (i: number) => 134 + i * 43;
+  return (
+    <Canvas height={270}>
+      {[0, 1, 2, 3].map((b) => (
+        <g key={b}>
+          <rect x={x(b * 3) - 22} y="40" width="126" height="218" rx="8" fill={b % 2 ? PANEL : "color-mix(in oklab, var(--gold) 9%, transparent)"} />
+          <text x={x(b * 3)} y="28" fill={GOLD} fontSize="25" fontWeight="600">{b + 1}</text>
+          <text x={x(b * 3 + 1)} y="28" fill={DIM} fontSize="18">·</text>
+          <text x={x(b * 3 + 2)} y="28" fill={DIM} fontSize="18">·</text>
+        </g>
+      ))}
+      {rows.map(({ name, hits }, r) => {
+        const y = 78 + r * 72;
+        return (
+          <g key={name}>
+            <text x="2" y={y + 7} textAnchor="start" fontWeight="600">{name}</text>
+            <path d={`M112 ${y} H630`} stroke={LINE} strokeWidth="2" />
+            {Object.entries(hits).map(([i, force]) => <circle key={i} cx={x(+i)} cy={y} r={force === 2 ? 15 : 9} fill={r === 0 ? GOLD : INK} />)}
+          </g>
+        );
+      })}
+    </Canvas>
+  );
+}
+
+const DrumShuffleDrawing = ({ words: [ride, snare, kick] }: DrawingProps) => (
+  <DrumGrid
+    rows={[
+      { name: ride, hits: { 0: 2, 2: 1, 3: 2, 5: 1, 6: 2, 8: 1, 9: 2, 11: 1 } },
+      { name: snare, hits: { 3: 2, 9: 2 } },
+      { name: kick, hits: { 0: 2, 6: 2 } },
+    ]}
+  />
+);
+
+const DrumSlowDrawing = ({ words: [hihat, snare, kick] }: DrawingProps) => (
+  <DrumGrid
+    rows={[
+      { name: hihat, hits: { 0: 2, 1: 1, 2: 1, 3: 2, 4: 1, 5: 1, 6: 2, 7: 1, 8: 1, 9: 2, 10: 1, 11: 1 } },
+      { name: snare, hits: { 3: 2, 9: 2 } },
+      { name: kick, hits: { 0: 2, 5: 1, 6: 2 } },
+    ]}
+  />
+);
+
+const WHITE_KEYS = ["C", "D", "E", "F", "G", "A", "B", "C2"];
+const BLACK_KEYS: [name: string, after: number][] = [["D♭", 0], ["E♭", 1], ["G♭", 3], ["A♭", 4], ["B♭", 5]];
+
+/** One octave from C to C. `marks` gives the text on each key that is played. */
+function Keys({ x, y, width, height, marks, fontSize }: { x: number; y: number; width: number; height: number; marks: Record<string, string>; fontSize: number }) {
+  const w = width / WHITE_KEYS.length;
+  return (
+    <g transform={`translate(${x} ${y})`} fontSize={fontSize} fontWeight="600">
+      {WHITE_KEYS.map((name, i) => (
+        <g key={name}>
+          <rect x={i * w} width={w} height={height} rx="3" fill={marks[name] ? GOLD : "oklch(0.95 0.01 85)"} stroke="oklch(0.2 0.01 60)" strokeWidth="2" />
+          {marks[name] && <text x={(i + 0.5) * w} y={height - fontSize * 0.6} fill="oklch(0.15 0.01 60)">{marks[name]}</text>}
+        </g>
+      ))}
+      {BLACK_KEYS.map(([name, after]) => (
+        <g key={name}>
+          <rect x={(after + 1) * w - w * 0.33} width={w * 0.66} height={height * 0.6} rx="2" fill={marks[name] ? GOLD : "oklch(0.18 0.01 60)"} stroke="oklch(0.12 0.01 60)" strokeWidth="2" />
+          {marks[name] && <text x={(after + 1) * w} y={height * 0.6 - fontSize * 0.6} fill="oklch(0.15 0.01 60)">{marks[name]}</text>}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+function PianoShellsDrawing() {
+  const chords: [string, string[]][] = [["C7", ["E", "B♭"]], ["F7", ["E♭", "A"]], ["G7", ["F", "B"]]];
+  return (
+    <Canvas height={236}>
+      {chords.map(([chord, notes], i) => (
+        <g key={chord}>
+          <text x={106 + i * 214} y="32" fill={GOLD} fontFamily="Playfair Display, serif" fontSize="30">{chord}</text>
+          <Keys x={8 + i * 214} y={48} width={196} height={136} fontSize={18} marks={Object.fromEntries(notes.map((n) => [n, "●"]))} />
+          <text x={106 + i * 214} y="222" fontSize="25" fontWeight="600">{notes.join(" + ")}</text>
+        </g>
+      ))}
+    </Canvas>
+  );
+}
+
+const PianoBoogieDrawing = () => (
+  <Canvas height={290}>
+    <Keys x={4} y={4} width={632} height={236} fontSize={26} marks={{ C: "1", E: "2 8", G: "3 7", A: "4 6", "B♭": "5" }} />
+    {["C", "D", "E", "F", "G", "A", "B", "C"].map((name, i) => <text key={i} x={43.5 + i * 79} y="274" fill={DIM}>{name}</text>)}
+  </Canvas>
+);
+
+const DRAWBARS: [feet: string, color: string, pulled: number][] = [
+  ["16′", "oklch(0.42 0.08 45)", 8], ["5⅓′", "oklch(0.42 0.08 45)", 8], ["8′", "oklch(0.95 0.01 85)", 8],
+  ["4′", "oklch(0.95 0.01 85)", 0], ["2⅔′", "oklch(0.2 0.01 60)", 0], ["2′", "oklch(0.95 0.01 85)", 0],
+  ["1⅗′", "oklch(0.2 0.01 60)", 0], ["1⅓′", "oklch(0.2 0.01 60)", 0], ["1′", "oklch(0.95 0.01 85)", 0],
+];
+
+const DrawbarsDrawing = () => (
+  <Canvas height={330}>
+    <rect x="4" y="4" width="632" height="66" rx="8" fill={WOOD} stroke={STEEL} strokeWidth="2" />
+    {DRAWBARS.map(([feet, color, pulled], i) => {
+      const x = 48 + i * 68;
+      const end = 78 + pulled * 19;
+      return (
+        <g key={feet}>
+          <text x={x} y="46" fontSize="22" fontWeight="600">{feet}</text>
+          <rect x={x - 11} y="70" width="22" height={end - 70 + 6} fill={STEEL} />
+          {Array.from({ length: pulled }, (_, n) => <text key={n} x={x} y={90 + n * 19} fill="oklch(0.15 0.01 60)" fontSize="14">{n + 1}</text>)}
+          <rect x={x - 25} y={end} width="50" height="36" rx="7" fill={color} stroke={INK} strokeWidth="2" />
+          <text x={x} y="312" fill={pulled ? GOLD : DIM} fontSize="28" fontWeight="600">{pulled}</text>
+        </g>
+      );
+    })}
+  </Canvas>
+);
+
+/** The whole band from above. The drummer faces the audience, so the hi-hat is on the right here. */
+function StagePlanDrawing({ words: [drums, bass, guitar, keys, vocals, harmonica, audience, amp, monitor, speaker, mixer] }: DrawingProps) {
+  const ampBox = (x: number) => (
+    <g>
+      <rect x={x - 42} y="42" width="84" height="28" rx="4" fill={PANEL} stroke={STEEL} strokeWidth="2" />
+      <text x={x} y="33" fontSize="18" fill={DIM}>{amp}</text>
+    </g>
+  );
+  const guitarShape = (
+    <g transform="translate(4 22) rotate(-14)" fill={GOLD} stroke={GOLD}>
+      <ellipse cx="-10" rx="13" ry="7" stroke="none" />
+      <path d="M0 0 H42" strokeWidth="4" strokeLinecap="round" />
+    </g>
+  );
+  const mic = <path d="M0 18 V32 M-11 36 Q0 28 11 36" stroke={GOLD} strokeWidth="4" strokeLinecap="round" fill="none" />;
+  const wedge = (x: number) => (
+    <g>
+      <path d={`M${x - 24} 362 H${x + 24} L${x + 17} 342 H${x - 17} Z`} fill={PANEL} stroke={STEEL} strokeWidth="2" />
+      <path d={`M${x} 336 V326 M${x - 5} 331 L${x} 325 L${x + 5} 331`} stroke={GOLD} strokeWidth="2" fill="none" />
+      <text x={x} y="384" fontSize="18" fill={DIM}>{monitor}</text>
+    </g>
+  );
+  return (
+    <Canvas height={540}>
+      <path d="M34 6 H606 L632 398 H8 Z" fill={WOOD} opacity="0.55" stroke={LINE} strokeWidth="2" />
+      {ampBox(196)}
+      {ampBox(478)}
+      <g fill={PANEL} stroke={INK} strokeWidth="2">
+        <circle cx="330" cy="112" r="25" />
+        <circle cx="342" cy="82" r="13" />
+        <circle cx="312" cy="80" r="13" />
+        <circle cx="284" cy="98" r="16" />
+        <circle cx="366" cy="106" r="13" />
+        <circle cx="388" cy="86" r="16" fill={GOLD} fillOpacity="0.5" stroke={GOLD} />
+        <circle cx="276" cy="64" r="19" fill={GOLD} fillOpacity="0.5" stroke={GOLD} />
+      </g>
+      <g transform="translate(330 50)">
+        <ellipse rx="30" ry="14" fill={SHIRT} />
+        <circle r="13" fill={INK} />
+      </g>
+      <text x="330" y="164" fontWeight="600">{drums}</text>
+      <Player x={206} y={130} label={guitar}>{guitarShape}</Player>
+      <Player x={478} y={130} label={bass}>{guitarShape}</Player>
+      <g transform="translate(88 212)">
+        <g transform="rotate(-50)">
+          <ellipse rx="30" ry="14" fill={SHIRT} />
+          <circle r="13" fill={INK} />
+          <rect x="-46" y="20" width="92" height="20" rx="3" fill={INK} stroke={GOLD} strokeWidth="2" />
+          <path d="M-30 20 V32 M-15 20 V32 M0 20 V32 M15 20 V32 M30 20 V32" stroke="oklch(0.15 0.01 60)" strokeWidth="4" />
+        </g>
+        <text y="86" fontWeight="600">{keys}</text>
+      </g>
+      {([[320, vocals], [476, harmonica]] as const).map(([x, label]) => (
+        <g key={label}>
+          <text x={x} y="236" fontWeight="600">{label}</text>
+          <g transform={`translate(${x} 264)`}>
+            <ellipse rx="30" ry="14" fill={SHIRT} />
+            <circle r="13" fill={INK} />
+            {mic}
+          </g>
+        </g>
+      ))}
+      {wedge(320)}
+      {wedge(476)}
+      {[58, 582].map((x) => (
+        <g key={x}>
+          <rect x={x - 24} y="404" width="48" height="40" rx="4" fill={PANEL} stroke={GOLD} strokeWidth="2" />
+          <circle cx={x} cy="425" r="12" fill="none" stroke={STEEL} strokeWidth="2" />
+          <text x={x} y="466" fontSize="18" fill={DIM}>{speaker}</text>
+        </g>
+      ))}
+      {Array.from({ length: 9 }, (_, i) => <circle key={i} cx={136 + i * 46} cy={i % 2 ? 426 : 434} r="10" fill={DIM} opacity="0.45" />)}
+      <text x="320" y="472" fill={DIM}>{audience}</text>
+      <rect x="262" y="488" width="116" height="38" rx="6" fill={PANEL} stroke={GOLD} strokeWidth="2" />
+      <text x="320" y="514" fontSize="20">{mixer}</text>
+    </Canvas>
+  );
+}
+
+function StageWiringDrawing({ words: [vocals, harmonica, guitar, drums, keys, bass, mic, di, stageBox, mixer, bassAmp, speakers, monitors] }: DrawingProps) {
+  const rows = [vocals, harmonica, guitar, drums, keys, bass];
+  const box = (x: number, y: number, width: number, label: string, gold = false, height = 42) => (
+    <g>
+      <rect x={x} y={y} width={width} height={height} rx="6" fill={PANEL} stroke={gold ? GOLD : STEEL} strokeWidth="2" />
+      <text x={x + width / 2} y={y + height / 2 + 7} fontSize="20" fontWeight={gold ? 600 : undefined}>{label}</text>
+    </g>
+  );
+  return (
+    <Canvas height={478}>
+      <g fill="none" strokeWidth="4" strokeLinecap="round">
+        {rows.map((name, i) => (
+          <g key={name}>
+            {i > 3 && <path d={`M138 ${25 + i * 54} H172`} stroke={STEEL} />}
+            <path d={`M296 ${25 + i * 54} H336`} stroke={GOLD} />
+          </g>
+        ))}
+        <path d="M234 316 V404" stroke={STEEL} />
+        <path d="M456 160 H494" stroke={GOLD} strokeWidth="9" />
+        <path d="M598 184 V404 M534 184 V340 H416 V404" stroke={GOLD} />
+      </g>
+      {rows.map((name, i) => (
+        <g key={name}>
+          {box(4, 4 + i * 54, 134, name)}
+          {box(172, 4 + i * 54, 124, i > 3 ? di : mic)}
+          {i < 4 && <path d={`M138 ${25 + i * 54} H172`} stroke={DIM} strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />}
+        </g>
+      ))}
+      {box(336, 4, 120, stageBox, true, 312)}
+      {box(494, 136, 142, mixer, true, 48)}
+      <text x="588" y="376" fontSize="18" fill={DIM} textAnchor="end">MAIN</text>
+      <text x="406" y="376" fontSize="18" fill={DIM} textAnchor="end">AUX</text>
+      {box(150, 404, 168, bassAmp, false, 48)}
+      {box(346, 404, 134, monitors, true, 48)}
+      {box(496, 404, 140, speakers, true, 48)}
+    </Canvas>
+  );
+}
+
 const DRAWINGS: Record<FigureId, (props: DrawingProps) => ReactNode> = {
   verse: VerseDrawing,
   stage: StageDrawing,
@@ -570,4 +981,14 @@ const DRAWINGS: Record<FigureId, (props: DrawingProps) => ReactNode> = {
   fingerpicking: FingerpickingDrawing,
   turnaround: TurnaroundDrawing,
   pentatonic: PentatonicDrawing,
+  "bass-walk": BassWalkDrawing,
+  "bass-setup": BassSetupDrawing,
+  "drum-kit": DrumKitDrawing,
+  "drum-shuffle": DrumShuffleDrawing,
+  "drum-slow": DrumSlowDrawing,
+  "piano-shells": PianoShellsDrawing,
+  "piano-boogie": PianoBoogieDrawing,
+  drawbars: DrawbarsDrawing,
+  "stage-plan": StagePlanDrawing,
+  "stage-wiring": StageWiringDrawing,
 };

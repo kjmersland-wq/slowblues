@@ -183,6 +183,7 @@ const body: LearnGuideBody = {
             "**Kauftipp:** Für kleinere Hände ist ein Shortscale-Bass gut, mit rund 76 cm Mensur statt 86.",
           ],
         },
+        "Lust auf mehr? [Bluesbass lernen](/learn/play/blues-bass) beginnt beim ersten Ton, und [der Ratgeber zu Bass und Bassverstärker](/learn/instruments/blues-bass-and-amp-guide) behandelt Kontrabass, Einstellung und alle Regler.",
       ],
     },
     {
@@ -214,6 +215,7 @@ const body: LearnGuideBody = {
             "**Kauftipp:** Trag vom ersten Tag an Gehörschutz, egal wie alt du bist. Das Gehör wächst nicht nach.",
           ],
         },
+        "Lust auf mehr? [Bluesschlagzeug lernen](/learn/play/blues-drums) beginnt beim ersten Takt, und [der Schlagzeug-Ratgeber](/learn/instruments/blues-drum-kit-guide) zeigt Größen, Felle und Stimmung.",
       ],
     },
     {
@@ -245,6 +247,7 @@ const body: LearnGuideBody = {
             "**Kauftipp:** Alte Klaviere werden oft verschenkt. Bezahl erst jemanden, der es stimmt und prüft, bevor du jemanden fürs Tragen bezahlst.",
           ],
         },
+        "Lust auf mehr? [Bluespiano und Orgel lernen](/learn/play/blues-piano-and-organ) fängt bei null an, und [der Ratgeber zu Piano, Orgel und Keyboard](/learn/instruments/blues-piano-organ-keyboard-guide) hilft dir bei der Wahl.",
       ],
     },
     {

@@ -112,6 +112,7 @@ const body: LearnGuideBody = {
             "**Kjøpstips:** til mindre hender passer en short scale-bass godt, med mensur på rundt 76 cm i stedet for 86.",
           ],
         },
+        "Klar for mer? [Lær å spille bluesbass](/learn/play/blues-bass) tar deg fra første tone, og [guiden til bass og bassforsterker](/learn/instruments/blues-bass-and-amp-guide) tar for seg ståbass, justering og alle innstillingene.",
       ],
     },
     {
@@ -134,6 +135,7 @@ const body: LearnGuideBody = {
             "**Kjøpstips:** bruk hørselvern fra første dag, uansett alder. Hørselen vokser ikke ut igjen.",
           ],
         },
+        "Klar for mer? [Lær å spille bluestrommer](/learn/play/blues-drums) begynner med første takt, og [guiden til trommesett](/learn/instruments/blues-drum-kit-guide) viser størrelser, skinn og stemming.",
       ],
     },
     {
@@ -156,6 +158,7 @@ const body: LearnGuideBody = {
             "**Kjøpstips:** gamle pianoer blir ofte gitt bort. Betal en pianostemmer for å se på det før du betaler noen for å bære det.",
           ],
         },
+        "Klar for mer? [Lær bluespiano og orgel](/learn/play/blues-piano-and-organ) begynner fra null, og [guiden til piano, orgel og keyboard](/learn/instruments/blues-piano-organ-keyboard-guide) hjelper deg å velge riktig.",
       ],
     },
     {

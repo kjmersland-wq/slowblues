@@ -237,4 +237,109 @@ export const LEARN_GUIDE_SOURCES: Record<LearnGuideId, Source[]> = {
     },
     ARCHIVE,
   ],
+  "blues-bass": [
+    {
+      name: "Bass adjustment and care, Fender",
+      url: "https://support.fender.com/en-us/knowledgebase/article/KA-01903",
+    },
+    {
+      name: "The Precision Bass story, Fender",
+      url: "https://www.fender.com/articles/behind-the-scenes/legendary-lows-the-precision-bass-story",
+    },
+    {
+      name: "My double bass setup: string spacing and height, No Treble",
+      url: "https://www.notreble.com/?p=46315",
+    },
+    ARCHIVE,
+  ],
+  "blues-drums": [
+    {
+      name: "Fred Below, Modern Drummer",
+      url: "https://www.moderndrummer.com/2010/05/fred-below/",
+    },
+    {
+      name: "Protecting your hearing, NASM and PAMA (PDF)",
+      url: "https://www.bu.edu/cfa/files/2022/07/NASM-PAMA-Hearing-Students.pdf",
+    },
+    ARCHIVE,
+  ],
+  "blues-piano-and-organ": [
+    {
+      name: "Pinetop Perkins, Alligator Records",
+      url: "https://www.alligator.com/artists/Pinetop-Perkins/",
+    },
+    {
+      name: "Hammond drawbar registrations, Eddie Landsberg",
+      url: "https://eddielandsberg.com/hammond-organ-drawbar-registrations.html",
+    },
+    ARCHIVE,
+  ],
+  "blues-bass-and-amp-guide": [
+    {
+      name: "Bass adjustment and care, Fender",
+      url: "https://support.fender.com/en-us/knowledgebase/article/KA-01903",
+    },
+    {
+      name: "The Precision Bass story, Fender",
+      url: "https://www.fender.com/articles/behind-the-scenes/legendary-lows-the-precision-bass-story",
+    },
+    {
+      name: "My double bass setup: string spacing and height, No Treble",
+      url: "https://www.notreble.com/?p=46315",
+    },
+    {
+      name: "Using mics and DI boxes on stage, Sound On Sound",
+      url: "https://www.soundonsound.com/techniques/using-mics-di-boxes-stage",
+    },
+  ],
+  "blues-drum-kit-guide": [
+    {
+      name: "Guide to tuning and damping drums, Sound On Sound",
+      url: "https://www.soundonsound.com/techniques/engineers-guide-tuning-and-damping-drums",
+    },
+    {
+      name: "How to tune drums, Gear4music",
+      url: "https://www.gear4music.com/blog/how-to-tune-drums",
+    },
+    {
+      name: "Fred Below, Modern Drummer",
+      url: "https://www.moderndrummer.com/2010/05/fred-below/",
+    },
+    {
+      name: "Protecting your hearing, NASM and PAMA (PDF)",
+      url: "https://www.bu.edu/cfa/files/2022/07/NASM-PAMA-Hearing-Students.pdf",
+    },
+  ],
+  "blues-piano-organ-keyboard-guide": [
+    {
+      name: "The history of Hammond, Sound On Sound",
+      url: "https://www.soundonsound.com/people/history-hammond",
+    },
+    {
+      name: "Hammond drawbar registrations, Eddie Landsberg",
+      url: "https://eddielandsberg.com/hammond-organ-drawbar-registrations.html",
+    },
+    {
+      name: "KC-400 keyboard amplifier, Roland",
+      url: "https://www.roland.com/us/products/kc-400/features/",
+    },
+  ],
+  "blues-band-stage-setup": [
+    {
+      name: "Using mics and DI boxes on stage, Sound On Sound",
+      url: "https://www.soundonsound.com/techniques/using-mics-di-boxes-stage",
+    },
+    {
+      name: "Speaker placement for live sound, MusicRadar",
+      url: "https://musicradar.com/how-to/how-to-obtain-a-successful-live-sound-with-the-correct-speaker-placement",
+    },
+    {
+      name: "PA beginner’s guide: band setup, Yamaha",
+      url: "https://usa.yamaha.com/audio/portable-pa/explore/pa-beginners-guide/setting/band-pa.html",
+    },
+    {
+      name: "Protecting your hearing, NASM and PAMA (PDF)",
+      url: "https://www.bu.edu/cfa/files/2022/07/NASM-PAMA-Hearing-Students.pdf",
+    },
+  ],
 };

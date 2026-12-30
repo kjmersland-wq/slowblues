@@ -5,12 +5,13 @@ import { SHOP_TEXT } from "@/components/gear/shopText";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { FaqSection } from "@/components/learn/FaqSection";
 import { GuideFigure } from "@/components/learn/GuideFigure";
+import { GuidePhoto, PhotoCredit } from "@/components/learn/GuidePhoto";
 import { GuideText, plainText } from "@/components/learn/GuideText";
 import { HarmonicaHoleExplorer } from "@/components/learn/HarmonicaHoleExplorer";
-import { TuningTones } from "@/components/learn/TuningTones";
+import { BASS_STRINGS, TuningTones } from "@/components/learn/TuningTones";
 import { TwelveBarCounter, buildChart } from "@/components/learn/TwelveBarCounter";
 import { GEAR, type GearId } from "@/data/gearLinks";
-import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId } from "@/data/learnGuides";
+import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId, type LearnGuideMeta } from "@/data/learnGuides";
 import { loadLearnGuide, type LoadedLearnGuide } from "@/data/learnGuides/load";
 import { LEARN_GUIDE_SOURCES } from "@/data/learnGuides/sources";
 import type { Block, LearnGuideBody, Section } from "@/data/learnGuides/types";
@@ -25,6 +26,7 @@ const UI = {
     readOn: "Read on",
     sources: "Sources",
     tuner: "Tap a string to hear its note",
+    bassTuner: "Tap a string to hear its note, one octave up so that a phone can play it",
     backing: "Slow 12-bar in E, about 60 BPM",
     counter: { bar: "Bar", beat: "Get ready", standalone: "12-bar in E", start: "Start", stop: "Stop", mute: "Mute the click", bpm: "Tempo" },
     harp: { blow: "Blow", draw: "Draw", tap: "Hole" },
@@ -35,6 +37,7 @@ const UI = {
     readOn: "Les videre",
     sources: "Kilder",
     tuner: "Trykk på en streng for å høre tonen",
+    bassTuner: "Trykk på en streng for å høre tonen, en oktav opp så telefonen klarer å spille den",
     backing: "Langsom 12-bar i E, ca. 60 BPM",
     counter: { bar: "Takt", beat: "Gjør deg klar", standalone: "12-bar i E", start: "Start", stop: "Stopp", mute: "Slå av klikkelyden", bpm: "Tempo" },
     harp: { blow: "Blås", draw: "Sug", tap: "Hull" },
@@ -45,6 +48,7 @@ const UI = {
     readOn: "Läs vidare",
     sources: "Källor",
     tuner: "Tryck på en sträng för att höra tonen",
+    bassTuner: "Tryck på en sträng för att höra tonen, en oktav upp så att telefonen klarar den",
     backing: "Långsam 12-bar i E, ca 60 BPM",
     counter: { bar: "Takt", beat: "Gör dig redo", standalone: "12-bar i E", start: "Start", stop: "Stopp", mute: "Stäng av klicket", bpm: "Tempo" },
     harp: { blow: "Blås", draw: "Sug", tap: "Hål" },
@@ -55,6 +59,7 @@ const UI = {
     readOn: "Weiterlesen",
     sources: "Quellen",
     tuner: "Tipp auf eine Saite, um den Ton zu hören",
+    bassTuner: "Tipp auf eine Saite und hör den Ton, eine Oktave höher, damit das Handy ihn schafft",
     backing: "Langsamer 12-Bar in E, ca. 60 BPM",
     counter: { bar: "Takt", beat: "Mach dich bereit", standalone: "12-Bar in E", start: "Start", stop: "Stopp", mute: "Klick ausschalten", bpm: "Tempo" },
     harp: { blow: "Blasen", draw: "Ziehen", tap: "Loch" },
@@ -65,6 +70,7 @@ const UI = {
     readOn: "Czytaj dalej",
     sources: "Źródła",
     tuner: "Dotknij struny, żeby usłyszeć dźwięk",
+    bassTuner: "Dotknij struny, żeby usłyszeć dźwięk, oktawę wyżej, by telefon dał radę",
     backing: "Wolny 12-bar w E, ok. 60 BPM",
     counter: { bar: "Takt", beat: "Przygotuj się", standalone: "12-bar w E", start: "Start", stop: "Stop", mute: "Wycisz klik", bpm: "Tempo" },
     harp: { blow: "Wydech", draw: "Wdech", tap: "Kanał" },
@@ -90,7 +96,7 @@ const anchor = (s: Section) =>
 export function LearnGuidePage({ guide: loaded }: { guide: LoadedLearnGuide }) {
   const { id, locale, body } = useReadersVersion(loaded, loadLearnGuide);
   const ui = UI[locale];
-  const guide = LEARN_GUIDES[id];
+  const guide: LearnGuideMeta = LEARN_GUIDES[id];
   const sources = LEARN_GUIDE_SOURCES[id];
   const gear = gearIn(body);
 
@@ -146,6 +152,7 @@ export function LearnGuidePage({ guide: loaded }: { guide: LoadedLearnGuide }) {
                 <a href={s.url.startsWith("/") ? (localizedPath(s.url, locale) ?? s.url) : s.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold underline underline-offset-2">{typeof s.name === "string" ? s.name : s.name[locale]}</a>
               </span>
             ))}
+            {guide.photo && <p className="mt-2"><PhotoCredit id={guide.photo} locale={locale} /></p>}
           </footer>
         </article>
       </div>
@@ -207,6 +214,7 @@ function GuideBlock({ block, from, locale }: { block: Block; from: string; local
     );
   }
   if ("gear" in block) return <GearCards items={block.gear} from={from} locale={locale} />;
+  if ("photo" in block) return <GuidePhoto id={block.photo} caption={block.caption} locale={locale} />;
   if ("figure" in block) return <GuideFigure id={block.figure} locale={locale} />;
   return <Tool tool={block.tool} locale={locale} />;
 }
@@ -224,11 +232,13 @@ function GearCards({ items, from, locale }: { items: { id: GearId; text: string 
   );
 }
 
-function Tool({ tool, locale }: { tool: "tuner" | "counter" | "harp" | "backing"; locale: ArtistLocale }) {
+function Tool({ tool, locale }: { tool: "tuner" | "bass-tuner" | "counter" | "harp" | "backing"; locale: ArtistLocale }) {
   const ui = UI[locale];
   switch (tool) {
     case "tuner":
       return <TuningTones label={ui.tuner} />;
+    case "bass-tuner":
+      return <TuningTones label={ui.bassTuner} strings={BASS_STRINGS} />;
     case "counter":
       return <TwelveBarCounter chart={CHART_IN_E} labels={ui.counter} />;
     case "harp":
