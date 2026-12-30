@@ -182,6 +182,30 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "tips",
+      heading: "Tolv råd för ett bluesband folk minns",
+      blocks: [
+        "Inget av dem kräver att ni är unga, gamla eller särskilt duktiga.",
+        {
+          list: [
+            "**Spela svagare.** Ett band som kan viska kan också ryta. Öva en vers så lågt att ni hör fötterna.",
+            "**Låt bas och trummor repa själva** en halvtimme. Resten av bandet blir bättre utan att vara där.",
+            "**En solist i taget.** De andra ger plats. Är du osäker, ta en paus.",
+            "**Titta på varandra.** Kom överens om en blick för solo, en för turnaround och en för slutet.",
+            "**Börja och sluta ihop.** Publiken minns början och slutet, och förlåter mitten.",
+            "**Lär er texten och refrängen utantill.** Noter är en hjälp, inte ett gömställe.",
+            "**Spela in varje rep** på telefonen. Lyssna en gång, välj en sak, fixa den nästa gång.",
+            "**Byt tempo och tonart.** Tre shuffles i E på raken låter som en enda lång låt.",
+            "**Hitta ert eget sound.** Lär er originalet ordentligt, och spela det sedan som er själva.",
+            "**En leder repet,** och ni kan turas om. Demokrati är fint, men inte mitt i en turnaround.",
+            "**Kom i tid, och stämda.** Det slår talang oftare än folk tror.",
+            "**Ta hand om varandra.** Öronproppar, pauser, mat och ett gott skratt. Det är därför band håller.",
+          ],
+        },
+        "När låtarna sitter är scenen nästa steg. [Bluesband på scen](/learn/instruments/blues-band-stage-setup) visar platser, kablar, soundcheck och smarta hjälpmedel som notställ och iPad-hållare.",
+      ],
+    },
+    {
       heading: "Vad som brukar gå snett",
       blocks: [
         {

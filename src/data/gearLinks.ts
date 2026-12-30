@@ -46,11 +46,12 @@ function shopFor(locale: ArtistLocale, country: string | null): { country: ShopC
 
 export type MakerId =
   | "boss" | "casio" | "daddario" | "danelectro" | "dunlop" | "epiphone" | "fender" | "gear4music" | "gibson" | "gretsch" | "hartwood" | "hohner" | "ibanez" | "korg" | "laney"
+  | "advance" | "alto" | "ampeg" | "behringer" | "crumar" | "fishman" | "km" | "kna" | "meinl" | "nord" | "orange" | "pageflip" | "premier" | "remo" | "vic-firth" | "zildjian"
   | "lee-oskar" | "ludwig" | "marshall" | "roland" | "seydel" | "shure" | "squier" | "tc-electronic" | "vox" | "yamaha";
 
 /**
  * Shown as €, €€ or €€€. The site never states a price, because it would soon be wrong.
- * Harmonicas, slides, microphones and accessories: under 40, 40 to 100, over 100 euros.
+ * Harmonicas, slides, microphones, strings, sticks and accessories: under 40, 40 to 100, over 100 euros.
  * Pedals: under 60, 60 to 150, over 150 euros.
  * Everything else: under 250, 250 to 700, over 700 euros.
  */
@@ -134,6 +135,20 @@ export const GEAR = {
   "la-select-bass": { name: "LA Select Bass Guitar", maker: "gear4music", tier: 1, category: "guitar", code: "1FP4" },
   "squier-affinity-pj": { name: "Squier Affinity P Bass PJ", maker: "squier", tier: 2, category: "guitar", code: "3T0G" },
   "fender-player-ii-p": { name: "Fender Player II P Bass", maker: "fender", tier: 3, category: "guitar", code: "6HX1" },
+  "ibanez-tmb30": { name: "Ibanez Talman TMB30, short scale", maker: "ibanez", tier: 1, category: "guitar", code: "297J" },
+  "daddario-exl170": { name: "D'Addario EXL170 bass strings", maker: "daddario", tier: 1, category: "guitar", code: "6F8" },
+  "daddario-chromes-ecb81": { name: "D'Addario ECB81 Chromes flatwounds", maker: "daddario", tier: 2, category: "guitar", code: "75V8" },
+  "vox-amplug-3-bass": { name: "Vox amPlug 3 Bass", maker: "vox", tier: 1, category: "guitar", code: "6751" },
+  "ampeg-rocket-bass-108": { name: "Ampeg Rocket Bass 108", maker: "ampeg", tier: 1, category: "guitar", code: "3T6O" },
+  "fender-rumble-25": { name: "Fender Rumble 25", maker: "fender", tier: 1, category: "guitar", code: "X0N" },
+  "orange-crush-bass-50": { name: "Orange Crush Bass 50", maker: "orange", tier: 2, category: "guitar", code: "1MOL" },
+  "fender-rumble-100": { name: "Fender Rumble 100", maker: "fender", tier: 2, category: "guitar", code: "X0P" },
+  "fender-rumble-500": { name: "Fender Rumble 500", maker: "fender", tier: 3, category: "guitar", code: "X0R" },
+  "electric-double-bass": { name: "3/4 Electric Double Bass by Gear4music", maker: "gear4music", tier: 2, category: "wind", code: "TQT" },
+  "student-double-bass": { name: "Student 3/4 Double Bass by Gear4music", maker: "gear4music", tier: 2, category: "wind", code: "1O1" },
+  "deluxe-double-bass": { name: "Deluxe 3/4 Solid Top Double Bass by Gear4music", maker: "gear4music", tier: 3, category: "wind", code: "1O6" },
+  "kna-db-1": { name: "KNA DB-1 double bass pickup", maker: "kna", tier: 2, category: "wind", code: "5QOL" },
+  "fishman-bp-100": { name: "Fishman BP-100 double bass pickup", maker: "fishman", tier: 3, category: "wind", code: "6QM" },
   // Drums
   "bdk-20-drum-kit": { name: "BDK-20 Fusion Drum Kit", maker: "gear4music", tier: 2, category: "drums", code: "4T1L" },
   "visiondrum-kit": { name: "VISIONDRUM Electronic Drum Kit", maker: "gear4music", tier: 1, category: "drums", code: "4V8M" },
@@ -144,10 +159,50 @@ export const GEAR = {
   "ludwig-supralite": { name: "Ludwig Supralite 14\" x 6.5\"", maker: "ludwig", tier: 2, category: "drums", code: "43VJ" },
   "ludwig-supraphonic": { name: "Ludwig LM402 Supraphonic", maker: "ludwig", tier: 3, category: "drums", code: "QL7" },
   "ludwig-black-beauty": { name: "Ludwig LB417 Black Beauty", maker: "ludwig", tier: 3, category: "drums", code: "QLA" },
-  // Piano
+  "roland-td-02k": { name: "Roland TD-02K V-Drums", maker: "roland", tier: 2, category: "drums", code: "59P4" },
+  "premier-practice-pad": { name: "Premier 12\" practice pad", maker: "premier", tier: 1, category: "drums", code: "60Y4" },
+  "vic-firth-7a": { name: "Vic Firth American Classic 7A sticks", maker: "vic-firth", tier: 1, category: "drums", code: "BSQ" },
+  "vic-firth-heritage-brushes": { name: "Vic Firth Heritage brushes", maker: "vic-firth", tier: 1, category: "drums", code: "QIX" },
+  "drum-throne": { name: "Drum Throne by Gear4music", maker: "gear4music", tier: 2, category: "drums", code: "8BT" },
+  "remo-ambassador-14": { name: "Remo Ambassador Coated 14\" snare head", maker: "remo", tier: 1, category: "drums", code: "1M4" },
+  "meinl-hcs-set": { name: "Meinl HCS set, 14\" hi-hat and 18\" crash-ride", maker: "meinl", tier: 1, category: "drums", code: "I5Q" },
+  "zildjian-planet-z-set": { name: "Zildjian Planet Z cymbal set", maker: "zildjian", tier: 2, category: "drums", code: "39TU" },
+  "zildjian-k-sweet-ride": { name: "Zildjian K 21\" Sweet Ride", maker: "zildjian", tier: 2, category: "drums", code: "2B55" },
+  // Piano, organ and keyboard amps
   "casio-cdp-s110": { name: "Casio CDP-S110", maker: "casio", tier: 2, category: "keys", code: "42X2" },
   "roland-fp-10": { name: "Roland FP-10", maker: "roland", tier: 2, category: "keys", code: "2U9X" },
   "roland-fp-40": { name: "Roland FP-40", maker: "roland", tier: 3, category: "keys", code: "8CBE" },
+  "yamaha-reface-yc": { name: "Yamaha reface YC", maker: "yamaha", tier: 2, category: "keys", code: "1BGU" },
+  "crumar-mojo": { name: "Crumar Mojo MKII", maker: "crumar", tier: 3, category: "keys", code: "8IRL" },
+  "nord-electro-7-61": { name: "Nord Electro 7, 61 keys", maker: "nord", tier: 3, category: "keys", code: "7T19" },
+  "dka-80-amp": { name: "DKA-80 keyboard amp by Gear4music", maker: "gear4music", tier: 1, category: "drums", code: "VS0" },
+  "vox-vx50-kb": { name: "Vox VX50 KB", maker: "vox", tier: 2, category: "keys", code: "23T5" },
+  "roland-kc-400": { name: "Roland KC-400", maker: "roland", tier: 3, category: "keys", code: "26CP" },
+  "sustain-pedal": { name: "Piano-style sustain pedal by Gear4music", maker: "gear4music", tier: 1, category: "keys", code: "16B7" },
+  "keyboard-stand": { name: "X-frame keyboard stand by Gear4music", maker: "gear4music", tier: 1, category: "keys", code: "5IH" },
+
+  // On stage: stands, cables, sound
+  "music-stand": { name: "Music Stand by Gear4music", maker: "gear4music", tier: 1, category: "wind", code: "1XL" },
+  "conductor-music-stand": { name: "Conductor Music Stand by Gear4music", maker: "gear4music", tier: 1, category: "wind", code: "1XN" },
+  "music-stand-light": { name: "Music stand light by Gear4music, 9 LED", maker: "gear4music", tier: 1, category: "wind", code: "15Q3" },
+  "tablet-tripod": { name: "Tablet and phone tripod stand by Gear4music", maker: "gear4music", tier: 1, category: "pa", code: "76AQ" },
+  "km-19790-tablet-holder": { name: "K&M 19790 tablet holder for mic stands", maker: "km", tier: 1, category: "pa", code: "1Z3C" },
+  "page-turner-pedal": { name: "Bluetooth page turner pedal by Gear4music", maker: "gear4music", tier: 1, category: "pa", code: "5483" },
+  "pageflip-butterfly": { name: "PageFlip Butterfly page turner", maker: "pageflip", tier: 3, category: "keys", code: "224O" },
+  "boom-mic-stand": { name: "Boom mic stand by Gear4music", maker: "gear4music", tier: 1, category: "recording", code: "3GV" },
+  "xlr-cable-6m": { name: "XLR microphone cable by Gear4music, 6 m", maker: "gear4music", tier: 1, category: "pa", code: "12K" },
+  "jack-cable-6m": { name: "Instrument cable by Gear4music, 6 m", maker: "gear4music", tier: 1, category: "guitar", code: "4ZO" },
+  "behringer-di100": { name: "Behringer DI100 active DI box", maker: "behringer", tier: 1, category: "pa", code: "2BI" },
+  "stage-box-8": { name: "SubZero 8-channel stage box, 15 m", maker: "gear4music", tier: 2, category: "pa", code: "1ZLK" },
+  "yamaha-mg10": { name: "Yamaha MG10 mixer", maker: "yamaha", tier: 1, category: "pa", code: "XBL" },
+  "behringer-xr16": { name: "Behringer X AIR XR16 digital mixer", maker: "behringer", tier: 2, category: "pa", code: "1B4Q" },
+  "alto-tx410": { name: "Alto TX410 active PA speaker", maker: "alto", tier: 1, category: "pa", code: "6ZZJ" },
+  "yamaha-dbr10": { name: "Yamaha DBR10 active PA speaker", maker: "yamaha", tier: 2, category: "pa", code: "1386" },
+  "active-floor-monitor-10": { name: "SubZero 200 W 10\" active floor monitor", maker: "gear4music", tier: 1, category: "pa", code: "2IP4" },
+  "speaker-stands": { name: "PA speaker stands, pair with bag", maker: "gear4music", tier: 2, category: "pa", code: "53I" },
+  "musician-earplugs": { name: "SubZero musician earplugs", maker: "gear4music", tier: 1, category: "pa", code: "1OG4" },
+  "gaffer-tape": { name: "Advance matt gaffer tape, black", maker: "advance", tier: 1, category: "pa", code: "8D55" },
+  "equipment-trolley": { name: "Adjustable equipment trolley by Gear4music", maker: "gear4music", tier: 2, category: "pa", code: "1I8V" },
 } satisfies Record<string, GearProduct>;
 
 export type GearId = keyof typeof GEAR;

@@ -53,7 +53,7 @@ export const GEAR_LABEL: Record<ArtistLocale, string> = {
   pl: "Sprzęt",
 };
 
-/** The two courses under /learn/play. */
+/** The interactive courses under /learn/play. */
 export const COURSE_LABEL: Record<ArtistLocale, { guitar: string; harmonica: string }> = {
   en: { guitar: "Free guitar course", harmonica: "Free harmonica course" },
   no: { guitar: "Gratis gitarkurs", harmonica: "Gratis munnspillkurs" },

@@ -1,11 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Guitar, Speaker, Timer, Wind, type LucideIcon } from "lucide-react";
+import { ArrowRight, AudioWaveform, Drum, Guitar, Piano, Speaker, Timer, Wind, type LucideIcon } from "lucide-react";
 import { LEARN_GUIDES, type LearnGuideId } from "@/data/learnGuides";
 import { useI18n, tr } from "@/i18n";
 import { GEAR_BRANDS_LABEL, GEAR_HISTORY_LABEL } from "@/lib/guidesLabel";
 import { localizedPath } from "@/lib/locale";
 
 const GUIDES: { id: LearnGuideId; icon: LucideIcon }[] = [
+  { id: "blues-bass", icon: AudioWaveform },
+  { id: "blues-drums", icon: Drum },
+  { id: "blues-piano-and-organ", icon: Piano },
   { id: "best-blues-guitar-for-beginners", icon: Guitar },
   { id: "blues-amp-buying-guide", icon: Speaker },
   { id: "how-to-choose-a-blues-harmonica", icon: Wind },
@@ -65,11 +68,11 @@ export function HomeLearnToPlay() {
         </h2>
         <p className="mt-4 text-muted-foreground max-w-2xl mx-auto">
           {tr(lang, {
-            no: "To kurs fra første tone, og ærlige råd om hva du trenger å kjøpe. Og hva du kan la ligge.",
-            en: "Two courses from the very first note, and honest advice on what you need to buy. And what you can leave in the shop.",
-            sv: "Två kurser från första tonen, och ärliga råd om vad du behöver köpa. Och vad du kan låta ligga.",
-            de: "Zwei Kurse ab dem ersten Ton und ehrlicher Rat, was du kaufen musst. Und was du liegen lassen kannst.",
-            pl: "Dwa kursy od pierwszego dźwięku i uczciwe rady, co warto kupić. I co można zostawić w sklepie.",
+            no: "Fem instrumenter fra første tone, og ærlige råd om hva du trenger å kjøpe. Og hva du kan la ligge.",
+            en: "Five instruments from the very first note, and honest advice on what you need to buy. And what you can leave in the shop.",
+            sv: "Fem instrument från första tonen, och ärliga råd om vad du behöver köpa. Och vad du kan låta ligga.",
+            de: "Fünf Instrumente ab dem ersten Ton und ehrlicher Rat, was du kaufen musst. Und was du liegen lassen kannst.",
+            pl: "Pięć instrumentów od pierwszego dźwięku i uczciwe rady, co warto kupić. I co można zostawić w sklepie.",
           })}
         </p>
       </div>

@@ -173,6 +173,7 @@ const body: LearnGuideBody = {
             "**Rada przy zakupie:** mniejszym dłoniom służy bas short scale, z menzurą około 76 cm zamiast 86.",
           ],
         },
+        "Chcesz więcej? [Naucz się bluesowego basu](/learn/play/blues-bass) prowadzi od pierwszego dźwięku, a [przewodnik po basach i wzmacniaczach](/learn/instruments/blues-bass-and-amp-guide) omawia kontrabas, regulację i wszystkie ustawienia.",
       ],
     },
     {
@@ -204,6 +205,7 @@ const body: LearnGuideBody = {
             "**Rada przy zakupie:** noś ochronę słuchu od pierwszego dnia, bez względu na wiek. Słuch nie odrasta.",
           ],
         },
+        "Chcesz więcej? [Naucz się bluesowej perkusji](/learn/play/blues-drums) zaczyna od pierwszego taktu, a [przewodnik po perkusji](/learn/instruments/blues-drum-kit-guide) pokazuje rozmiary, naciągi i strojenie.",
       ],
     },
     {
@@ -232,6 +234,7 @@ const body: LearnGuideBody = {
             "**Rada przy zakupie:** stare pianina ludzie często oddają za darmo. Zapłać stroicielowi, żeby zajrzał do środka, zanim zapłacisz komuś za wniesienie.",
           ],
         },
+        "Chcesz więcej? [Naucz się bluesowego pianina i organów](/learn/play/blues-piano-and-organ) zaczyna od zera, a [przewodnik po pianinach, organach i keyboardach](/learn/instruments/blues-piano-organ-keyboard-guide) pomoże ci wybrać.",
       ],
     },
     {

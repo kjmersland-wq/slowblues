@@ -112,6 +112,7 @@ const body: LearnGuideBody = {
             "**Buying tip:** smaller hands do well with a short-scale bass, about 76 cm instead of 86.",
           ],
         },
+        "Ready for more? [Learn blues bass](/learn/play/blues-bass) takes you from the first note, and [the guide to basses and bass amps](/learn/instruments/blues-bass-and-amp-guide) covers upright bass, setup and all the settings.",
       ],
     },
     {
@@ -134,6 +135,7 @@ const body: LearnGuideBody = {
             "**Buying tip:** wear ear protection from day one, whatever your age. Hearing does not grow back.",
           ],
         },
+        "Ready for more? [Learn blues drums](/learn/play/blues-drums) starts with the first bar, and [the drum kit guide](/learn/instruments/blues-drum-kit-guide) covers sizes, heads and tuning.",
       ],
     },
     {
@@ -156,6 +158,7 @@ const body: LearnGuideBody = {
             "**Buying tip:** old upright pianos are often given away. Pay a tuner to look before you pay somebody to carry it.",
           ],
         },
+        "Ready for more? [Learn blues piano and organ](/learn/play/blues-piano-and-organ) starts from zero, and [the guide to pianos, organs and keyboards](/learn/instruments/blues-piano-organ-keyboard-guide) helps you choose the right one.",
       ],
     },
     {

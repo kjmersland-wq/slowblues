@@ -139,6 +139,30 @@ const body: LearnGuideBody = {
       ],
     },
     {
+      id: "tips",
+      heading: "Twelve tips for a blues band people remember",
+      blocks: [
+        "None of them require you to be young, old or especially good.",
+        {
+          list: [
+            "**Play softer.** A band that can whisper can also roar. Practise one verse so low that you hear your feet.",
+            "**Let bass and drums rehearse alone** for half an hour. The rest of the band gets better without being there.",
+            "**One soloist at a time.** The others make room. If in doubt, leave it out.",
+            "**Look at each other.** Agree on one look for the solo, one for the turnaround and one for the ending.",
+            "**Start and stop together.** The audience remembers the beginning and the end, and forgives the middle.",
+            "**Know the words and the chorus by heart.** Sheet music is a help, not a hiding place.",
+            "**Record every rehearsal** on your phone. Listen once, pick one thing, fix it next time.",
+            "**Change tempo and key.** Three shuffles in E in a row sound like one long song.",
+            "**Find your own sound.** Learn the original properly, then play it as yourselves.",
+            "**One person leads the rehearsal,** and you can take turns. Democracy is a fine thing, but not in the middle of a turnaround.",
+            "**Turn up, in tune and on time.** It beats talent more often than people think.",
+            "**Look after each other.** Earplugs, breaks, food and a good laugh. That is why bands last.",
+          ],
+        },
+        "Once the songs are in place, the stage comes next. [Blues band on stage](/learn/instruments/blues-band-stage-setup) shows positions, cables, the sound check and smart helpers such as music stands and iPad holders.",
+      ],
+    },
+    {
       heading: "What usually goes wrong",
       blocks: [
         {

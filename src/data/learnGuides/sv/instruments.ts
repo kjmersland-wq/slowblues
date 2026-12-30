@@ -168,6 +168,7 @@ const body: LearnGuideBody = {
             "**Köptips:** för mindre händer passar en short scale-bas bra, med en mensur på ungefär 76 cm i stället för 86.",
           ],
         },
+        "Redo för mer? [Lär dig spela bluesbas](/learn/play/blues-bass) tar dig från första tonen, och [guiden till bas och basförstärkare](/learn/instruments/blues-bass-and-amp-guide) går igenom ståbas, justering och alla inställningar.",
       ],
     },
     {
@@ -199,6 +200,7 @@ const body: LearnGuideBody = {
             "**Köptips:** använd hörselskydd från första dagen, oavsett ålder. Hörseln växer inte ut igen.",
           ],
         },
+        "Redo för mer? [Lär dig spela bluestrummor](/learn/play/blues-drums) börjar med första takten, och [guiden till trumset](/learn/instruments/blues-drum-kit-guide) visar storlekar, skinn och stämning.",
       ],
     },
     {
@@ -227,6 +229,7 @@ const body: LearnGuideBody = {
             "**Köptips:** gamla pianon skänks ofta bort. Betala en pianostämmare för att titta på det innan du betalar någon för att bära det.",
           ],
         },
+        "Redo för mer? [Lär dig bluespiano och orgel](/learn/play/blues-piano-and-organ) börjar från noll, och [guiden till piano, orgel och keyboard](/learn/instruments/blues-piano-organ-keyboard-guide) hjälper dig att välja rätt.",
       ],
     },
     {

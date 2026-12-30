@@ -8,7 +8,9 @@ const ORGANIZATION = { "@id": `${SITE}/#organization` };
 
 /** Head for the guides under /learn. FAQ and HowTo data need the whole text and are written by LearnGuidePage. */
 export function learnGuideHead(id: LearnGuideId, locale: ArtistLocale) {
-  const { path, image, group } = LEARN_GUIDES[id];
+  const { path, group, image: file } = LEARN_GUIDES[id];
+  // Our own photos have a path on the site, and shared links need the whole address.
+  const image = file.startsWith("/") ? `${SITE}${file}` : file;
   const { title, seoTitle, description } = learnGuideText(id, locale);
   const own = { name: title, path: learnGuidePath(id, locale) };
   const parent =

@@ -1,4 +1,5 @@
 import { IMG } from "@/data/images";
+import { learnPhotoSrc, type LearnPhotoId } from "@/data/learnPhotos";
 import { localizedPath, type ArtistLocale } from "@/lib/locale";
 
 // Titles and descriptions only: route heads, the sitemap, search and the menus
@@ -9,6 +10,8 @@ export type LearnGuideMeta = {
   path: string;
   group: "instruments" | "play";
   image: string;
+  /** Set when `image` is one of the credited photos, so the credit follows it. */
+  photo?: LearnPhotoId;
   /** `seoTitle` is for the browser tab and search results, `title` for headings and links. */
   text: Record<ArtistLocale, { title: string; seoTitle: string; description: string }>;
 };
@@ -603,6 +606,272 @@ export const LEARN_GUIDES = {
         seoTitle: "Jak założyć zespół bluesowy: młodzi i dorośli",
         description:
           "Znajdź ludzi, wybierz dziesięć numerów, załatw salę prób i zagraj pierwszy koncert. Praktyczny poradnik zakładania zespołu bluesowego, z listą sprzętu i radami.",
+      },
+    },
+  },
+  "blues-bass": {
+    path: "/learn/play/blues-bass",
+    group: "play",
+    image: learnPhotoSrc("precision-bass"),
+    photo: "precision-bass",
+    text: {
+      en: {
+        title: "Learn blues bass",
+        seoTitle: "Learn Blues Bass: Electric and Upright, Step by Step",
+        description:
+          "Learn blues bass from zero, on electric or upright: tuning, muting, root notes through the 12-bar, shuffle, walking bass and slow blues. Free, with a 4-week plan.",
+      },
+      no: {
+        title: "Lær å spille bluesbass",
+        seoTitle: "Lær bluesbass: el-bass og ståbass steg for steg",
+        description:
+          "Lær bluesbass fra null, på el-bass eller ståbass: stemming, demping, grunntoner gjennom 12-bar, shuffle, walking bass og slow blues. Gratis, med plan for fire uker.",
+      },
+      sv: {
+        title: "Lär dig spela bluesbas",
+        seoTitle: "Lär dig bluesbas: elbas och ståbas steg för steg",
+        description:
+          "Lär dig bluesbas från noll, på elbas eller ståbas: stämning, dämpning, grundtoner genom 12-bar, shuffle, walking bass och slow blues. Gratis, med plan för fyra veckor.",
+      },
+      de: {
+        title: "Bluesbass lernen",
+        seoTitle: "Bluesbass lernen: E-Bass und Kontrabass Schritt für Schritt",
+        description:
+          "Bluesbass von null an, auf E-Bass oder Kontrabass: stimmen, dämpfen, Grundtöne durch die 12-Bar, Shuffle, Walking Bass und Slow Blues. Gratis, mit Vier-Wochen-Plan.",
+      },
+      pl: {
+        title: "Naucz się bluesowego basu",
+        seoTitle: "Bluesowy bas od zera: gitara basowa i kontrabas",
+        description:
+          "Naucz się bluesowego basu od zera, na gitarze basowej lub kontrabasie: strojenie, tłumienie, prymy w 12-bar, shuffle, walking bass i slow blues. Plan na cztery tygodnie.",
+      },
+    },
+  },
+  "blues-drums": {
+    path: "/learn/play/blues-drums",
+    group: "play",
+    image: learnPhotoSrc("simon-lundin-drums"),
+    photo: "simon-lundin-drums",
+    text: {
+      en: {
+        title: "Learn blues drums",
+        seoTitle: "Learn Blues Drums: Shuffle, Slow Blues and Brushes",
+        description:
+          "Learn blues drums from the very first bar: how to sit, the shuffle, slow blues in 12/8, brushes, short fills and clean endings. Free, with a four-week plan.",
+      },
+      no: {
+        title: "Lær å spille bluestrommer",
+        seoTitle: "Lær bluestrommer: shuffle, slow blues og visper",
+        description:
+          "Lær bluestrommer fra aller første takt: slik sitter du, shuffle, slow blues i 12/8, visper, små fills og rene slutter. Gratis, med plan for fire uker.",
+      },
+      sv: {
+        title: "Lär dig spela bluestrummor",
+        seoTitle: "Lär dig bluestrummor: shuffle, slow blues och vispar",
+        description:
+          "Lär dig bluestrummor från allra första takten: så sitter du, shuffle, slow blues i 12/8, vispar, små fills och rena slut. Gratis, med plan för fyra veckor.",
+      },
+      de: {
+        title: "Bluesschlagzeug lernen",
+        seoTitle: "Bluesschlagzeug lernen: Shuffle, Slow Blues und Besen",
+        description:
+          "Bluesschlagzeug vom ersten Takt an: richtig sitzen, Shuffle, Slow Blues in 12/8, Besen, kurze Fills und saubere Schlüsse. Kostenlos, mit Plan für vier Wochen.",
+      },
+      pl: {
+        title: "Naucz się bluesowej perkusji",
+        seoTitle: "Bluesowa perkusja od zera: shuffle, slow blues, miotełki",
+        description:
+          "Bluesowa perkusja od pierwszego taktu: jak siedzieć, shuffle, slow blues w 12/8, miotełki, krótkie przejścia i czyste zakończenia. Za darmo, z planem na cztery tygodnie.",
+      },
+    },
+  },
+  "blues-piano-and-organ": {
+    path: "/learn/play/blues-piano-and-organ",
+    group: "play",
+    image: learnPhotoSrc("pinetop-perkins"),
+    photo: "pinetop-perkins",
+    text: {
+      en: {
+        title: "Learn blues piano and organ",
+        seoTitle: "Learn Blues Piano and Organ: Boogie, Chords, Drawbars",
+        description:
+          "Learn blues piano, keyboard and Hammond organ from zero: small chords, boogie in the left hand, blues licks, slow blues, drawbars and playing in a band. Free.",
+      },
+      no: {
+        title: "Lær bluespiano og orgel",
+        seoTitle: "Lær bluespiano og orgel: boogie, akkorder, drawbars",
+        description:
+          "Lær bluespiano, keyboard og Hammondorgel fra null: små akkorder, boogie i venstre hånd, blueslicks, slow blues, drawbars og samspill i band. Gratis.",
+      },
+      sv: {
+        title: "Lär dig bluespiano och orgel",
+        seoTitle: "Lär dig bluespiano och orgel: boogie, ackord, drawbars",
+        description:
+          "Lär dig bluespiano, keyboard och Hammondorgel från noll: små ackord, boogie i vänsterhanden, blueslicks, slow blues, drawbars och samspel i band. Gratis.",
+      },
+      de: {
+        title: "Bluespiano und Orgel lernen",
+        seoTitle: "Bluespiano und Orgel lernen: Boogie, Akkorde, Drawbars",
+        description:
+          "Bluespiano, Keyboard und Hammondorgel von null an: kleine Akkorde, Boogie in der linken Hand, Blueslicks, Slow Blues, Drawbars und Spielen in der Band. Gratis.",
+      },
+      pl: {
+        title: "Naucz się bluesowego pianina i organów",
+        seoTitle: "Bluesowe pianino i organy: boogie, akordy, drawbary",
+        description:
+          "Bluesowe pianino, keyboard i organy Hammonda od zera: małe akordy, boogie w lewej ręce, zagrywki, slow blues, drawbary i granie w zespole. Za darmo.",
+      },
+    },
+  },
+  "blues-bass-and-amp-guide": {
+    path: "/learn/instruments/blues-bass-and-amp-guide",
+    group: "instruments",
+    image: learnPhotoSrc("bass-headstock"),
+    photo: "bass-headstock",
+    text: {
+      en: {
+        title: "Blues bass and bass amps",
+        seoTitle: "Best Bass and Amp for Blues: Buying and Setup Guide",
+        description:
+          "Which bass for the blues, electric or upright? Strings, setup, action, bass amps by the watt and amp settings, with picks at three price levels. For any age.",
+      },
+      no: {
+        title: "Bass og bassforsterker til blues",
+        seoTitle: "Beste bass og forsterker til blues: kjøp og innstilling",
+        description:
+          "Hvilken bass til blues, elektrisk eller ståbass? Strenger, justering, strengehøyde, bassforsterkere og innstillinger, med forslag i tre prisklasser. For alle aldre.",
+      },
+      sv: {
+        title: "Bas och basförstärkare för blues",
+        seoTitle: "Bästa basen och förstärkaren för blues: köpguide",
+        description:
+          "Vilken bas till blues, elbas eller ståbas? Strängar, justering, stränghöjd, basförstärkare och inställningar, med förslag i tre prisklasser. För alla åldrar.",
+      },
+      de: {
+        title: "Bass und Bassverstärker für Blues",
+        seoTitle: "Bester Bass und Verstärker für Blues: Kaufratgeber",
+        description:
+          "Welcher Bass für den Blues, E-Bass oder Kontrabass? Saiten, Einstellung, Saitenlage, Bassverstärker und Reglerstellungen, mit Tipps in drei Preisklassen.",
+      },
+      pl: {
+        title: "Bas i wzmacniacz basowy do bluesa",
+        seoTitle: "Jaki bas i wzmacniacz do bluesa? Poradnik zakupu",
+        description:
+          "Jaki bas do bluesa, gitara basowa czy kontrabas? Struny, regulacja, akcja strun, wzmacniacze basowe i ustawienia, z propozycjami w trzech przedziałach cenowych.",
+      },
+    },
+  },
+  "blues-drum-kit-guide": {
+    path: "/learn/instruments/blues-drum-kit-guide",
+    group: "instruments",
+    image: learnPhotoSrc("ludwig-kit"),
+    photo: "ludwig-kit",
+    text: {
+      en: {
+        title: "Blues drum kit: buying and tuning",
+        seoTitle: "Best Drum Kit for Blues: Buying, Tuning and Setup",
+        description:
+          "Which drums do you need for the blues? Acoustic or electronic, sizes, heads, cymbals, tuning step by step and quiet practice, with picks at three price levels.",
+      },
+      no: {
+        title: "Trommesett til blues: kjøp og stemming",
+        seoTitle: "Beste trommesett til blues: kjøp, stemming og oppsett",
+        description:
+          "Hvilke trommer trenger du til blues? Akustisk eller elektronisk, størrelser, skinn, cymbaler, stemming steg for steg og stille øving, med tre prisklasser.",
+      },
+      sv: {
+        title: "Trumset för blues: köp och stämning",
+        seoTitle: "Bästa trumsetet för blues: köp, stämning och uppställning",
+        description:
+          "Vilka trummor behöver du till blues? Akustiskt eller elektroniskt, storlekar, skinn, cymbaler, stämning steg för steg och tyst övning, med tre prisklasser.",
+      },
+      de: {
+        title: "Schlagzeug für Blues: kaufen und stimmen",
+        seoTitle: "Bestes Schlagzeug für Blues: kaufen, stimmen, aufbauen",
+        description:
+          "Welche Trommeln brauchst du für Blues? Akustisch oder elektronisch, Größen, Felle, Becken, Stimmen Schritt für Schritt und leises Üben, mit drei Preisklassen.",
+      },
+      pl: {
+        title: "Perkusja do bluesa: zakup i strojenie",
+        seoTitle: "Jaka perkusja do bluesa? Zakup, strojenie, ustawienie",
+        description:
+          "Jakie bębny do bluesa? Akustyczne czy elektroniczne, rozmiary, naciągi, talerze, strojenie krok po kroku i ciche ćwiczenie, z propozycjami w trzech cenach.",
+      },
+    },
+  },
+  "blues-piano-organ-keyboard-guide": {
+    path: "/learn/instruments/blues-piano-organ-keyboard-guide",
+    group: "instruments",
+    image: learnPhotoSrc("hammond-b3"),
+    photo: "hammond-b3",
+    text: {
+      en: {
+        title: "Piano, organ and keyboard for blues",
+        seoTitle: "Best Keyboard, Piano or Organ for Blues: Buying Guide",
+        description:
+          "Digital piano, stage piano, clonewheel organ or an old upright? What to buy for the blues, how to set it up and amplify it, with picks at three price levels.",
+      },
+      no: {
+        title: "Piano, orgel og keyboard til blues",
+        seoTitle: "Beste keyboard, piano eller orgel til blues: kjøpeguide",
+        description:
+          "Digitalpiano, scenepiano, orgel med drawbars eller et gammelt piano? Hva du bør kjøpe til blues, innstillinger og forsterker, med forslag i tre prisklasser.",
+      },
+      sv: {
+        title: "Piano, orgel och keyboard för blues",
+        seoTitle: "Bästa keyboard, piano eller orgel för blues: köpguide",
+        description:
+          "Digitalpiano, scenpiano, orgel med drawbars eller ett gammalt piano? Vad du bör köpa till blues, inställningar och förstärkare, med förslag i tre prisklasser.",
+      },
+      de: {
+        title: "Piano, Orgel und Keyboard für Blues",
+        seoTitle: "Bestes Keyboard, Piano oder Orgel für Blues: Ratgeber",
+        description:
+          "Digitalpiano, Stagepiano, Orgel mit Drawbars oder altes Klavier? Was du für den Blues kaufen solltest, Einstellungen und Verstärker, mit drei Preisklassen.",
+      },
+      pl: {
+        title: "Pianino, organy i keyboard do bluesa",
+        seoTitle: "Jaki keyboard, pianino lub organy do bluesa? Poradnik",
+        description:
+          "Pianino cyfrowe, stage piano, organy z drawbarami czy stare pianino? Co kupić do bluesa, jak to ustawić i nagłośnić, z propozycjami w trzech cenach.",
+      },
+    },
+  },
+  "blues-band-stage-setup": {
+    path: "/learn/instruments/blues-band-stage-setup",
+    group: "instruments",
+    image: learnPhotoSrc("blues-band-stage"),
+    photo: "blues-band-stage",
+    text: {
+      en: {
+        title: "Blues band on stage: setup, cables and gear",
+        seoTitle: "Blues Band Stage Setup: Positions, Wiring and Gear",
+        description:
+          "Who stands where, which cable goes where, monitors without the howl and a ten-minute sound check. Plus music stands, iPad holders and pedals for the band.",
+      },
+      no: {
+        title: "Bluesband på scenen: oppsett, kabler og utstyr",
+        seoTitle: "Sceneoppsett for bluesband: plassering, kabler, utstyr",
+        description:
+          "Hvem står hvor, hvilken kabel går hvor, monitorer uten hyl og lydprøve på ti minutter. Pluss notestativ, iPad-holder og pedaler som hjelper bandet.",
+      },
+      sv: {
+        title: "Bluesband på scen: uppställning, kablar och prylar",
+        seoTitle: "Scenuppställning för bluesband: platser, kablar, prylar",
+        description:
+          "Vem står var, vilken kabel går vart, monitorer utan tjut och soundcheck på tio minuter. Plus notställ, iPad-hållare och pedaler som hjälper bandet.",
+      },
+      de: {
+        title: "Bluesband auf der Bühne: Aufbau, Kabel, Technik",
+        seoTitle: "Bühnenaufbau für die Bluesband: Plätze, Kabel, Technik",
+        description:
+          "Wer steht wo, welches Kabel geht wohin, Monitore ohne Pfeifen und Soundcheck in zehn Minuten. Dazu Notenständer, iPad-Halter und Pedale für die Band.",
+      },
+      pl: {
+        title: "Zespół bluesowy na scenie: ustawienie, kable, sprzęt",
+        seoTitle: "Ustawienie zespołu bluesowego na scenie: kable i sprzęt",
+        description:
+          "Kto gdzie stoi, który kabel dokąd idzie, odsłuchy bez pisku i próba dźwięku w dziesięć minut. Do tego pulpity, uchwyty na iPada i pedały dla zespołu.",
       },
     },
   },
