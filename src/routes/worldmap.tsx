@@ -17,7 +17,9 @@ const WORLDMAP_DESCRIPTION =
 const PIN_SCHEMA_TYPE: Record<WorldPinCategory, string> = {
   cradle: "Place",
   club: "MusicVenue",
-  festival: "Festival",
+  // Festival is an Event to Google, which then demands startDate and location.
+  // Pins have no dates, so they are places; dated festivals have their own pages.
+  festival: "Place",
   museum: "Museum",
   grave: "Cemetery",
   label: "Organization",

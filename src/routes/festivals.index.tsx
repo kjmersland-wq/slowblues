@@ -27,17 +27,23 @@ export function festivalsHead(locale: ArtistLocale) {
           name: PAGE_SEO["/festivals"].text[locale].title,
           url,
           numberOfItems: FESTIVALS.length,
-          itemListElement: FESTIVALS.map((f, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            item: {
-              "@type": "MusicFestival",
-              name: f.name,
-              url: f.slug ? `https://www.slow-blues.com${festivalPath(f.slug, locale)}` : f.url,
-              ...(hasUpcomingDates(f) ? { startDate: f.start, endDate: f.end } : {}),
-              location: { "@type": "Place", name: `${f.city}, ${f.country.replace(/^\S+\s/, "")}` },
-            },
-          })),
+          itemListElement: FESTIVALS.map((f, i) => {
+            const pageUrl = f.slug ? `https://www.slow-blues.com${festivalPath(f.slug, locale)}` : f.url;
+            const listItem = { "@type": "ListItem", position: i + 1 };
+            // Google rejects events without a start date, so undated festivals are plain list entries.
+            if (!hasUpcomingDates(f)) return { ...listItem, name: f.name, url: pageUrl };
+            return {
+              ...listItem,
+              item: {
+                "@type": "MusicFestival",
+                name: f.name,
+                url: pageUrl,
+                startDate: f.start,
+                endDate: f.end,
+                location: { "@type": "Place", name: `${f.city}, ${f.country.replace(/^\S+\s/, "")}` },
+              },
+            };
+          }),
         }),
       },
     ],
