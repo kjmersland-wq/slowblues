@@ -37,6 +37,15 @@ export type BookLabels = {
   printSpec: (pages: number) => string;
   printShipping: string;
   printBuy: string;
+  /** The two editions side by side at the top of the book page, and on the shelf card. */
+  pdfOption: string;
+  buyPdf: string;
+  printOption: string;
+  plusShipping: string;
+  alsoInPrint: string;
+  formatBoth: (pdfPages: number, printPages: number) => string;
+  deliveryBoth: string;
+  editionsShort: string;
 };
 
 export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
@@ -71,13 +80,20 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     coverAlt: (t) => `Omslaget til «${t}»`,
     vat: "Eventuell mva. er med i prisen. Betalingen går trygt gjennom Payhip.",
     pdfNoteTitleWithPrint: "PDF-en laster du ned med en gang",
-    pdfNoteWithPrint:
-      "Les den på skjermen, eller skriv den ut selv på vanlig A4-papir. Vil du ha boka trykt, finner du den rett under.",
+    pdfNoteWithPrint: "Les den på skjermen, eller skriv den ut selv på vanlig A4-papir.",
     printTitle: "Trykt bok med spiral, pluss frakt",
     printSpec: (p) => `A4 i farger, ${p} sider. Ligger flatt på notestativet.`,
     printShipping:
       "Lulu trykker boka når du bestiller, og sender den i posten. Frakten kommer i tillegg og varierer fra land til land. Du ser frakt og eventuell moms i kassen før du betaler. Regn med fire til fem uker med den rimeligste frakten.",
     printBuy: "Bestill hos Lulu",
+    pdfOption: "PDF",
+    buyPdf: "Kjøp PDF-en",
+    printOption: "Trykt bok med spiral",
+    plusShipping: "pluss frakt",
+    alsoInPrint: "Også som trykt bok",
+    formatBoth: (p, q) => `PDF i A4, ${p} sider. Trykt i A4 med spiral, ${q} sider`,
+    deliveryBoth: "PDF-en med en gang. Trykt bok i posten",
+    editionsShort: "PDF og trykt bok",
   },
   en: {
     menu: "Blues Books",
@@ -110,13 +126,20 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     coverAlt: (t) => `Cover of “${t}”`,
     vat: "Any VAT is included in the price. Payment is handled safely by Payhip.",
     pdfNoteTitleWithPrint: "The PDF downloads right away",
-    pdfNoteWithPrint:
-      "Read it on screen, or print it yourself on ordinary A4 paper. Want it on paper from the start? The printed book is just below.",
+    pdfNoteWithPrint: "Read it on screen, or print it yourself on ordinary A4 paper.",
     printTitle: "Printed, spiral-bound book, plus shipping",
     printSpec: (p) => `A4 in colour, ${p} pages. Lies flat on your music stand.`,
     printShipping:
       "Lulu prints your copy when you order and posts it to you. Shipping is extra and varies from country to country. You see shipping and any VAT at checkout before you pay. Allow four to five weeks with the cheapest shipping.",
     printBuy: "Order from Lulu",
+    pdfOption: "PDF",
+    buyPdf: "Buy the PDF",
+    printOption: "Printed, spiral-bound",
+    plusShipping: "plus shipping",
+    alsoInPrint: "Also in print",
+    formatBoth: (p, q) => `A4 PDF, ${p} pages. Printed in A4, spiral-bound, ${q} pages`,
+    deliveryBoth: "PDF right away. Printed book by post",
+    editionsShort: "PDF and print",
   },
   sv: {
     menu: "Bluesböcker",
@@ -149,13 +172,20 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     coverAlt: (t) => `Omslaget till ”${t}”`,
     vat: "Eventuell moms ingår i priset. Betalningen går säkert genom Payhip.",
     pdfNoteTitleWithPrint: "PDF:en laddar du ner direkt",
-    pdfNoteWithPrint:
-      "Läs den på skärmen, eller skriv ut den själv på vanligt A4-papper. Vill du ha boken tryckt hittar du den här nedanför.",
+    pdfNoteWithPrint: "Läs den på skärmen, eller skriv ut den själv på vanligt A4-papper.",
     printTitle: "Tryckt bok med spiral, plus frakt",
     printSpec: (p) => `A4 i färg, ${p} sidor. Ligger platt på notstället.`,
     printShipping:
       "Lulu trycker boken när du beställer och skickar den med posten. Frakten tillkommer och varierar från land till land. Du ser frakt och eventuell moms i kassan innan du betalar. Räkna med fyra till fem veckor med den billigaste frakten.",
     printBuy: "Beställ hos Lulu",
+    pdfOption: "PDF",
+    buyPdf: "Köp PDF:en",
+    printOption: "Tryckt bok med spiral",
+    plusShipping: "plus frakt",
+    alsoInPrint: "Finns även som tryckt bok",
+    formatBoth: (p, q) => `PDF i A4, ${p} sidor. Tryckt i A4 med spiral, ${q} sidor`,
+    deliveryBoth: "PDF:en direkt. Tryckt bok med posten",
+    editionsShort: "PDF och tryckt bok",
   },
   de: {
     menu: "Bluesbücher",
@@ -188,13 +218,20 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     coverAlt: (t) => `Titelseite von „${t}“`,
     vat: "Gegebenenfalls anfallende MwSt. ist im Preis enthalten. Die Zahlung läuft sicher über Payhip.",
     pdfNoteTitleWithPrint: "Das PDF lädst du sofort herunter",
-    pdfNoteWithPrint:
-      "Lies es am Bildschirm oder druck es selbst auf normalem A4-Papier aus. Lieber gleich auf Papier? Das gedruckte Buch findest du direkt darunter.",
+    pdfNoteWithPrint: "Lies es am Bildschirm oder druck es selbst auf normalem A4-Papier aus.",
     printTitle: "Gedrucktes Buch mit Spiralbindung, zzgl. Versand",
     printSpec: (p) => `A4 in Farbe, ${p} Seiten. Liegt flach auf dem Notenständer.`,
     printShipping:
       "Lulu druckt dein Exemplar, sobald du bestellst, und schickt es dir per Post. Der Versand kommt dazu und kostet je nach Land unterschiedlich viel. Versand und gegebenenfalls MwSt. siehst du an der Kasse, bevor du bezahlst. Rechne mit vier bis fünf Wochen beim günstigsten Versand.",
     printBuy: "Bei Lulu bestellen",
+    pdfOption: "PDF",
+    buyPdf: "PDF kaufen",
+    printOption: "Gedruckt mit Spiralbindung",
+    plusShipping: "zzgl. Versand",
+    alsoInPrint: "Auch als gedrucktes Buch",
+    formatBoth: (p, q) => `PDF in A4, ${p} Seiten. Gedruckt in A4 mit Spiralbindung, ${q} Seiten`,
+    deliveryBoth: "PDF sofort. Gedrucktes Buch per Post",
+    editionsShort: "PDF und gedruckt",
   },
   pl: {
     menu: "Książki o bluesie",
@@ -227,12 +264,20 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     coverAlt: (t) => `Okładka książki „${t}”`,
     vat: "Cena zawiera ewentualny VAT. Płatność bezpiecznie obsługuje Payhip.",
     pdfNoteTitleWithPrint: "PDF pobierasz od razu",
-    pdfNoteWithPrint:
-      "Czytaj na ekranie albo wydrukuj samodzielnie na zwykłym papierze A4. Wolisz papier od razu? Drukowana książka jest tuż poniżej.",
+    pdfNoteWithPrint: "Czytaj na ekranie albo wydrukuj samodzielnie na zwykłym papierze A4.",
     printTitle: "Drukowana książka na spirali, plus dostawa",
     printSpec: (p) => `A4 w kolorze, liczba stron: ${p}. Leży płasko na pulpicie.`,
     printShipping:
       "Lulu drukuje książkę po złożeniu zamówienia i wysyła ją pocztą. Koszt dostawy jest doliczany i zależy od kraju. Dostawę i ewentualny VAT zobaczysz przy kasie, zanim zapłacisz. Przy najtańszej wysyłce licz się z czterema do pięciu tygodni.",
     printBuy: "Zamów w Lulu",
+    pdfOption: "PDF",
+    buyPdf: "Kup PDF",
+    printOption: "Druk, oprawa na spirali",
+    plusShipping: "plus dostawa",
+    alsoInPrint: "Także w druku",
+    formatBoth: (p, q) =>
+      `PDF w formacie A4, liczba stron: ${p}. Druk A4 na spirali, liczba stron: ${q}`,
+    deliveryBoth: "PDF od razu. Książka drukowana pocztą",
+    editionsShort: "PDF i druk",
   },
 };
