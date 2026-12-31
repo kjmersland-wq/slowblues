@@ -362,7 +362,7 @@ export const BEYOND_ENCORE: Book = {
         "Fra den første konserten til ordentlig bluesrepertoar, plate og trygghet på scenen.",
       short:
         "Bok nummer to, for deg som har spilt den første konserten og vil videre. Flere tonearter, to hele sett, en plate du er stolt av og et band som holder.",
-      seoTitle: "Etter det første ekstranummeret: bluesbok nummer to, PDF og trykt",
+      seoTitle: "Etter det første ekstranummeret: bluesbok, PDF og trykt",
       seoDescription:
         "Bluesbok for deg som har spilt første konsert: nye tonearter, to sett, studio, booking og bandøkonomi. Som PDF eller trykt med spiral.",
       about: [

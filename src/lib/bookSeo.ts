@@ -1,9 +1,27 @@
 import { BOOK_LABELS } from "@/components/books/bookLabels";
-import { bookShareImage, type Book } from "@/data/books";
+import { BOOKS, bookShareImage, type Book } from "@/data/books";
 import { localizedPath, type ArtistLocale } from "@/lib/locale";
-import { breadcrumbs, localizedHead } from "@/lib/pageSeo";
+import { breadcrumbs, localizedHead, pageHead } from "@/lib/pageSeo";
 
 const SITE = "https://www.slow-blues.com";
+
+/** Head of /books, with the books as a list. */
+export function bookShelfHead(locale: ArtistLocale) {
+  const head = pageHead("/books", locale);
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: BOOK_LABELS[locale].menu,
+    numberOfItems: BOOKS.length,
+    itemListElement: BOOKS.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: `${SITE}${localizedPath(`/books/${b.slug}`, locale)}`,
+      name: b.text[locale].title,
+    })),
+  };
+  return { ...head, scripts: [...head.scripts, { type: "application/ld+json", children: JSON.stringify(list) }] };
+}
 
 /** Title, share picture, hreflang, breadcrumbs and Book data for /books/<slug>. */
 export function bookHead(book: Book, locale: ArtistLocale) {
@@ -11,6 +29,21 @@ export function bookHead(book: Book, locale: ArtistLocale) {
   const path = `/books/${book.slug}`;
   const url = `${SITE}${localizedPath(path, locale)}`;
   const image = `${SITE}${bookShareImage(book, locale)}`;
+  const inLanguage = (book.edition ?? locale) === "no" ? "nb" : (book.edition ?? locale);
+  const offer = (price: number, buyAt: string, name: string) => ({
+    "@type": "Offer",
+    name,
+    price,
+    priceCurrency: "EUR",
+    availability: "https://schema.org/InStock",
+    itemCondition: "https://schema.org/NewCondition",
+    url: buyAt,
+  });
+  const { print } = text;
+  const offers = [
+    ...(text.checkout ? [offer(book.price, url, "PDF")] : []),
+    ...(print ? [offer(print.price, print.url, BOOK_LABELS[locale].printOption)] : []),
+  ];
   const data = {
     "@context": "https://schema.org",
     "@type": ["Book", "Product"],
@@ -19,20 +52,19 @@ export function bookHead(book: Book, locale: ArtistLocale) {
     description: text.short,
     image,
     url,
-    inLanguage: (book.edition ?? locale) === "no" ? "nb" : (book.edition ?? locale),
+    inLanguage,
     bookFormat: "https://schema.org/EBook",
     numberOfPages: text.pages,
     datePublished: String(book.year),
     author: { "@type": "Person", name: book.author },
-    ...(text.checkout
+    brand: { "@type": "Brand", name: "SlowBlues" },
+    ...(offers.length ? { offers } : {}),
+    ...(print
       ? {
-          offers: {
-            "@type": "Offer",
-            price: book.price,
-            priceCurrency: "EUR",
-            availability: "https://schema.org/InStock",
-            url,
-          },
+          workExample: [
+            { "@type": "Book", "@id": `${url}#pdf`, name: text.title, inLanguage, bookFormat: "https://schema.org/EBook", numberOfPages: text.pages },
+            { "@type": "Book", "@id": `${url}#print`, name: text.title, inLanguage, bookFormat: "https://schema.org/Paperback", numberOfPages: print.pages, url: print.url },
+          ],
         }
       : {}),
   };

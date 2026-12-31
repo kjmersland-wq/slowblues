@@ -335,7 +335,7 @@ export const WRITE_BLUES: Book = {
         "Slik lager, former og framfører du egen blues og bluesrock som folk aldri glemmer.",
       short:
         "Bok nummer tre handler om å skrive egne låter. Du får følge én sang fra en reservenøkkel under en blomsterpotte til ferdig bluesrock, og skriver din egen ved siden av.",
-      seoTitle: "Skriv blues som treffer: bok om å skrive blueslåter, PDF og trykt",
+      seoTitle: "Skriv blues som treffer: lær å skrive låter, PDF og trykt",
       seoDescription:
         "Lær å skrive egne blueslåter: tekst, riff, refreng, demo og framføring. 50 frø til låter og en plan for tolv uker. Som PDF eller trykt med spiral.",
       about: [

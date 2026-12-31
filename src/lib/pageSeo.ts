@@ -126,11 +126,11 @@ export const PAGE_SEO = {
   "/books": {
     image: `${SITE}/images/books/from-first-note-to-encore/share-en.jpg`,
     text: {
-      en: { title: "Blues Books to Download: Learn, Write, Play Live — SlowBlues", description: "Blues books as PDFs you download and print yourself. Learn to play, write your own songs, find a band and get ready for your first gig." },
-      no: { title: "Bluesbøker du laster ned: lær, skriv og spill — SlowBlues", description: "Bluesbøker som PDF du laster ned og skriver ut selv. Lær å spille, skriv egne låter, finn bandet og gjør deg klar til den første konserten." },
-      sv: { title: "Bluesböcker att ladda ner: lär, skriv, spela — SlowBlues", description: "Bluesböcker som PDF att ladda ner och skriva ut själv. Lär dig spela, skriv egna låtar, hitta bandet och gör dig redo för första spelningen." },
-      de: { title: "Bluesbücher zum Herunterladen: lernen, spielen — SlowBlues", description: "Bluesbücher als PDF zum Herunterladen und Selbstausdrucken. Lern spielen, schreib eigene Songs, finde die Band und mach dich bereit für den ersten Gig." },
-      pl: { title: "Książki o bluesie do pobrania: ucz się i graj — SlowBlues", description: "Bluesowe książki w PDF do pobrania i samodzielnego wydruku. Naucz się grać, pisz własne utwory, znajdź zespół i przygotuj się na pierwszy koncert." },
+      en: { title: "Blues Books to Download: Learn, Write, Play Live — SlowBlues", description: "Blues books as PDFs to download and print. Learn guitar and harmonica, write your own blues songs, find a band and grow after the first gig." },
+      no: { title: "Bluesbøker på norsk: lær, skriv og spill — SlowBlues", description: "Bluesbøker på norsk, som PDF og trykt med spiral. Lær å spille gitar og munnspill, skriv egne blueslåter, finn bandet og kom videre etter første konsert." },
+      sv: { title: "Bluesböcker att ladda ner: lär, skriv, spela — SlowBlues", description: "Bluesböcker på svenska som PDF att ladda ner. Lär dig spela gitarr och munspel, skriv egna blueslåtar, hitta bandet och väx efter första spelningen." },
+      de: { title: "Bluesbücher zum Herunterladen: lernen, spielen — SlowBlues", description: "Bluesbücher auf Deutsch als PDF zum Download. Lern Gitarre und Harp, schreib eigene Bluessongs, finde die Band und komm nach dem ersten Gig weiter." },
+      pl: { title: "Książki o bluesie do pobrania: ucz się i graj — SlowBlues", description: "Książki o bluesie po polsku, w PDF do pobrania. Naucz się grać na gitarze i harmonijce, pisz własne utwory, znajdź zespół i idź dalej po koncercie." },
     },
   },
   "/quiz": {

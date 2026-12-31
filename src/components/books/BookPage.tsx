@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileText } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
+import { BookLinks } from "@/components/books/BookLink";
 import { BOOK_LABELS, type BookLabels } from "@/components/books/bookLabels";
 import { bookCover, bookPrice, euroPrice, type Book, type BookText } from "@/data/books";
-import { useI18n } from "@/i18n";
+import { tr, useI18n } from "@/i18n";
 import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { localizedPath, type ArtistLocale } from "@/lib/locale";
 
@@ -170,6 +171,15 @@ export function BookPage({ book }: { book: Book }) {
             ))}
           </div>
         </section>
+
+        <nav aria-labelledby="more-books" className="mt-12">
+          <h2 id="more-books" className="font-display text-2xl mb-3">
+            {tr(lang, { no: "Flere bluesbøker", en: "More blues books", sv: "Fler bluesböcker", de: "Weitere Bluesbücher", pl: "Więcej książek o bluesie" })}
+          </h2>
+          <ul className="space-y-1.5">
+            <BookLinks locale={lang} current={book.slug} />
+          </ul>
+        </nav>
       </div>
     </PageShell>
   );
