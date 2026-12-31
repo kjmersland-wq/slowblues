@@ -5,9 +5,9 @@
  * lose one of them. Kraków Street Band and Onus Blues are group photos the bands sent
  * for use at an adjusted size, with everyone in the frame. Frank Get, Vibe Brothers
  * Band and Robbert Duijf sent theirs too, and Two Timer's is from their press kit. The
- * free photos added 30.12.2026 link to the page that states their licence. The profile shows the photo whole, and
- * `shareImage` is the whole photo padded to the 1200x630 that social networks would
- * otherwise crop to.
+ * free photos added 30.12.2026 link to the page that states their licence. The profile
+ * shows the photo whole, and `shareImage` is the whole photo padded to the 1200x630 that
+ * social networks would otherwise crop to.
  */
 type PhotoTerms = { whole: true; shareImage: string; creditUrl: string };
 
@@ -100,7 +100,7 @@ const TERMS: Record<string, PhotoTerms> = {
   "robbert-duijf-band": {
     whole: true,
     shareImage: "/images/share/robbert-duijf-band-photo.jpg",
-    creditUrl: "https://www.kovasphotography.com",
+    creditUrl: "https://www.robbertduijf.com/",
   },
   "vibe-brothers-band": {
     whole: true,
