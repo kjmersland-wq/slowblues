@@ -352,7 +352,7 @@ export const WRITE_BLUES: Book = {
       pages: 88,
       madeWith: "Laget med hjelp av KI, redigert av Kjell Mersland.",
       contentsLead: "Først historien, så riffet, så scenen.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=hvxCP",
     },
     en: {
       title: "Write Blues That Hits",
@@ -377,7 +377,7 @@ export const WRITE_BLUES: Book = {
       pages: 90,
       madeWith: "Made with the help of AI, edited by Kjell Mersland.",
       contentsLead: "First the story, then the riff, then the stage.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=LpNzb",
     },
     sv: {
       title: "Skriv blues som träffar",
@@ -402,7 +402,7 @@ export const WRITE_BLUES: Book = {
       pages: 87,
       madeWith: "Gjord med hjälp av AI, redigerad av Kjell Mersland.",
       contentsLead: "Först historien, sedan riffet, sedan scenen.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=SBkeP",
     },
     de: {
       title: "Schreib Blues, der sitzt",
@@ -427,7 +427,7 @@ export const WRITE_BLUES: Book = {
       pages: 92,
       madeWith: "Mit Hilfe von KI erstellt, redigiert von Kjell Mersland.",
       contentsLead: "Erst die Story, dann das Riff, dann die Bühne.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=GENaV",
     },
     pl: {
       title: "Napisz bluesa, który trafia",
@@ -452,7 +452,7 @@ export const WRITE_BLUES: Book = {
       pages: 90,
       madeWith: "Książka powstała z pomocą AI, pod redakcją Kjella Merslanda.",
       contentsLead: "Najpierw historia, potem riff, potem scena.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=BMex9",
     },
   },
 };
