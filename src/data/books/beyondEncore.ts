@@ -362,9 +362,9 @@ export const BEYOND_ENCORE: Book = {
         "Fra den første konserten til ordentlig bluesrepertoar, plate og trygghet på scenen.",
       short:
         "Bok nummer to, for deg som har spilt den første konserten og vil videre. Flere tonearter, to hele sett, en plate du er stolt av og et band som holder.",
-      seoTitle: "Etter det første ekstranummeret: bluesbok nummer to (PDF)",
+      seoTitle: "Etter det første ekstranummeret: bluesbok nummer to, PDF og trykt",
       seoDescription:
-        "Bluesbok for deg som har spilt første konsert: nye tonearter, to sett, studio, booking og bandøkonomi. PDF på 97 sider, til å laste ned.",
+        "Bluesbok for deg som har spilt første konsert: nye tonearter, to sett, studio, booking og bandøkonomi. Som PDF eller trykt med spiral.",
       about: [
         "Du har spilt den første konserten, og noen spurte når dere spiller neste gang. Nå begynner moroa. Denne boka tar over der «Fra første tone til ekstranummer» slapp.",
         "Du lærer fem tonearter, nye former og avslutninger folk legger merke til. Så bygger du to sett på 45 minutter, spiller inn en EP eller et album og får spillejobber der ingen er i slekt med deg. Til slutt handler det om det som får band til å holde: avtaler, penger, hørsel og tonen i bilen hjem.",
@@ -380,6 +380,11 @@ export const BEYOND_ENCORE: Book = {
       madeWith: "Laget med hjelp av KI, redigert av Kjell Mersland.",
       contentsLead: "Først halsen, så låtene, så veien.",
       checkout: "https://payhip.com/buy?link=fOtGA",
+      print: {
+        url: "https://www.lulu.com/shop/kjell-mersland/etter-det-f%C3%B8rste-ekstranummeret/paperback/product-657gm42.html",
+        price: 19.9,
+        pages: 98,
+      },
     },
     en: {
       title: "Beyond the First Encore",
