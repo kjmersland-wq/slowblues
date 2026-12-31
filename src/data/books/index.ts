@@ -40,7 +40,7 @@ export type Book = {
   contents: Record<ArtistLocale, BookPart[]>;
 };
 
-/** The shelf at /books. The first one is shown large and on the front page, so the beginner book stays first. A new book needs an entry here and its cover-<lang>.webp and share-<lang>.jpg in public/images/books/<slug>/. */
+/** The shelf at /books. All get the same large card. The first one is also on the front page, so the beginner book stays first. A new book needs an entry here and its cover-<lang>.webp and share-<lang>.jpg in public/images/books/<slug>/. */
 export const BOOKS: Book[] = [FROM_FIRST_NOTE, BEYOND_ENCORE];
 
 export const findBook = (slug: string) => BOOKS.find((b) => b.slug === slug);
