@@ -31,6 +31,11 @@ export const FROM_FIRST_NOTE: Book = {
       pages: 95,
       madeWith: "Laget med hjelp av KI, etter idé og redaksjon av Kjell Mersland.",
       checkout: "https://payhip.com/buy?link=1uwhQ",
+      print: {
+        url: "https://www.lulu.com/shop/kjell-mersland/fra-f%C3%B8rste-tone-til-ekstranummer/paperback/product-gje67n7.html",
+        price: 19.9,
+        pages: 96,
+      },
     },
     en: {
       title: "From first note to encore",

@@ -25,6 +25,8 @@ export type BookText = {
   contentsLead?: string;
   /** The Payhip checkout link of this edition. Null shows "on sale soon" instead of the buy button. */
   checkout: string | null;
+  /** The printed edition at Lulu, once it is open for sale there. Without it the page only offers the PDF. */
+  print?: { url: string; price: number; pages: number };
 };
 
 export type Book = {
@@ -51,8 +53,10 @@ export const bookCover = (book: Book, locale: ArtistLocale) =>
 export const bookShareImage = (book: Book, locale: ArtistLocale) =>
   `/images/books/${book.slug}/share-${book.edition ?? locale}.jpg`;
 
-export function bookPrice(book: Book, locale: ArtistLocale): string {
-  const amount = book.price.toFixed(2);
+export const bookPrice = (book: Book, locale: ArtistLocale) => euroPrice(book.price, locale);
+
+export function euroPrice(price: number, locale: ArtistLocale): string {
+  const amount = price.toFixed(2);
   if (locale === "en") return `€${amount}`;
   return `${amount.replace(".", ",")} ${locale === "no" ? "euro" : "€"}`;
 }
