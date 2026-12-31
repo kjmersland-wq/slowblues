@@ -1,6 +1,7 @@
 import type { ArtistLocale } from "@/lib/locale";
 import { BEYOND_ENCORE } from "./beyondEncore";
 import { FROM_FIRST_NOTE } from "./fromFirstNote";
+import { WRITE_BLUES } from "./writeBlues";
 
 export type BookPart = { title: string; chapters: string[] };
 
@@ -41,7 +42,7 @@ export type Book = {
 };
 
 /** The shelf at /books. All get the same large card. The first one is also on the front page, so the beginner book stays first. A new book needs an entry here and its cover-<lang>.webp and share-<lang>.jpg in public/images/books/<slug>/. */
-export const BOOKS: Book[] = [FROM_FIRST_NOTE, BEYOND_ENCORE];
+export const BOOKS: Book[] = [FROM_FIRST_NOTE, BEYOND_ENCORE, WRITE_BLUES];
 
 export const findBook = (slug: string) => BOOKS.find((b) => b.slug === slug);
 
