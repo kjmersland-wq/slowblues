@@ -26,7 +26,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 95,
       madeWith: "Laget med hjelp av KI, etter idé og redaksjon av Kjell Mersland.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=1uwhQ",
     },
     en: {
       title: "From first note to encore",
@@ -46,7 +46,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 96,
       madeWith: "Made with the help of AI, from an idea by Kjell Mersland, who also edited it.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=YJXGu",
     },
     sv: {
       title: "Från första ton till extranummer",
@@ -66,7 +66,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 95,
       madeWith: "Gjord med hjälp av AI, efter idé och under redaktion av Kjell Mersland.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=s1p3h",
     },
     de: {
       title: "Vom ersten Ton bis zur Zugabe",
@@ -87,7 +87,7 @@ export const FROM_FIRST_NOTE: Book = {
       pages: 98,
       madeWith:
         "Mit Hilfe von KI erstellt, nach einer Idee und unter der Redaktion von Kjell Mersland.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=1NgBV",
     },
     pl: {
       title: "Od pierwszej nuty po bis",
@@ -107,7 +107,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 96,
       madeWith: "Książka powstała z pomocą AI, według pomysłu i pod redakcją Kjella Merslanda.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=dTsYk",
     },
   },
 };

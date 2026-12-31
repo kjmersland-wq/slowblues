@@ -60,7 +60,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Til bokhylla",
     coverAlt: (t) => `Omslaget til «${t}»`,
     more: "Flere bøker",
-    vat: "Betalingen går trygt gjennom Payhip.",
+    vat: "Eventuell mva. er med i prisen. Betalingen går trygt gjennom Payhip.",
   },
   en: {
     menu: "Blues Books",
@@ -91,7 +91,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Back to the bookshelf",
     coverAlt: (t) => `Cover of “${t}”`,
     more: "More books",
-    vat: "Payment is handled safely by Payhip.",
+    vat: "Any VAT is included in the price. Payment is handled safely by Payhip.",
   },
   sv: {
     menu: "Bluesböcker",
@@ -122,7 +122,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Till bokhyllan",
     coverAlt: (t) => `Omslaget till ”${t}”`,
     more: "Fler böcker",
-    vat: "Betalningen går säkert genom Payhip.",
+    vat: "Eventuell moms ingår i priset. Betalningen går säkert genom Payhip.",
   },
   de: {
     menu: "Bluesbücher",
@@ -153,7 +153,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Zum Bücherregal",
     coverAlt: (t) => `Titelseite von „${t}“`,
     more: "Weitere Bücher",
-    vat: "Die Zahlung läuft sicher über Payhip.",
+    vat: "Gegebenenfalls anfallende MwSt. ist im Preis enthalten. Die Zahlung läuft sicher über Payhip.",
   },
   pl: {
     menu: "Książki o bluesie",
@@ -184,6 +184,6 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Do półki z książkami",
     coverAlt: (t) => `Okładka książki „${t}”`,
     more: "Więcej książek",
-    vat: "Płatność bezpiecznie obsługuje Payhip.",
+    vat: "Cena zawiera ewentualny VAT. Płatność bezpiecznie obsługuje Payhip.",
   },
 };
