@@ -54,6 +54,7 @@ export function BookPage({ book }: { book: Book }) {
             <p className="mt-1 text-sm text-muted-foreground">
               {t.by} {book.author}
             </p>
+            <p className="mt-1 text-sm text-muted-foreground">{text.madeWith}</p>
 
             <dl className="mt-5 divide-y divide-border">
               {facts.map((f) => (

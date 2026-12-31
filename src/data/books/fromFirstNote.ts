@@ -27,6 +27,7 @@ export const FROM_FIRST_NOTE: Book = {
         "Ferdige ark til å skrive ut: akkordkort, settliste, pakkeliste og øvingsplan for tolv uker",
       ],
       pages: 95,
+      madeWith: "Laget med hjelp av KI, etter idé og redaksjon av Kjell Mersland.",
       checkout: "https://buy.polar.sh/polar_cl_sRPZOGyNIjjEyWqEJugjsKgRhyxgapOT0xRdd2yNnzE",
     },
     en: {
@@ -46,6 +47,7 @@ export const FROM_FIRST_NOTE: Book = {
         "Sheets ready to print: chord card, set list, packing list and a twelve-week practice plan",
       ],
       pages: 96,
+      madeWith: "Made with the help of AI, from an idea by Kjell Mersland, who also edited it.",
       checkout: "https://buy.polar.sh/polar_cl_sdbJUlMhlWztVprtMHMFbwB2YIs59NecA60I92w60tS",
     },
     sv: {
@@ -65,6 +67,7 @@ export const FROM_FIRST_NOTE: Book = {
         "Färdiga blad att skriva ut: ackordkort, låtlista, packlista och övningsplan för tolv veckor",
       ],
       pages: 95,
+      madeWith: "Gjord med hjälp av AI, efter idé och under redaktion av Kjell Mersland.",
       checkout: "https://buy.polar.sh/polar_cl_Mlz3ZeWKaj86ZLtlMIq3s1S0PqwCGWuh5ol0x2vfeGW",
     },
     de: {
@@ -84,6 +87,8 @@ export const FROM_FIRST_NOTE: Book = {
         "Blätter zum Ausdrucken: Akkordkarte, Setlist, Packliste und Übeplan für zwölf Wochen",
       ],
       pages: 98,
+      madeWith:
+        "Mit Hilfe von KI erstellt, nach einer Idee und unter der Redaktion von Kjell Mersland.",
       checkout: "https://buy.polar.sh/polar_cl_PsqSLl9plcHDtdw7PahX42C44q9PQxoXVHabm0G5KNl",
     },
     pl: {
@@ -103,6 +108,7 @@ export const FROM_FIRST_NOTE: Book = {
         "Gotowe arkusze do druku: karta akordów, setlista, lista rzeczy do spakowania i plan ćwiczeń na dwanaście tygodni",
       ],
       pages: 96,
+      madeWith: "Książka powstała z pomocą AI, według pomysłu i pod redakcją Kjella Merslanda.",
       checkout: "https://buy.polar.sh/polar_cl_5HEw2rfDt70vzJ2Im0M3HsIIw4rjBtkwK5mEP2ztCXi",
     },
   },

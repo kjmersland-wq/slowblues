@@ -14,6 +14,8 @@ export type BookText = {
   /** Short points: "what you get". */
   highlights: string[];
   pages: number;
+  /** How the book was made, shown under the author. */
+  madeWith: string;
   /** The Polar checkout link of this edition, used once `onSale` is true. */
   checkout: string;
 };
