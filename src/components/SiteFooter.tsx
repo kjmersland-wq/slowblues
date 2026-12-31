@@ -5,6 +5,7 @@ import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
 import { BookOpen, ExternalLink, Building2, MessageSquare, Mail } from "lucide-react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
+import { BOOK_LABELS } from "@/components/books/bookLabels";
 import { ExploreStrip } from "@/components/ExploreStrip";
 import { PUBLISHER, publisherAddress } from "@/lib/publisher";
 import { AddToHomeScreen } from "@/components/AddToHomeScreen";
@@ -20,6 +21,7 @@ export function SiteFooter() {
     { to: "/artists", label: t.nav.artists },
     { to: "/styles", label: t.nav.styles },
     { to: "/instruments", label: t.nav.instruments },
+    { to: "/books", label: BOOK_LABELS[lang].menu },
     { to: "/listen", label: t.nav.listen },
     { to: "/gallery", label: t.nav.gallery },
     { to: "/festivals", label: t.nav.festivals },

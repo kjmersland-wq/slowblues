@@ -73,7 +73,7 @@ export function BookPage({ book }: { book: Book }) {
                   <div className="text-xs text-muted-foreground">{t.price}</div>
                   <div className="font-display text-3xl text-gold">{bookPrice(book, lang)}</div>
                 </div>
-                {text.checkout ? (
+                {book.onSale ? (
                   <a
                     href={text.checkout}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gold text-primary-foreground font-semibold hover:opacity-90 transition"
@@ -93,7 +93,7 @@ export function BookPage({ book }: { book: Book }) {
                   {t.pdfNote}
                 </p>
               </div>
-              {text.checkout && <p className="mt-3 text-xs text-muted-foreground">{t.vat}</p>}
+              {book.onSale && <p className="mt-3 text-xs text-muted-foreground">{t.vat}</p>}
             </div>
           </div>
         </div>

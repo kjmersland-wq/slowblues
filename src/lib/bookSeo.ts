@@ -24,7 +24,7 @@ export function bookHead(book: Book, locale: ArtistLocale) {
     numberOfPages: text.pages,
     datePublished: String(book.year),
     author: { "@type": "Person", name: book.author },
-    ...(text.checkout
+    ...(book.onSale
       ? {
           offers: {
             "@type": "Offer",

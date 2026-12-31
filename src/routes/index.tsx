@@ -18,6 +18,7 @@ import { PosterTicker } from "@/components/PosterTicker";
 import { HomeFilmSection } from "@/components/HomeFilmSection";
 import { HomeNewToBlues } from "@/components/HomeNewToBlues";
 import { HomeBluesNow } from "@/components/HomeBluesNow";
+import { HomeBook } from "@/components/HomeBook";
 import { HomeLearnToPlay } from "@/components/HomeLearnToPlay";
 import { HomeSearchedArtists } from "@/components/HomeSearchedArtists";
 import { LegalChangeNotice } from "@/components/LegalChangeNotice";
@@ -349,6 +350,7 @@ export function Home({ stats }: { stats: HomeData }) {
       <HomeBluesNow reviews={stats.reviews} concerts={stats.concerts?.[lang] ?? []} />
       <DeltaVsChicago />
       <HomeLearnToPlay />
+      <HomeBook />
       <MerchCta />
       <SiteFooter />
       <ConcertReminder />

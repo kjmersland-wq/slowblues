@@ -35,7 +35,15 @@ export function BookShelfPage() {
 const bookPath = (book: Book, locale: ArtistLocale) =>
   localizedPath(`/books/${book.slug}`, locale)!;
 
-function FeaturedBook({ book, locale }: { book: Book; locale: ArtistLocale }) {
+export function FeaturedBook({
+  book,
+  locale,
+  headingLevel: Heading = "h2",
+}: {
+  book: Book;
+  locale: ArtistLocale;
+  headingLevel?: "h2" | "h3";
+}) {
   const t = BOOK_LABELS[locale];
   const text = book.text[locale];
   return (
@@ -54,9 +62,9 @@ function FeaturedBook({ book, locale }: { book: Book; locale: ArtistLocale }) {
         <div className="text-[10px] tracking-[0.25em] text-gold uppercase mb-3">
           {t.languageName} · PDF · A4
         </div>
-        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.1] break-words">
+        <Heading className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.1] break-words">
           {text.title}
-        </h2>
+        </Heading>
         <p className="mt-3 text-gold">{text.subtitle}</p>
         <p className="mt-5 text-lg text-foreground/85 leading-relaxed">{text.short}</p>
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">

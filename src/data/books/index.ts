@@ -14,13 +14,15 @@ export type BookText = {
   /** Short points: "what you get". */
   highlights: string[];
   pages: number;
-  /** The Polar checkout link of this edition. Null shows "on sale soon" instead of the button. */
-  checkout: string | null;
+  /** The Polar checkout link of this edition, used once `onSale` is true. */
+  checkout: string;
 };
 
 export type Book = {
   slug: string;
   author: string;
+  /** False shows "on sale soon" instead of the buy button. */
+  onSale: boolean;
   year: number;
   /** Price as shown: kroner to Norwegian readers, euro to the rest. */
   price: { NOK: number; EUR: number };

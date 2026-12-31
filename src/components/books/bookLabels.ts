@@ -4,6 +4,7 @@ export type BookLabels = {
   menu: string;
   shelfTitle: string;
   shelfLead: string;
+  homeHeading: string;
   by: string;
   format: string;
   formatValue: (pages: number) => string;
@@ -35,6 +36,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     shelfTitle: "Bokhylla",
     shelfLead:
       "Bluesbøker skrevet for deg som vil spille selv. Last ned, finn fram instrumentet og sett i gang i kveld.",
+    homeHeading: "Ta kurset med deg i én bok",
     by: "Av",
     format: "Format",
     formatValue: (p) => `PDF i A4, ${p} sider`,
@@ -65,6 +67,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     shelfTitle: "The Bookshelf",
     shelfLead:
       "Blues books for people who want to play it themselves. Download one, dig out your instrument and start tonight.",
+    homeHeading: "Take the whole course in one book",
     by: "By",
     format: "Format",
     formatValue: (p) => `A4 PDF, ${p} pages`,
@@ -95,6 +98,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     shelfTitle: "Bokhyllan",
     shelfLead:
       "Bluesböcker för dig som vill spela själv. Ladda ner, plocka fram instrumentet och sätt i gång i kväll.",
+    homeHeading: "Ta med dig hela kursen i en bok",
     by: "Av",
     format: "Format",
     formatValue: (p) => `PDF i A4, ${p} sidor`,
@@ -125,6 +129,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     shelfTitle: "Das Bücherregal",
     shelfLead:
       "Bluesbücher für alle, die selbst spielen wollen. Runterladen, Instrument rausholen und noch heute Abend loslegen.",
+    homeHeading: "Nimm den ganzen Kurs als Buch mit",
     by: "Von",
     format: "Format",
     formatValue: (p) => `PDF in A4, ${p} Seiten`,
@@ -155,6 +160,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     shelfTitle: "Półka z książkami",
     shelfLead:
       "Bluesowe książki dla tych, którzy chcą grać sami. Pobierz, wyjmij instrument i zacznij jeszcze dziś wieczorem.",
+    homeHeading: "Zabierz cały kurs w jednej książce",
     by: "Autor:",
     format: "Format",
     formatValue: (p) => `PDF w formacie A4, liczba stron: ${p}`,

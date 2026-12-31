@@ -5,6 +5,8 @@ export const FROM_FIRST_NOTE: Book = {
   slug: "from-first-note-to-encore",
   author: "Kjell Mersland",
   year: 2026,
+  // Set to true when Polar has approved the account and the PDFs are attached to the products.
+  onSale: false,
   price: { NOK: 149, EUR: 14.9 },
   contents: FROM_FIRST_NOTE_CONTENTS,
   text: {
