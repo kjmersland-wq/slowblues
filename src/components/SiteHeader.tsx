@@ -3,6 +3,7 @@ import { useI18n, type Lang } from "@/i18n";
 import { Search, ChevronDown, Menu, X } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import logoSB from "@/assets/logo-slowblues-448.webp";
+import { BOOK_LABELS } from "@/components/books/bookLabels";
 import { BORN_LABEL } from "@/lib/birthdaySeo";
 import { GEAR_BRANDS_LABEL, GEAR_HISTORY_LABEL, GUIDES_LABEL, INSTRUMENT_GUIDES_LABEL } from "@/lib/guidesLabel";
 import { homePath, localizedPath } from "@/lib/locale";
@@ -62,6 +63,7 @@ export function SiteHeader() {
       { to: "/compare", label: t.nav.compareStyles },
       { to: "/guides", label: GUIDES_LABEL[lang] },
       { to: "/learn/play", label: t.nav.learnPlay },
+      { to: "/books", label: BOOK_LABELS[lang].menu },
       { to: "/learn/instruments", label: INSTRUMENT_GUIDES_LABEL[lang], heading: t.nav.instruments },
       { to: "/instruments", label: GEAR_HISTORY_LABEL[lang] },
       { to: "/learn/gear", label: GEAR_BRANDS_LABEL[lang] },
