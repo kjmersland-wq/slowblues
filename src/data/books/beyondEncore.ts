@@ -379,7 +379,7 @@ export const BEYOND_ENCORE: Book = {
       pages: 97,
       madeWith: "Laget med hjelp av KI, redigert av Kjell Mersland.",
       contentsLead: "Først halsen, så låtene, så veien.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=fOtGA",
     },
     en: {
       title: "Beyond the First Encore",
@@ -429,7 +429,7 @@ export const BEYOND_ENCORE: Book = {
       pages: 98,
       madeWith: "Gjord med hjälp av AI, redigerad av Kjell Mersland.",
       contentsLead: "Först halsen, sedan låtarna, sedan vägen.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=egR9y",
     },
     de: {
       title: "Nach der ersten Zugabe",
@@ -454,7 +454,7 @@ export const BEYOND_ENCORE: Book = {
       pages: 106,
       madeWith: "Mit Hilfe von KI erstellt, redigiert von Kjell Mersland.",
       contentsLead: "Erst der Hals, dann die Songs, dann die Straße.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=j0fGx",
     },
     pl: {
       title: "Po pierwszym bisie",
@@ -478,7 +478,7 @@ export const BEYOND_ENCORE: Book = {
       pages: 99,
       madeWith: "Książka powstała z pomocą AI, pod redakcją Kjella Merslanda.",
       contentsLead: "Najpierw gryf, potem numery, potem droga.",
-      checkout: null,
+      checkout: "https://payhip.com/buy?link=T9H0a",
     },
   },
 };
