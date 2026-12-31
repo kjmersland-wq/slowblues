@@ -194,4 +194,68 @@ export const ARTIST_COUNTRY_TEXTS: Record<string, Record<ArtistLocale, { descrip
         "W latach sześćdziesiątych brytyjskie nastolatki słuchały Muddy’ego Watersa, aż zdarły płyty, a potem odesłały bluesa do Ameryki, tylko głośniej. Alexis Korner i Cyril Davies otworzyli drzwi, John Mayall został nauczycielem, a Peter Green grał dźwięki, od których B.B. Kinga oblewał zimny pot. Na tym historia się nie kończy. Dziś ogień podtrzymują Joanne Shaw Taylor, Elles Bailey i King King. Oto {n} brytyjskich artystów i zespołów.",
     },
   },
+  "italy": {
+    no: {
+      description:
+        "{n} italienske bluesartister med biografi, plater og video: Fabio Treves, Roberto Ciotti, Linda Valori, Marco Pandolfi, Maurizio Pugno og flere.",
+      intro:
+        "Italiensk blues begynner gjerne med et munnspill i Milano. Der startet Fabio Treves bandet sitt i 1974, og han er en bauta i miljøet ennå. I Roma skrev Roberto Ciotti filmmusikken som ga landet en egen bluesklassiker, «No More Blue». Linda Valori har spilt inn med musikere fra Chicago og sunget for tre paver, og Frank Get finner sangene sine blant gruvearbeidere og polfarere. Her er {n} italienske artister og band.",
+    },
+    en: {
+      description:
+        "{n} Italian blues artists with biographies, albums and videos: Fabio Treves, Roberto Ciotti, Linda Valori, Marco Pandolfi and more.",
+      intro:
+        "The story of Italian blues often starts with a harmonica in Milan. That is where Fabio Treves formed his band in 1974, and he is still a cornerstone of the scene. In Rome, Roberto Ciotti wrote the film music that gave the country a blues classic of its own, “No More Blue”. Linda Valori has recorded with Chicago musicians and sung for three popes, and Frank Get finds his songs among miners and polar explorers. Here are {n} Italian artists and bands.",
+    },
+    sv: {
+      description:
+        "{n} italienska bluesartister med biografi, skivor och video: Fabio Treves, Roberto Ciotti, Linda Valori, Marco Pandolfi och fler.",
+      intro:
+        "Italiensk blues börjar gärna med ett munspel i Milano. Där startade Fabio Treves sitt band 1974, och han är en stöttepelare på scenen än i dag. I Rom skrev Roberto Ciotti filmmusiken som gav landet en egen bluesklassiker, ”No More Blue”. Linda Valori har spelat in med musiker från Chicago och sjungit för tre påvar, och Frank Get hittar sina låtar bland gruvarbetare och polarforskare. Här är {n} italienska artister och band.",
+    },
+    de: {
+      description:
+        "{n} Bluesmusiker und Bands aus Italien mit Biografie, Alben und Videos: Fabio Treves, Roberto Ciotti, Linda Valori, Marco Pandolfi und mehr.",
+      intro:
+        "Der italienische Blues fängt gern mit einer Harp in Mailand an. Dort gründete Fabio Treves 1974 seine Band, und bis heute ist er eine feste Größe der Szene. In Rom schrieb Roberto Ciotti die Filmmusik, die dem Land einen eigenen Bluesklassiker schenkte: „No More Blue“. Linda Valori hat mit Musikern aus Chicago aufgenommen und für drei Päpste gesungen, und Frank Get findet seine Songs bei Bergleuten und Polarforschern. Hier sind {n} Musiker und Bands aus Italien.",
+    },
+    pl: {
+      description:
+        "{n} artystów bluesowych z Włoch: biografie, płyty i wideo. Fabio Treves, Roberto Ciotti, Linda Valori, Marco Pandolfi i inni.",
+      intro:
+        "Włoski blues lubi zaczynać się od harmonijki w Mediolanie. To tam Fabio Treves założył w 1974 roku swój zespół i do dziś jest filarem tej sceny. W Rzymie Roberto Ciotti napisał muzykę filmową, która dała krajowi własny klasyk bluesa, „No More Blue”. Linda Valori nagrywała z muzykami z Chicago i śpiewała dla trzech papieży, a Frank Get znajduje swoje piosenki wśród górników i polarników. Oto {n} artystów i zespołów z Włoch.",
+    },
+  },
+  "france": {
+    no: {
+      description:
+        "{n} franske bluesartister med biografi, plater og video: Jean-Jacques Milteau, Fred Chapellier, Little Bob, Nina Attal, Malted Milk og flere.",
+      intro:
+        "I Frankrike har bluesen alltid hatt stil. Jean-Jacques Milteau spilte munnspill for de store visesangerne i tiår før han ble stjerne selv. Fred Chapellier fra Metz bærer arven etter Peter Green i fingrene, og fra havna i Le Havre kom Little Bob, en liten mann med en diger stemme. Malted Milk i Nantes begynte som akustisk duo og endte med blåserekke. Her er {n} franske artister og band.",
+    },
+    en: {
+      description:
+        "{n} French blues artists with biographies, albums and videos: Jean-Jacques Milteau, Fred Chapellier, Little Bob, Nina Attal and more.",
+      intro:
+        "In France, the blues has always had style. Jean-Jacques Milteau played harmonica for the great chanson singers for decades before he became a star himself. Fred Chapellier from Metz carries Peter Green’s legacy in his fingers, and from the docks of Le Havre came Little Bob, a small man with a huge voice. Malted Milk in Nantes began as an acoustic duo and ended up with a horn section. Here are {n} French artists and bands.",
+    },
+    sv: {
+      description:
+        "{n} franska bluesartister med biografi, skivor och video: Jean-Jacques Milteau, Fred Chapellier, Little Bob, Nina Attal och fler.",
+      intro:
+        "I Frankrike har bluesen alltid haft stil. Jean-Jacques Milteau spelade munspel åt de stora vissångarna i årtionden innan han själv blev en stjärna. Fred Chapellier från Metz bär arvet efter Peter Green i fingrarna, och från hamnen i Le Havre kom Little Bob, en liten man med en väldig röst. Malted Milk i Nantes började som akustisk duo och slutade med blåssektion. Här är {n} franska artister och band.",
+    },
+    de: {
+      description:
+        "{n} Bluesmusiker und Bands aus Frankreich mit Biografie, Alben und Videos: Jean-Jacques Milteau, Fred Chapellier, Little Bob und mehr.",
+      intro:
+        "In Frankreich hatte der Blues schon immer Stil. Jean-Jacques Milteau spielte jahrzehntelang Harp für die großen Chansonsänger, bevor er selbst zum Star wurde. Fred Chapellier aus Metz trägt das Erbe von Peter Green in den Fingern, und aus dem Hafen von Le Havre kam Little Bob, ein kleiner Mann mit einer riesigen Stimme. Malted Milk aus Nantes fingen als akustisches Duo an und landeten bei einer Bläsersektion. Hier sind {n} Musiker und Bands aus Frankreich.",
+    },
+    pl: {
+      description:
+        "{n} artystów bluesowych z Francji: biografie, płyty i wideo. Jean-Jacques Milteau, Fred Chapellier, Little Bob, Nina Attal i inni.",
+      intro:
+        "We Francji blues zawsze miał styl. Jean-Jacques Milteau przez dziesięciolecia grał na harmonijce u wielkich pieśniarzy, zanim sam został gwiazdą. Fred Chapellier z Metzu ma w palcach dziedzictwo Petera Greena, a z portu w Hawrze wyszedł Little Bob, mały człowiek o ogromnym głosie. Malted Milk z Nantes zaczynali jako duet akustyczny, a skończyli z sekcją dętą. Oto {n} artystów i zespołów z Francji.",
+    },
+  },
 };

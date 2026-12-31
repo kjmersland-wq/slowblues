@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookShelfPage } from "@/components/books/BookShelfPage";
-import { pageHead } from "@/lib/pageSeo";
+import { bookShelfHead } from "@/lib/bookSeo";
 
 export const Route = createFileRoute("/books/")({
   component: BookShelfPage,
-  head: () => pageHead("/books", "en"),
+  head: () => bookShelfHead("en"),
 });

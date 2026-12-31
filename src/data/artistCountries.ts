@@ -84,6 +84,30 @@ export const ARTIST_COUNTRIES: ArtistCountry[] = [
       pl: "Brytyjscy bluesmani i gitarzyści",
     },
   },
+  {
+    slug: "italy",
+    country: "Italy",
+    lead: "fabio-treves",
+    title: {
+      no: "Italienske bluesartister og band",
+      en: "Italian Blues Artists and Bands",
+      sv: "Italienska bluesartister och bluesband",
+      de: "Italienische Bluesmusiker und Bluesbands",
+      pl: "Włoscy bluesmani i zespoły bluesowe",
+    },
+  },
+  {
+    slug: "france",
+    country: "France",
+    lead: "jean-jacques-milteau",
+    title: {
+      no: "Franske bluesartister og band",
+      en: "French Blues Artists and Bands",
+      sv: "Franska bluesartister och bluesband",
+      de: "Französische Bluesmusiker und Bluesbands",
+      pl: "Francuscy bluesmani i zespoły bluesowe",
+    },
+  },
 ];
 
 export const countryPath = (slug: string) => `/artists/country/${slug}`;
