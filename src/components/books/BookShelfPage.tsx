@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { BOOK_LABELS } from "@/components/books/bookLabels";
-import { BOOKS, bookCover, bookPrice, type Book } from "@/data/books";
+import { BOOKS, bookCover, bookPrice, euroPrice, type Book } from "@/data/books";
 import { IMG } from "@/data/images";
 import { useI18n } from "@/i18n";
 import { localizedPath, type ArtistLocale } from "@/lib/locale";
@@ -57,7 +57,8 @@ export function FeaturedBook({
       />
       <div className="min-w-0">
         <div className="text-[10px] tracking-[0.25em] text-gold uppercase mb-3">
-          {book.edition === "en" ? t.englishOnly : t.languageName} · PDF · A4
+          {book.edition === "en" ? t.englishOnly : t.languageName} ·{" "}
+          {text.print ? t.editionsShort : "PDF"} · A4
         </div>
         <Heading className="font-display text-3xl sm:text-4xl lg:text-5xl leading-[1.1] break-words">
           {text.title}
@@ -68,8 +69,21 @@ export function FeaturedBook({
           <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-gold text-primary-foreground font-semibold">
             {t.look} <ArrowRight className="size-4" aria-hidden="true" />
           </span>
-          <span className="font-display text-2xl text-gold">{bookPrice(book, locale)}</span>
+          <span className="font-display text-2xl text-gold">
+            {text.print && "PDF "}
+            {bookPrice(book, locale)}
+          </span>
         </div>
+        {text.print && (
+          <p className="mt-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-gold/40 bg-gold/10 px-4 py-3">
+            <BookOpen className="size-5 shrink-0 text-gold" aria-hidden="true" />
+            <strong>{t.alsoInPrint}</strong>
+            <span className="font-display text-2xl text-gold">
+              {euroPrice(text.print.price, locale)}
+            </span>
+            <span className="text-sm text-foreground/90">{t.plusShipping}</span>
+          </p>
+        )}
       </div>
     </Link>
   );

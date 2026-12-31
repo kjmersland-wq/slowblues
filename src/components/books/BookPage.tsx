@@ -3,23 +3,27 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileText } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { BOOK_LABELS, type BookLabels } from "@/components/books/bookLabels";
-import { bookCover, bookPrice, euroPrice, type Book } from "@/data/books";
+import { bookCover, bookPrice, euroPrice, type Book, type BookText } from "@/data/books";
 import { useI18n } from "@/i18n";
 import { useReadersTitle } from "@/i18n/useReadersTitle";
-import { localizedPath } from "@/lib/locale";
+import { localizedPath, type ArtistLocale } from "@/lib/locale";
 
 /** One book, laid out like an artist profile: cover on the left, fact box on the right. */
 export function BookPage({ book }: { book: Book }) {
   const { lang } = useI18n();
   const t = BOOK_LABELS[lang];
   const text = book.text[lang];
+  const print = text.print;
   const path = localizedPath(`/books/${book.slug}`, lang)!;
   useReadersTitle(text.title);
 
   const facts = [
-    { label: t.format, value: t.formatValue(text.pages) },
+    {
+      label: t.format,
+      value: print ? t.formatBoth(text.pages, print.pages) : t.formatValue(text.pages),
+    },
     { label: t.language, value: book.edition === "en" ? t.englishOnly : t.languageName },
-    { label: t.delivery, value: t.deliveryValue },
+    { label: t.delivery, value: print ? t.deliveryBoth : t.deliveryValue },
     { label: t.published, value: String(book.year) },
   ];
 
@@ -56,6 +60,8 @@ export function BookPage({ book }: { book: Book }) {
             </p>
             <p className="mt-1 text-sm text-muted-foreground">{text.madeWith}</p>
 
+            {print && <Editions book={book} locale={lang} print={print} t={t} />}
+
             <dl className="mt-5 divide-y divide-border">
               {facts.map((f) => (
                 <div
@@ -68,64 +74,52 @@ export function BookPage({ book }: { book: Book }) {
               ))}
             </dl>
 
-            <div className="mt-5 rounded-lg border border-gold/40 bg-gold/10 p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div className="text-xs text-muted-foreground">{t.price}</div>
-                  <div className="font-display text-3xl text-gold">{bookPrice(book, lang)}</div>
+            {print ? (
+              <div className="mt-5 space-y-4 border-t border-border pt-5 text-sm leading-relaxed text-foreground/90">
+                <div className="flex gap-3">
+                  <FileText className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
+                  <p>
+                    <strong className="block text-foreground">{t.pdfNoteTitleWithPrint}</strong>
+                    {t.pdfNoteWithPrint} {text.checkout && t.vat}
+                  </p>
                 </div>
-                {text.checkout ? (
-                  <a
-                    href={text.checkout}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gold text-primary-foreground font-semibold hover:opacity-90 transition"
-                  >
-                    <Download className="size-4" aria-hidden="true" /> {t.buy}
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center px-6 py-3 rounded-md border border-gold/40 text-gold font-semibold">
-                    {t.soon}
-                  </span>
-                )}
+                <div className="flex gap-3">
+                  <BookOpen className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
+                  <p>
+                    <strong className="block text-foreground">{t.printTitle}</strong>
+                    {t.printSpec(print.pages)} {t.printShipping}
+                  </p>
+                </div>
               </div>
-              <div className="mt-4 flex gap-3 border-t border-gold/25 pt-4">
-                <FileText className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
-                <p className="text-sm leading-relaxed text-foreground/90">
-                  <strong className="block text-foreground">
-                    {text.print ? t.pdfNoteTitleWithPrint : t.pdfNoteTitle}
-                  </strong>
-                  {text.print ? t.pdfNoteWithPrint : t.pdfNote}
-                </p>
-              </div>
-              {text.checkout && <p className="mt-3 text-xs text-muted-foreground">{t.vat}</p>}
-            </div>
-
-            {text.print && (
-              <section
-                aria-labelledby="book-print"
-                className="mt-4 rounded-lg border border-border bg-card/50 p-4 sm:p-5"
-              >
+            ) : (
+              <div className="mt-5 rounded-lg border border-gold/40 bg-gold/10 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h2 id="book-print" className="text-xs text-muted-foreground">
-                      {t.printTitle}
-                    </h2>
-                    <div className="font-display text-3xl text-gold">
-                      {euroPrice(text.print.price, lang)}
-                    </div>
+                    <div className="text-xs text-muted-foreground">{t.price}</div>
+                    <div className="font-display text-3xl text-gold">{bookPrice(book, lang)}</div>
                   </div>
-                  <a
-                    href={text.print.url}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-gold/40 text-gold font-semibold hover:bg-gold/15 transition"
-                  >
-                    <BookOpen className="size-4" aria-hidden="true" /> {t.printBuy}
-                  </a>
+                  {text.checkout ? (
+                    <a
+                      href={text.checkout}
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gold text-primary-foreground font-semibold hover:opacity-90 transition"
+                    >
+                      <Download className="size-4" aria-hidden="true" /> {t.buy}
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center px-6 py-3 rounded-md border border-gold/40 text-gold font-semibold">
+                      {t.soon}
+                    </span>
+                  )}
                 </div>
-                <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-foreground/90">
-                  {t.printSpec(text.print.pages)} {t.printShipping}
-                </p>
-              </section>
+                <div className="mt-4 flex gap-3 border-t border-gold/25 pt-4">
+                  <FileText className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
+                  <p className="text-sm leading-relaxed text-foreground/90">
+                    <strong className="block text-foreground">{t.pdfNoteTitle}</strong>
+                    {t.pdfNote}
+                  </p>
+                </div>
+                {text.checkout && <p className="mt-3 text-xs text-muted-foreground">{t.vat}</p>}
+              </div>
             )}
           </div>
         </div>
@@ -178,6 +172,54 @@ export function BookPage({ book }: { book: Book }) {
         </section>
       </div>
     </PageShell>
+  );
+}
+
+/** The PDF and the printed book side by side, right under the title. */
+function Editions({
+  book,
+  locale,
+  print,
+  t,
+}: {
+  book: Book;
+  locale: ArtistLocale;
+  print: NonNullable<BookText["print"]>;
+  t: BookLabels;
+}) {
+  const { checkout } = book.text[locale];
+  const button =
+    "mt-4 inline-flex w-full items-center justify-center gap-2 px-4 py-3 rounded-md bg-gold text-primary-foreground font-semibold hover:opacity-90 transition";
+  return (
+    <div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+      <div className="flex flex-col justify-between rounded-lg border border-gold/40 bg-gold/10 p-4">
+        <div>
+          <div className="text-sm font-semibold text-foreground">{t.pdfOption}</div>
+          <div className="font-display text-3xl text-gold">{bookPrice(book, locale)}</div>
+        </div>
+        {checkout ? (
+          <a href={checkout} className={button}>
+            <Download className="size-4" aria-hidden="true" /> {t.buyPdf}
+          </a>
+        ) : (
+          <span className="mt-4 text-gold font-semibold">{t.soon}</span>
+        )}
+      </div>
+      <div className="flex flex-col justify-between rounded-lg border border-gold/40 bg-gold/10 p-4">
+        <div>
+          <div className="text-sm font-semibold text-foreground">{t.printOption}</div>
+          <div className="flex flex-wrap items-baseline gap-x-2">
+            <span className="font-display text-3xl text-gold">
+              {euroPrice(print.price, locale)}
+            </span>
+            <span className="text-sm text-foreground/90">{t.plusShipping}</span>
+          </div>
+        </div>
+        <a href={print.url} target="_blank" rel="noopener" className={button}>
+          <BookOpen className="size-4" aria-hidden="true" /> {t.printBuy}
+        </a>
+      </div>
+    </div>
   );
 }
 

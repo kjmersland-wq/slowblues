@@ -14,9 +14,9 @@ export const FROM_FIRST_NOTE: Book = {
       subtitle: "Lær blues. Skriv låta. Finn bandet. Ta scenen.",
       short:
         "Hele veien fra de første tolv taktene til kvelden folk ikke vil gå hjem fra. Lær å spille, skriv din egen låt, finn bandet og få rommet med deg.",
-      seoTitle: "Fra første tone til ekstranummer: bluesbok (PDF)",
+      seoTitle: "Fra første tone til ekstranummer: bluesbok, PDF og trykt",
       seoDescription:
-        "Lær å spille blues med én bok: gitar, munnspill, bass, trommer og tangenter, låtskriving, band og konsert. PDF på 95 sider som du laster ned.",
+        "Lær å spille blues med én bok: gitar, munnspill, bass, trommer og tangenter, låtskriving, band og konsert. Som PDF på 95 sider eller trykt med spiral.",
       about: [
         "Du trenger ikke være ung, og du trenger ikke kunne noter. Du trenger tre akkorder, litt tålmodighet og lyst. Resten går vi gjennom sammen, i den rekkefølgen du får bruk for det.",
         "Først lærer du å spille: gitar, munnspill, bass, trommer, tangenter og din egen stemme. Så skriver du din første låt, spiller den inn og gir den ut. Til slutt står du på scenen, alene eller med band, og vet hvor kablene skal, hva du gjør når noe ryker, og hvordan du får folk til å komme igjen neste gang.",
