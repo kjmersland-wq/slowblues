@@ -28,7 +28,6 @@ export type BookLabels = {
   copied: string;
   back: string;
   coverAlt: (title: string) => string;
-  more: string;
   vat: string;
 };
 
@@ -62,7 +61,6 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     copied: "Lenke kopiert!",
     back: "Til bokhylla",
     coverAlt: (t) => `Omslaget til «${t}»`,
-    more: "Flere bøker",
     vat: "Eventuell mva. er med i prisen. Betalingen går trygt gjennom Payhip.",
   },
   en: {
@@ -94,7 +92,6 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     copied: "Link copied!",
     back: "Back to the bookshelf",
     coverAlt: (t) => `Cover of “${t}”`,
-    more: "More books",
     vat: "Any VAT is included in the price. Payment is handled safely by Payhip.",
   },
   sv: {
@@ -126,7 +123,6 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     copied: "Länk kopierad!",
     back: "Till bokhyllan",
     coverAlt: (t) => `Omslaget till ”${t}”`,
-    more: "Fler böcker",
     vat: "Eventuell moms ingår i priset. Betalningen går säkert genom Payhip.",
   },
   de: {
@@ -158,7 +154,6 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     copied: "Link kopiert!",
     back: "Zum Bücherregal",
     coverAlt: (t) => `Titelseite von „${t}“`,
-    more: "Weitere Bücher",
     vat: "Gegebenenfalls anfallende MwSt. ist im Preis enthalten. Die Zahlung läuft sicher über Payhip.",
   },
   pl: {
@@ -190,7 +185,6 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     copied: "Link skopiowany!",
     back: "Do półki z książkami",
     coverAlt: (t) => `Okładka książki „${t}”`,
-    more: "Więcej książek",
     vat: "Cena zawiera ewentualny VAT. Płatność bezpiecznie obsługuje Payhip.",
   },
 };
