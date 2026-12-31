@@ -5,9 +5,7 @@ export const FROM_FIRST_NOTE: Book = {
   slug: "from-first-note-to-encore",
   author: "Kjell Mersland",
   year: 2026,
-  // Set to true when Polar has approved the account and the PDFs are attached to the products.
-  onSale: false,
-  price: { NOK: 149, EUR: 14.9 },
+  price: 14.9,
   contents: FROM_FIRST_NOTE_CONTENTS,
   text: {
     no: {
@@ -28,7 +26,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 95,
       madeWith: "Laget med hjelp av KI, etter idé og redaksjon av Kjell Mersland.",
-      checkout: "https://buy.polar.sh/polar_cl_sRPZOGyNIjjEyWqEJugjsKgRhyxgapOT0xRdd2yNnzE",
+      checkout: null,
     },
     en: {
       title: "From first note to encore",
@@ -48,7 +46,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 96,
       madeWith: "Made with the help of AI, from an idea by Kjell Mersland, who also edited it.",
-      checkout: "https://buy.polar.sh/polar_cl_sdbJUlMhlWztVprtMHMFbwB2YIs59NecA60I92w60tS",
+      checkout: null,
     },
     sv: {
       title: "Från första ton till extranummer",
@@ -68,7 +66,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 95,
       madeWith: "Gjord med hjälp av AI, efter idé och under redaktion av Kjell Mersland.",
-      checkout: "https://buy.polar.sh/polar_cl_Mlz3ZeWKaj86ZLtlMIq3s1S0PqwCGWuh5ol0x2vfeGW",
+      checkout: null,
     },
     de: {
       title: "Vom ersten Ton bis zur Zugabe",
@@ -89,7 +87,7 @@ export const FROM_FIRST_NOTE: Book = {
       pages: 98,
       madeWith:
         "Mit Hilfe von KI erstellt, nach einer Idee und unter der Redaktion von Kjell Mersland.",
-      checkout: "https://buy.polar.sh/polar_cl_PsqSLl9plcHDtdw7PahX42C44q9PQxoXVHabm0G5KNl",
+      checkout: null,
     },
     pl: {
       title: "Od pierwszej nuty po bis",
@@ -109,7 +107,7 @@ export const FROM_FIRST_NOTE: Book = {
       ],
       pages: 96,
       madeWith: "Książka powstała z pomocą AI, według pomysłu i pod redakcją Kjella Merslanda.",
-      checkout: "https://buy.polar.sh/polar_cl_5HEw2rfDt70vzJ2Im0M3HsIIw4rjBtkwK5mEP2ztCXi",
+      checkout: null,
     },
   },
 };

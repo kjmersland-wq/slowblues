@@ -16,18 +16,16 @@ export type BookText = {
   pages: number;
   /** How the book was made, shown under the author. */
   madeWith: string;
-  /** The Polar checkout link of this edition, used once `onSale` is true. */
-  checkout: string;
+  /** The Payhip checkout link of this edition. Null shows "on sale soon" instead of the buy button. */
+  checkout: string | null;
 };
 
 export type Book = {
   slug: string;
   author: string;
-  /** False shows "on sale soon" instead of the buy button. */
-  onSale: boolean;
   year: number;
-  /** Price as shown: kroner to Norwegian readers, euro to the rest. */
-  price: { NOK: number; EUR: number };
+  /** Price in euro. The shop takes one currency, so every language shows the same price. */
+  price: number;
   text: Record<ArtistLocale, BookText>;
   contents: Record<ArtistLocale, BookPart[]>;
 };
@@ -43,7 +41,7 @@ export const bookShareImage = (book: Book, locale: ArtistLocale) =>
   `/images/books/${book.slug}/share-${locale}.jpg`;
 
 export function bookPrice(book: Book, locale: ArtistLocale): string {
-  if (locale === "no") return `${book.price.NOK} kr`;
-  const amount = book.price.EUR.toFixed(2);
-  return locale === "en" ? `€${amount}` : `${amount.replace(".", ",")} €`;
+  const amount = book.price.toFixed(2);
+  if (locale === "en") return `€${amount}`;
+  return `${amount.replace(".", ",")} ${locale === "no" ? "euro" : "€"}`;
 }
