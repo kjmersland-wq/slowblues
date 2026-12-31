@@ -21,8 +21,9 @@ export function ArtistInitialsPlaceholder({ name, className }: Props) {
     <div
       role="img"
       aria-label={name}
-      className={`relative flex items-center justify-center overflow-hidden ${className ?? ""}`}
+      className={`flex items-center justify-center overflow-hidden ${className?.includes("absolute") ? "" : "relative"} ${className ?? ""}`}
       style={{
+        containerType: "inline-size",
         background:
           "radial-gradient(ellipse at 30% 25%, oklch(0.32 0.08 25) 0%, oklch(0.18 0.04 25) 45%, oklch(0.08 0.02 25) 100%)",
       }}
@@ -31,10 +32,9 @@ export function ArtistInitialsPlaceholder({ name, className }: Props) {
         className="font-display select-none"
         style={{
           color: "#c9a84c",
-          fontSize: "clamp(2.5rem, 18cqi, 7rem)",
+          fontSize: "clamp(2.5rem, 35cqi, 7rem)",
           letterSpacing: "0.08em",
           textShadow: "0 2px 16px rgba(0,0,0,0.5)",
-          containerType: "inline-size",
         }}
       >
         {initials || "♪"}
