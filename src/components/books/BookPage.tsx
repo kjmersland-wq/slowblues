@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight, Check, Download, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileText } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
 import { BOOK_LABELS, type BookLabels } from "@/components/books/bookLabels";
-import { bookCover, bookPrice, type Book } from "@/data/books";
+import { bookCover, bookPrice, euroPrice, type Book } from "@/data/books";
 import { useI18n } from "@/i18n";
 import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { localizedPath } from "@/lib/locale";
@@ -90,12 +90,43 @@ export function BookPage({ book }: { book: Book }) {
               <div className="mt-4 flex gap-3 border-t border-gold/25 pt-4">
                 <FileText className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
                 <p className="text-sm leading-relaxed text-foreground/90">
-                  <strong className="block text-foreground">{t.pdfNoteTitle}</strong>
-                  {t.pdfNote}
+                  <strong className="block text-foreground">
+                    {text.print ? t.pdfNoteTitleWithPrint : t.pdfNoteTitle}
+                  </strong>
+                  {text.print ? t.pdfNoteWithPrint : t.pdfNote}
                 </p>
               </div>
               {text.checkout && <p className="mt-3 text-xs text-muted-foreground">{t.vat}</p>}
             </div>
+
+            {text.print && (
+              <section
+                aria-labelledby="book-print"
+                className="mt-4 rounded-lg border border-border bg-card/50 p-4 sm:p-5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h2 id="book-print" className="text-xs text-muted-foreground">
+                      {t.printTitle}
+                    </h2>
+                    <div className="font-display text-3xl text-gold">
+                      {euroPrice(text.print.price, lang)}
+                    </div>
+                  </div>
+                  <a
+                    href={text.print.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-gold/40 text-gold font-semibold hover:bg-gold/15 transition"
+                  >
+                    <BookOpen className="size-4" aria-hidden="true" /> {t.printBuy}
+                  </a>
+                </div>
+                <p className="mt-4 border-t border-border pt-4 text-sm leading-relaxed text-foreground/90">
+                  {t.printSpec(text.print.pages)} {t.printShipping}
+                </p>
+              </section>
+            )}
           </div>
         </div>
 

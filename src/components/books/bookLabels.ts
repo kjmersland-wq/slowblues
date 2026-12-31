@@ -29,6 +29,14 @@ export type BookLabels = {
   back: string;
   coverAlt: (title: string) => string;
   vat: string;
+  /** Used instead of the PDF note when the edition is also sold in print. */
+  pdfNoteTitleWithPrint: string;
+  pdfNoteWithPrint: string;
+  /** The printed edition, made to order and sent by Lulu. */
+  printTitle: string;
+  printSpec: (pages: number) => string;
+  printShipping: string;
+  printBuy: string;
 };
 
 export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
@@ -62,6 +70,14 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Til bokhylla",
     coverAlt: (t) => `Omslaget til «${t}»`,
     vat: "Eventuell mva. er med i prisen. Betalingen går trygt gjennom Payhip.",
+    pdfNoteTitleWithPrint: "PDF-en laster du ned med en gang",
+    pdfNoteWithPrint:
+      "Les den på skjermen, eller skriv den ut selv på vanlig A4-papir. Vil du ha boka trykt, finner du den rett under.",
+    printTitle: "Trykt bok med spiral, pluss frakt",
+    printSpec: (p) => `A4 i farger, ${p} sider. Ligger flatt på notestativet.`,
+    printShipping:
+      "Lulu trykker boka når du bestiller, og sender den i posten. Frakten kommer i tillegg og varierer fra land til land. Du ser frakt og eventuell moms i kassen før du betaler. Regn med fire til fem uker med den rimeligste frakten.",
+    printBuy: "Bestill hos Lulu",
   },
   en: {
     menu: "Blues Books",
@@ -93,6 +109,14 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Back to the bookshelf",
     coverAlt: (t) => `Cover of “${t}”`,
     vat: "Any VAT is included in the price. Payment is handled safely by Payhip.",
+    pdfNoteTitleWithPrint: "The PDF downloads right away",
+    pdfNoteWithPrint:
+      "Read it on screen, or print it yourself on ordinary A4 paper. Want it on paper from the start? The printed book is just below.",
+    printTitle: "Printed, spiral-bound book, plus shipping",
+    printSpec: (p) => `A4 in colour, ${p} pages. Lies flat on your music stand.`,
+    printShipping:
+      "Lulu prints your copy when you order and posts it to you. Shipping is extra and varies from country to country. You see shipping and any VAT at checkout before you pay. Allow four to five weeks with the cheapest shipping.",
+    printBuy: "Order from Lulu",
   },
   sv: {
     menu: "Bluesböcker",
@@ -124,6 +148,14 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Till bokhyllan",
     coverAlt: (t) => `Omslaget till ”${t}”`,
     vat: "Eventuell moms ingår i priset. Betalningen går säkert genom Payhip.",
+    pdfNoteTitleWithPrint: "PDF:en laddar du ner direkt",
+    pdfNoteWithPrint:
+      "Läs den på skärmen, eller skriv ut den själv på vanligt A4-papper. Vill du ha boken tryckt hittar du den här nedanför.",
+    printTitle: "Tryckt bok med spiral, plus frakt",
+    printSpec: (p) => `A4 i färg, ${p} sidor. Ligger platt på notstället.`,
+    printShipping:
+      "Lulu trycker boken när du beställer och skickar den med posten. Frakten tillkommer och varierar från land till land. Du ser frakt och eventuell moms i kassan innan du betalar. Räkna med fyra till fem veckor med den billigaste frakten.",
+    printBuy: "Beställ hos Lulu",
   },
   de: {
     menu: "Bluesbücher",
@@ -155,6 +187,14 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Zum Bücherregal",
     coverAlt: (t) => `Titelseite von „${t}“`,
     vat: "Gegebenenfalls anfallende MwSt. ist im Preis enthalten. Die Zahlung läuft sicher über Payhip.",
+    pdfNoteTitleWithPrint: "Das PDF lädst du sofort herunter",
+    pdfNoteWithPrint:
+      "Lies es am Bildschirm oder druck es selbst auf normalem A4-Papier aus. Lieber gleich auf Papier? Das gedruckte Buch findest du direkt darunter.",
+    printTitle: "Gedrucktes Buch mit Spiralbindung, zzgl. Versand",
+    printSpec: (p) => `A4 in Farbe, ${p} Seiten. Liegt flach auf dem Notenständer.`,
+    printShipping:
+      "Lulu druckt dein Exemplar, sobald du bestellst, und schickt es dir per Post. Der Versand kommt dazu und kostet je nach Land unterschiedlich viel. Versand und gegebenenfalls MwSt. siehst du an der Kasse, bevor du bezahlst. Rechne mit vier bis fünf Wochen beim günstigsten Versand.",
+    printBuy: "Bei Lulu bestellen",
   },
   pl: {
     menu: "Książki o bluesie",
@@ -186,5 +226,13 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     back: "Do półki z książkami",
     coverAlt: (t) => `Okładka książki „${t}”`,
     vat: "Cena zawiera ewentualny VAT. Płatność bezpiecznie obsługuje Payhip.",
+    pdfNoteTitleWithPrint: "PDF pobierasz od razu",
+    pdfNoteWithPrint:
+      "Czytaj na ekranie albo wydrukuj samodzielnie na zwykłym papierze A4. Wolisz papier od razu? Drukowana książka jest tuż poniżej.",
+    printTitle: "Drukowana książka na spirali, plus dostawa",
+    printSpec: (p) => `A4 w kolorze, liczba stron: ${p}. Leży płasko na pulpicie.`,
+    printShipping:
+      "Lulu drukuje książkę po złożeniu zamówienia i wysyła ją pocztą. Koszt dostawy jest doliczany i zależy od kraju. Dostawę i ewentualny VAT zobaczysz przy kasie, zanim zapłacisz. Przy najtańszej wysyłce licz się z czterema do pięciu tygodni.",
+    printBuy: "Zamów w Lulu",
   },
 };
