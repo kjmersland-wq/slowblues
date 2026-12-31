@@ -108,6 +108,7 @@ import { Route as AdminArtistsSlugRouteImport } from './routes/admin.artists.$sl
 import { Route as AdminArtistsNewRouteImport } from './routes/admin.artists.new'
 import { Route as ApiCronChainRouteImport } from './routes/api.cron.$chain'
 import { Route as ApiPublicFourthwallWebhookRouteImport } from './routes/api/public/fourthwall-webhook'
+import { Route as ArtistsCountryCountryRouteImport } from './routes/artists.country.$country'
 import { Route as LearnGearIdRouteImport } from './routes/learn.gear.$id'
 import { Route as LearnInstrumentsIndexRouteImport } from './routes/learn.instruments.index'
 import { Route as LearnInstrumentsSlugRouteImport } from './routes/learn.instruments.$slug'
@@ -116,6 +117,7 @@ import { Route as LearnPlaySlugRouteImport } from './routes/learn.play.$slug'
 import { Route as LearnPlayGuitarRouteImport } from './routes/learn.play.guitar'
 import { Route as LearnPlayHarmonicaRouteImport } from './routes/learn.play.harmonica'
 import { Route as QuizCycleCycleRouteImport } from './routes/quiz.cycle.$cycle'
+import { Route as LocaleArtistsCountryCountryRouteImport } from './routes/$locale.artists.country.$country'
 import { Route as LocaleLearnGearIndexRouteImport } from './routes/$locale.learn.gear.index'
 import { Route as LocaleLearnGearIdRouteImport } from './routes/$locale.learn.gear.$id'
 import { Route as LocaleLearnInstrumentsIndexRouteImport } from './routes/$locale.learn.instruments.index'
@@ -624,6 +626,11 @@ const ApiPublicFourthwallWebhookRoute =
     path: '/api/public/fourthwall-webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ArtistsCountryCountryRoute = ArtistsCountryCountryRouteImport.update({
+  id: '/artists/country/$country',
+  path: '/artists/country/$country',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnGearIdRoute = LearnGearIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -664,6 +671,12 @@ const QuizCycleCycleRoute = QuizCycleCycleRouteImport.update({
   path: '/quiz/cycle/$cycle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleArtistsCountryCountryRoute =
+  LocaleArtistsCountryCountryRouteImport.update({
+    id: '/$locale/artists/country/$country',
+    path: '/$locale/artists/country/$country',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LocaleLearnGearIndexRoute = LocaleLearnGearIndexRouteImport.update({
   id: '/$locale/learn/gear/',
   path: '/$locale/learn/gear/',
@@ -811,6 +824,7 @@ export interface FileRoutesByFullPath {
   '/admin/artists/new': typeof AdminArtistsNewRoute
   '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
+  '/artists/country/$country': typeof ArtistsCountryCountryRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/instruments/$slug': typeof LearnInstrumentsSlugRoute
   '/learn/play/$slug': typeof LearnPlaySlugRoute
@@ -828,6 +842,7 @@ export interface FileRoutesByFullPath {
   '/$locale/reviews/': typeof LocaleReviewsIndexRoute
   '/learn/instruments/': typeof LearnInstrumentsIndexRoute
   '/learn/play/': typeof LearnPlayIndexRoute
+  '/$locale/artists/country/$country': typeof LocaleArtistsCountryCountryRoute
   '/$locale/learn/gear/$id': typeof LocaleLearnGearIdRoute
   '/$locale/learn/instruments/$slug': typeof LocaleLearnInstrumentsSlugRoute
   '/$locale/learn/play/$slug': typeof LocaleLearnPlaySlugRoute
@@ -930,6 +945,7 @@ export interface FileRoutesByTo {
   '/admin/artists/new': typeof AdminArtistsNewRoute
   '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
+  '/artists/country/$country': typeof ArtistsCountryCountryRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/instruments/$slug': typeof LearnInstrumentsSlugRoute
   '/learn/play/$slug': typeof LearnPlaySlugRoute
@@ -947,6 +963,7 @@ export interface FileRoutesByTo {
   '/$locale/reviews': typeof LocaleReviewsIndexRoute
   '/learn/instruments': typeof LearnInstrumentsIndexRoute
   '/learn/play': typeof LearnPlayIndexRoute
+  '/$locale/artists/country/$country': typeof LocaleArtistsCountryCountryRoute
   '/$locale/learn/gear/$id': typeof LocaleLearnGearIdRoute
   '/$locale/learn/instruments/$slug': typeof LocaleLearnInstrumentsSlugRoute
   '/$locale/learn/play/$slug': typeof LocaleLearnPlaySlugRoute
@@ -1050,6 +1067,7 @@ export interface FileRoutesById {
   '/admin/artists/new': typeof AdminArtistsNewRoute
   '/api/cron/$chain': typeof ApiCronChainRoute
   '/api/public/fourthwall-webhook': typeof ApiPublicFourthwallWebhookRoute
+  '/artists/country/$country': typeof ArtistsCountryCountryRoute
   '/learn/gear/$id': typeof LearnGearIdRoute
   '/learn/instruments/$slug': typeof LearnInstrumentsSlugRoute
   '/learn/play/$slug': typeof LearnPlaySlugRoute
@@ -1067,6 +1085,7 @@ export interface FileRoutesById {
   '/$locale/reviews/': typeof LocaleReviewsIndexRoute
   '/learn/instruments/': typeof LearnInstrumentsIndexRoute
   '/learn/play/': typeof LearnPlayIndexRoute
+  '/$locale/artists/country/$country': typeof LocaleArtistsCountryCountryRoute
   '/$locale/learn/gear/$id': typeof LocaleLearnGearIdRoute
   '/$locale/learn/instruments/$slug': typeof LocaleLearnInstrumentsSlugRoute
   '/$locale/learn/play/$slug': typeof LocaleLearnPlaySlugRoute
@@ -1171,6 +1190,7 @@ export interface FileRouteTypes {
     | '/admin/artists/new'
     | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
+    | '/artists/country/$country'
     | '/learn/gear/$id'
     | '/learn/instruments/$slug'
     | '/learn/play/$slug'
@@ -1188,6 +1208,7 @@ export interface FileRouteTypes {
     | '/$locale/reviews/'
     | '/learn/instruments/'
     | '/learn/play/'
+    | '/$locale/artists/country/$country'
     | '/$locale/learn/gear/$id'
     | '/$locale/learn/instruments/$slug'
     | '/$locale/learn/play/$slug'
@@ -1290,6 +1311,7 @@ export interface FileRouteTypes {
     | '/admin/artists/new'
     | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
+    | '/artists/country/$country'
     | '/learn/gear/$id'
     | '/learn/instruments/$slug'
     | '/learn/play/$slug'
@@ -1307,6 +1329,7 @@ export interface FileRouteTypes {
     | '/$locale/reviews'
     | '/learn/instruments'
     | '/learn/play'
+    | '/$locale/artists/country/$country'
     | '/$locale/learn/gear/$id'
     | '/$locale/learn/instruments/$slug'
     | '/$locale/learn/play/$slug'
@@ -1409,6 +1432,7 @@ export interface FileRouteTypes {
     | '/admin/artists/new'
     | '/api/cron/$chain'
     | '/api/public/fourthwall-webhook'
+    | '/artists/country/$country'
     | '/learn/gear/$id'
     | '/learn/instruments/$slug'
     | '/learn/play/$slug'
@@ -1426,6 +1450,7 @@ export interface FileRouteTypes {
     | '/$locale/reviews/'
     | '/learn/instruments/'
     | '/learn/play/'
+    | '/$locale/artists/country/$country'
     | '/$locale/learn/gear/$id'
     | '/$locale/learn/instruments/$slug'
     | '/$locale/learn/play/$slug'
@@ -1526,6 +1551,7 @@ export interface RootRouteChildren {
   LocaleReviewsSlugRoute: typeof LocaleReviewsSlugRoute
   ApiCronChainRoute: typeof ApiCronChainRoute
   ApiPublicFourthwallWebhookRoute: typeof ApiPublicFourthwallWebhookRoute
+  ArtistsCountryCountryRoute: typeof ArtistsCountryCountryRoute
   LearnInstrumentsSlugRoute: typeof LearnInstrumentsSlugRoute
   LearnPlaySlugRoute: typeof LearnPlaySlugRoute
   LearnPlayGuitarRoute: typeof LearnPlayGuitarRoute
@@ -1542,6 +1568,7 @@ export interface RootRouteChildren {
   LocaleReviewsIndexRoute: typeof LocaleReviewsIndexRoute
   LearnInstrumentsIndexRoute: typeof LearnInstrumentsIndexRoute
   LearnPlayIndexRoute: typeof LearnPlayIndexRoute
+  LocaleArtistsCountryCountryRoute: typeof LocaleArtistsCountryCountryRoute
   LocaleLearnGearIdRoute: typeof LocaleLearnGearIdRoute
   LocaleLearnInstrumentsSlugRoute: typeof LocaleLearnInstrumentsSlugRoute
   LocaleLearnPlaySlugRoute: typeof LocaleLearnPlaySlugRoute
@@ -2248,6 +2275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFourthwallWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/artists/country/$country': {
+      id: '/artists/country/$country'
+      path: '/artists/country/$country'
+      fullPath: '/artists/country/$country'
+      preLoaderRoute: typeof ArtistsCountryCountryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn/gear/$id': {
       id: '/learn/gear/$id'
       path: '/$id'
@@ -2302,6 +2336,13 @@ declare module '@tanstack/react-router' {
       path: '/quiz/cycle/$cycle'
       fullPath: '/quiz/cycle/$cycle'
       preLoaderRoute: typeof QuizCycleCycleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/artists/country/$country': {
+      id: '/$locale/artists/country/$country'
+      path: '/$locale/artists/country/$country'
+      fullPath: '/$locale/artists/country/$country'
+      preLoaderRoute: typeof LocaleArtistsCountryCountryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$locale/learn/gear/': {
@@ -2505,6 +2546,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleReviewsSlugRoute: LocaleReviewsSlugRoute,
   ApiCronChainRoute: ApiCronChainRoute,
   ApiPublicFourthwallWebhookRoute: ApiPublicFourthwallWebhookRoute,
+  ArtistsCountryCountryRoute: ArtistsCountryCountryRoute,
   LearnInstrumentsSlugRoute: LearnInstrumentsSlugRoute,
   LearnPlaySlugRoute: LearnPlaySlugRoute,
   LearnPlayGuitarRoute: LearnPlayGuitarRoute,
@@ -2521,6 +2563,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocaleReviewsIndexRoute: LocaleReviewsIndexRoute,
   LearnInstrumentsIndexRoute: LearnInstrumentsIndexRoute,
   LearnPlayIndexRoute: LearnPlayIndexRoute,
+  LocaleArtistsCountryCountryRoute: LocaleArtistsCountryCountryRoute,
   LocaleLearnGearIdRoute: LocaleLearnGearIdRoute,
   LocaleLearnInstrumentsSlugRoute: LocaleLearnInstrumentsSlugRoute,
   LocaleLearnPlaySlugRoute: LocaleLearnPlaySlugRoute,

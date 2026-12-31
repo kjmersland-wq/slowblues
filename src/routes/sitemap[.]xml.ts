@@ -11,6 +11,7 @@ import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
+import { ARTIST_COUNTRIES, countryPath } from "@/data/artistCountries";
 import { BOOKS, bookCover } from "@/data/books";
 import { GUIDES } from "@/data/guides";
 import { LEARN_GUIDES } from "@/data/learnGuides";
@@ -71,7 +72,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const db = getDB();
         type SlugRow = { slug: string; updated_at: string | null };
         const [{ results: artists }, { results: reviews }, { results: concerts }] = await Promise.all([
-          db.prepare("SELECT slug, updated_at, img FROM artists ORDER BY name ASC").all<SlugRow & { img: string | null }>(),
+          db.prepare("SELECT slug, updated_at, img, country FROM artists ORDER BY name ASC").all<SlugRow & { img: string | null; country: string | null }>(),
           db.prepare(`SELECT slug, updated_at, cover_image, ${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY created_at DESC`).all<SlugRow & { cover_image: string | null; has_no: number; has_sv: number; has_de: number }>(),
           db.prepare("SELECT slug, updated_at FROM concerts WHERE status = 'published' AND (event_date IS NULL OR COALESCE(end_date, event_date) >= date('now')) ORDER BY event_date ASC").all<SlugRow>(),
         ]);
@@ -199,6 +200,15 @@ export const Route = createFileRoute("/sitemap.xml")({
               ],
             }),
           );
+        }
+
+        // The artists of one country
+        for (const c of ARTIST_COUNTRIES) {
+          const path = countryPath(c.slug);
+          const lastmod = newest((artists ?? []).filter((a) => a.country === c.country));
+          for (const loc of SUPPORTED_LOCALES) {
+            urls.push(buildUrl({ path: localizedPath(path, loc)!, lastmod, changefreq: "weekly", priority: "0.8", alternates: alternatesFor(path, SUPPORTED_LOCALES) }));
+          }
         }
 
         // Artist detail per locale with hreflang + lastmod
