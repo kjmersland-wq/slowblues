@@ -77,7 +77,7 @@ export function SiteFooter() {
             <div className="flex items-center gap-1.5 pt-1">
               <Mail className="size-3.5 text-gold" aria-hidden="true" />
               <span>{supportLabel}:</span>
-              <a href="mailto:kjmersland@gmail.com" itemProp="email" className="text-foreground/90 hover:text-gold underline-offset-4 hover:underline">kjmersland@gmail.com</a>
+              <a href="mailto:support@slow-blues.com" itemProp="email" className="text-foreground/90 hover:text-gold underline-offset-4 hover:underline">support@slow-blues.com</a>
             </div>
           </div>
           <AddToHomeScreen className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-md border border-gold/40 text-gold hover:bg-gold hover:text-primary-foreground transition text-xs font-medium tracking-wide" />
@@ -137,7 +137,7 @@ export function SiteFooter() {
           <span aria-hidden="true">·</span>
           <Link to="/terms" className="hover:text-gold">{termsLabel}</Link>
           <span aria-hidden="true">·</span>
-          <a href="mailto:kjmersland@gmail.com" className="hover:text-gold">kjmersland@gmail.com</a>
+          <a href="mailto:support@slow-blues.com" className="hover:text-gold">support@slow-blues.com</a>
         </div>
       </div>
     </footer>
