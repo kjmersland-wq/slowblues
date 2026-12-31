@@ -24,12 +24,12 @@ export function bookHead(book: Book, locale: ArtistLocale) {
     numberOfPages: text.pages,
     datePublished: String(book.year),
     author: { "@type": "Person", name: book.author },
-    ...(book.onSale
+    ...(text.checkout
       ? {
           offers: {
             "@type": "Offer",
-            price: locale === "no" ? book.price.NOK : book.price.EUR,
-            priceCurrency: locale === "no" ? "NOK" : "EUR",
+            price: book.price,
+            priceCurrency: "EUR",
             availability: "https://schema.org/InStock",
             url,
           },
