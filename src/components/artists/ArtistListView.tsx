@@ -1,15 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { SafeImage } from "@/components/SafeImage";
-import { ArtistInitialsPlaceholder } from "@/components/artists/ArtistInitialsPlaceholder";
-import { useArtists, pickLang, type ArtistRecord, type Lang } from "@/lib/artists";
-import { resolveArtistImage } from "@/lib/artistImageMap";
+import { ArtistCard } from "@/components/artists/ArtistCard";
+import { CountryLinks } from "@/components/artists/CountryLinks";
+import { useArtists, type ArtistRecord } from "@/lib/artists";
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import {
-  artistDetailPath, artistsListPath,
+  artistsListPath,
   SUPPORTED_LOCALES, localeLabel, type ArtistLocale,
 } from "@/lib/locale";
-import { localizeCredit, localizeEra, localizeGenres, localizePlace, localizeRegion } from "@/lib/artistTerms";
+import { localizeEra, localizeGenres, localizePlace, localizeRegion } from "@/lib/artistTerms";
 
 const T = {
   no: { search: "Søk artister…", all: "Alle", region: "Region", country: "Land", genre: "Sjanger", era: "Epoke", language: "Språk", showing: "av", artists: "artister", noMatch: "Ingen artister matcher filteret.", clear: "Nullstill" },
@@ -19,11 +18,7 @@ const T = {
   pl: { search: "Szukaj artystów…", all: "Wszyscy", region: "Region", country: "Kraj", genre: "Gatunek", era: "Epoka", language: "Język", showing: "z", artists: "artystów", noMatch: "Żaden artysta nie pasuje do filtra.", clear: "Wyczyść" },
 } as const;
 
-const photoCredit = (credit: string | null | undefined, locale: ArtistLocale) =>
-  localizeCredit(`Photo: ${(credit ?? "Wikimedia Commons").replace(/^(?:photo|foto):\s*/i, "")}`, locale);
-
 export function ArtistListView({ locale, initial }: { locale: ArtistLocale; initial?: ArtistRecord[] | null }) {
-  const lang = locale as Lang;
   const t = T[locale];
   const { data, loading, error } = useArtists(initial);
   const [region, setRegion] = useState("all");
@@ -137,39 +132,12 @@ export function ArtistListView({ locale, initial }: { locale: ArtistLocale; init
       {data && <p className="text-xs text-muted-foreground mb-4">{filtered.length} {t.showing} {data.length} {t.artists}</p>}
 
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        {filtered.map(({ artist: a, ...facet }) => {
-          const img = resolveArtistImage(a.img, "card");
-          const short = pickLang(a, lang, "short") ?? a.short;
-          return (
-            <Link key={a.slug} to={artistDetailPath(locale, a.slug)} className="group bg-card/50 border border-border rounded-lg overflow-hidden hover:border-gold/60 transition">
-              <div className="relative aspect-[3/4] overflow-hidden bg-card/60">
-                {img ? (
-                  <>
-                    <SafeImage src={img} alt="" thumb className="absolute inset-0 size-full object-cover blur-xl scale-110 opacity-40" loading="lazy" />
-                    <SafeImage src={img} alt={a.name} thumb loading="lazy" className="relative size-full object-contain group-hover:scale-[1.03] transition duration-700" />
-                    <span
-                      title={photoCredit(a.image_credit, locale)}
-                      aria-label={photoCredit(a.image_credit, locale)}
-                      className="absolute bottom-1.5 right-1.5 size-5 rounded-full bg-black/60 text-gold text-[11px] font-bold flex items-center justify-center opacity-0 group-hover:opacity-100 transition"
-                    >
-                      i
-                    </span>
-                  </>
-                ) : (
-                  <ArtistInitialsPlaceholder name={a.name} className="absolute inset-0" />
-                )}
-              </div>
-              <div className="p-4">
-                <div className="text-[10px] tracking-[0.25em] text-gold uppercase mb-1">{facet.country ?? facet.region}{facet.era && ` · ${facet.era}`}</div>
-                <h3 className="font-display text-xl mb-1">{a.name}</h3>
-                {short && <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">{short}</p>}
-              </div>
-            </Link>
-          );
-        })}
+        {filtered.map(({ artist: a }) => <ArtistCard key={a.slug} artist={a} locale={locale} />)}
       </div>
 
       {!loading && filtered.length === 0 && <p className="text-center text-muted-foreground py-16">{t.noMatch}</p>}
+
+      <CountryLinks locale={locale} />
     </section>
   );
 }

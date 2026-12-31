@@ -8,6 +8,7 @@ SlowBlues is a multilingual (Norwegian, English, Swedish, German, Polish) refere
 
 - [Home](/): Overview, latest editorial highlights and featured artists.
 - [Artists](/artists): Searchable archive of blues artist profiles, in Norwegian here and in English at /en/artists.
+- Artists by country: [Norway](/en/artists/country/norway), [Sweden](/en/artists/country/sweden), [Denmark](/en/artists/country/denmark), [Germany](/en/artists/country/germany), [Poland](/en/artists/country/poland), [United Kingdom](/en/artists/country/united-kingdom).
 - [Reviews](/reviews): Blues album reviews, scored out of 10.
 - [Concerts](/concerts): Blues concerts and festivals.
 - [History](/history): Timeline of the blues from field hollers to today.

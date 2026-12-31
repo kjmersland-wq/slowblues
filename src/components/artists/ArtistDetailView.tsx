@@ -14,6 +14,7 @@ import { NameLink } from "@/components/artists/NameLink";
 import { SongLink } from "@/components/artists/SongLink";
 import { SongList } from "@/components/artists/SongList";
 import { PROFILE_LABELS, type ProfileLabels } from "@/components/artists/profileLabels";
+import { ARTIST_COUNTRIES, countryPath } from "@/data/artistCountries";
 import { similarGear } from "@/data/similarGear";
 import { artistGearLinks } from "@/lib/artistGear";
 import { resolveArtistImage } from "@/lib/artistImageMap";
@@ -31,7 +32,7 @@ import {
   type ArtistRecord, type Lang, type FamilyEntry, type InstrumentEntry, type CollaboratorEntry, type DiscographyEntry, type AwardEntry, type PressQuote,
 } from "@/lib/artists";
 import { fetchConcertReviewsByArtistSlug, type ConcertReview } from "@/lib/concertReviews.functions";
-import { artistDetailPath, artistsListPath, type ArtistLocale } from "@/lib/locale";
+import { artistDetailPath, artistsListPath, localizedPath, type ArtistLocale } from "@/lib/locale";
 import { normName } from "@/lib/nameIndex";
 
 const CHIP = "rounded-full border border-border bg-card/60 px-2.5 py-0.5 text-foreground/90";
@@ -157,6 +158,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
   const youtubeIds = Array.from(new Set([...a.youtube_video_ids, ...videos.map((v) => v.youtube_id)])).filter(Boolean);
   const hasLinks = !!a.website_url || Object.keys(a.social_links).length > 0 || a.external_links.length > 0;
 
+  const countryPage = ARTIST_COUNTRIES.find((c) => c.country === a.country);
   const facts = [
     { label: t.origin, value: originText(a, locale) },
     { label: t.genre, value: localizeGenres(a.styles, locale).join(" · ") },
@@ -526,6 +528,11 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {related.map((r) => <RelatedCard key={r.slug} a={r} locale={locale} />)}
             </div>
+            {countryPage && (
+              <Link to={localizedPath(countryPath(countryPage.slug), locale) as any} className="mt-5 inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
+                {countryPage.title[locale]} <ArrowRight className="size-4" />
+              </Link>
+            )}
           </Section>
         )}
 

@@ -47,6 +47,7 @@ export function localizedPath(pathname: string, locale: ArtistLocale): string | 
   if (ENGLISH_DEFAULT_PATHS.includes(path) || /^\/(?:reviews|guides|books|festivals|born-this-week)\/[^/]+$/.test(path)) return englishDefaultPath(locale, path);
   if (LEARN_PATH.test(path)) return englishDefaultPath(locale, path);
   if (path === "/artists") return artistsListPath(locale);
+  if (/^\/artists\/country\/[^/]+$/.test(path)) return `${localePrefix(locale)}${path}`;
   const detail = /^\/artists\/([^/]+)$/.exec(path);
   return detail ? artistDetailPath(locale, detail[1]) : null;
 }

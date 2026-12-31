@@ -324,6 +324,16 @@ export const fetchArtistsForList = createServerFn({ method: "GET" }).handler(asy
   return (results ?? []).map((r) => parseArtistRow(r as Record<string, unknown>));
 });
 
+export const fetchArtistsByCountry = createServerFn({ method: "GET" })
+  .inputValidator((d: { country: string }) => d)
+  .handler(async ({ data }) => {
+    const { results } = await getDB()
+      .prepare(`SELECT ${LIST_COLUMNS} FROM artists WHERE country = ? ORDER BY sort_order ASC, name ASC`)
+      .bind(data.country)
+      .all();
+    return (results ?? []).map((r) => parseArtistRow(r as Record<string, unknown>));
+  });
+
 export const fetchArtistBySlug = createServerFn({ method: "GET" })
   .inputValidator((d: { slug: string }) => d)
   .handler(async ({ data }) => {
