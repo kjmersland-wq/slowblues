@@ -10,6 +10,8 @@ export type BookLabels = {
   formatValue: (pages: number) => string;
   language: string;
   languageName: string;
+  /** Shown for a book that only exists in English. */
+  englishOnly: string;
   price: string;
   delivery: string;
   deliveryValue: string;
@@ -42,6 +44,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     formatValue: (p) => `PDF i A4, ${p} sider`,
     language: "Språk",
     languageName: "Norsk",
+    englishOnly: "Engelsk (finnes bare på engelsk)",
     price: "Pris",
     delivery: "Levering",
     deliveryValue: "Last ned med en gang",
@@ -73,6 +76,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     formatValue: (p) => `A4 PDF, ${p} pages`,
     language: "Language",
     languageName: "English",
+    englishOnly: "English",
     price: "Price",
     delivery: "Delivery",
     deliveryValue: "Download right away",
@@ -104,6 +108,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     formatValue: (p) => `PDF i A4, ${p} sidor`,
     language: "Språk",
     languageName: "Svenska",
+    englishOnly: "Engelska (finns bara på engelska)",
     price: "Pris",
     delivery: "Leverans",
     deliveryValue: "Ladda ner direkt",
@@ -135,6 +140,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     formatValue: (p) => `PDF in A4, ${p} Seiten`,
     language: "Sprache",
     languageName: "Deutsch",
+    englishOnly: "Englisch (nur auf Englisch erhältlich)",
     price: "Preis",
     delivery: "Lieferung",
     deliveryValue: "Sofort herunterladen",
@@ -166,6 +172,7 @@ export const BOOK_LABELS: Record<ArtistLocale, BookLabels> = {
     formatValue: (p) => `PDF w formacie A4, liczba stron: ${p}`,
     language: "Język",
     languageName: "Polski",
+    englishOnly: "Angielski (dostępna tylko po angielsku)",
     price: "Cena",
     delivery: "Dostawa",
     deliveryValue: "Pobierasz od razu",

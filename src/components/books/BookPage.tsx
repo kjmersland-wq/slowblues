@@ -18,7 +18,7 @@ export function BookPage({ book }: { book: Book }) {
 
   const facts = [
     { label: t.format, value: t.formatValue(text.pages) },
-    { label: t.language, value: t.languageName },
+    { label: t.language, value: book.edition === "en" ? t.englishOnly : t.languageName },
     { label: t.delivery, value: t.deliveryValue },
     { label: t.published, value: String(book.year) },
   ];
@@ -126,7 +126,7 @@ export function BookPage({ book }: { book: Book }) {
           <h2 id="book-contents" className="font-display text-3xl sm:text-4xl">
             {t.contents}
           </h2>
-          <p className="mt-2 mb-7 text-muted-foreground">{t.contentsLead}</p>
+          <p className="mt-2 mb-7 text-muted-foreground">{text.contentsLead ?? t.contentsLead}</p>
           <div className="gap-5 md:columns-2">
             {book.contents[lang].map((part) => (
               <div

@@ -19,7 +19,7 @@ export function bookHead(book: Book, locale: ArtistLocale) {
     description: text.short,
     image,
     url,
-    inLanguage: locale === "no" ? "nb" : locale,
+    inLanguage: (book.edition ?? locale) === "no" ? "nb" : (book.edition ?? locale),
     bookFormat: "https://schema.org/EBook",
     numberOfPages: text.pages,
     datePublished: String(book.year),
