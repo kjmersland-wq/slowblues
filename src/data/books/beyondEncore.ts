@@ -73,7 +73,7 @@ const CONTENTS: BookPart[] = [
 const TITLE = "Beyond the First Encore";
 const PAGES = 99;
 /** The same Payhip product for every language: there is one edition, in English. */
-const CHECKOUT: string | null = null;
+const CHECKOUT: string | null = "https://payhip.com/buy?link=Lo4A3";
 
 const same = <T>(value: T): Record<ArtistLocale, T> => ({
   no: value,
