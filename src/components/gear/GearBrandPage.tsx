@@ -9,7 +9,7 @@ import type { GearBlock, GearGuide } from "@/data/gearGuides/types";
 import { tr, useI18n } from "@/i18n";
 import { useReadersTitle } from "@/i18n/useReadersTitle";
 import { useReadersVersion } from "@/i18n/useReadersVersion";
-import { loadGearBrand, type LoadedGearBrand } from "@/lib/gearBrandRoute";
+import { BRAND_NAMES, loadGearBrand, type LoadedGearBrand } from "@/lib/gearBrandRoute";
 import { localizedPath, type ArtistLocale } from "@/lib/locale";
 
 const UI = {
@@ -127,6 +127,19 @@ export function GearBrandPage({ brand: loaded }: { brand: LoadedGearBrand }) {
             ) : f.imageCredit}
           </p>
         )}
+
+        <nav className="mt-16" aria-labelledby="more-brands">
+          <h2 id="more-brands" className="font-display text-2xl mb-4">
+            {tr(lang, { no: "Flere merker", en: "More brands", sv: "Fler märken", de: "Weitere Marken", pl: "Inne marki" })}
+          </h2>
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {Object.entries(BRAND_NAMES).filter(([b]) => b !== id).map(([b, name]) => (
+              <li key={b}>
+                <Link to={localizedPath(`/learn/gear/${b}`, lang) as any} className="inline-block px-3 py-1.5 rounded-full border border-border hover:border-gold hover:text-gold transition">{name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-16 border-t border-border pt-8 flex justify-between text-sm">
           <Link to={localizedPath("/learn/gear", lang) as any} className="text-muted-foreground hover:text-gold transition">

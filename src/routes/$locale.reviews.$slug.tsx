@@ -17,7 +17,7 @@ export const Route = createFileRoute("/$locale/reviews/$slug")({
     }
     return data;
   },
-  component: () => <ReviewDetailPage review={Route.useLoaderData().review} />,
+  component: () => <ReviewDetailPage {...Route.useLoaderData()} />,
   head: ({ params, loaderData }) => reviewHead(isLocale(params.locale) ? params.locale : "en", params.slug, loaderData?.review),
   notFoundComponent: ReviewNotFound,
 });

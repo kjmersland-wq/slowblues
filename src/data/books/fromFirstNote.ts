@@ -5,6 +5,7 @@ export const FROM_FIRST_NOTE: Book = {
   slug: "from-first-note-to-encore",
   author: "Kjell Mersland",
   year: 2026,
+  updated: "2026-12-31",
   price: 14.9,
   contents: FROM_FIRST_NOTE_CONTENTS,
   text: {
@@ -13,6 +14,9 @@ export const FROM_FIRST_NOTE: Book = {
       subtitle: "Lær blues. Skriv låta. Finn bandet. Ta scenen.",
       short:
         "Hele veien fra de første tolv taktene til kvelden folk ikke vil gå hjem fra. Lær å spille, skriv din egen låt, finn bandet og få rommet med deg.",
+      seoTitle: "Fra første tone til ekstranummer: bluesbok (PDF)",
+      seoDescription:
+        "Lær å spille blues med én bok: gitar, munnspill, bass, trommer og tangenter, låtskriving, band og konsert. PDF på 95 sider som du laster ned.",
       about: [
         "Du trenger ikke være ung, og du trenger ikke kunne noter. Du trenger tre akkorder, litt tålmodighet og lyst. Resten går vi gjennom sammen, i den rekkefølgen du får bruk for det.",
         "Først lærer du å spille: gitar, munnspill, bass, trommer, tangenter og din egen stemme. Så skriver du din første låt, spiller den inn og gir den ut. Til slutt står du på scenen, alene eller med band, og vet hvor kablene skal, hva du gjør når noe ryker, og hvordan du får folk til å komme igjen neste gang.",
@@ -33,6 +37,9 @@ export const FROM_FIRST_NOTE: Book = {
       subtitle: "Learn the blues. Write the song. Find the band. Take the stage.",
       short:
         "All the way from your first twelve bars to the night nobody wants to leave. Learn to play, write your own song, find the band and get the room on your side.",
+      seoTitle: "From First Note to Encore: Learn Blues Book (PDF)",
+      seoDescription:
+        "Learn to play the blues from one book: guitar, harmonica, bass, drums, keys, songwriting, the band and the first gig. A 96-page PDF to download.",
       about: [
         "You don’t have to be young, and you don’t have to read music. You need three chords, a little patience and the itch to play. We’ll take the rest together, in the order you’ll need it.",
         "First you learn to play: guitar, harmonica, bass, drums, keys and your own voice. Then you write your first song, record it and put it out. And then you’re on stage, alone or with a band, knowing where the cables go, what to do when a string snaps, and how to make people come back next time.",
@@ -53,6 +60,9 @@ export const FROM_FIRST_NOTE: Book = {
       subtitle: "Lär dig blues. Skriv låten. Hitta bandet. Ta scenen.",
       short:
         "Hela vägen från de första tolv takterna till kvällen som ingen vill gå hem från. Lär dig spela, skriv din egen låt, hitta bandet och få med dig rummet.",
+      seoTitle: "Från första ton till extranummer: bluesbok (PDF)",
+      seoDescription:
+        "Lär dig spela blues med en bok: gitarr, munspel, bas, trummor och klaviatur, låtskrivande, band och spelning. PDF på 95 sidor att ladda ner.",
       about: [
         "Du behöver inte vara ung och du behöver inte kunna noter. Du behöver tre ackord, lite tålamod och lust. Resten går vi igenom tillsammans, i den ordning du får nytta av det.",
         "Först lär du dig spela: gitarr, munspel, bas, trummor, klaviatur och din egen röst. Sedan skriver du din första låt, spelar in den och släpper den. Till sist står du på scenen, ensam eller med band, och vet vart kablarna ska, vad du gör när en sträng går av och hur du får folk att komma tillbaka nästa gång.",
@@ -73,6 +83,9 @@ export const FROM_FIRST_NOTE: Book = {
       subtitle: "Lern Blues. Schreib den Song. Finde die Band. Nimm die Bühne.",
       short:
         "Der ganze Weg von den ersten zwölf Takten bis zu dem Abend, von dem keiner nach Hause will. Lern spielen, schreib deinen Song, finde die Band und hol dir den Saal.",
+      seoTitle: "Vom ersten Ton bis zur Zugabe: Bluesbuch (PDF)",
+      seoDescription:
+        "Blues spielen lernen mit einem Buch: Gitarre, Harp, Bass, Schlagzeug, Tasten, Songwriting, Band und erster Gig. PDF mit 98 Seiten zum Download.",
       about: [
         "Du musst nicht jung sein, und du musst keine Noten lesen können. Du brauchst drei Akkorde, etwas Geduld und Lust. Den Rest gehen wir zusammen durch, in der Reihenfolge, in der du ihn brauchst.",
         "Zuerst lernst du spielen: Gitarre, Harp, Bass, Schlagzeug, Tasten und deine eigene Stimme. Dann schreibst du deinen ersten Song, nimmst ihn auf und bringst ihn raus. Und am Ende stehst du auf der Bühne, allein oder mit Band, und weißt, wohin die Kabel gehören, was du tust, wenn eine Saite reißt, und wie die Leute beim nächsten Mal wiederkommen.",
@@ -94,6 +107,9 @@ export const FROM_FIRST_NOTE: Book = {
       subtitle: "Naucz się bluesa. Napisz utwór. Znajdź zespół. Wejdź na scenę.",
       short:
         "Cała droga od pierwszych dwunastu taktów po wieczór, z którego nikt nie chce wracać do domu. Naucz się grać, napisz własny utwór, znajdź zespół i porwij salę.",
+      seoTitle: "Od pierwszej nuty po bis: książka o bluesie (PDF)",
+      seoDescription:
+        "Naucz się grać bluesa z jednej książki: gitara, harmonijka, bas, perkusja, klawisze, własne utwory, zespół i koncert. PDF do pobrania, 96 stron.",
       about: [
         "Nie musisz być młody ani znać nut. Potrzebujesz trzech akordów, odrobiny cierpliwości i chęci. Resztę przejdziemy razem, w takiej kolejności, w jakiej ci się przyda.",
         "Najpierw uczysz się grać: gitara, harmonijka, bas, perkusja, klawisze i twój własny głos. Potem piszesz pierwszy utwór, nagrywasz go i wydajesz. A na koniec stoisz na scenie, sam albo z zespołem, i wiesz, dokąd idą kable, co zrobić, gdy pęknie struna, i jak sprawić, żeby ludzie wrócili następnym razem.",

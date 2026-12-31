@@ -44,8 +44,8 @@ export function bookHead(book: Book, locale: ArtistLocale) {
   const head = localizedHead({
     path,
     locale,
-    title: `${text.title} — SlowBlues`,
-    description: text.short,
+    title: `${text.seoTitle} — SlowBlues`,
+    description: text.seoDescription,
     image,
   });
   return {

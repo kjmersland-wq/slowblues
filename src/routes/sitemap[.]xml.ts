@@ -11,7 +11,7 @@ import { getCycleNumber, listPublishedCycles } from "@/lib/quiz.server";
 
 import { SUPPORT_PAGE_ENABLED } from "@/lib/donations";
 import { SHOP_ENABLED } from "@/lib/shop";
-import { BOOKS } from "@/data/books";
+import { BOOKS, bookCover } from "@/data/books";
 import { GUIDES } from "@/data/guides";
 import { LEARN_GUIDES } from "@/data/learnGuides";
 import { FESTIVAL_PAGES } from "@/data/festivalPages";
@@ -81,6 +81,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const artistsChanged = newest(artists ?? []);
         const reviewsChanged = newest(reviews ?? []);
         const LIST_CHANGED: Record<string, string | undefined> = {
+          "/books": BOOKS.map((b) => b.updated).sort().pop(),
           "/reviews": reviewsChanged,
           "/concerts": newest(concerts ?? []),
           "/born-this-week": artistsChanged,
@@ -150,10 +151,17 @@ export const Route = createFileRoute("/sitemap.xml")({
           urls.push(buildUrl({ path: p, changefreq: "monthly", priority: "0.5", alternates: SUPPORT_ALTS }));
         }
 
+        for (const b of BOOKS) {
+          const path = `/books/${b.slug}`;
+          for (const loc of SUPPORTED_LOCALES) {
+            urls.push(buildUrl({ path: localizedPath(path, loc)!, lastmod: b.updated, changefreq: "monthly", priority: "0.8", alternates: alternatesFor(path, SUPPORTED_LOCALES), image: `${BASE_URL}${bookCover(b, loc)}` }));
+          }
+        }
+
         // Pages with the same content in all five languages.
         // /quiz is noindex while the current cycle is unpublished.
         const quizPublished = quizCycles.some((c) => c.cycleNumber === getCycleNumber());
-        for (const p of [...Object.keys(PAGE_SEO).filter((p) => p !== "/quiz" || quizPublished), ...GUIDES.map((g) => `/guides/${g.slug}`), ...BOOKS.map((b) => `/books/${b.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`), ...Object.keys(FOUNDERS).map((id) => `/learn/gear/${id}`)]) {
+        for (const p of [...Object.keys(PAGE_SEO).filter((p) => p !== "/quiz" || quizPublished), ...GUIDES.map((g) => `/guides/${g.slug}`), ...FESTIVAL_PAGES.map((f) => `/festivals/${f.slug}`), ...MONTH_SLUGS.map((m) => `/born-this-week/${m}`), ...Object.keys(FOUNDERS).map((id) => `/learn/gear/${id}`)]) {
           for (const loc of SUPPORTED_LOCALES) {
             urls.push(buildUrl({ path: localizedPath(p, loc)!, lastmod: LIST_CHANGED[p], changefreq: "weekly", priority: "0.7", alternates: alternatesFor(p, SUPPORTED_LOCALES) }));
           }

@@ -11,6 +11,8 @@ const RENAMED: Record<string, string> = {
   "allman-brothers-band": "the-allman-brothers-band",
   "bb-blues-shacks": "bb-and-the-blues-shacks",
   "bergen-blues-band": "hungry-john-bergen-blues-band",
+  // Derek Trucks no longer has a profile of his own; his story is on the band's.
+  "derek-trucks": "tedeschi-trucks-band",
   "johnny-augland": "johnny-guitar-augland",
   "kenn-lending": "kenn-lending-blues-band",
 };

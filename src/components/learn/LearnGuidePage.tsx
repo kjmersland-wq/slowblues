@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { BookLink } from "@/components/books/BookLink";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { ProductCard } from "@/components/gear/ProductCard";
 import { SHOP_TEXT } from "@/components/gear/shopText";
@@ -136,6 +137,7 @@ export function LearnGuidePage({ guide: loaded }: { guide: LoadedLearnGuide }) {
           <nav aria-labelledby="more-guides">
             <h2 id="more-guides" className="font-display text-2xl mb-3">{ui.readOn}</h2>
             <ul className="space-y-1.5 text-sm">
+              <li><BookLink locale={locale} /></li>
               <li><Link to={localizedPath("/learn/play/guitar", locale) as any} className="text-gold hover:underline">{COURSE_LABEL[locale].guitar}</Link></li>
               <li><Link to={localizedPath("/learn/play/harmonica", locale) as any} className="text-gold hover:underline">{COURSE_LABEL[locale].harmonica}</Link></li>
               {LEARN_GUIDE_IDS.filter((g) => g !== id).map((g) => (
