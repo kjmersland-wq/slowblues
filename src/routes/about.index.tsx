@@ -112,11 +112,11 @@ export function AboutPage({ artistCount }: { artistCount: number }) {
           <h2 className="font-display text-2xl text-gold mb-3">{tr(lang, { no: "Kontakt", en: "Contact", sv: "Kontakt", de: "Kontakt", pl: "Kontakt" })}</h2>
           <p className="mb-4">
             {tr(lang, {
-              no: "Du kan bruke kontaktskjemaet vårt eller skrive til support@slow-blues.com.",
-              en: "Use our contact form or write to support@slow-blues.com.",
-              sv: "Använd vårt kontaktformulär eller skriv till support@slow-blues.com.",
-              de: "Nutzen Sie unser Kontaktformular oder schreiben Sie an support@slow-blues.com.",
-              pl: "Skorzystaj z naszego formularza kontaktowego lub napisz na support@slow-blues.com.",
+              no: "Du kan bruke kontaktskjemaet vårt eller skrive til kjmersland@gmail.com.",
+              en: "Use our contact form or write to kjmersland@gmail.com.",
+              sv: "Använd vårt kontaktformulär eller skriv till kjmersland@gmail.com.",
+              de: "Nutzen Sie unser Kontaktformular oder schreiben Sie an kjmersland@gmail.com.",
+              pl: "Skorzystaj z naszego formularza kontaktowego lub napisz na kjmersland@gmail.com.",
             })}
           </p>
           <Link to="/contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-gold text-primary-foreground font-medium hover:bg-gold/90">
