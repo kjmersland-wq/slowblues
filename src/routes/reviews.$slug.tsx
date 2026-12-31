@@ -2,12 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PageShell } from "@/components/PageShell";
 import { CoverFallback } from "@/components/reviews/CoverFallback";
-import { fetchPublishedReviewBySlug } from "@/lib/reviews.functions";
+import { fetchMoreReviews, fetchPublishedReviewBySlug, type HomeReview } from "@/lib/reviews.functions";
 import { useI18n, tr } from "@/i18n";
 import { dict } from "@/i18n/dict";
 import { OG_LOCALE, artistDetailPath, homePath, localizedPath, type ArtistLocale } from "@/lib/locale";
 import { firstFittingTitle, fitDescription, fitTitle } from "@/lib/seoText";
-import { reviewLocales } from "@/lib/reviewLocales";
+import { reviewLocales, reviewPath } from "@/lib/reviewLocales";
 import { Star, ArrowLeft, Calendar, Music } from "lucide-react";
 
 
@@ -71,16 +71,16 @@ async function fetchReview(slug: string): Promise<Review | null> {
 }
 
 export const Route = createFileRoute("/reviews/$slug")({
-  component: () => <ReviewDetailPage review={Route.useLoaderData().review} />,
+  component: () => <ReviewDetailPage {...Route.useLoaderData()} />,
   loader: ({ params }) => loadReviewOr404(params.slug),
   head: ({ params, loaderData }) => reviewHead("en", params.slug, loaderData?.review),
   notFoundComponent: ReviewNotFound,
 });
 
 export async function loadReviewOr404(slug: string) {
-  const review = await fetchReview(slug);
+  const [review, more] = await Promise.all([fetchReview(slug), fetchMoreReviews({ data: { slug } })]);
   if (!review) throw notFound();
-  return { review };
+  return { review, more };
 }
 
 export function reviewHead(locale: ArtistLocale, slug: string, r: Review | undefined) {
@@ -202,7 +202,7 @@ export function ReviewNotFound() {
   );
 }
 
-export function ReviewDetailPage({ review }: { review: Review }) {
+export function ReviewDetailPage({ review, more }: { review: Review; more: HomeReview[] }) {
   const { lang } = useI18n();
 
   const pick = (field: "title" | "verdict" | "body") => review[`${field}_${lang}`] || review[`${field}_en`];
@@ -418,6 +418,24 @@ export function ReviewDetailPage({ review }: { review: Review }) {
               </a>
             )}
           </section>
+        )}
+
+        {more.length > 0 && (
+          <nav className="mt-12" aria-labelledby="more-reviews">
+            <h2 id="more-reviews" className="font-display text-xl mb-3 text-gold">
+              {tr(lang, { no: "Flere anmeldelser", en: "More reviews", sv: "Fler recensioner", de: "Weitere Rezensionen", pl: "Więcej recenzji" })}
+            </h2>
+            <ul className="rounded-lg border border-border divide-y divide-border overflow-hidden">
+              {more.map((r) => (
+                <li key={r.slug} className="bg-card/30">
+                  <Link to={reviewPath(r, lang) as any} className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm text-foreground/85 hover:text-gold transition">
+                    <span>{r.artist_name} — {r.album_title}</span>
+                    {typeof r.total_score === "number" && <span className="text-muted-foreground text-xs tabular-nums">{r.total_score.toFixed(1)}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
 
         {review.published_at && (

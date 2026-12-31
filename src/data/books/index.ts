@@ -9,6 +9,9 @@ export type BookText = {
   subtitle: string;
   /** Two or three sentences for the shelf and the search engines. */
   short: string;
+  /** Title and description in search results, with the words people search for. */
+  seoTitle: string;
+  seoDescription: string;
   /** What the book does for the reader, one paragraph per entry. */
   about: string[];
   /** Short points: "what you get". */
@@ -24,6 +27,8 @@ export type Book = {
   slug: string;
   author: string;
   year: number;
+  /** The day the page last changed, for the sitemap (YYYY-MM-DD). */
+  updated: string;
   /** Price in euro. The shop takes one currency, so every language shows the same price. */
   price: number;
   text: Record<ArtistLocale, BookText>;

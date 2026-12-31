@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/pageSeo";
 import { AudioWaveform, Drum, Guitar, Piano, Wind, type LucideIcon } from "lucide-react";
+import { BookLink } from "@/components/books/BookLink";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { LEARN_GUIDE_IDS, LEARN_GUIDES, learnGuidePath, learnGuideText, type LearnGuideId } from "@/data/learnGuides";
@@ -218,6 +219,9 @@ export function LearnPlayIndex() {
               </Link>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm">
+            <BookLink locale={lang} />
+          </p>
         </div>
 
         <div className="mt-16 pt-10 border-t border-border">

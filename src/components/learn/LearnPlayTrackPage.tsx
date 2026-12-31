@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, ExternalLink, CircleCheck } from "lucide-react";
+import { BookLink } from "@/components/books/BookLink";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { learnGuidePath } from "@/data/learnGuides";
@@ -276,6 +277,8 @@ export function LearnPlayTrackPage({ trackId }: { trackId: "guitar" | "harmonica
               ? tr(lang, { en: "Which guitar should I buy?", no: "Hvilken gitar bør jeg kjøpe?", sv: "Vilken gitarr ska jag köpa?", de: "Welche Gitarre soll ich kaufen?", pl: "Jaką gitarę kupić?" })
               : tr(lang, { en: "Which harmonica should I buy?", no: "Hvilket munnspill bør jeg kjøpe?", sv: "Vilket munspel ska jag köpa?", de: "Welche Mundharmonika soll ich kaufen?", pl: "Jaką harmonijkę kupić?" })}
           </Link>
+          <br />
+          <BookLink locale={lang} />
         </p>
 
         <CourseFeedbackWidget instrument={trackId} lessonId={lesson.id} />

@@ -27,6 +27,24 @@ export const fetchPublishedReviewBySlug = createServerFn({ method: "GET" })
     return { ...withReviewTranslations(row), tracks: parseJsonColumn(row.tracks, []) };
   });
 
+/** The next reviews in the list after `slug`, starting over at the end, so that every review is linked from as many others. */
+export const fetchMoreReviews = createServerFn({ method: "GET" })
+  .inputValidator((d: { slug: string }) => d)
+  .handler(async ({ data }): Promise<HomeReview[]> => {
+    try {
+      const { results } = await getDB()
+        .prepare(
+          `SELECT slug,artist_name,album_title,title_en,title_no,title_sv,title_de,total_score,${REVIEW_LANGUAGE_COLUMNS} FROM blues_reviews WHERE status = 'published' ORDER BY published_at DESC, slug`,
+        )
+        .all<HomeReview>();
+      const at = results.findIndex((r) => r.slug === data.slug);
+      return [...results.slice(at + 1), ...results.slice(0, Math.max(at, 0))].slice(0, 5).map(withReviewTranslations);
+    } catch (e) {
+      console.error("fetchMoreReviews failed", e);
+      return [];
+    }
+  });
+
 export type HomeReview = {
   slug: string;
   artist_name: string;

@@ -25,6 +25,24 @@ export function loadLocalizedGearBrand(id: string, locale: string): Promise<Load
   return loadGearBrand(id, locale);
 }
 
+/** The brand pages under /learn/gear, by the name on the instrument. */
+export const BRAND_NAMES: Record<string, string> = {
+  fender: "Fender",
+  gibson: "Gibson",
+  martin: "Martin",
+  national: "National",
+  "fender-amps": "Fender Amps",
+  marshall: "Marshall",
+  vox: "Vox",
+  dumble: "Dumble",
+  hohner: "Hohner",
+  "lee-oskar": "Lee Oskar",
+  ludwig: "Ludwig",
+  gretsch: "Gretsch",
+  shure: "Shure",
+  astatic: "Astatic",
+};
+
 // Search titles for the brands without a buying guide; the headline on the page is too long for Google.
 const BRAND_TITLES: Record<string, Record<ArtistLocale, string>> = {
   martin: {
