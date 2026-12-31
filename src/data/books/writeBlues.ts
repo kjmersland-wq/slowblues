@@ -335,9 +335,9 @@ export const WRITE_BLUES: Book = {
         "Slik lager, former og framfører du egen blues og bluesrock som folk aldri glemmer.",
       short:
         "Bok nummer tre handler om å skrive egne låter. Du får følge én sang fra en reservenøkkel under en blomsterpotte til ferdig bluesrock, og skriver din egen ved siden av.",
-      seoTitle: "Skriv blues som treffer: bok om å skrive blueslåter (PDF)",
+      seoTitle: "Skriv blues som treffer: bok om å skrive blueslåter, PDF og trykt",
       seoDescription:
-        "Lær å skrive egne blueslåter: tekst, riff, refreng, demo og framføring. 50 frø til låter og en plan for tolv uker. PDF på 88 sider.",
+        "Lær å skrive egne blueslåter: tekst, riff, refreng, demo og framføring. 50 frø til låter og en plan for tolv uker. Som PDF eller trykt med spiral.",
       about: [
         "Du kan spille, og du har sikkert skrevet en låt eller to. Folk klapper høflig, og så roper noen etter en de kan. Denne boka handler om å skrive den låta de roper etter neste gang.",
         "Vi begynner med små ting: en kopp, en nøkkel, en parkeringsbot. Derfra går det videre til siste linje, verset, riffet, refrenget og stillheten på scenen. Låtene handler om livet slik det er, med kjærlighet, sorg, tunge dager og de gode kveldene innimellom.",
@@ -353,6 +353,11 @@ export const WRITE_BLUES: Book = {
       madeWith: "Laget med hjelp av KI, redigert av Kjell Mersland.",
       contentsLead: "Først historien, så riffet, så scenen.",
       checkout: "https://payhip.com/buy?link=hvxCP",
+      print: {
+        url: "https://www.lulu.com/shop/kjell-mersland/skriv-blues-som-treffer/paperback/product-v8evpr6.html",
+        price: 19.9,
+        pages: 88,
+      },
     },
     en: {
       title: "Write Blues That Hits",
