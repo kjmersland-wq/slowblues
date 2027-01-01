@@ -91,7 +91,7 @@ export function GearBrandPage({ brand: loaded }: { brand: LoadedGearBrand }) {
           </h2>
           <ul className="space-y-4">
             {(f.anecdotes[lang] ?? f.anecdotes.en).map((a: string, i: number) => (
-              <li key={i} className="border-l-2 border-gold/50 pl-4 text-foreground/85 leading-relaxed">{a}</li>
+              <li key={i} className="border-l-2 border-gold/50 pl-4 text-foreground/85 leading-relaxed"><GuideText text={a} from={id} /></li>
             ))}
           </ul>
         </section>

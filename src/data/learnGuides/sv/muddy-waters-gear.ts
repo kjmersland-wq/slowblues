@@ -32,7 +32,7 @@ const body: LearnGuideBody = {
             "**Känsla:** Han spelade få toner och lät dem stå. Det kostar ingenting.",
           ],
         },
-        "På comebackskivan ”Hard Again” från 1977 spelade han inte gitarr alls. Det gjorde Bob Margolin och [Johnny Winter](artist:johnny-winter). Ändå hör du direkt vems skiva det är. Det är värt att minnas när du bläddrar i en katalog sent på kvällen.",
+        "På comebackskivan ”[Hard Again](album:Muddy Waters|Hard Again)” från 1977 spelade han inte gitarr alls. Det gjorde Bob Margolin och [Johnny Winter](artist:johnny-winter). Ändå hör du direkt vems skiva det är. Det är värt att minnas när du bläddrar i en katalog sent på kvällen.",
       ],
     },
     {

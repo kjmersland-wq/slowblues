@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Star } from "lucide-react";
+import { AlbumLink } from "@/components/AlbumLink";
 import { useI18n, tr } from "@/i18n";
 import { concertPath, formatConcertDate, placeLine } from "@/lib/concerts";
 import type { HomeConcert } from "@/lib/concerts.functions";
@@ -37,17 +38,20 @@ export function HomeBluesNow({ reviews, concerts }: { reviews: HomeReview[]; con
             </h3>
             <div className="space-y-3">
               {reviews.map((r) => (
-                <Link key={r.slug} to={reviewPath(r, lang) as any} className={ROW}>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs text-gold mb-1">{r.artist_name} · {r.album_title}</div>
-                    <div className="font-display text-lg leading-snug">{reviewTitle(r)}</div>
-                  </div>
-                  {typeof r.total_score === "number" && (
-                    <span className="shrink-0 inline-flex items-center gap-1 text-sm text-gold">
-                      <Star className="size-3.5 fill-gold" aria-hidden="true" /> {r.total_score.toFixed(1)}
-                    </span>
-                  )}
-                </Link>
+                <div key={r.slug}>
+                  <Link to={reviewPath(r, lang) as any} className={ROW}>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs text-gold mb-1">{r.artist_name} · {r.album_title}</div>
+                      <div className="font-display text-lg leading-snug">{reviewTitle(r)}</div>
+                    </div>
+                    {typeof r.total_score === "number" && (
+                      <span className="shrink-0 inline-flex items-center gap-1 text-sm text-gold">
+                        <Star className="size-3.5 fill-gold" aria-hidden="true" /> {r.total_score.toFixed(1)}
+                      </span>
+                    )}
+                  </Link>
+                  <AlbumLink artist={r.artist_name} album={r.album_title} className="mt-1.5 block px-5" />
+                </div>
               ))}
             </div>
             <Link to={localizedPath("/reviews", lang) as any} className={ALL}>

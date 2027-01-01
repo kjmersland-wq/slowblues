@@ -140,6 +140,15 @@ export function SiteFooter() {
           <a href="mailto:support@slow-blues.com" className="hover:text-gold">support@slow-blues.com</a>
         </div>
       </div>
+      <p className="mx-auto max-w-7xl px-6 pb-5 text-center text-xs text-muted-foreground">
+        {tr(lang, {
+          no: "Noen av CD- og vinyllenkene er partnerlenker. De støtter siden, uten at det koster deg noe ekstra.",
+          en: "Some of the CD and vinyl links are partner links. They support the site at no extra cost to you.",
+          sv: "Några av CD- och vinyllänkarna är partnerlänkar. De stödjer sidan utan att det kostar dig något extra.",
+          de: "Einige der CD- und Vinyl-Links sind Partnerlinks. Sie unterstützen die Seite, ohne dass es dich mehr kostet.",
+          pl: "Niektóre linki do płyt CD i winyli to linki partnerskie. Wspierają stronę, a Ty nie płacisz nic więcej.",
+        })}
+      </p>
     </footer>
   );
 }

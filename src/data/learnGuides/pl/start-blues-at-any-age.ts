@@ -7,7 +7,7 @@ const body: LearnGuideBody = {
       heading: "Oni zaczęli późno",
       blocks: [
         "**T-Model Ford** z Missisipi miał około 58 lat, kiedy zaczął grać na gitarze. Podobno żona od niego odeszła i na pożegnanie dała mu gitarę. Pierwsza płyta wyszła w 1997 roku, a on jeździł w trasy i nagrywał do końca życia.",
-        "**Leo „Bud” Welch** przez większość życia grał w kościele i w domu. Miał 81 lat, gdy w 2014 roku ukazała się jego pierwsza płyta, *Sabougla Voices*. Sam zadzwonił do wytwórni.",
+        "**Leo „Bud” Welch** przez większość życia grał w kościele i w domu. Miał 81 lat, gdy w 2014 roku ukazała się jego pierwsza płyta, [*Sabougla Voices*](album:Leo Bud Welch|Sabougla Voices). Sam zadzwonił do wytwórni.",
         "**Elizabeth Cotten** napisała „Freight Train” jako dziewczynka, odłożyła gitarę na dziesiątki lat i sięgnęła po nią znów jako starsza pani, kiedy pracowała jako gosposia. Pierwsze koncerty dała po sześćdziesiątce, a Grammy zdobyła mniej więcej w wieku dziewięćdziesięciu lat.",
         "**[Mississippi John Hurt](artist:mississippi-john-hurt)** nagrał płyty w 1928 roku i wrócił do pracy na roli. W 1963, kiedy miał około siedemdziesiątki, odszukał go młody fan. Przez następne lata pokochał go cały świat.",
       ],

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AlbumLink } from "@/components/AlbumLink";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr, type Lang } from "@/i18n";
 import { IMG } from "@/data/images";
@@ -90,6 +91,7 @@ function UpdateCard({ item, lang, u }: { item: UpdateItem; lang: Lang; u: Return
           </Link>
         )}
       </p>
+      {item.album && item.artistName && <AlbumLink artist={item.artistName} album={item.album} className="mt-1 inline-block" />}
       {item.autoDetected && <p className="text-[11px] text-muted-foreground italic mt-2">{u.autoDetected}</p>}
       <div className="flex flex-wrap items-center gap-4 mt-3">
         {!item.external && item.artistHref && item.href !== item.artistHref && (

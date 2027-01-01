@@ -5,6 +5,7 @@
 // these tables runs on the sync-engine's Vercel Cron jobs (see
 // src/routes/api.cron.$chain.ts — daily RSS sync, weekly discogs/tours/etc.);
 // this file only reads what's already there, on every /updates request.
+import { albumTitle } from "./affiliate";
 import { isActive } from "./freshness";
 import type { Database } from "@/integrations/d1/client";
 
@@ -17,6 +18,7 @@ export type UpdateItem = {
   title: string; // plain fact, straight from the source field(s) — no generated prose
   newArtists?: string[]; // names of profiles added that day; the page writes the line in the reader's language
   artistName?: string;
+  album?: string; // the album to look for at the shop, set when the item is about one
   artistHref?: string; // internal /artists/{slug} link, only set when the artist exists in our DB
   href: string; // primary click target for the card
   external?: boolean; // true => href leaves the site
@@ -58,6 +60,7 @@ async function fromReviews(db: Database): Promise<UpdateItem[]> {
       date: r.published_at,
       title: `${r.artist_name} — ${r.album_title}${score}`,
       artistName: r.artist_name,
+      album: r.album_title,
       artistHref: r.artist_slug ? `/artists/${r.artist_slug}` : undefined,
       href: `/reviews/${r.slug}`,
     };
@@ -206,6 +209,7 @@ async function fromDiscographyReleases(db: Database): Promise<UpdateItem[]> {
         date: dateBySlug.get(artist.slug) ?? new Date().toISOString(),
         title: `${entry.title} (${entry.year})${entry.label ? ` — ${entry.label}` : ""}`,
         artistName: artist.name,
+        album: albumTitle(entry.title) ?? undefined,
         artistHref: `/artists/${artist.slug}`,
         href: `/artists/${artist.slug}`,
         sourceName: "Discogs",

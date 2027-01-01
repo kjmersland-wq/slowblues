@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import type { GearId } from "@/data/gearLinks";
+import { AlbumLink } from "@/components/AlbumLink";
 import { useI18n } from "@/i18n";
 import { artistDetailPath, localizedPath } from "@/lib/locale";
 import { GearLink } from "./GearLink";
@@ -8,7 +9,7 @@ import { GearLink } from "./GearLink";
 const MARKUP = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(([^)]+)\)/g;
 
 /** The same text without the markup, for structured data. */
-export const plainText = (text: string): string => text.replace(MARKUP, (_, bold, italic, label): string => (bold ? plainText(bold) : (italic ?? label)));
+export const plainText = (text: string): string => text.replace(MARKUP, (_, bold, italic, label): string => (bold ? plainText(bold) : (italic ?? plainText(label))));
 
 /** Renders **bold**, *italic* and [label](target). See data/learnGuides/types.ts for the targets. */
 export function GuideText({ text, from }: { text: string; from: string }) {
@@ -32,6 +33,10 @@ const LINK = "text-gold hover:underline";
 function GuideLink({ target, from, children }: { target: string; from: string; children: ReactNode }) {
   const { lang } = useI18n();
   if (target.startsWith("gear:")) return <GearLink id={target.slice(5) as GearId} from={from} className={LINK}>{children}</GearLink>;
+  if (target.startsWith("album:")) {
+    const [artist, album] = target.slice(6).split("|");
+    return <AlbumLink artist={artist} album={album} className="text-[length:inherit] text-gold"><GuideText text={String(children)} from={from} /></AlbumLink>;
+  }
   if (target.startsWith("#")) return <a href={target} className={LINK}>{children}</a>;
   if (target.startsWith("https:")) return <a href={target} target="_blank" rel="noopener noreferrer" className={LINK}>{children}</a>;
   const [path, hash] = target.split("#");

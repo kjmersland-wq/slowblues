@@ -32,7 +32,7 @@ const body: LearnGuideBody = {
             "**Gefühl:** Er spielte wenige Töne und ließ sie stehen. Das kostet nichts.",
           ],
         },
-        "Auf dem Comeback-Album „Hard Again“ von 1977 spielte er überhaupt keine Gitarre. Das übernahmen Bob Margolin und [Johnny Winter](artist:johnny-winter). Trotzdem hörst du sofort, wessen Platte das ist. Das ist gut zu wissen, wenn du spätabends im Katalog blätterst.",
+        "Auf dem Comeback-Album „[Hard Again](album:Muddy Waters|Hard Again)“ von 1977 spielte er überhaupt keine Gitarre. Das übernahmen Bob Margolin und [Johnny Winter](artist:johnny-winter). Trotzdem hörst du sofort, wessen Platte das ist. Das ist gut zu wissen, wenn du spätabends im Katalog blätterst.",
       ],
     },
     {

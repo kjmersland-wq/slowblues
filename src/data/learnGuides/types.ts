@@ -4,7 +4,7 @@ import type { LearnPhotoId } from "@/data/learnPhotos";
 
 /**
  * Text may contain links written as [label](target). The target is a path on
- * the site ("/learn/play/guitar"), "artist:<slug>" or an https address.
+ * the site ("/learn/play/guitar"), "artist:<slug>", "album:<artist>|<title>" or an https address.
  */
 export type Block =
   | string

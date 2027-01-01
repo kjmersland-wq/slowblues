@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AlbumLink } from "@/components/AlbumLink";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { dict } from "@/i18n/dict";
@@ -123,52 +124,54 @@ export function ReviewsPage({ reviews }: { reviews: Review[] }) {
               const title = pickTitle(r);
               const verdict = pickVerdict(r);
               return (
-                <Link
-                  key={r.id}
-                  to={reviewPath(r, lang) as any}
-                  className="group flex flex-col bg-card/60 border border-border rounded-lg overflow-hidden hover:border-gold/50 transition"
-                >
-                  <div className="relative aspect-square overflow-hidden">
-                    {r.cover_image ? (
-                      <img
-                        src={r.cover_image}
-                        alt={`${r.artist_name} — ${r.album_title}`}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105"
-                      />
-                    ) : (
-                      <CoverFallback artist={r.artist_name} title={r.album_title} className="absolute inset-0 h-full w-full" />
-                    )}
-                    {typeof r.total_score === "number" && (
-                      <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/80 border border-gold/50 rounded-md px-2 py-1 backdrop-blur">
-                        <Star className="size-3.5 fill-gold text-gold" />
-                        <span className="font-display text-sm gold-gradient-text">{r.total_score.toFixed(1)}</span>
-                      </div>
-                    )}
-                    {r.blues_style && (
-                      <div className="absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.2em] bg-black/70 border border-border rounded px-2 py-1 text-muted-foreground">
-                        {r.blues_style}
-                      </div>
-                    )}
-                  </div>
+                <div key={r.id} className="flex flex-col">
+                  <Link
+                    to={reviewPath(r, lang) as any}
+                    className="group flex flex-1 flex-col bg-card/60 border border-border rounded-lg overflow-hidden hover:border-gold/50 transition"
+                  >
+                    <div className="relative aspect-square overflow-hidden">
+                      {r.cover_image ? (
+                        <img
+                          src={r.cover_image}
+                          alt={`${r.artist_name} — ${r.album_title}`}
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105"
+                        />
+                      ) : (
+                        <CoverFallback artist={r.artist_name} title={r.album_title} className="absolute inset-0 h-full w-full" />
+                      )}
+                      {typeof r.total_score === "number" && (
+                        <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/80 border border-gold/50 rounded-md px-2 py-1 backdrop-blur">
+                          <Star className="size-3.5 fill-gold text-gold" />
+                          <span className="font-display text-sm gold-gradient-text">{r.total_score.toFixed(1)}</span>
+                        </div>
+                      )}
+                      {r.blues_style && (
+                        <div className="absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.2em] bg-black/70 border border-border rounded px-2 py-1 text-muted-foreground">
+                          {r.blues_style}
+                        </div>
+                      )}
+                    </div>
 
-                  <div className="flex-1 p-5 flex flex-col gap-2">
-                    <div className="text-[10px] tracking-[0.25em] uppercase text-gold truncate">
-                      {r.artist_name}
-                    </div>
-                    <h2 className="font-display text-xl text-foreground line-clamp-2">{title}</h2>
-                    <div className="text-xs text-muted-foreground">
-                      {r.release_year ?? ""}{r.release_year && r.label ? " · " : ""}{r.label ?? ""}
-                    </div>
-                    {verdict && <p className="text-sm text-foreground/80 line-clamp-2 mt-1">{verdict}</p>}
+                    <div className="flex-1 p-5 flex flex-col gap-2">
+                      <div className="text-[10px] tracking-[0.25em] uppercase text-gold truncate">
+                        {r.artist_name}
+                      </div>
+                      <h2 className="font-display text-xl text-foreground line-clamp-2">{title}</h2>
+                      <div className="text-xs text-muted-foreground">
+                        {r.release_year ?? ""}{r.release_year && r.label ? " · " : ""}{r.label ?? ""}
+                      </div>
+                      {verdict && <p className="text-sm text-foreground/80 line-clamp-2 mt-1">{verdict}</p>}
 
-                    <div className="mt-auto pt-3 space-y-1.5">
-                      <ScoreBar label={tr(lang, { no: "Låtskriving", en: "Songwriting", sv: "Låtskrivande", de: "Songwriting", pl: "Kompozycja" })} v={r.score_songwriting} />
-                      <ScoreBar label={tr(lang, { no: "Fremføring", en: "Performance", sv: "Framförande", de: "Darbietung", pl: "Wykonanie" })} v={r.score_instrumentation} />
-                      <ScoreBar label={tr(lang, { no: "Produksjon", en: "Production", sv: "Produktion", de: "Produktion", pl: "Produkcja" })} v={r.score_production} />
+                      <div className="mt-auto pt-3 space-y-1.5">
+                        <ScoreBar label={tr(lang, { no: "Låtskriving", en: "Songwriting", sv: "Låtskrivande", de: "Songwriting", pl: "Kompozycja" })} v={r.score_songwriting} />
+                        <ScoreBar label={tr(lang, { no: "Fremføring", en: "Performance", sv: "Framförande", de: "Darbietung", pl: "Wykonanie" })} v={r.score_instrumentation} />
+                        <ScoreBar label={tr(lang, { no: "Produksjon", en: "Production", sv: "Produktion", de: "Produktion", pl: "Produkcja" })} v={r.score_production} />
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                  <AlbumLink artist={r.artist_name} album={r.album_title} className="mt-2 px-5" />
+                </div>
               );
             })}
         </div>

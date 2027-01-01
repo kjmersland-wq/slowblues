@@ -15,6 +15,8 @@ export interface TimelineEvent {
   descriptionPl: string;
   category: "origin" | "recording" | "migration" | "artist" | "milestone";
   searchTerms: string[];
+  /** The album the event is about, for the shop link. */
+  album?: { artist: string; title: string };
 }
 
 export const timelineEvents: TimelineEvent[] = [
@@ -321,6 +323,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: 1969,
     title: "Led Zeppelin Debut",
+    album: { artist: "Led Zeppelin", title: "Led Zeppelin" },
     titleNo: "Led Zeppelin-debuten",
     titleSv: "Led Zeppelins debut",
     titleDe: "Led Zeppelins Debüt",
@@ -366,6 +369,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: 1990,
     title: "Robert Johnson Box Set",
+    album: { artist: "Robert Johnson", title: "The Complete Recordings" },
     titleNo: "Robert Johnson boks-sett",
     titleSv: "Robert Johnson-boxen",
     titleDe: "Robert Johnson Boxset",
@@ -396,6 +400,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: 1997,
     title: "John Lee Hooker's Comeback",
+    album: { artist: "John Lee Hooker", title: "Don't Look Back" },
     titleNo: "John Lee Hookers comeback",
     titleSv: "John Lee Hookers comeback",
     titleDe: "John Lee Hookers Comeback",
@@ -471,6 +476,7 @@ export const timelineEvents: TimelineEvent[] = [
   {
     year: 2019,
     title: "Kingfish Debut Album",
+    album: { artist: "Christone Kingfish Ingram", title: "Kingfish" },
     titleNo: "Kingfish debutalbum",
     titleSv: "Kingfish debutalbum",
     titleDe: "Kingfish Debütalbum",
