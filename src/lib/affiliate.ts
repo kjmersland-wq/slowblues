@@ -1,3 +1,4 @@
+import { THALIA_ALBUMS } from "@/data/thaliaAlbums";
 import type { ArtistLocale } from "@/lib/locale";
 
 // Album links to Thalia.de. Everything about them is set here: fill in AWIN_AFFILIATE_ID once
@@ -6,12 +7,26 @@ import type { ArtistLocale } from "@/lib/locale";
 export const THALIA_MERCHANT_ID = "14158";
 export const AWIN_AFFILIATE_ID: string = "";
 
-/** Thalia's search for the album, through Awin when AWIN_AFFILIATE_ID is filled in. */
+/** The music section of the shop. Without it the search also finds books and toys. */
+const MUSIC = "&filterPATHROOT=3738";
+
+/** Thalia's music search for the album, through Awin when AWIN_AFFILIATE_ID is filled in. */
 export function getThaliaAlbumUrl(artist: string, album: string): string {
-  const thaliaSearchUrl = `https://www.thalia.de/suche?sq=${encodeURIComponent(`${artist} ${album}`.trim())}`;
+  const thaliaSearchUrl = `https://www.thalia.de/suche?sq=${encodeURIComponent(`${artist} ${album}`.trim())}${MUSIC}`;
   if (!AWIN_AFFILIATE_ID) return thaliaSearchUrl;
   return `https://www.awin1.com/cread.php?awinmid=${THALIA_MERCHANT_ID}&awinaffid=${AWIN_AFFILIATE_ID}&ued=${encodeURIComponent(thaliaSearchUrl)}`;
 }
+
+const key = (text: string) => text.toLowerCase().replace(/[’`]/g, "'").trim();
+const CONFIRMED = new Set(
+  Object.entries(THALIA_ALBUMS).flatMap(([artist, albums]) =>
+    albums.map((album) => key(`${artist}|${album}`)),
+  ),
+);
+
+/** Whether the shop is known to have the album. Albums it does not have get no link. */
+export const hasThaliaAlbum = (artist: string, album: string): boolean =>
+  CONFIRMED.has(key(`${artist}|${album}`));
 
 const SONG = /^"|\((?:78\b|[^)]*\bsingles?\b)/i;
 const NOTE =

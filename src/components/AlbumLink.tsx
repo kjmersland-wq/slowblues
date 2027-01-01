@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useI18n } from "@/i18n";
-import { getThaliaAlbumUrl } from "@/lib/affiliate";
+import { getThaliaAlbumUrl, hasThaliaAlbum } from "@/lib/affiliate";
 import type { ArtistLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ const LABEL: Record<ArtistLocale | "se", string> = {
   pl: "Znajdź na CD / Winylu ↗",
 };
 
-/** The only way to link to an album at the shop. The address is built in lib/affiliate.ts. */
+/** The only way to link to an album at the shop. Without a confirmed release there is no link, only the children. The address is built in lib/affiliate.ts. */
 export function AlbumLink({
   artist,
   album,
@@ -30,6 +30,7 @@ export function AlbumLink({
   children?: ReactNode;
 }) {
   const { lang } = useI18n();
+  if (!hasThaliaAlbum(artist, album)) return <>{children}</>;
   const text = label ?? LABEL[locale ?? lang];
   return (
     <a
