@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useI18n } from "@/i18n";
-import { getThaliaAlbumUrl, hasThaliaAlbum } from "@/lib/affiliate";
+import { getJpcAlbumUrl } from "@/lib/affiliate";
 import type { ArtistLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
@@ -30,11 +30,12 @@ export function AlbumLink({
   children?: ReactNode;
 }) {
   const { lang } = useI18n();
-  if (!hasThaliaAlbum(artist, album)) return <>{children}</>;
+  const href = getJpcAlbumUrl(artist, album);
+  if (!href) return <>{children}</>;
   const text = label ?? LABEL[locale ?? lang];
   return (
     <a
-      href={getThaliaAlbumUrl(artist, album)}
+      href={href}
       target="_blank"
       rel="sponsored nofollow noopener noreferrer"
       // The same words stand next to every album, so screen readers also get the title.
