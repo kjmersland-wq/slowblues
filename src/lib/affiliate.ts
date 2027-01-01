@@ -1,32 +1,25 @@
-import { THALIA_ALBUMS } from "@/data/thaliaAlbums";
+import { JPC_ALBUMS } from "@/data/jpcAlbums";
 import type { ArtistLocale } from "@/lib/locale";
 
-// Album links to Thalia.de. Everything about them is set here: fill in AWIN_AFFILIATE_ID once
-// Awin has approved the site, and every album link becomes a tracking link.
+// Album links to jpc.de. Everything about them is set here: once jpc has approved the site, fill in
+// JPC_PARTNER_QUERY with the tracking part of the partner link they give, such as "name=value".
 
-export const THALIA_MERCHANT_ID = "14158";
-export const AWIN_AFFILIATE_ID: string = "";
+export const JPC_PARTNER_QUERY: string = "";
 
-/** The music section of the shop. Without it the search also finds books and toys. */
-const MUSIC = "&filterPATHROOT=3738";
-
-/** Thalia's music search for the album, through Awin when AWIN_AFFILIATE_ID is filled in. */
-export function getThaliaAlbumUrl(artist: string, album: string): string {
-  const thaliaSearchUrl = `https://www.thalia.de/suche?sq=${encodeURIComponent(`${artist} ${album}`.trim())}${MUSIC}`;
-  if (!AWIN_AFFILIATE_ID) return thaliaSearchUrl;
-  return `https://www.awin1.com/cread.php?awinmid=${THALIA_MERCHANT_ID}&awinaffid=${AWIN_AFFILIATE_ID}&ued=${encodeURIComponent(thaliaSearchUrl)}`;
-}
-
-const key = (text: string) => text.toLowerCase().replace(/[’`]/g, "'").trim();
-const CONFIRMED = new Set(
-  Object.entries(THALIA_ALBUMS).flatMap(([artist, albums]) =>
-    albums.map((album) => key(`${artist}|${album}`)),
+const key = (artist: string, album: string) =>
+  `${artist}|${album}`.toLowerCase().replace(/[’`]/g, "'").trim();
+const RELEASES = new Map(
+  Object.entries(JPC_ALBUMS).flatMap(([artist, albums]) =>
+    Object.entries(albums).map(([album, path]) => [key(artist, album), path] as const),
   ),
 );
 
-/** Whether the shop is known to have the album. Albums it does not have get no link. */
-export const hasThaliaAlbum = (artist: string, album: string): boolean =>
-  CONFIRMED.has(key(`${artist}|${album}`));
+/** The page of the album at jpc. Null when jpc is not known to have it, and then there is no link. */
+export function getJpcAlbumUrl(artist: string, album: string): string | null {
+  const path = RELEASES.get(key(artist, album));
+  if (!path) return null;
+  return `https://www.jpc.de/jpcng/${path}${JPC_PARTNER_QUERY && `?${JPC_PARTNER_QUERY}`}`;
+}
 
 const SONG = /^"|\((?:78\b|[^)]*\bsingles?\b)/i;
 const NOTE =
@@ -39,7 +32,7 @@ const withoutBrackets = (title = "") =>
     .replace(/\s*\([^)]*\)/g, "")
     .trim();
 
-/** The title to search for, without notes such as "(EP)" or "(1961)". Null for single songs and 78s. */
+/** The title to look up, without notes such as "(EP)" or "(1961)". Null for single songs and 78s. */
 export function albumTitle(title: string): string | null {
   const plain = plainQuotes(title).trim();
   if (SONG.test(plain)) return null;
