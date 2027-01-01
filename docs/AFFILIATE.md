@@ -22,7 +22,7 @@ Gear4music har én butikk per land. Språket på siden bestemmer: norsk går til
 
 I dag er alle lenkene vanlige lenker, og siden sier det. Alt slås på i `src/data/affiliateLinks.ts`:
 
-1. Lim inn Awin-nummeret ditt i `publisherId`.
+1. Awin-nummeret ditt ligger allerede i `publisherId`. Alene endrer det ingenting.
 2. Legg landene der Gear4music har godkjent deg i `approved`, for eksempel `["GB", "NO", "SE"]`. Det er ett program per land, og numrene ligger der allerede.
 
 Da bytter merkingen på hele siden til «Annonselenke» av seg selv, også opplysningen øverst, ansvarsfraskrivelsen og `rel="sponsored"`. Land uten godkjenning får fortsatt vanlige lenker.
@@ -39,7 +39,7 @@ Adressen ligger bare i Vercel, aldri i repoet, for historikken her kan ikke slet
 
 Kontrollert 29. desember 2026 mot [Gear4musics egen side](https://www.gear4music.com/information/affiliates-program) og [Awin](https://ui.awin.com/merchant-profile/1117).
 
-- Søknaden går via Awin, med ett program per land. Spørsmål: affiliate@gear4music.com.
+- Søknaden går via Awin, med ett program per land. Spørsmål: gear4music@26pmx.com, som står på Awin-siden. Adressen affiliate@gear4music.com avviste e-post 29. desember 2026.
 - Opptil 5 % provisjon. Awin oppgir 3,5 % og 5 % på Gear4musics egne merker for blant annet Polen. Informasjonskapselen varer i 30 dager.
 - Ikke tillatt: rabattkodesider, cashback og kjøpt annonsering i søk. Trafikken må komme fra det registrerte domenet.
 
