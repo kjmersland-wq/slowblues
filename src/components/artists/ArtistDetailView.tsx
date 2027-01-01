@@ -32,7 +32,8 @@ import {
   type ArtistRecord, type Lang, type FamilyEntry, type InstrumentEntry, type CollaboratorEntry, type DiscographyEntry, type AwardEntry, type PressQuote,
 } from "@/lib/artists";
 import { fetchConcertReviewsByArtistSlug, type ConcertReview } from "@/lib/concertReviews.functions";
-import { artistDetailPath, artistsListPath, localizedPath, type ArtistLocale } from "@/lib/locale";
+import { albumTitles } from "@/lib/affiliate";
+import { artistDetailPath, artistsListPath, localizedPath, SUPPORTED_LOCALES, type ArtistLocale } from "@/lib/locale";
 import { normName } from "@/lib/nameIndex";
 
 const CHIP = "rounded-full border border-border bg-card/60 px-2.5 py-0.5 text-foreground/90";
@@ -83,6 +84,7 @@ function readProfile(a: ArtistRecord, locale: ArtistLocale) {
     influence: biographyBlocks(influence ?? ""),
     intro: buildIntro(a.name, short, influence, biography),
     discography,
+    albums: albumTitles(Object.fromEntries(SUPPORTED_LOCALES.map((l) => [l, pickLangJsonb<DiscographyEntry>(a, l, "discography")])), locale),
     instruments,
     songs,
     ...splitMilestones(formative, locale),
@@ -151,7 +153,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
     </div>
   );
 
-  const { songs, milestones, discography, instruments, influences, family, collaborators, anecdotes, awards, pressQuotes, videos, sources } = profile;
+  const { songs, milestones, discography, albums, instruments, influences, family, collaborators, anecdotes, awards, pressQuotes, videos, sources } = profile;
   const { links: gearLinks, documented: gearDocumented } = artistGearLinks(a, locale);
   const notActive = isNotActive(a);
   const gallery = a.gallery_images.map((p) => resolveArtistImage(p)).filter(Boolean) as string[];
@@ -419,7 +421,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
 
         {show[SECTION.discography] && (
           <Section id={SECTION.discography} title={t.discography}>
-            {discography.length > 0 && <DiscographyTable rows={discography} artistName={a.name} locale={locale} t={t} nameIndex={nameIndex} />}
+            {discography.length > 0 && <DiscographyTable rows={discography} albums={albums} artistName={a.name} locale={locale} t={t} nameIndex={nameIndex} />}
             {/* The overview lists the first five; the full list is only needed when there are more */}
             {(songs.length > 5 || songs.some((s) => s.note)) && (
               <SubSection title={t.songs}>

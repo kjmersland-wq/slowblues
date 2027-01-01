@@ -7,7 +7,7 @@ const body: LearnGuideBody = {
       heading: "They started late",
       blocks: [
         "**T-Model Ford** from Mississippi was about 58 when he began to play the guitar. The story goes that his wife left him and gave him one as a goodbye present. His first album came out in 1997, and he toured and recorded for the rest of his life.",
-        "**Leo \"Bud\" Welch** had played in church and at home for most of his life. He was 81 when his first album, *Sabougla Voices*, came out in 2014. He had rung the record company himself.",
+        "**Leo \"Bud\" Welch** had played in church and at home for most of his life. He was 81 when his first album, [*Sabougla Voices*](album:Leo Bud Welch|Sabougla Voices), came out in 2014. He had rung the record company himself.",
         "**Elizabeth Cotten** wrote \"Freight Train\" as a girl, put the guitar away for decades, and picked it up again as an older woman while she worked as a housekeeper. She gave her first concerts in her sixties, and won a Grammy around the age of ninety.",
         "**[Mississippi John Hurt](artist:mississippi-john-hurt)** recorded in 1928 and went back to farm work. In 1963, when he was about seventy, a young fan came looking for him. The years that followed made him loved all over the world.",
       ],

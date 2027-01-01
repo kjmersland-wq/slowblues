@@ -32,7 +32,7 @@ const body: LearnGuideBody = {
             "**Feel:** He played few notes and let them stand. That costs nothing.",
           ],
         },
-        "On the comeback album \"Hard Again\" from 1977 he did not play guitar at all. Bob Margolin and [Johnny Winter](artist:johnny-winter) did. You still hear at once whose record it is. That is worth remembering when you are leafing through a catalog late at night.",
+        "On the comeback album \"[Hard Again](album:Muddy Waters|Hard Again)\" from 1977 he did not play guitar at all. Bob Margolin and [Johnny Winter](artist:johnny-winter) did. You still hear at once whose record it is. That is worth remembering when you are leafing through a catalog late at night.",
       ],
     },
     {

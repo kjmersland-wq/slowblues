@@ -6,6 +6,7 @@ import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
 import { pageHead } from "@/lib/pageSeo";
 import { ERAS } from "@/data/historyEras";
+import { AlbumLink } from "@/components/AlbumLink";
 import { timelineEvents } from "@/data/timeline";
 
 // Local public-domain timeline images (Library of Congress / Wikimedia Commons)
@@ -98,6 +99,7 @@ export function HistoryPage() {
                   </div>
                   <h3 className="font-display text-xl">{evTitle}</h3>
                   <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{evDescription}</p>
+                  {ev.album && <AlbumLink artist={ev.album.artist} album={ev.album.title} className="mt-2 inline-block" />}
                 </div>
               </li>
             );

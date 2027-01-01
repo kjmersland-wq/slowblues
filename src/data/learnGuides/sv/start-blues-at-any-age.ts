@@ -7,7 +7,7 @@ const body: LearnGuideBody = {
       heading: "De började sent",
       blocks: [
         "**T-Model Ford** från Mississippi var runt 58 när han började spela gitarr. Det berättas att frun lämnade honom och gav honom en gitarr i avskedspresent. Första skivan kom 1997, och han turnerade och spelade in skivor resten av livet.",
-        "**Leo ”Bud” Welch** hade spelat i kyrkan och hemma större delen av livet. Han var 81 när hans första skiva, *Sabougla Voices*, kom 2014. Han hade själv ringt skivbolaget.",
+        "**Leo ”Bud” Welch** hade spelat i kyrkan och hemma större delen av livet. Han var 81 när hans första skiva, [*Sabougla Voices*](album:Leo Bud Welch|Sabougla Voices), kom 2014. Han hade själv ringt skivbolaget.",
         "**Elizabeth Cotten** skrev ”Freight Train” som flicka, lade undan gitarren i flera decennier och tog upp den igen på äldre dagar, medan hon arbetade som hushållerska. Hon gav sina första konserter i 60-årsåldern och vann en Grammy när hon var runt nittio.",
         "**[Mississippi John Hurt](artist:mississippi-john-hurt)** spelade in 1928 och gick tillbaka till jordbruksarbetet. 1963, när han var omkring sjuttio, kom ett ungt fan och letade upp honom. Åren som följde gjorde honom älskad över hela världen.",
       ],

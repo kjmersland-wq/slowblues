@@ -32,7 +32,7 @@ const body: LearnGuideBody = {
             "**Wyczucie:** Grał mało dźwięków i pozwalał im wybrzmieć. To nic nie kosztuje.",
           ],
         },
-        "Na płycie „Hard Again” z 1977 roku, którą wrócił do łask, w ogóle nie grał na gitarze. Grali Bob Margolin i [Johnny Winter](artist:johnny-winter). A i tak od razu słychać, czyja to płyta. Warto o tym pamiętać, gdy późnym wieczorem przeglądasz katalog.",
+        "Na płycie „[Hard Again](album:Muddy Waters|Hard Again)” z 1977 roku, którą wrócił do łask, w ogóle nie grał na gitarze. Grali Bob Margolin i [Johnny Winter](artist:johnny-winter). A i tak od razu słychać, czyja to płyta. Warto o tym pamiętać, gdy późnym wieczorem przeglądasz katalog.",
       ],
     },
     {

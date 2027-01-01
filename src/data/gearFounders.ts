@@ -423,23 +423,23 @@ export const FOUNDERS: Record<string, FounderProfile> = {
     },
     anecdotes: {
       no: [
-        "Da Eric Clapton spilte inn Blues Breakers with Eric Clapton (Beano-platen) i 1966, brukte han en Marshall 1962-combo skrudd helt opp og en Les Paul som var lånt. Lyden ble standardlyden for britisk blues og gav modellen sitt evige kallenavn: Bluesbreaker.",
+        "Da Eric Clapton spilte inn [Blues Breakers with Eric Clapton](album:John Mayall|Blues Breakers with Eric Clapton) (Beano-platen) i 1966, brukte han en Marshall 1962-combo skrudd helt opp og en Les Paul som var lånt. Lyden ble standardlyden for britisk blues og gav modellen sitt evige kallenavn: Bluesbreaker.",
         "JTM-initialene står for Jim and Terry Marshall — sønnen hans. Familien var stadig involvert i firmaet helt til Jim gikk bort i 2012.",
       ],
       en: [
-        "When Eric Clapton recorded Blues Breakers with Eric Clapton (the Beano album) in 1966, he used a Marshall 1962 combo cranked flat out and a borrowed Les Paul. The sound became the British blues standard, and gave the model its permanent nickname: Bluesbreaker.",
+        "When Eric Clapton recorded [Blues Breakers with Eric Clapton](album:John Mayall|Blues Breakers with Eric Clapton) (the Beano album) in 1966, he used a Marshall 1962 combo cranked flat out and a borrowed Les Paul. The sound became the British blues standard, and gave the model its permanent nickname: Bluesbreaker.",
         "The JTM initials stand for Jim and Terry Marshall — his son. The family stayed involved with the company right up until Jim's death in 2012.",
       ],
       sv: [
-        "När Eric Clapton spelade in Blues Breakers with Eric Clapton (Beano-plattan) 1966 använde han en Marshall 1962-combo skruvad i botten och en lånad Les Paul. Ljudet blev standarden för brittisk blues, och gav modellen sitt eviga smeknamn: Bluesbreaker.",
+        "När Eric Clapton spelade in [Blues Breakers with Eric Clapton](album:John Mayall|Blues Breakers with Eric Clapton) (Beano-plattan) 1966 använde han en Marshall 1962-combo skruvad i botten och en lånad Les Paul. Ljudet blev standarden för brittisk blues, och gav modellen sitt eviga smeknamn: Bluesbreaker.",
         "JTM-initialerna står för Jim och Terry Marshall — hans son. Familjen var med i företaget ända fram till Jims död 2012.",
       ],
       de: [
-        "Als Eric Clapton 1966 Blues Breakers with Eric Clapton (das Beano-Album) aufnahm, benutzte er einen voll aufgedrehten Marshall 1962 Combo und eine geliehene Les Paul. Der Klang wurde zum Standard des britischen Blues und gab dem Modell seinen ewigen Spitznamen: Bluesbreaker.",
+        "Als Eric Clapton 1966 [Blues Breakers with Eric Clapton](album:John Mayall|Blues Breakers with Eric Clapton) (das Beano-Album) aufnahm, benutzte er einen voll aufgedrehten Marshall 1962 Combo und eine geliehene Les Paul. Der Klang wurde zum Standard des britischen Blues und gab dem Modell seinen ewigen Spitznamen: Bluesbreaker.",
         "Die Initialen JTM stehen für Jim und Terry Marshall — sein Sohn. Die Familie blieb bis zu Jims Tod 2012 im Unternehmen aktiv.",
       ],
       pl: [
-        "Kiedy w 1966 roku Eric Clapton nagrywał Blues Breakers with Eric Clapton (płytę z „Beano”), grał przez combo Marshall 1962 rozkręcone na cały regulator, z pożyczonym Les Paulem. To brzmienie stało się wzorem brytyjskiego bluesa, a model już na zawsze dostał przydomek Bluesbreaker.",
+        "Kiedy w 1966 roku Eric Clapton nagrywał [Blues Breakers with Eric Clapton](album:John Mayall|Blues Breakers with Eric Clapton) (płytę z „Beano”), grał przez combo Marshall 1962 rozkręcone na cały regulator, z pożyczonym Les Paulem. To brzmienie stało się wzorem brytyjskiego bluesa, a model już na zawsze dostał przydomek Bluesbreaker.",
         "JTM to Jim i Terry Marshall, ojciec i syn. Rodzina trzymała się firmy aż do śmierci Jima w 2012 roku.",
       ],
     },

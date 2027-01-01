@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/pageSeo";
+import { AlbumLink } from "@/components/AlbumLink";
+import { albumTitle } from "@/lib/affiliate";
 import { PageShell, PageHero } from "@/components/PageShell";
 import { useI18n, tr } from "@/i18n";
 import { IMG } from "@/data/images";
@@ -62,6 +64,7 @@ export function ListenPage() {
                 <a href={albumYoutubeUrl(a.artist, a.album)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-gold transition">
                   {a.album} <Youtube className="size-3.5 text-gold shrink-0" aria-label="YouTube" />
                 </a>
+                <AlbumLink artist={a.artist} album={albumTitle(a.album) ?? a.album} className="mt-1 block" />
               </div>
               <div className="text-sm text-muted-foreground italic">{a.note[lang]}</div>
             </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AlbumLink } from "@/components/AlbumLink";
 import { AlbumYouTubeCell, DiscographyVideos } from "@/components/artists/ArtistYouTube";
 import { NameLink } from "@/components/artists/NameLink";
 import type { ProfileLabels } from "@/components/artists/profileLabels";
@@ -18,17 +19,22 @@ type Column = {
 
 export function DiscographyTable({
   rows,
+  albums,
   artistName,
   locale,
   t,
   nameIndex,
 }: {
   rows: DiscographyEntry[];
+  /** The title to look for at the shop, per row. Null where the row is not an album. */
+  albums: (string | null)[];
   artistName: string;
   locale: ArtistLocale;
   t: ProfileLabels;
   nameIndex: NameIndex;
 }) {
+  // "Fleetwood Mac (Peter Green era)" is filed under "Fleetwood Mac" at the shop.
+  const shopArtist = artistName.replace(/\s*\([^)]*\)$/, "");
   const text = (
     key: string,
     label: string,
@@ -44,7 +50,23 @@ export function DiscographyTable({
 
   const columns: Column[] = [
     text("year", t.year, (d) => d.year, "whitespace-nowrap font-mono text-gold"),
-    text("title", t.title, (d) => d.title, "min-w-[11rem] font-medium"),
+    {
+      key: "title",
+      label: t.title,
+      className: "min-w-[11rem] font-medium",
+      filled: (d) => hasValue(d.title),
+      cell: (d) => {
+        const album = albums[rows.indexOf(d)];
+        return (
+          <>
+            {d.title}
+            {album && (
+              <AlbumLink artist={shopArtist} album={album} locale={locale} className="mt-1 block whitespace-nowrap" />
+            )}
+          </>
+        );
+      },
+    },
     text("producer", t.producer, (d) => d.producer),
     text("studio", t.studio, (d) => d.studio),
     text("label", t.label, (d) => d.label),

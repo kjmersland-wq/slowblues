@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { AlbumLink } from "@/components/AlbumLink";
 import { PageShell } from "@/components/PageShell";
 import { CoverFallback } from "@/components/reviews/CoverFallback";
 import { fetchMoreReviews, fetchPublishedReviewBySlug, type HomeReview } from "@/lib/reviews.functions";
@@ -267,6 +268,7 @@ export function ReviewDetailPage({ review, more }: { review: Review; more: HomeR
                 <span className="opacity-60"> — {review.album_title}</span>
               )}
             </div>
+            <AlbumLink artist={review.artist_name} album={review.album_title} className="block" />
             {review.blues_style && (
               <div className="inline-flex items-center gap-1.5 text-xs text-muted-foreground mt-1">
                 <Music className="size-3" /> {review.blues_style}

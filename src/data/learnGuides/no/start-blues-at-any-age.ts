@@ -7,7 +7,7 @@ const body: LearnGuideBody = {
       heading: "De begynte sent",
       blocks: [
         "**T-Model Ford** fra Mississippi var rundt 58 da han begynte å spille gitar. Historien sier at kona gikk fra ham og ga ham en gitar i avskjedsgave. Den første plata kom i 1997, og han turnerte og spilte inn plater resten av livet.",
-        "**Leo «Bud» Welch** hadde spilt i kirken og hjemme det meste av livet. Han var 81 da den første plata hans, *Sabougla Voices*, kom i 2014. Han hadde ringt plateselskapet selv.",
+        "**Leo «Bud» Welch** hadde spilt i kirken og hjemme det meste av livet. Han var 81 da den første plata hans, [*Sabougla Voices*](album:Leo Bud Welch|Sabougla Voices), kom i 2014. Han hadde ringt plateselskapet selv.",
         "**Elizabeth Cotten** skrev «Freight Train» som jente, la bort gitaren i flere tiår og tok den opp igjen som eldre, mens hun arbeidet som hushjelp. Hun ga sine første konserter i 60-årene og vant en Grammy da hun var rundt nitti.",
         "**[Mississippi John Hurt](artist:mississippi-john-hurt)** spilte inn plater i 1928 og gikk tilbake til gårdsarbeidet. I 1963, da han var rundt sytti, kom en ung fan og lette etter ham. Årene som fulgte, gjorde ham elsket over hele verden.",
       ],
