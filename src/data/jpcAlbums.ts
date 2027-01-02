@@ -258,6 +258,7 @@ export const JPC_ALBUMS: Record<string, Record<string, string>> = {
     "Me and Mr. Johnson": "poprock/detail/-/art/Eric-Clapton-Me-Mr-Johnson/hnum/9069307",
   },
   "Eric Gales": {
+    "A Tribute to LJK": "poprock/detail/-/art/eric-gales-bluesrock-a-tribute-to-ljk/hnum/12332773",
     Crown: "poprock/detail/-/art/eric-gales-bluesrock-crown/hnum/10752181",
     "Middle of the Road":
       "poprock/detail/-/art/eric-gales-bluesrock-middle-of-the-road/hnum/5884945",
@@ -349,6 +350,7 @@ export const JPC_ALBUMS: Record<string, Record<string, string>> = {
     "This Land": "poprock/detail/-/art/gary-clark-jr-this-land/hnum/8935699",
   },
   "Gary Moore": {
+    "Blues for Greeny": "poprock/detail/-/art/Gary-Moore-Blues-For-Greeny/hnum/5724178",
     "After Hours": "poprock/detail/-/art/Gary-Moore-After-Hours/hnum/7870620",
     "After the War": "poprock/detail/-/art/Gary-Moore-After-The-War/hnum/7870727",
     "Back on the Streets": "poprock/detail/-/art/Gary-Moore-Back-On-The-Deluxe/hnum/2870188",
@@ -402,6 +404,7 @@ export const JPC_ALBUMS: Record<string, Record<string, string>> = {
     "The Mirrored Mask": "poprock/detail/-/art/harlem-lake-the-mirrored-mask/hnum/11941773",
   },
   "Henrik Freischlader": {
+    "Blues for Gary": "poprock/detail/-/art/henrik-freischlader-blues-for-gary/hnum/6392692",
     "Get Closer": "poprock/detail/-/art/Henrik-Freischlader-Get-Closer/hnum/6342101",
     "Hands On The Puzzle":
       "poprock/detail/-/art/henrik-freischlader-hands-on-the-puzzle/hnum/8621673",
@@ -497,6 +500,8 @@ export const JPC_ALBUMS: Record<string, Record<string, string>> = {
     "Hold On": "poprock/detail/-/art/joakim-tinderholt-hold-on/hnum/7434447",
   },
   "Joanne Shaw Taylor": {
+    "Blues from the Heart Live":
+      "poprock/detail/-/art/joanne-shaw-taylor-blues-from-the-heart-live/hnum/10921449",
     "Black & Gold": "poprock/detail/-/art/joanne-shaw-taylor-black-gold/hnum/12186892",
     "Diamonds in the Dirt":
       "poprock/detail/-/art/Joanne-Shaw-Taylor-Diamonds-In-The-Dirt/hnum/4500189",
@@ -538,6 +543,8 @@ export const JPC_ALBUMS: Record<string, Record<string, string>> = {
       "poprock/detail/-/art/john-w-mayall-blues-breakers/hnum/11600161",
   },
   "John Mayall & the Bluesbreakers": {
+    "Guitar Heroes: The Decca Years 1965–1967":
+      "poprock/detail/-/art/john-mayall-guitar-heroes-the-decca-years-1965-1967/hnum/12843667",
     "Blues Breakers with Eric Clapton":
       "poprock/detail/-/art/john-w-mayall-blues-breakers/hnum/11600161",
   },
@@ -849,6 +856,8 @@ export const JPC_ALBUMS: Record<string, Record<string, string>> = {
     "Texas Flood": "poprock/detail/-/art/Stevie-Ray-Vaughan-Texas-Flood/hnum/1730827",
   },
   "Sue Foley": {
+    "One Guitar Woman: A Tribute to the Female Pioneers of Guitar":
+      "poprock/detail/-/art/sue-foley-one-guitar-woman/hnum/11737677",
     "Live in Austin Vol. 1": "poprock/detail/-/art/sue-foley-live-in-austin-vol-1/hnum/11594924",
     "Love Comin' Down": "poprock/detail/-/art/Sue-Foley-Love-Comin-Down/hnum/2406785",
     "Without a Warning": "poprock/detail/-/art/Sue-Foley-Without-A-Warning/hnum/8148467",
@@ -954,5 +963,24 @@ export const JPC_ALBUMS: Record<string, Record<string, string>> = {
   },
   "Willie Dixon": {
     "I Am the Blues": "poprock/detail/-/art/Willie-Dixon-I-Am-The-Blues-180g/hnum/2293014",
+  },
+  "Peter Green": {
+    "The Robert Johnson Songbook":
+      "poprock/detail/-/art/peter-green-the-robert-johnson-songbook/hnum/9151354",
+  },
+  "Eric Bibb": {
+    "The Happiest Man in the World":
+      "poprock/detail/-/art/eric-bibb-north-country-far-happiest-man-in-the-world/hnum/2297194",
+    "Dear America": "poprock/detail/-/art/eric-bibb-dear-america/hnum/10617370",
+    "Ridin'": "poprock/detail/-/art/eric-bibb-ridin/hnum/11153730",
+    "One Mississippi": "poprock/detail/-/art/eric-bibb-one-mississippi/hnum/12581893",
+    "Live At The Scala Theatre Stockholm":
+      "poprock/detail/-/art/eric-bibb-live-at-the-scala-theatre-stockholm/hnum/11747611",
+    "In The Real World": "poprock/detail/-/art/eric-bibb-in-the-real-world/hnum/11944639",
+    "Global Griot": "poprock/detail/-/art/eric-bibb-global-griot/hnum/8780813",
+    "Blues People": "poprock/detail/-/art/eric-bibb-blues-people/hnum/5963963",
+    "Jericho Road": "poprock/detail/-/art/Eric-Bibb-Jericho-Road/hnum/2995349",
+    "Brothers In Bamako":
+      "poprock/detail/-/art/Habib-Koite-Eric-Bibb-Brothers-In-Bamako/hnum/2941278",
   },
 };
