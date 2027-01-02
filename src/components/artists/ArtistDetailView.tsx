@@ -102,6 +102,11 @@ function readProfile(a: ArtistRecord, locale: ArtistLocale) {
   };
 }
 
+// Names that a free-text YouTube search confuses with something else. These profiles only show their stored videos.
+const NO_YOUTUBE_SEARCH = new Set([
+  "oz-and-the-wizards", // brings up "The Wizard of Oz" theatre shows
+]);
+
 export function ArtistDetailView({ slug, locale, initial, related = [], nameLinks, inspired = [], prev, next }: {
   slug: string;
   locale: ArtistLocale;
@@ -171,7 +176,7 @@ export function ArtistDetailView({ slug, locale, initial, related = [], nameLink
   // Auto-fetched YouTube videos: only a fallback for artists with little stored content.
   // Each live search costs YouTube API quota (100 units), so artists that already have
   // stored videos/songs never trigger it.
-  const searchesYouTube = a.videos.length + a.key_recordings.length < 3 && emptySearchFor !== slug;
+  const searchesYouTube = !NO_YOUTUBE_SEARCH.has(slug) && a.videos.length + a.key_recordings.length < 3 && emptySearchFor !== slug;
   const storedMedia = videos.length > 0 || youtubeIds.length > 0 || a.key_recordings.length > 0 || gallery.length > 0;
 
   const chapters = bioChapters(profile.biography, a, locale);
